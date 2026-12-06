@@ -1,6 +1,6 @@
 # view_personal_agent — 个人 Agent(Muse / Dots / Grok Bot 范式)
 
-> 状态:**已立(前沿跨域专题),9 张 DSH ★★★ 源码卡 + 3 张外部开源标杆 ★★ 参考卡(共 12 卡)**。注册表基线 `main@8f1a1800e`(2026-11-25,13,136 条);实时星标/下载与源码 HEAD 均为 **2026-11-27** 实测值(见 [`_data/health.md`](../_data/health.md))。
+> 状态:**已立(前沿跨域专题),9 张 DSH ★★★ 源码卡 + 3 张外部开源标杆 ★★ 参考卡(共 12 卡)**。注册表基线 `main@9dd2d8e54`(2026-12-04,14,730 条);实时星标/下载与源码 HEAD 均为 **2026-11-27** 实测值(早于 0008 新增,见 [`_data/health.md`](../_data/health.md))。
 > **收录口径声明**:本册收录的是**影响面大、近期活跃、支持 DeepSeek Harness 的真实 Personal Agent**(不局限于 `awesome-dsh-plugin` 已入库名单);9 张 ★★★ 源码卡中有 **7 个高星项目尚未收录于 `awesome-dsh-plugin/data/plugins/`**(多以独立桌面端/手机端/多 Bot 平台发布在 GitHub),每张卡顶部均已显式标清「未收录于注册表 / GitHub 独立分发」,不与注册表分母混淆。
 
 ![view_personal_agent 插件图谱](plugin-map.svg)

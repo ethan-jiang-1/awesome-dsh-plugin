@@ -1,6 +1,6 @@
 # view_proactive_agent — 主动式 agent
 
-> 状态:**已立(前沿专题),6 张源码级单卡**。数据截止 `main@8f1a1800e`(2026-11-25,13136 条);上游原型 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`(24,565★ / 3,081 forks,实时值)。逐条证据与深读见 [`_faq_on_digested/02_superagent-dependents/`](../../_faq_on_digested/02_superagent-dependents/question.md)。
+> 状态:**已立(前沿专题),6 张源码级单卡**。数据截止 `main@9dd2d8e54`(2026-12-04,14730 条);上游原型 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`(24,565★ / 3,081 forks,2026-11-25 实时值)。**0008 同名命中 16→20(+4 待验)**,逐条证据与深读见 [`_faq_on_digested/02_superagent-dependents/`](../../_faq_on_digested/02_superagent-dependents/question.md)。
 
 ![view_proactive_agent 插件图谱](plugin-map.svg)
 
@@ -90,8 +90,8 @@
 ```sh
 grep -ril 'superagent\|super-agent\|super_agent' data/plugins | wc -l   # 16
 git ls-remote https://github.com/deepseek-ai/dsh-superagent HEAD       # 8c32a9dc…
-python3 _digested/ecosystem/census.py                                  # 13136 条
+python3 _digested/ecosystem/census.py                                  # 14730 条
 python3 _digested/ecosystem/view_data.py                               # cards.json / health.md
 ```
 
-星标/forks 与下载为 2026-11-25/26 实时值;注册表计数来自 `main@8f1a1800e`。卡内 `repo@commit` 是读源码时的 HEAD。
+星标/forks 与下载为 2026-11-25/26 实时值;注册表计数来自 `main@9dd2d8e54`。卡内 `repo@commit` 是读源码时的 HEAD。

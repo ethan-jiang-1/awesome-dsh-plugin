@@ -2,9 +2,9 @@
 
 > **这是什么**:对外的生态动向与干货入口。回答外部读者的四个问题——①什么冒出来了、②哪里热闹、③热闹领域里谁说了算、④**有哪些干货可直接借鉴**。结构数字由 `census.py`/`delta.py` 复现,卡片级与新苗子实时指标由 `_snapshots/` 归档,每轮 upstream 同步后覆盖式重建前三块板,`04-leverage.md` 按新机制增量更新。
 
-**数据截止**:`main@8f1a1800e`(2026-11-25);本期区间 `29b3ed46e` → `8f1a1800e`(2026-11-17 → 11-25,8 天)。实时指标快照见 [`_data/health.md`](../_data/health.md)。
+**数据截止**:`main@9dd2d8e54`(2026-12-04);本期区间 `8f1a1800e` → `9dd2d8e54`(2026-11-25 → 12-04,9 天,+1594 条)。实时指标快照见 [`_data/health.md`](../_data/health.md)(仍为 2026-11-27 实采,**早于 0008 新增;0008 波雷达未重采**,见 [01-emerging](01-emerging.md) 口径行)。
 **写作规范**:卡片与领域册的读者顺序、适用面/价值要求、反模式与存量回填策略见 [`WRITING.md`](WRITING.md)。
-**复现**:`python3 _digested/ecosystem/census.py`(全量)+ `python3 _digested/ecosystem/delta.py 29b3ed46e 8f1a1800e`(本期 diff)+ `python3 _digested/ecosystem/radar_probe.py --delta 29b3ed46e 8f1a1800e`(新增雷达)+ `python3 _digested/ecosystem/view_data.py`(卡片/健康表)。
+**复现**:`python3 _digested/ecosystem/census.py`(全量)+ `python3 _digested/ecosystem/delta.py 8f1a1800e 9dd2d8e54`(本期 diff)+ `python3 _digested/ecosystem/radar_probe.py --delta 8f1a1800e 9dd2d8e54`(新增雷达,本期未跑)+ `python3 _digested/ecosystem/view_data.py`(卡片/健康表)。
 **⚠ 数据边界**:仓库自带星标/下载边车冻结在 2026-08-19,趋势与新苗子统一以 `_snapshots/` 带日期实时采样为准;各页顶部均标明采样日期与覆盖率。
 
 ## 四块板
