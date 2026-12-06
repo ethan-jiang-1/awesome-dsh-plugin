@@ -1,6 +1,13 @@
 # system · 全局运转图
 
-> 状态:**0007 已核验**(基线 `upstream@8f1a1800e`,2026-11-25,本文行号以该基线为准)。本轮源码只动 10 个 `scripts/` 文件,却换了两次性质:发布面从"站点 + 市场索引"扩到**每仓 Release 历史分片**,以及 **8 条 workflow 加 `repository_owner` 门**——本仓库是 fork,合并后 `build-site` / `sync-readme` / `decay-scan` / `regate` / `held-rescan` / `pr-guard` / `adopt-discussions` / `site-health` 在这个 fork 上默认跳过,只能手动 dispatch(`pr-check` / `pr-gate` 例外,PR 仍要在 fork 上验)。规模上 `scripts/` 44→**49** 个 `.mjs`(lib 10→**12**)、测试 11→**13**,`build-site.mjs` 1296→**1317**、`probe-updates.mjs` 331→**343** 行;拓扑仍是 probe→lib→build 三层,五个新文件全部落在既有归组。最近核验:`8f1a1800e`,2026-11-25。历史层级仍有效:0006(基线 `29b3ed46e`,2026-11-18)是 0004 以来源码改动最大的一轮(`scripts/` 38→44、测试 8→11,Release 探针家族、`slugHref()`、市场索引名仲裁、build-site.yml 缓存回写 #14322);0004 的变更见下文 ⭐0004 标注。
+> 状态:**0008 已核验**(基线 `upstream@9dd2d8e54`,2026-12-04,本文行号以该基线为准)。本轮是**探针层的运维能力轮**:targeted refresh(按条目定点保鲜)进仓——`lib/probe-target.mjs`、`lib/screenshot-bust.mjs`、`check-probe-target.mjs` 三个新脚本 + 两个新测试,全部落在既有归组;**拓扑仍是 probe→lib→build 三层,没有被这次改动打破**。规模上 `scripts/` 49→**54** 个 `.mjs`(lib 12→**14**)、测试 13→**15**、总行数 7726→**8301**;workflow 十条零增删,有 diff 的只有 `pr-check.yml`(+8,两个测试步)与 `build-site.yml`(318→**366**,targeted refresh 的输入与预检,细节归 site-surface)。最近核验:`9dd2d8e54`,2026-12-04。历史层级:0007(基线 `8f1a1800e`,2026-11-25)源码只动 10 个 scripts 文件却换了两次性质——发布面扩到每仓 Release 历史分片、8 条 workflow 加 `repository_owner` 门(fork 上默认跳过,只能手动 dispatch;`pr-check`/`pr-gate` 例外;当时 `scripts/` 44→49、测试 11→13、`build-site.mjs` 1296→1317);0006(基线 `29b3ed46e`,2026-11-18)是 0004 以来源码改动最大的一轮(`scripts/` 38→44、测试 8→11,Release 探针家族、`slugHref()`、市场索引名仲裁、build-site.yml 缓存回写 #14322);0004 的变更见下文 ⭐0004 标注。
+
+## 0008 变更
+
+1. **Targeted refresh:一次只保鲜一个条目的维护者操作。** `build-site.yml` 的 `workflow_dispatch` 新增 `target_repo` 输入(`owner/repo` 简写 = 只选根条目;monorepo 子包必须逐字给列出 URL;query/fragment/别名/未列出 target 一律前置失败),选择逻辑在新 `lib/probe-target.mjs`(33 行)的 `listedProbeUrls()`/`selectProbeUrls()`;`probe-npm.mjs`/`probe-readmes.mjs` 各接受 `PROBE_TARGET_REPO`,targeted 模式**绕过新鲜度门、保留无关与历史行、跳过"未列出 key 清扫"**;`check-probe-target.mjs`(新,48 行)是 workflow 前置校验(build-site.yml:103 输入校验、:212 `--require-cache`:npm-map ≥90%、readmes ≥50% 覆盖其余列出 URL,拒收 target-only 缓存);操作手册 `targeted-refresh.md`(新,95 行,非 .mjs)。正常 push/nightly/untargeted 路径行为不变。
+2. **截图 URL 内容版本(缓存击穿)。** `lib/screenshot-bust.mjs`(新,96 行)把探针记下的 ETag 变成发布 URL 的 `v` 参数(token 截 12 字符、不足 8 返 null = 照原样发布);`probe-screenshots.mjs` 顺手在探针响应里记录 `etag`(主机没给就省略键、不写 null);消费端在 `build-site.mjs`(+12/−4,1317→**1325** 行,细节归 site-surface)。动机:店面对同 URL 缓存一年,作者换了图、URL 不动,新图永远出不来。
+3. **pr-check 两个新测试步 + build-site 挂同款**(:235-242):`targeted-probes.test.mjs`(276 行,离线集成测试——临时树 + fetch 桩跑真探针,断言请求集恰好 2 次/子包不探/无关行保留)与 `screenshot-bust.test.mjs`(90 行,纯规则);`build-site.yml:111` 的 `node --test` 把 targeted-probes 加进点名。门禁视角的逐行读法在 [submission-gates/01](../submission-gates/01-pr-check-and-guard.md) §0008。
+4. **边车计数(0008)**:capabilities **3802**(0007:3805)、stars **1444**(1445)、screenshots **290**(289)、downloads **624**(不变)、added-dates **687**(645);`updates.json` 仍不在 git(cache-only 不变)。
 
 ## 0007 变更
 
@@ -12,14 +19,14 @@
 
 ## 定位
 
-awesome-dsh-plugin 是一台**把人工编辑压缩到最小、其余全部机器再生产**的注册表:**13136** 个人工维护的小 YAML(0007 census;0006 为 11744,0005 为 7924)投影成双语 README(由 main 合并后自动重生成,投稿者不再提交),再投影成数千页静态站点、一个 npm 目录包、一份 **format-1 插件市场索引**(0004 起),以及(0007 起)**每仓一个文件的 Release 历史分片**(`docs/release-history/v1/<owner>/<repo>.json`);收录由三道 fork-安全门禁把关;外部事实(stars/下载量/npm 归属/能力披露/存活)由探针家族夜间保鲜,失联条目进单一人审 issue。**0002 新增的两条外部防线**:一条盯**线上字节**(site-health,治"站点静默冻结"),一条盯**评论线程**(adopt-discussions,治"手工建的帖子 widget 读不到")。**0007 的 fork 门**把"只在上游生效"从约定变成 workflow 里的条件:八条 job 在 fork 上默认不跑,所以本仓看到的 README、边车、`docs/` 产物都是 merge 带进来的,不是在这里构建的。
+awesome-dsh-plugin 是一台**把人工编辑压缩到最小、其余全部机器再生产**的注册表:**14730** 个人工维护的小 YAML(0008;0007 census 为 13136,0006 为 11744,0005 为 7924)投影成双语 README(由 main 合并后自动重生成,投稿者不再提交),再投影成数千页静态站点、一个 npm 目录包、一份 **format-1 插件市场索引**(0004 起),以及(0007 起)**每仓一个文件的 Release 历史分片**(`docs/release-history/v1/<owner>/<repo>.json`);收录由三道 fork-安全门禁把关;外部事实(stars/下载量/npm 归属/能力披露/存活)由探针家族夜间保鲜,失联条目进单一人审 issue。**0002 新增的两条外部防线**:一条盯**线上字节**(site-health,治"站点静默冻结"),一条盯**评论线程**(adopt-discussions,治"手工建的帖子 widget 读不到")。**0007 的 fork 门**把"只在上游生效"从约定变成 workflow 里的条件:八条 job 在 fork 上默认不跑,所以本仓看到的 README、边车、`docs/` 产物都是 merge 带进来的,不是在这里构建的。
 
 ## 一条 PR 的完整生命周期(0004 复核修订;0007 补 fork 门与测试步)
 
 ```text
 贡献者                data/plugins/<owner>__<repo>.yml(唯一投稿物,README 不再随 PR 提交)
    │
-   ├─ pr-check.yml(246 行,pull_request,fork 安全,零 token,**十二步**)
+   ├─ pr-check.yml(254 行,pull_request,fork 安全,零 token,**十四步**)
    │    stale-fork 守卫(计数=条目文件数)→ .yml 扩展名守卫
    │    → 条目必须在 data/plugins/ 一层(否则静默不收录的自洽漏洞)
    │    → ⭐0002:改了生成 README 行却没有任何 data/plugins/ 变更 → 拒(#5845/#3168)
@@ -28,8 +35,10 @@ awesome-dsh-plugin 是一台**把人工编辑压缩到最小、其余全部机�
    │    → awesome-lint
    │    → ⭐0004:4 个纯规则 node --test(added-date / capability / discussion / entry-path,
    │      不联网、不要 token;新增那个专治 Windows 上 `file` 与 git 输出比不中)
-   │    → ⭐0007:第 5 个纯规则测试 npm-name(Published npm identity);
-   │      仓库里共 13 个 *.test.mjs,被 workflow 点名的只有 6 个
+   │    → ⭐0007:第 5 个纯规则测试 npm-name(Published npm identity)
+   │    → ⭐0008:第 6/7 个:targeted-probes(fetch 桩跑真探针脚本,离线)、
+   │      screenshot-bust(ETag→`v` 参数,纯规则);仓库共 15 个 *.test.mjs,
+   │      被 workflow 点名的 9 个(pr-check 7 + build-site 2)
    │    → build-site 试跑(SKIP_PUBLISH_CHECKS=1)
    │    这些步骤的 npm ci 从 ⭐0004 起钉死 registry.npmjs.org(见"规模事实")
    │
@@ -60,7 +69,8 @@ merge → push main
    │      (2026-09-19 README 陈旧了八小时);仍是全仓唯一 contents: write
    │    ⭐0004:只多了 npm ci 的 registry env(+6 行),重生成逻辑未动
    │    ⭐0007:只加 fork 门(:50-53),README 生成逻辑与触发面零改动
-   └─ build-site.yml(318 行):
+   └─ build-site.yml(366 行;⭐0008 +48:target_repo 输入、check-probe-target 预检、
+        缓存覆盖预检,细节归 site-surface):
         ⭐0002 新增触发 workflow_run on "Sync READMEs from data/plugins"
           ——bot 的 GITHUB_TOKEN 推送不触发 push,站点会永远慢一个 merge
         ⭐0002 探针门改事件白名单(schedule|workflow_dispatch):此前每次 README 同步
@@ -103,8 +113,8 @@ decay-scan.yml(Mon 03:41):GraphQL 批扫全列表 → 单一 tracking issue,gone
 ⭐0007:8 条 workflow 加 fork 门(build-site / sync-readme / decay-scan / pr-guard /
     regate / held-rescan / adopt-discussions / site-health),条件都是
     `repository_owner == 'awesome-dsh-plugin' || workflow_dispatch`;本仓是 fork,
-    于是这八条默认跳过,产物只能靠 merge 带进来。pr-check.yml(246 行)/pr-gate.yml
-    (375 行)不加门——PR 事件要在 fork 上照跑。
+    于是这八条默认跳过,产物只能靠 merge 带进来。pr-check.yml(0007 时 246 行,
+    ⭐0008 后 254)/pr-gate.yml(375 行)不加门——PR 事件要在 fork 上照跑。
 ```
 
 ## 贯穿全局的五个设计决策
@@ -117,7 +127,7 @@ decay-scan.yml(Mon 03:41):GraphQL 批扫全列表 → 单一 tracking issue,gone
 
 ## 规模事实(0007 基线,2026-11-25)
 
-条目 **13136**(0007 census 重跑,**一次通过、0 解析失败**;0006 为 11744,8 天 +1392 / +11.9%)· owners **8460** · 分类 23(ui 最大 **2620 / 19.9%**;前五类 7079,占 **53.9%**)· monorepo 子路径条目 **1328**(来自 **838** 仓)· 上游节奏 0007 单次 **2431 commits / 8 天**(1861 files、+14136/−1714,其中 `data/plugins/` 1834 files)· workflows **十条**(零增删、9 条有 diff;build-site.yml 314→**318** 行、pr-check 244→246、pr-guard 212→216、regate 369→373、held-rescan 258→262、sync-readme 112→115、site-health 46→50、adopt-discussions 71→75;pr-gate.yml 375 行零 diff)· scripts **7726 行 / 49 个 `.mjs`**(0006:7290/44;新增 probe-release-history、lib/release-history、lib/npm-name)· **13 个 `*.test.mjs`**(0006:11;新增 release-history 118 行 / npm-name 29 行),但 workflow 里 `node --test` 只点名 **6 个**(pr-check 5 + build-site 1)· cache-only 边车仍是**五个**(0007 未增文件;`updates.json` 内部多一个 `$releaseHistoryV1` 历史缓存)· 站点自定义域 awesome-dsh-plugin.com(Pages + Cloudflare)· 规模数字取自 0007 census 重跑,更新明细见各专题。
+条目 **14730**(0008;0007 census 13136,9 天 +1594 净增 / +12.1%,对账口径 +1636/−42——git 直数 A=1626/D=32/M=363/R=10 对,改名对两侧各计一次即得)· owners/分类仍按 0007 census(owners **8460**、23 类、ui 最大 2620/19.9%;0008 未重跑 census)· monorepo 子路径条目 **1328**(来自 **838** 仓,0007 census)· 上游节奏 0008 单次 **2513 commits / 9 天**(8f1a1800e→9dd2d8e54,2026-11-25→12-04;2474 files、+282704/−8147,其中 `data/plugins/` 2031 files)· workflows **十条**(零增删;本轮有 diff 的只有 build-site.yml 318→**366**、pr-check 246→**254**,其余八条零 diff)· scripts **8301 行 / 54 个 `.mjs`**(0007:7726/49;新增 check-probe-target 48 行、lib/probe-target 33 行、lib/screenshot-bust 96 行,另有非 .mjs 的 targeted-refresh.md 95 行)· **15 个 `*.test.mjs`**(0007:13;新增 targeted-probes 276 行 / screenshot-bust 90 行),workflow 里 `node --test` 点名 **9 个**(pr-check 7 + build-site 2)· cache-only 边车仍是**五个**(0008 计数:capabilities 3802 / stars 1444 / screenshots 290 / downloads 624 / added-dates 687;`updates.json` 不在 git,内部键口径不变)· 站点自定义域 awesome-dsh-plugin.com(Pages + Cloudflare)· 条目总数由 `ls data/plugins/*.yml` 直数,owners/分类 census 未重跑。
 
 **依赖(0004 动了两处,连带进来六个包;0005/0006/0007 均未动)。** devDependencies 五条:`js-yaml`、`marked`、`semver@^7.8.5`、`@deepseek-ai/dsh-plugin-market-index@^0.2.1-alpha.4`、`dsh-trust-check@^0.2.1`(0003 时是 `^0.1.13`);锁文件的包条目 6→12。全部是构建期依赖,没有运行时依赖;`package.json` 没有 `scripts` 段,入口一律 `node scripts/*.mjs`,测试一律 `node --test`。唯一的**预发布**依赖是市场索引那个包(alpha.4),而它不在边缘:**它在站点构建的路径上**——`lib/market-index.mjs` 用它逐条校验(校验失败的条目只丢那一行并计数,:145)再整份校验(:154),整份不过就直接抛错。所以这颗 alpha 的 bug 同时能打掉"索引"和"站点构建"两件事,不是"装不上就跳过"。它自己又要求 `@deepseek-ai/dsh-package-manifest` **精确 0.2.1-alpha.4**(无 caret)与 peer `@deepseek-ai/cordis@~4.0.5-alpha.2`,这条 alpha 链被锁文件钉死,不会自己漂,但也意味着**升级要人工看一眼**。
 

@@ -1,13 +1,15 @@
 # submission-gates · 提交与门禁
 
-> 基线:`upstream@8f1a1800e`(2026-11-25)。**0007 已核验**:判据一条没改,**谁在跑**变了。`pr-gate.yml`(375)、`check-submission.mjs`(584)、`check-bleed.mjs`(94)、`scripts/lib/entries.mjs`(281)一行未动;`pr-check.yml` 244→**246**(十二步,多的那步是 `npm-name.test.mjs`);`pr-guard` 212→**216**、`regate` 369→**373**、`held-rescan` 258→**262**——后三条涨的全是 job 级 fork 门。workflow 总数仍 **10 条**,没有增删。**最近核验:`8f1a1800e`,2026-11-25。**
+> 基线:`upstream@9dd2d8e54`(2026-12-04)。**0008 已核验:门禁判据连续第三轮零改动**,变的仍是测试步与合同文本。`pr-gate.yml`(375)、`check-submission.mjs`(584)、`check-bleed.mjs`(94)、`entries.mjs`(281)、`pr-guard`(216)、`regate`(373)、`held-rescan`(262)本轮全部零 diff;`pr-check.yml` 246→**254**(十二步→**十四步**,:235-242 新加 `targeted-probes` / `screenshot-bust` 两个测试步);`contributing.md` 270→**300**(+40/−10),新增「哪些是自动检查的、哪些是人看的」一节——**文档性,不改判决**(见 §0008)。workflow 总数仍 **10 条**,本轮有 diff 的只有 pr-check 与 build-site。**最近核验:`9dd2d8e54`,2026-12-04。**
 >
-> 行号口径:全页行号按当前 checkout(`8f1a1800e`);本轮 diff 造成的偏移已就地更新,0006 及更早的**结论**原样保留并按轮次标注(0003、0006 对本专题都是零 diff 同步,`pr-check` 与两个校验器的行数从 0004 一直稳到 0006)。
+> 行号口径:全页行号按当前 checkout(`9dd2d8e54`);本轮 diff 造成的偏移已就地更新(pr-check 的 +8 落在 :235-242,原第 12 步 build 从 :235 挪到 :243,其余步骤行号未动;contributing.md 的引用行号整体 +30)。0006 及更早的**结论**原样保留并按轮次标注。
+>
+> **0007 记录(历史)**:判据一条没改,**谁在跑**变了——八条 workflow 加 job 级 `repository_owner` fork 门(pr-guard 212→216、regate 369→373、held-rescan 258→262),`pr-check` +2 第十一步 `npm-name.test.mjs`,contributing +8 写 npm 发布时效两段。基线 `8f1a1800e`,2026-11-25。
 >
 > **0005 记录(历史)**:10 条 workflow 与两个校验脚本**零 diff**(行数同 0004:pr-check 244、pr-gate 375、entries.mjs 281、regate 369、held-rescan 258、pr-guard 212、check-submission 584、check-bleed 94);本轮唯一变化在**合同文本**:`contributing.md` 新增「After review」一节(+20/−1),把 `held: author` 的语义、tracking issue 自查与 gate 列 `—` 的含义写清楚。最近核验:`efe602e7b`,2026-10-31。(0003 对本专题是零 diff 同步,故"已复核"从 0002 直接接到 0004。)
 
 ![submission-gates 复核后结构图(0001)](./gates-overview.svg)
-*0001 复核产物:三道准入门 + 两条保鲜线 + 一条监督线;绿=未变 / 橙=本轮变更 / 蓝=新增。行号级细节见四篇笔记。0002 未重绘此图(结构不变,变的是门禁内部的判据与例外);0004 同样未重绘——准入层仍是三道,变的是 pr-check 从十步变十一步、共享校验器多了一条字段判据。**0007 依然未重绘**:3+2+1 的层次没动,变的是这张图上四条线在本仓不再自动点亮——准入层在本 fork 实际只剩两条(见 §0007)。*
+*0001 复核产物:三道准入门 + 两条保鲜线 + 一条监督线;绿=未变 / 橙=本轮变更 / 蓝=新增。行号级细节见四篇笔记。0002 未重绘此图(结构不变,变的是门禁内部的判据与例外);0004 同样未重绘——准入层仍是三道,变的是 pr-check 从十步变十一步、共享校验器多了一条字段判据。**0007 依然未重绘**:3+2+1 的层次没动,变的是这张图上四条线在本仓不再自动点亮——准入层在本 fork 实际只剩两条(见 §0007)。**0008 亦未重绘**:层次与 fork 门都没动,变的是 pr-check 的测试步数(十二→十四)与合同文本。*
 
 ## 定位
 
@@ -15,7 +17,7 @@
 
 ## 设计原则(从源码与注释中提炼)
 
-1. **fork 安全优先于一切。** 面向 fork PR 的 `pull_request` job 没有 token(`pr-check.yml`),所有需要认证 API 的检查挪进 `workflow_run` 触发的 `pr-gate.yml`,在基础仓库上下文里跑;checkout 永远停在 main,PR 的 YAML 只作为数据被 `git archive` 抽出,**绝不执行来自 PR 的任何代码**(`pr-gate.yml:9-15` 有显式 SECURITY 注释)。0002/0004/0007 新增的五个测试步骤也守这条:注释分别写明 "Pure rules only — no downloads, no scanner, no token" 与 "Pure rules only, no token and no network"(0007 那一步没写注释,但同样不读条目、不联网)。
+1. **fork 安全优先于一切。** 面向 fork PR 的 `pull_request` job 没有 token(`pr-check.yml`),所有需要认证 API 的检查挪进 `workflow_run` 触发的 `pr-gate.yml`,在基础仓库上下文里跑;checkout 永远停在 main,PR 的 YAML 只作为数据被 `git archive` 抽出,**绝不执行来自 PR 的任何代码**(`pr-gate.yml:9-15` 有显式 SECURITY 注释)。0002/0004/0007/0008 新增的七个测试步骤也守这条:注释分别写明 "Pure rules only — no downloads, no scanner, no token" 与 "Pure rules only, no token and no network"(0007 那一步没写注释,但同样不读条目、不联网;0008 的 `screenshot-bust` 写明 "Pure rules only, no network",`targeted-probes` 没写注释但走得更远——把 `globalThis.fetch` 整个换成桩、在临时树里离线跑真的探针脚本,见 [01](./01-pr-check-and-guard.md) §0008)。
 2. **判决是快照,会过期。** regate 用**七类**理由重跑(0001 只有四类 urgent + passStale):从未被判、判决早于当前门禁代码、被判早于当前**检查代码**、门禁本身跑挂、「时间能解决」的失败、neutral(fail-open 放行的未核验);连绿灯满 48 小时也会被重查。0002 的新论点是**"过期证据"不再专属于 gate**:红 `check` 若比 `check` 自身的代码还旧,也是过期证据(见 [03](./03-regate-and-bleed.md))。
 3. **门槛过滤的是仓库,不是投稿动作。** 已收录仓库豁免(`listedReposAt(base)`,从条目**文件名**解析 owner/repo,base 读不到一律视为"全部新仓库"fail-closed)——在自己仓里挪目录的插件不再被重新审判(#1554 的改名绕过检查原样保留:改名落到未收录仓库仍受全量审查)。
 4. **fail-open 但必须自曝。** 配额挤兑时条目放行但标 neutral,"nothing here vouches for them";检查器自身崩溃明确写成 failure 而非静默绿("The gate could not run" 现在还会被 regate 认出来并 1 小时后自动重问,#5083)。这条纪律源自 2026-08-18 六个不达标条目因 403 与正常通过不可区分而变绿的翻车。
@@ -28,7 +30,7 @@
 
 | workflow | 触发 | 权限面 | 本 fork 自动跑 | 职责 |
 |----------|------|--------|----------------|------|
-| [`pr-check.yml`](./01-pr-check-and-guard.md)(246 行) | `pull_request`(含 fork) | 无 token | **是**(PR 事件) | 形式层(**十二步**):stale-fork 守卫(数条目文件)、`.yml` 扩展名守卫、条目路径守卫、**"只改生成 README 行不算投稿"(0002 新增)**,README 一致性(两种形态、比对 PR head;`generate-readme` 就在这一步跑,**0004 的 `icon` 判据从这儿生效**),awesome-lint,**五个纯规则测试**(0002 三个 + 0004 entry-path + **0007 npm identity**),站点构建 |
+| [`pr-check.yml`](./01-pr-check-and-guard.md)(254 行) | `pull_request`(含 fork) | 无 token | **是**(PR 事件) | 形式层(**十四步**):stale-fork 守卫(数条目文件)、`.yml` 扩展名守卫、条目路径守卫、**"只改生成 README 行不算投稿"(0002 新增)**,README 一致性(两种形态、比对 PR head;`generate-readme` 就在这一步跑,**0004 的 `icon` 判据从这儿生效**),awesome-lint,**七个纯规则/离线测试**(0002 三个 + 0004 entry-path + 0007 npm identity + **0008 targeted-probes / screenshot-bust**),站点构建 |
 | [`pr-gate.yml`](./02-pr-gate-and-check-submission.md)(375 行) | `workflow_run: PR check completed` | 有 token | **是**(级联) | 实质层:dsh.bundle 清单、仓库年龄≥1天、每 PR ≤3 条、已收录仓库豁免、**条目文件必须能被 YAML 解析(0002 新增)**;产出 check-run 判决 |
 | [`pr-guard.yml`](./01-pr-check-and-guard.md)(216 行) | schedule `37 * * * *` + 手动 | 元检查 | **否**(0007 起,:46) | 抓两类"其他检查根本不会运行"的状态:删掉 workflow 文件的 PR(#1635)、动了 `.github/` 的 stale fork(#1614/#1635) |
 
@@ -46,15 +48,15 @@
 | `decay-scan.yml` | 归 [probes-and-decay](../probes-and-decay/00-map.md) | — | **否**(0007 起,:25) | 收录后的持续监督,不属于准入 |
 | `site-health.yml`(0002 新增) | schedule `23 7 * * *` | contents:read | **否**(0007 起,:37) | 盯**线上字节**:页面数落后 catalog 超过 tolerance(300)即红,归 [site-surface](../site-surface/00-map.md) |
 
-> 口径注:本专题覆盖六条 workflow——三道准入门 + regate/held-rescan(保鲜线)+ decay-scan(监督线);`build-site.yml` 归 site-surface、`sync-readme.yml` 归 readme-pipeline、`adopt-discussions.yml`/`site-health.yml` 分别归 [probes-and-decay](../probes-and-decay/00-map.md) 与 [site-surface](../site-surface/00-map.md)(后两条不在本专题的六条里)。全仓 workflow 总数 0001 八条 → 0002 **十条**,0007 仍 **十条**(八条只加 job 门,没有拆并)。
+> 口径注:本专题覆盖六条 workflow——三道准入门 + regate/held-rescan(保鲜线)+ decay-scan(监督线);`build-site.yml` 归 site-surface、`sync-readme.yml` 归 readme-pipeline、`adopt-discussions.yml`/`site-health.yml` 分别归 [probes-and-decay](../probes-and-decay/00-map.md) 与 [site-surface](../site-surface/00-map.md)(后两条不在本专题的六条里)。全仓 workflow 总数 0001 八条 → 0002 **十条**,0008 仍 **十条**(0007 八条只加 job 门;0008 本轮有 diff 的只有 pr-check 与 build-site,没有拆并)。
 
 配套脚本:[`check-submission.mjs`](./02-pr-gate-and-check-submission.md)(584 行,实质校验,未变)、[`check-bleed.mjs`](./03-regate-and-bleed.md)(94 行,描述串染检测,#1348,未变),以及两者都要经过的共享层 `scripts/lib/entries.mjs`(0004 起 281 行):`readEntries()` 决定条目的 `file` 长什么样,`validateEntries()` 决定一个条目文件允不允许存在——0004 新增的 `icon` 判据就在这里(`:116-134` 定规则、`:247-253` 接入主循环)。
 
 ## 评审哲学(contributing.md 是合同,CI 只是前置条件)
 
-"CI 通过是前置条件,不是结论"(contributing.md:92)。**八个评审维度**(0001:+7 纯聚合包不单收;+8 依赖须指向原作者):描述与代码一致、分类合理(永不打回,维护者直接改)、真实可用代码、是否重复收录(规则不是先来后到,是谁更好)、源码无可疑行为(常识检查而非安全审计)、PR 不碰无关条目、聚合包、依赖归属。
+"CI 通过是前置条件,不是结论"(contributing.md:124)。**八个评审维度**(0001:+7 纯聚合包不单收;+8 依赖须指向原作者):描述与代码一致、分类合理(永不打回,维护者直接改)、真实可用代码、是否重复收录(规则不是先来后到,是谁更好)、源码无可疑行为(常识检查而非安全审计)、PR 不碰无关条目、聚合包、依赖归属。
 
-**0002 更新**:≤3 条上限的论据被重新称量——contributing.md:162 现在写"当初定这个余量时"是 92×1 / 8×2,而 **2026-09-24 对最近 100 个"新增过条目"的 PR 重数得 88×1、3×2、9×3**。也就是"没人一次加 3 条"已不成立,余量正在被真实使用(多子包 monorepo)。contributing 另保留两条投稿方预防性警告:tarball 用 `latest/download/`+版本名资产 = 下次发版即 404 的静默腐烂;peerDeps 不带显式预发布分支会静默排除 prerelease。表述基调不变:「我们不是插件好坏的裁判」。
+**0002 更新**:≤3 条上限的论据被重新称量——contributing.md:186 起的一节现在写"当初定这个余量时"是 92×1 / 8×2,而 **2026-09-24 对最近 100 个"新增过条目"的 PR 重数得 88×1、3×2、9×3**。也就是"没人一次加 3 条"已不成立,余量正在被真实使用(多子包 monorepo)。contributing 另保留两条投稿方预防性警告:tarball 用 `latest/download/`+版本名资产 = 下次发版即 404 的静默腐烂;peerDeps 不带显式预发布分支会静默排除 prerelease。表述基调不变:「我们不是插件好坏的裁判」。
 
 ## 0005 变化:合同补上了 held 的语义
 
@@ -74,7 +76,7 @@
 
 由此被拒的形状:非字符串/空值("must be a URL string")、解析不了("is not a valid URL")、http("must be https")、异地主机("must be hosted on GitHub (got X)")、任何非位图后缀。**SVG 没有专门分支**,是被第 4 条挡下的——报错落在 "must point at a raster image"。判据读的是 **URL 字符串而不是字节**:`https://github.com/<owner>/<repo>/blob/main/icon.png` 主机与后缀都满足、一路通过,但它取回来的是 HTML 页面;真正兜底的是消费端(提交信息写明 dsh-market 在"字段缺失**或图片加载失败**"时回退作者头像)。当前 13 条条目带 `icon:`,基线是 0 条。
 
-落点值得记一笔:它**不在 pr-gate**,而在 pr-check 第 5 步——`generate-readme.mjs:95` 调 `validateEntries()` 并 `exit 1`("N problem(s) in data/plugins — refusing to generate.")。所以非法 `icon` 让 `PR check` 变红,而 `Submission gate` 那枚判决完全不动:`check-submission.mjs` 一行都没读 `icon`。契约面还剩两处缝(见 [01](./01-pr-check-and-guard.md)):contributing 只说"GitHub 托管",没列四台主机(`contributing.md:198-200`);模板里的 `icon:` 是一条**活的**示例 URL(指向 `owner/repo/main/assets/icon-180.png`),照抄不会报错,但九成是 404——而 404 在判据里是合法输入。
+落点值得记一笔:它**不在 pr-gate**,而在 pr-check 第 5 步——`generate-readme.mjs:95` 调 `validateEntries()` 并 `exit 1`("N problem(s) in data/plugins — refusing to generate.")。所以非法 `icon` 让 `PR check` 变红,而 `Submission gate` 那枚判决完全不动:`check-submission.mjs` 一行都没读 `icon`。契约面还剩两处缝(见 [01](./01-pr-check-and-guard.md)):contributing 只说"GitHub 托管",没列四台主机(`contributing.md:228`;**0008 后字段区已写明文件类型 png/jpg/jpeg/webp,四台主机仍只在 :259**——见 §0008);模板里的 `icon:` 是一条**活的**示例 URL(指向 `owner/repo/main/assets/icon-180.png`),照抄不会报错,但九成是 404——而 404 在判据里是合法输入。
 
 ## 0007:门的判据一条没改,谁在跑全变了
 
@@ -104,6 +106,14 @@ if: github.repository_owner == 'awesome-dsh-plugin' || github.event_name == 'wor
 
 **`contributing.md` +8:发布时效,不是判决。** 新增两段中英对照(:146-152),讲的是 npm 新包 `npm publish` 回显成功 ≠ 可安装的两种形态(`0.0.0-stage` 占位 / tarball 数分钟 404),以及 npmmirror 可能长期把占位版当 `latest`(2026-11-23 实测 `ERR_PNPM_TARBALL_EXTRACT … Invalid checksum for TAR header`);判据是 registry 的 `dist-tags.latest` + `dist.tarball` 可下载 + 在干净 profile 里实装。**它新增的是一条投稿方自查项,不是机器判据**:`check-submission.mjs` 与 `entries.mjs` 里都没有读 registry 的代码,"评审会拿 registry 核对条目"仍是人做的事。这段文字的价值在于让作者在提交前就知道会被这么查——与 0005 那一节同一个作用:把机器行为(和人肉动作)翻译成投稿者可据以行动的话。
 
+## 0008:判据零改动的第三轮;合同把「红 X」与「人读」划清了
+
+**`pr-check.yml` +8:第 12/13 步两个测试(:235-242),原第 12 步「站点构建」顺移为第 14 步(:243)。** `Targeted probe tests` → `node --test scripts/targeted-probes.test.mjs`;`Screenshot version tests` → `node --test scripts/screenshot-bust.test.mjs`(步骤自带四行注释:"Pure rules only, no network: how an ETag becomes the `v` parameter on a published screenshot URL…"——该性质是拿真实主机量的:同一张 PNG 的四个修订版返回四个不同 ETag)。两者都**不读条目、不联网、不要 token**,对门禁判决零影响;机制细节见 [01](./01-pr-check-and-guard.md) §0008。要点先记一条:**+8 里没有 `check-probe-target.mjs`**——那个脚本是 `build-site.yml` 的前置校验(:103 输入校验、:212 `--require-cache` 缓存预检),随本轮 targeted refresh 机制进仓,不在这条 PR 路径上。
+
+**`contributing.md` +40/−10(270→300):文档性,不改判决。** 增量集中三处:(1) 示例 YAML 块剥掉全部行内注释,字段逐个用中英对照讲(:13-33),并新增一句 "Do not put comments in the file"(:33)——理由是"连示例注释一起复制,它就成了你条目的一部分",这是投稿方建议,不是判据(注释在 YAML 里合法,零 diff 的 `entries.mjs` 也不查);(2) 新节 **「What is enforced, and what a maintainer reads」**(:35-52),第一次把红 X 与人读的边界逐条写全:CI 强制的五项(filename=url 的 slug、url 形状、category 枚举、description.en 非空单行、icon/tarball 的托管与文件类型),维护者要读的四项(name 的形状约定——CI 只拒「name 指向另一个仓库」、`#sub` 标签、描述是否属实、分类是否贴切);(3) `npm ci && node scripts/generate-readme.mjs` 合并成一行,并补一句它是"最接近本地自查的东西"(:63)——跑的就是 CI 那套条目校验、非零退出。
+
+**定性:与 0007 的发布时效两段同属文档,但系统性高一级。** 五项 CI 强制清单逐条对过零 diff 的 `entries.mjs`(filename↔slug、url 形状、category、description locale、icon/tarball 全在 `validateEntries()`)与 `check-submission.mjs`(实质判据一项没列——合同自己承认实质层是另一张 check),**文档与代码完全对齐,没有新增或放宽任何判据**;四项维护者清单也都是 `entries.mjs` 刻意不判的部分。它是 0005「After review」那节的同族升级:把机器行为翻译成投稿者可据以行动的话,这次连"哪些根本不用 polish"都写了("免得你在没人检查的地方较劲",:37)。顺带记一笔 0004 遗留缝隙的半格收窄:字段区的 `icon` 现在写明 "(png/jpg/jpeg/webp; vectors are not accepted)"(:30),但四台主机的枚举仍只在后文 "Absolute URLs" 一节(:259,该行本轮未动)——报错只报作者用的那台(`entries.mjs:129`)的不对称依旧。
+
 ## 待回答的问题
 
 - [x] check-bleed 查什么 → 见 [03](./03-regate-and-bleed.md):跨条目共享 40 字符以上描述文本即报,报而不拦
@@ -115,3 +125,4 @@ if: github.repository_owner == 'awesome-dsh-plugin' || github.event_name == 'wor
 - [ ] **0002 新增**:README-row 守卫是否会对"合法地同时改生成区与手写区、但不带条目"的 PR 误伤(注释自称按行作用域,未实测)
 - [ ] **0007 新增**:fork 门是**仓库 owner 粒度**,不区分"这个 fork 自己收到了 PR"。本仓若真要接自己的 PR,`pr-guard` 的两类零 check 状态与 `regate` 的判决保鲜都不会自动跑——是给这几条换成"只在有 open PR 时跑"的条件,还是接受"fork 不设护栏",未决。
 - [ ] **0007 新增**:本仓手动 dispatch 的实际可用面只核到"条件允许 + 不需要自定义 secret",没真跑过。`regate` 要 `actions: write`、`held-rescan` 要 `issues: write`,在 fork 的默认 GITHUB_TOKEN 权限下是否仍被组织策略收紧,需要一次实跑才知道。
+- [ ] **0008 新增**:`targeted-probes.test.mjs` 让 pr-check 第一次**执行** `scripts/probe-*.mjs` 的代码路径(虽然是 fetch 桩 + 临时树)。桩替换的是 `globalThis.fetch`;若某条探针代码路径改用别的出口(子进程、undici 直连),桩罩不住就可能触网。今天两个探针都走裸 `fetch`,成立;是否给这类测试立一条"必须证明桩覆盖全部出口"的规矩,未决

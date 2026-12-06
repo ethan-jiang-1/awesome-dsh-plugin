@@ -6,9 +6,11 @@
 
 > **当前研究基线**:涉及行为的结论以 awesome-dsh-plugin `main@c18ba4a0d4f7bc8334a460b07c08e09a56f6868a`(2026-09-30)为准;各问题若初问于更早快照,会在文内显式标注多基线并重算(答案里保留 2286 / 3552 / 4392 三代基线值)。旧 checkout 只用于变更史,不能替代当前源码验证。**自采的下载数字仍是 `snap-2026-09-12` 口径**(0002 轮完整自采未完成,见 [`01_ecosystem-distribution/data-notes.md`](01_ecosystem-distribution/data-notes.md))。
 >
-> **0007 时效提示(2026-11-25)**:上游已推进到 `main@8f1a1800e`,注册表 **13136 条**(较 A01 的 4392 口径 +199%)。A01 的**分类构成与下载数字没有重算**,仍是 4392 基线;当前分类/标签计数请以 [`_digested/ecosystem/`](../_digested/ecosystem/00-map.md) 为准。0004 复核确认 11 个场景带的聚合方向未变(增强类合计仍过半、壳类仍居单一场景带首位);0005/0006/0007 只做结构重算,没有新增定性反例。
+> **0008 时效提示(2026-12-05)**:上游已推进到 `main@9dd2d8e54`,注册表 **14730 条**(较 A01 的 4392 口径 +235%)。A01 的**分类构成与下载数字没有重算**,仍是 4392 基线;当前分类/标签计数请以 [`_digested/ecosystem/`](../_digested/ecosystem/00-map.md) 为准。0004 复核确认 11 个场景带的聚合方向未变(增强类合计仍过半、壳类仍居单一场景带首位);0005–0008 只做结构重算,没有新增定性反例(0008:ui 2917 仍最大、head5 占比 54.1% 微升、无大类漂移)。
 >
-> **Q02 的基线另算**:它不依赖 A01 的 4392 口径,注册表用 `main@8f1a1800e`(13136 条,2026-11-25),上游原型钉 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`,星标为 2026-11-25 实时 API 值。见 [`02_superagent-dependents/`](02_superagent-dependents/question.md)。
+> **0007 时效提示(已被 0008 取代)**:0007 时注册表为 13136 条,较 A01 的 4392 口径 +199%。
+>
+> **Q02 的基线另算**:它不依赖 A01 的 4392 口径,注册表冻结在 `main@8f1a1800e`(13136 条,2026-11-25),上游原型钉 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`,星标为 2026-11-25 实时 API 值。见 [`02_superagent-dependents/`](02_superagent-dependents/question.md)。**0008(2026-12-05)时效**:注册表已到 `main@9dd2d8e54`(14730 条),同款 grep 同名命中 16→**20**(+4:`superagents-lab/dsh-s1`、`HiSeax` 子包换名后仍在、`geyonder/dsh-superagent-fleet`、`wychmod/dsh-mini-superagent` 等,是否真依赖待克隆验证);已入册 16 家的分析在其冻结日期内仍有效。
 
 ## 和 `_digested/` 内置问题的区别
 

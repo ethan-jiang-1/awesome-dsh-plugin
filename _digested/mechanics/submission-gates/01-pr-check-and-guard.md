@@ -1,10 +1,10 @@
 # 01 · pr-check 与 pr-guard:fork 安全层与元检查
 
-> 基线:`upstream@8f1a1800e`(2026-11-25 复核;pr-check 244→**246 行**、十二步,pr-guard 212→**216 行**)。行号对应该基线,段内引用为步骤序号。0002/0004 的逐个结论原样保留;0003、0006 对本专题零 diff,0005 只加合同文本(见 [00-map](./00-map.md)),**0007 只动两处**:pr-check 多一步测试、pr-guard 多一道 job 门。**最近核验:`8f1a1800e`(2026-11-25)。**
+> 基线:`upstream@9dd2d8e54`(2026-12-04 复核;pr-check 246→**254 行**、十二步→**十四步**,pr-guard 216 行**零 diff**)。行号对应该基线,段内引用为步骤序号。0002/0004/0007 的逐个结论原样保留(pr-check 的 +8 全落在 :235-242,既有步骤行号未动,原第 12 步「站点构建」:235→:243);0003、0005、0006 对本专题零 diff 或只加合同文本(见 [00-map](./00-map.md)),**0007 只动两处**:pr-check 多一步测试、pr-guard 多一道 job 门;**0008 只动一处**:pr-check 多两个测试步。**最近核验:`9dd2d8e54`(2026-12-04)。**
 
-## pr-check.yml(246 行,fork 可见的第一层)
+## pr-check.yml(254 行,fork 可见的第一层)
 
-触发 `pull_request`,权限 `contents: read`,无任何 secrets。**十二个 step** 依次(pr-check.yml:30-246;0001 六个 → 0002 十个 → 0004 十一个 → **0007 十二个**):
+触发 `pull_request`,权限 `contents: read`,无任何 secrets。**十四个 step** 依次(pr-check.yml:30-254;0001 六个 → 0002 十个 → 0004 十一个 → 0007 十二个 → **0008 十四个**):
 
 1. **Stale-fork 守卫**(:30)。计数对象是**条目文件数**(`git diff -- data/plugins/`)——README 行数口径下,一个只带 `data/plugins/` 的 stale fork 会显示干净的对称 diff;本口径提示语为"单一投稿应为 +1/-0"。防的仍是落后 fork 静默吞条目(#502 案,删除在中英两侧对称自洽)。
 2. **扩展名守卫**(:55)。`find data/plugins -type f ! -name '*.yml'`;丢失扩展名 = 沉默消失且全树自洽(#2495/#2140)。
@@ -17,7 +17,9 @@
 6. **awesome-lint**(:214)。
 7-10. **四个纯规则测试**(:216-232;0002 三个、**0004 加 entry-path**):`node --test scripts/added-dates.test.mjs`、`scripts/capabilities.test.mjs`、`scripts/adopt-discussions.test.mjs`、`scripts/entries-path.test.mjs`。注释强调 "Pure rules only — no downloads, no scanner, no token" 与 "Pure rules only, no token and no network"——这是升级成"有测试的仓库"的同时不破坏 fork 安全边界的做法(测试不许联网、不许要 token)。
 11. **`node --test scripts/npm-name.test.mjs`**(:233-234,**0007 新增**,步骤名 "Published npm identity tests")——见下方 0007 段落。
-12. **站点构建**(:235),带 `SKIP_PUBLISH_CHECKS=1`、探针数据缺失容忍——PR 检查必须免 token、fork 安全,发布前的 star 覆盖率门槛在这里关掉。
+12. **Targeted probe tests**(:235-236,**0008 新增**)——见下方 0008 段落。
+13. **Screenshot version tests**(:237-242,**0008 新增**,步骤自带注释)——见下方 0008 段落。
+14. **站点构建**(:243,0007 时 :235),带 `SKIP_PUBLISH_CHECKS=1`、探针数据缺失容忍——PR 检查必须免 token、fork 安全,发布前的 star 覆盖率门槛在这里关掉。
 
 **0004 新增:`icon` 的准入判据在第 5 步生效,不在 pr-gate。** 这是本轮唯一新增的**内容判据**,却和"实质层"无关:`validateEntries()` 全仓只被 `scripts/generate-readme.mjs:95` 调用,失败就 `exit 1`("N problem(s) in data/plugins — refusing to generate.");第 5 步的两条分支都会跑到它——yml-only 走 `node scripts/generate-readme.mjs`(:206),改了 README 的走 `:210` 的 `--check`。所以非法 `icon` 让 `PR check` 红,而 `Submission gate` 那枚判决一动不动:`check-submission.mjs` 里没有任何一行读 `icon`。判据本身(`entries.mjs:116-134`,接在 `:247-253`)是四个条件的合取——非空字符串且能解析、`https`、`hostname` 精确等于四台之一(`raw.githubusercontent.com`、`user-images.githubusercontent.com`、`camo.githubusercontent.com`、`github.com`)、`pathname` 小写后以 `.png`/`.jpg`/`.jpeg`/`.webp` 结尾。**SVG 没有专门分支**,是被最后一条挡下的。与合同的两处差:`contributing.md:198-200` 只写"GitHub 托管",没列这四台,而报错只报作者用的那台(`entries.mjs:129`),所以 `avatars.githubusercontent.com` 这类"明明是 GitHub、却不在名单里"的主机会得到一句 "must be hosted on GitHub"——方向对、照做不了;模板里的 `icon:`(:21)是**活示例**,照抄能过检,但它指向的 `owner/repo/main/assets/icon-180.png` 九成不存在,而 404 在判据里合法。当前 13 条条目带 `icon:`,基线 0 条。
 
@@ -36,6 +38,14 @@
 对"什么会打回我的 PR"的结论是零影响;对"这个目录的披露可不可信"的结论是**一层不可约的不透明**——它是唯一一个"判断会变成目录对外披露、而我们只能核接口"的依赖。`dsh-trust-check` 自己又是已收录条目(`data/plugins/liuwenji007__dsh-trust-check.yml`)——同一份代码既是被审对象、又是审查工具,这条"自食其粮"仍无成文政策。
 
 **0007 新增的第 11 步:一条身份映射的回归网,不是新判据。** pr-check 本轮只多了这两行(`:233-234`),测的是 12 行的 `scripts/lib/npm-name.mjs`——一个硬编码例外:`tests4gptplay/dsh-dots` 的经典列表条目在主仓 main 被 Dot MCP 占用之后,仍解析到已发布的 `@tests4gptplay/dsh-dots`,其余条目一律用 `package.json` 声明名。6 例覆盖四种形状:已发布身份走例外、别的仓库同名不继承、不覆盖将来源码自己声明的名字、以及子包解析自己的名字。**它不放宽也不收紧任何门槛**:不读 `data/plugins/`、不联网、不要 token,跑红了只说明有人动了那张映射表却没顾上某个 case。顺带记一个**注释面的不对称**:前四步里有三步写着 "Pure rules only … no token and no network",这一步没写——不是纪律松了,而是它没有需要承诺的边界(只 import `node:assert`、`node:test` 和那个纯函数)。判据侧的清单仍是 0002/0004 那几条,一条没动;身份解析的归属见 [registry-data](../registry-data/00-map.md) 与 [probes-and-decay](../probes-and-decay/00-map.md)。
+
+## 0008 新增的第 12/13 步:两套测试,两种「离线」的做法
+
+**第 12 步 `Targeted probe tests`(:235-236)是 pr-check 第一次执行探针脚本本身。** `targeted-probes.test.mjs`(276 行)不是纯函数测试:它在临时目录里摆一棵假仓库树(README + `data/npm-map.json` + `data/readmes.json`),写一个 `fetch-stub.mjs` 用 `--import` 注入——**把 `globalThis.fetch` 整个换掉**,按 URL 查表回响应、把每个请求记进 `requests.jsonl`——然后真的跑 `scripts/probe-npm.mjs` 与 `scripts/probe-readmes.mjs`。断言的正是本轮进仓的 targeted refresh 语义:`PROBE_TARGET_REPO=Owner/repo` 时只探根条目(整个 run 的请求集**恰好 2 次**,子包 `/packages/plugin/` 一次都不发)、无关行与已下架行原样保留、未列出的 target 以非零退出、`--require-cache` 预检(其余列出 URL 的 npm 行 ≥90%、README 行 ≥50%)拒收 target-only 缓存。token 传的是字面 `'test-token'`,网络面是桩——所以它比"纯规则"重(跑真脚本),但仍 fork 安全。这套测试同时在 `build-site.yml:111` 跑(`node --test scripts/download-window.test.mjs scripts/targeted-probes.test.mjs`);pr-check 挂它,是让 fork 的 PR 也覆盖这条最近才长出来的选择逻辑(`lib/probe-target.mjs`)。targeted refresh 机制本身归 [system](../system/00-map.md) 与 [probes-and-decay](../probes-and-decay/00-map.md)。
+
+**第 13 步 `Screenshot version tests`(:237-242)才是 0007 式的纯规则测试。** `screenshot-bust.test.mjs`(90 行)只 import `lib/screenshot-bust.mjs` 的三个纯函数:`etagToken` 把 ETag 的引号与 `W/` 前缀剥成 URL 安全 token(截 12 字符、不足 8 字符返回 null = 照原样发布)、`versionShots`/`withContentVersion` 把 token 变成截图 URL 的 `?v=` 参数。步骤注释把这条性质的知识来源写明了:"Pure rules only, no network: how an ETag becomes the `v` parameter… The property they encode was measured against the live hosts — four revisions of one PNG, four different ETags."。为什么截 12 字符、为什么 null 放行,注释都在 lib 文件里(店面对同 URL 缓存一年,URL 是唯一的缓存键,所以"字节变了 URL 就得变")——消费端细节归 [site-surface](../site-surface/00-map.md)。
+
+**对门禁判决的影响与 0007 第 11 步相同:零。** 两步都不读 `data/plugins/`、不放宽不收紧任何判据;区别在第 12 步的承诺面更宽(执行真脚本),注释反而没写——fork 安全靠的是桩,不是"纯规则"那句声明。顺带一个观察:判据侧清单(0002/0004 那几条)依旧一条没动,pr-check 的步骤数已从 0001 的六步涨到十四步,涨出来的八步全部是测试与构建,没有一条是新的内容判据。
 
 ## 为什么需要 pr-guard.yml:两类「检查根本不会运行」的状态
 
@@ -76,3 +86,4 @@ pr-guard.yml:1-27 的注释是全文最关键的设计说明(0002 复核:当时�
 - [ ] **0004 新增**:`icon` 的五个拒绝分支只测了两个(异地主机、SVG);`https` 强制、非字符串、以及 `github.com` 的 blob 页(能过检却取回 HTML)都无测试
 - [ ] **0004 新增**:`npm_config_replace_registry_host` 只在 CI 生效,lockfile 里仍有 7 条 npmmirror 的 `resolved`——本机 `npm ci` 仍走镜像,一旦镜像再 504,贡献者的本地复现与 CI 会分叉
 - [ ] **0007 新增**:pr-guard 的 job 门(:46)把这条守护线留在了上游。本仓若自己收 PR,"删掉 workflow 文件"与"动了 `.github/`"这两种零 check 状态无人抓,而这两种恰好是**检查不会跑**而不是**还没跑**——是否需要在本仓练一次手动 dispatch 当应急预案,未演练
+- [ ] **0008 新增**:第 12 步的 fetch 桩替换的是 `globalThis.fetch`;探针脚本今天全部走裸 `fetch`,桩是全覆盖的——但这条等价性没有测试钉住。将来哪个探针改用子进程或别的 HTTP 出口,pr-check 上这个测试就会静默变成真联网(或假通过),值得留一眼

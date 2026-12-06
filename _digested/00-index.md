@@ -3,7 +3,7 @@
 > 站位声明:我是**评估者**,不是贡献者。关心的是这东西有什么用、生态长什么样、数据可不可信——不学怎么投稿、不复刻它的门禁。本目录的结构就按这个视角组织。
 
 **产品**:DSH = DeepSeek Harness(`deepseek-ai/deepseek-harness`,官方开源 agent 框架,"一切皆插件");本仓库是它的社区插件目录,`dsh plugin add` 安装制。
-**审计基线**:`main@8f1a1800e`(2026-11-25;0007 同步记录见 [`_change_log/`](./_change_log/00-index.md))。生态结构统计已按 **13136 条**重算;本轮上游源码有实质 diff——Release 历史成为第三个发布面(probe-release-history + `docs/release-history/v1/`)、tarball 安装命令加 `-w`、npm 身份例外(`publishedNpmName`)、**8 条 workflow 加 fork 安全门(本 fork 不再自动构建/部署)**、contributing 补发布时效、英文首页标题改用 "DSH Plugins"(site-surface / probes-and-decay / submission-gates 已复核改写,其余专题已核验)。实时声量已于 **2026-11-27** 由三层分层雷达补齐:卡片级全量快照 [`live-2026-11-27.json`](./ecosystem/_snapshots/live-2026-11-27.json)(46/46 卡覆盖)、0007 新增雷达 [`radar-29b3ed46e-to-8f1a1800e-2026-11-27.json`](./ecosystem/_snapshots/radar-29b3ed46e-to-8f1a1800e-2026-11-27.json)(1,387/1,395 = 99.4%)及全库纯 GraphQL 星标 [`stars-2026-11-27.json`](./ecosystem/_snapshots/stars-2026-11-27.json)(12,501/12,636 = 98.9%),口径见 [`_method/02`](./_method/02-anchor-metrics.md)。
+**审计基线**:`main@9dd2d8e54`(2026-12-04;0008 同步记录见 [`_change_log/`](./_change_log/00-index.md))。生态结构统计已按 **14730 条**重算(census 一次通过);本轮上游源码有实质 diff——**定向探针**(`PROBE_TARGET_REPO` 精确刷单仓缓存,含 CI 预检 90%/50% 覆盖率门)与**截图缓存击穿**(ETag→12字符 URL 版本号,治 weserv 一年缓存换图不生效)两个新机制族、build-site 加 Pages artifact 可见性等待、pr-check 接两个新测试步、contributing 门禁文档改写(判据连续第三轮零改动);七个专题全部复核完毕(六个已核验,readme-pipeline 无对应 diff)。2026-11-27 的三层实时声量快照(live/radar/stars,合 0007 基线 13136)**早于 0008 的 +1594 条**,引用时注意分母;口径见 [`_method/02`](./_method/02-anchor-metrics.md)。
 
 ## 读法(三站)
 

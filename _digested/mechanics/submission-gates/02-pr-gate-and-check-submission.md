@@ -1,6 +1,6 @@
 # 02 · pr-gate 与 check-submission:判决机
 
-> 基线:`upstream@8f1a1800e`(2026-11-25 复核;`pr-gate.yml` **375 行零 diff**、`check-submission.mjs` **584 行零 diff**,held-rescan 258→**262 行**——涨的 4 行是 job 级 fork 门)。0001 最大变更:commit floor 删除(#4196)+ 已收录仓库豁免 + 非法扩展名的显式归因。**0002 最大变更:非法 YAML 的显式归因(#4680)+ held-rescan 收编"CI 从未运行"的 PR(#2202)。** 0003/0006 对本专题零 diff;**0004 对 pr-gate 的唯一改动是 `npm ci` 的 registry 环境变量(:96-102),其余全是行号 +6**。**0007 对判决机同样零改动**——判据、阈值、出口一字未动,唯一变化在"谁在跑"这一层,见文末 0007 一节。**最近核验:`8f1a1800e`(2026-11-25)。**
+> 基线:`upstream@8f1a1800e`(2026-11-25 复核;`pr-gate.yml` **375 行零 diff**、`check-submission.mjs` **584 行零 diff**,held-rescan 258→**262 行**——涨的 4 行是 job 级 fork 门)。0001 最大变更:commit floor 删除(#4196)+ 已收录仓库豁免 + 非法扩展名的显式归因。**0002 最大变更:非法 YAML 的显式归因(#4680)+ held-rescan 收编"CI 从未运行"的 PR(#2202)。** 0003/0006 对本专题零 diff;**0004 对 pr-gate 的唯一改动是 `npm ci` 的 registry 环境变量(:96-102),其余全是行号 +6**。**0007 对判决机同样零改动**——判据、阈值、出口一字未动,唯一变化在"谁在跑"这一层,见文末 0007 一节。**0008 对判决机继续零 diff**(0005 起连续;pr-gate 375、check-submission 584、held-rescan 262 本轮均未动),变化仍在合同文本:contributing 新节第一次把「两张 check 合起来才是合同」写给投稿人,见文末 0008 一节。**最近核验:`9dd2d8e54`(2026-12-04)。**
 
 ## 分工
 
@@ -121,6 +121,10 @@
 2. **`held-rescan` 加了门**(见上一节)。于是本专题的"人工 held 保鲜"半区只在上游组织自动运转;在本仓,它和 [pr-guard](./01-pr-check-and-guard.md) 一样,要手动 dispatch 才会跑一次。
 
 最后记一个不受影响的细节:`effective_from` 仍由 `git log --diff-filter=A -- .github/workflows/pr-gate.yml` 从文件**首次落地日**推出(:158-159),`pr-gate.yml` 零 diff 意味着这个日期不动——所以本轮新增的条目与既有条目适用的仍是同一条 age floor,不会因为一次同步被"重新按新规则审判"。
+
+## 0008:继续零 diff;「两张 check 合起来才是合同」第一次写进了合同
+
+`pr-gate.yml`(375)、`check-submission.mjs`(584)、`held-rescan.yml`(262)本轮零 diff——上文的常量表、两级准入日期、四种出口、`hasBundle()` 三层、403 三义、memo、已收录豁免、非法 YAML 归因、判决翻译表**全部继续有效**。变化在 `contributing.md`(+40/−10):新节「What is enforced, and what a maintainer reads」(:35-52)把 0004 这里补过的那条边界**以合同文本的形式写给投稿人**:CI 红叉清单五项(filename↔slug、url 形状、category 枚举、description.en 非空单行、icon/tarball 托管与类型)全部落在 pr-check 侧的 `validateEntries()`;清单里**没有一项**来自这个校验器——实质判据(dsh.bundle、年龄、条数)一项没写,与"两份 check 各管半边、单看一张都会高估"的分工完全一致。维护者清单(name 形状、`#sub` 标签、描述真实性、分类贴切)则是两台机器都刻意不判的部分。顺带:`npm ci && node scripts/generate-readme.mjs` 被写明是"最接近本地自查的东西"(:63)——投稿人从此有一个能在本机复现 pr-check 第 5 步的命令;实质层(pr-gate)依旧没有本地等价物(它需要 token 与 base 上下文),这一点合同没写,也不用写。
 
 ## 待复核
 

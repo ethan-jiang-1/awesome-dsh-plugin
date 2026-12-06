@@ -1,6 +1,6 @@
 # 03 · regate 与 check-bleed:判决保鲜与描述污染检测
 
-> 基线:`upstream@8f1a1800e`(2026-11-25 复核;regate.yml 218→369→**373 行**——0007 那 4 行是 job 级 fork 门,七类理由与调度档一行未动;check-bleed 94 行仍未变)。0003/0004/0006 对这两份文件都是零 diff;0004 **动了 regate 的两个输入时钟**,0007 只动了其中一个——两轮对照见下节末那两段。**最近核验:`8f1a1800e`(2026-11-25)。**
+> 基线:`upstream@9dd2d8e54`(2026-12-04 复核;regate.yml **373 行零 diff**、check-bleed **94 行零 diff**——fork 门、七类理由与调度档全部原样)。0003/0004/0006/0007/0008 对这两份文件都是零 diff;0004 **动了 regate 的两个输入时钟**,0007/0008 各只动了其中一个——三轮对照见下节末那三段。**最近核验:`9dd2d8e54`(2026-12-04)。**
 
 ## regate.yml(373 行):判决是快照
 
@@ -48,6 +48,8 @@ if (checkRedFresh && !aged && !unverified && !faulted) continue   // :302
 
 **唯一的空白仍是观测**:本仓既没有开放 PR 队列可看,regate 又被门挡住不跑,所以"上游要排几轮才清空"这里照旧不给数字——与 0004 同一条限制。
 
+**0008:时钟形状与 0007 完全相同——`checkChangedAt` 又动了,`gateChangedAt` 仍不动。** 本轮 `checkChangedAt` 的四个输入里三个有新 commit:`.github/workflows/pr-check.yml`(+8,两个测试步)、`scripts/build-site.mjs`(+12/−4,1325 行,截图 `v` 参数等)、`scripts/lib`(新增 `probe-target.mjs`、`screenshot-bust.mjs`);`scripts/generate-readme.mjs` 零 diff。`gateChangedAt` 的两个输入(`pr-gate.yml`、`check-submission.mjs`)连续第二轮零 diff。按代码可推:上游开放 PR 里**当前为红的 `check` 集体变 `checkStaleRed`** 进 blocking 档(:308),`Submission gate` 判决不会变 `stale`——每轮仍 20 名额(`MAX_RERUNS`);重问仍只针对"红 check 是不是旧代码造成的"。0007 待复核里那条"目录粒度是否过宽"的疑问,本轮又添一个数据点:两个纯探针辅助文件(与门禁无关)同样被算成"检查代码变了"。观测空白照旧。
+
 ## check-bleed.mjs(94 行,**未变**;0003/0004/0006/0007 均零 diff):跨条目文本污染指纹
 
 #1348 案的产物:一个声称刷新 dsh-notifier 条目的 PR,顺手把 dsh-notifier 的新句子追加到了无关插件 dsh-cyber-particle 的描述上。发生过两次,YAML 合法、README 能再生、lint 干净——没有检查看「PR 是否碰了它不该碰的条目」。检测机制:
@@ -78,4 +80,4 @@ if (checkRedFresh && !aged && !unverified && !faulted) continue   // :302
 - [ ] **0002**:`faulted` 的 1 小时冷却是否够——#5083 那次 fault 的根因是限流,冷却期内配额未必恢复
 - [ ] **0004 新增**:0004 那一轮 `gateChangedAt`/`checkChangedAt` 同时前移之后,重新入队的开放 PR 有多少轮才清空——需要联网取开放 PR 数,本窗口未测
 - [ ] **0007 新增**:本轮只有 `checkChangedAt` 前移,于是"红 check 集体重问"会独占 20/轮的预算若干轮;`checkStaleRed` 与 `passStale` 争同一个 `MAX_RERUNS` 时谁先被饿死,只能在上游观测,本仓(regate 被门挡住)看不到
-- [ ] **0007 新增**:`checkChangedAt` 把整个 `scripts/lib` 当输入——本轮新增一个 12 行的 `npm-name.mjs` 也算"检查代码变了",从而让所有红 check 重新排队。这个粒度是否过宽(目录下任何探针辅助文件都会触发),还是正合设计,值得记一笔再判
+- [ ] **0007 新增**:`checkChangedAt` 把整个 `scripts/lib` 当输入——本轮新增一个 12 行的 `npm-name.mjs` 也算"检查代码变了",从而让所有红 check 重新排队。这个粒度是否过宽(目录下任何探针辅助文件都会触发),还是正合设计,值得记一笔再判(0008 又添两例:`probe-target.mjs`、`screenshot-bust.mjs`)

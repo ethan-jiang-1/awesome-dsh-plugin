@@ -19,6 +19,7 @@ _change_log/
 ├── 0005-b4d0049a8-to-efe602e7b.md       # 7 天 / 2149 commits / 6704→7924 条 (+1220)
 ├── 0006-efe602e7b-to-29b3ed46e.md       # 18 天 / 6494 commits / 7924→11744 条 (+3820)
 ├── 0007-29b3ed46e-to-8f1a1800e.md       # 8 天 / 2431 commits / 11744→13136 条 (+1392)
+├── 0008-8f1a1800e-to-9dd2d8e54.md       # 9 天 / 2513 commits / 13136→14730 条 (+1594)
 
 ```
 
@@ -31,6 +32,8 @@ _change_log/
 >   https://github.com/awesome-dsh-plugin/awesome-dsh-plugin.git main:refs/remotes/upstream/main
 > ```
 > 该 fetch 用了约 5 分钟(经 tail 管道时不刷新进度,容易误判成卡死;用 `job_output` 等它结束)。macOS 没有 `timeout` 命令,别指望用它兜底。
+>
+> **0008 实测**(2026-12-05):同一通道(https `ls-remote` 秒回 + 调优参数 fetch)一次成功,merge 前二次探活确认 tip 未再移动;`git merge-tree --write-tree` 预检无冲突后 `--no-ff` 合入。9 天 2513 提交,源码侧 13 文件(+805/−49)但有**两个新机制族**:定向探针(`PROBE_TARGET_REPO` 精确刷单仓缓存,`probe-target.mjs` 三分选择 + `check-probe-target.mjs` CI 预检 90%/50% 覆盖率门,probe-npm/readmes 接入)与截图缓存击穿(`screenshot-bust.mjs` ETag→12字符 URL 版本号,治 weserv 一年缓存换图不生效);另 build-site.yml 加 Pages artifact 可见性等待(+69/−21)、pr-check +8 是两个测试步、contributing +40/−10 是门禁文档(判据连续第三轮零改动)。census 在 14730 条上一次通过、0 解析失败(连续第二轮);`stars.json` 全文件重排是序列化假象(值零改动),`screenshots.json` 首次增长(+1),CRLF 69→83。
 >
 > **0005 实测**:同一套 https `ls-remote` + 调优参数 `fetch` 一次成功(7 天 2149 提交、1535 文件)。这一轮**源码零 diff**——`scripts/`、`site/`、`.github/workflows/`、`package.json` 全未动,变化只有名单(+1281/−61)与 `contributing.md` 一节文档;因此六个机制专题按「无对应 diff」处理,唯一例外是 submission-gates 的文档段。另:`census.py` 增加了 JSON-in-.yml 回退(本轮 2 条新条目实际是 JSON),否则分母会静默少 2。
 >

@@ -1,8 +1,10 @@
 # 03 · 发布层:npm 双包、legacy 截图清退、评论线程收编与 0007 的静态历史分片
 
-> 基线:`upstream@8f1a1800e`(0007 复核,2026-11-25;build-site.yml 314→**318** 行,+4 是 job 级 fork 门 :78)。**0007 给发布层加了第三个面**:`build-site.mjs` +27 行,把 Release 历史拆成 `docs/release-history/v1/<owner>/<repo>.json` 的**每仓分片**(`publishReleaseHistory()`,lib/release-history.mjs:111-144,调用点 build-site.mjs:1237),`docs/updates.json` 只标 `releaseHistory: true` 不内嵌历史,同一段代码顺手把 `docs/updates.json` 压成单行 JSON。**两个 npm 发布器本轮零 diff**(publish-catalog 仍 **169** 行、publish-updates 仍 **134** 行),prune-legacy-screenshots 114 行、adopt-discussions 脚本零 diff(它的 workflow 只加 fork 门 :49)。**0006 的结论原样成立**(downloads 缓存拆 restore/save、#14322);0004 的结论(catalog 包顺带装 `docs/index.json`、684KB 实测代价、拆包无排期)也原样成立,只是行号按当前 checkout 校正。
+> 基线:`upstream@9dd2d8e54`(**0008 复核**,2026-12-04,merge commit `c8d628147`)。**已核验(0008: 发布层本轮的改动都在 build-site.yml 的探针接线与部署稳定性,两个 npm 发布器仍零 diff)**:publish-catalog 仍 **169** 行、publish-updates 仍 **134** 行、prune-legacy-screenshots 114 行;`build-site.yml` 318→**366**(+69/−21),其中属本专题的三处:`target_repo` 输入(:18)、探针 case 块前的 targeted 分支(:211-215)、tarballs/screenshots/capabilities 包进 `PROBE_TARGET_REPO` 反向守卫(:247)——**定向 dispatch 命中 publish 条件 `schedule||workflow_dispatch`,是完整发布 run**(见持久化拓扑一节)。其余属部署面:checkout 后的预检步(:102-103)与 deploy 前的 Pages artifact 可见性等待(:279-302,#45656827345 等)归 site-surface 档案;`build-site.mjs` +12/−4(ETag→URL `v` 参数的消费侧,同归 site-surface)。
 >
-> 最近核验:`8f1a1800e`。
+> **0007 结论保留(标历史,基线 `8f1a1800e`,2026-11-25;当时 build-site.yml 314→318 行,+4 是 job 级 fork 门,现因本轮 +48 行后移到 :84)**:**0007 给发布层加了第三个面**:`build-site.mjs` +27 行,把 Release 历史拆成 `docs/release-history/v1/<owner>/<repo>.json` 的**每仓分片**(`publishReleaseHistory()`,lib/release-history.mjs:111-144),`docs/updates.json` 只标 `releaseHistory: true` 不内嵌历史,同一段代码顺手把 `docs/updates.json` 压成单行 JSON。**0006 的结论原样成立**(downloads 缓存拆 restore/save、#14322);0004 的结论(catalog 包顺带装 `docs/index.json`、684KB 实测代价、拆包无排期)也原样成立。
+>
+> 最近核验:`9dd2d8e54`。
 
 ## 为什么发 npm(注释里有真实测量)
 
@@ -79,6 +81,7 @@ probe-npm → downloads → stars             五个探针全跳过
 - **0001 勘误(0002 更正)**:快照清单里的 `updates.json` **不是** git 提交物——它从未进过 git 历史,只活在 updates-v1 cache。真正第五个提交快照是 **capabilities.json**。
 - **push 构建的兜底分支(0002 改写)**:条件是 `case schedule|workflow_dispatch → full_probe=1` 的白名单(build-site.yml:189-199),所以 workflow_run 触发的构建**不会**再临时跑全套探针。0004 给这条兜底加的一处是 2026-10-18 的 `skip_probes`(ac02c4e5d,build-site.yml:12 输入定义、:196 分支):deploy-only 路径必须存在。
 - push 冷缓存且 `data/npm-map.json` 为空的兜底仍会临时跑 probes(:199:"Probing is slow; that is cheaper than a wrong plugins.json")。
+- **0008 的定向分支(对本层的三句话)**:探针 case 块的最前面插入 `if [ -n "$PROBE_TARGET_REPO" ]` 分支(build-site.yml:211-215)——先 `check-probe-target --require-cache` 再只跑 npm+readmes,tarballs/screenshots/capabilities 包进反向守卫(:247),守卫注释预钉了"将来任何自动版本刷新(#11901 类)也必须放进这道守卫";**定向 dispatch 是完整发布 run,不是探针小工具**:publish 两步的条件是 `schedule || workflow_dispatch`(:350、:363),所以一次定向刷新会部署 Pages、也可能发出 npm 双包新版本(内容只有那一条变了,但 catalogSha 变了就挣一个版本);发布侧没有额外的门,`--require-cache` 的 90%/50% 覆盖预检是唯一前置。
 - **0007 的新前提(对本仓库)**:`build-site.yml` 的 build job 加了 job 级门 `if: github.repository_owner == 'awesome-dsh-plugin' || github.event_name == 'workflow_dispatch'`(:75-78,注释原话 "skipped there to spare the fork owner's Actions minutes on a deploy nothing consumes")。**本仓库是 fork,合并后不再自动构建、不再部署 Pages、不再发 npm**;工作区里看到的 `README.md`/`docs/`/边车都是上游产物随 merge 带进来的。想验证构建只能手动 dispatch。
 
 ## prune-legacy-screenshots.mjs:maintainer-run 的清退器(未变)
@@ -109,3 +112,4 @@ probe-npm → downloads → stars             五个探针全跳过
 - [ ] **0007 新增**:`900_000_000 − docs 现值` 的余量与 Pages 1 GB 硬限之间的真实距离**未实测**;分片总量随"有 release 的仓数 × 每仓 256 条 × 4KB 正文"增长,单仓上限 1 MB,按这个上限算约 900 个仓就吃满 900 MB 预算——而名单有 13136 条、有 release 的仓数未知。当前没有 CI 日志可查(本 fork 不跑 build)。
 - [ ] **0007 新增**:`updates.json` 压成单行后,**同一个文件既是 cache 又是 payload 源**的耦合没有变;`$releaseHistoryV1` 靠 build-site 主动剥掉(build-site.mjs:1231、1245-1256),任何新消费者直接透传都会把整份缓存发出去。
 - [ ] **0007 新增**:fork 门之后,本 fork 的 `docs/`、边车、README 全部是上游产物;要验证 Release 历史这条链路只能 `workflow_dispatch`,而 dispatch 需要上游组织下的仓库(见 [site-surface/01](../site-surface/01-build-site.md) §部署链)。
+- [ ] **0008 新增**:定向 dispatch 的发布面——它在一次只刷一条数据的构建后照常发 npm 双包(catalogSha 变了就挣版本),预检只保证缓存覆盖、不校验"这条刷新值得一次发布";上游 targeted-refresh.md 已提醒"成功 ≠ 数据变了",但"一次 dispatch = 一次潜在 npm 发布"的成本语义是否被维护者理解,待观察。

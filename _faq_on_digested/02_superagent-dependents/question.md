@@ -37,7 +37,7 @@
 
 ## 方法(可复现)
 
-1. `grep -ril 'superagent\|super-agent\|super_agent' data/plugins` → 16 个候选(基线 `main@8f1a1800e`,13136 条);
+1. `grep -ril 'superagent\|super-agent\|super_agent' data/plugins` → 16 个候选(基线 `main@8f1a1800e`,13136 条;0008 后同款 grep 命中 20,+4 待验);
 2. 每个候选浅克隆到 `/tmp/sa-research/<slug>`,固定到当时 HEAD,读 `README`、`package.json`、`cordis.patch.yml`、`git log -5`,并 grep `dsh-superagent|orchestrator\.sqlite|bridge\.js|plugin id`;
 3. 与上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc` 比对包名、plugin id、源码结构与数据契约;
 4. 用 GitHub API 取实时 stars/forks/pushed_at(不复用冻结边车);

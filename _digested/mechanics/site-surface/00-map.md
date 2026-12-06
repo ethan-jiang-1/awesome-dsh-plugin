@@ -1,16 +1,20 @@
 # site-surface · 站点
 
-> 状态:**0007 有实质 diff**(基线 `upstream@8f1a1800e`,2026-11-25)。行号 = `scripts/build-site.mjs`(**1296 → 1317 行**,除注明外)。三处性质变化:① **Release 历史成了站点上的第二类数据产物**——`data/updates.json` 的内部键 `$releaseHistoryV1` 被 `publishReleaseHistory()` 拆成每仓一片 `docs/release-history/v1/<owner>/<repo>.json`(单文件 ≤1 MB、每仓 ≤256 条、总预算 `900_000_000 − docs/ 现有字节`),`docs/updates.json` 不再内嵌历史,只给已发布分片的条目打 `releaseHistory: true`,并给"只有历史没有 update 行"的仓补一条;② **tarball 安装命令补 `-w`**(`releaseTarballCmd()`,`:449-452`)——DSH profile 本身是 pnpm workspace 根,不加 `-w` 在 workspace 根上装不进去;卡片、详情页、`plugins.json.install` 三处一起变;③ **`build-site.yml` 加 job 级 fork 门**(`:78`)——本仓库是 `ethan-jiang-1` fork,合并后本站**不再自动构建/部署**,push、nightly、`workflow_run` 全被跳过,只剩手动 dispatch。另有英文 `TITLE`/`DESC` 两行改词(`site/locales.mjs:33-34`),`site/` 其余零 diff(879 行首页模板、334 行详情页模板、32 个详情页 token、中文 locale 全部未动)。最近核验:`8f1a1800e`。
+> 状态:**0008 有实质 diff**(基线 `upstream@9dd2d8e54`,merge `c8d628147`,2026-12-06)。行号 = `scripts/build-site.mjs`(**1317 → 1325 行**,除注明外)。本轮三处性质变化:① **`docs/plugins.json` 的 `screenshots` 内容版本化**——每条 URL 经新增的 `lib/screenshot-bust.mjs`(96 行)按探针记录的 ETag 派生 `?v=<12字符>`(`versionShots(shotsMap[e.url], verdicts)`,`:1192`;`verdicts` 即 `data/screenshots-live.json`,从截图块内提升到模块顶层 `:417-421` 供发布步共用);站点 HTML/catalog/sitemap 零消费,`site/` 整目录零 diff,`docs/` 文件集合不变,变的只是 plugins.json 里截图 URL 的字节;② **deploy 链「Pages artifact 可见性等待」**(`build-site.yml` +69/−21,318→366 行,`:279-305`)——455 MB artifact 的读副本复制延迟会让 deploy-pages@v4 撞上 "Found 0 artifact(s)",修法:固定 settle 10s 后每 5s 轮询 artifacts API、连续两次可见才放行,90s 超时**只告警不失败**;③ **dispatch 第三条探针语义 `target_repo` 定向刷新**(`:18-22`)——job env 三变量(`:86-89`)、checkout 后 `check-probe-target.mjs` 校验(`:102-103`)、探针门三分支(targeted 只重探 npm+readmes,`:211-214`),tarballs/screenshots/capabilities 三个常跑探针包进 `if [ -z "$PROBE_TARGET_REPO" ]` 守卫(`:247`)。0007 的 fork 门(`:84`)语义原样,本轮新逻辑全部在 job 内、继承这道门。另:targeted-probes(276 行)与 screenshot-bust(90 行)两个新测试分别接进 build-site.yml(`:111`)与 pr-check.yml(+8,点名测试 5→7)。最近核验:`9dd2d8e54`。
 >
-> 【历史 · 0006,基线 `29b3ed46e`,2026-11-18】三条主线:① `lib/terms.mjs` 新增 `slugHref()`——slug 里的 `%` 是数据不是转义,插进 href 前要二次编码,build-site 与 market-index 的全部详情页/卡片/目录/hreflang/`page` 字段改走它;② `lib/market-index.mjs` 新增 npm 名占用仲裁(monorepo 根与子包解析到同一 npm 包时,格式 1 只丢重复那一行,不再拒整份索引);③ build-site 读 `data/releases.json`(cache-only 新边车)给 GitHub-only 条目的 `version` 做 release-manifest 兜底,并给 registry 新增 `starsCheckedAt` / `githubReleaseDownloads(CheckedAt)` / `releaseManifest` 字段。`site/`(template、locales、privacy)当时零 diff。上述结论仍适用于 0006 基线,行号需按下方 0007 速查表重取。
+> 【历史 · 0007,基线 `upstream@8f1a1800e`,2026-11-25】三处性质变化:① **Release 历史成了站点上的第二类数据产物**——`data/updates.json` 的内部键 `$releaseHistoryV1` 被 `publishReleaseHistory()` 拆成每仓一片 `docs/release-history/v1/<owner>/<repo>.json`(单文件 ≤1 MB、每仓 ≤256 条、总预算 `900_000_000 − docs/ 现有字节`),`docs/updates.json` 不再内嵌历史,只给已发布分片的条目打 `releaseHistory: true`,并给"只有历史没有 update 行"的仓补一条;② **tarball 安装命令补 `-w`**(`releaseTarballCmd()`)——DSH profile 本身是 pnpm workspace 根,不加 `-w` 在 workspace 根上装不进去;卡片、详情页、`plugins.json.install` 三处一起变;③ **`build-site.yml` 加 job 级 fork 门**——本仓库是 `ethan-jiang-1` fork,合并后本站**不再自动构建/部署**,push、nightly、`workflow_run` 全被跳过,只剩手动 dispatch。另有英文 `TITLE`/`DESC` 两行改词(`site/locales.mjs:33-34`),`site/` 其余零 diff。机制细节见下文 §0007 与 [01](./01-build-site.md) §0007。
+>
+> 【历史 · 0006,基线 `29b3ed46e`,2026-11-18】三条主线:① `lib/terms.mjs` 新增 `slugHref()`——slug 里的 `%` 是数据不是转义,插进 href 前要二次编码,build-site 与 market-index 的全部详情页/卡片/目录/hreflang/`page` 字段改走它;② `lib/market-index.mjs` 新增 npm 名占用仲裁(monorepo 根与子包解析到同一 npm 包时,格式 1 只丢重复那一行,不再拒整份索引);③ build-site 读 `data/releases.json`(cache-only 新边车)给 GitHub-only 条目的 `version` 做 release-manifest 兜底,并给 registry 新增 `starsCheckedAt` / `githubReleaseDownloads(CheckedAt)` / `releaseManifest` 字段。`site/`(template、locales、privacy)当时零 diff。上述结论仍适用于 0006 基线,行号需按下方速查表重取。
 >
 > 【历史 · 0005 / 0004 / 0003】0005 无对应 diff(基线 `upstream@efe602e7b`,2026-10-31)。0003 把首页/分类页改成 24 张 SSR 回退卡 + JSON catalog 虚拟列表;0004 在此之上多出**第三个发布面**——把名单本身导出为 DSH 插件市场索引(`docs/index.json`,format 1),首页搜索条下多一行"索引源"地址;site-health 的取证点从窗口化首页挪到 `sitemap.xml`;卡片安装命令补回作者声明的 tarball 一级。
 
 ## 定位
 
-`site/` + `scripts/build-site.mjs` 是注册表的第二个发布面:从同一份名单长出约 **2.63 万个 HTML 页面**(13136 条目 ×2 语言详情页 = 26272,加每 locale 的首页/23 分类页/隐私页共 25 页 ×2 = 50;条目数取自 0007 口径 `ls data/plugins/*.yml | wc -l`,按构建逻辑 ×2 推算,**非构建日志读数**)+ 十余个全站数据产物,并额外为首页与各有条目的分类页生成语言/分类专属 `catalog.json`;共最多 **48 个 catalog 文件**(每语言 1 首页 + 23 个分类页,当前 23 类均有条目)。静态 HTML 与 JSON 部署到 GitHub Pages(`site/assets/CNAME` = awesome-dsh-plugin.com),前端由 Cloudflare 加速。首页/分类页只 SSR 下载排名前 24 张卡;JavaScript 加载 catalog 后按视口窗口化渲染全量列表,失败则退回这 24 张,`<noscript>` 明示仅有首屏内容。catalog URL 带内容 hash query 防 CDN 旧缓存。统计(Cloudflare Web Analytics)无 cookie,但站点**有条件地**携带两个第三方:Google AdSense(构建变量 `ADSENSE_CLIENT` 设定时进入每个首页/分类/详情页,隐私页除外,当前变量未设=字节级无广告)与 Giscus 评论(仅当访客把评论面板滚到视口附近)。
+`site/` + `scripts/build-site.mjs` 是注册表的第二个发布面:从同一份名单长出约 **2.95 万个 HTML 页面**(14730 条目 ×2 语言详情页 = 29460,加每 locale 的首页/23 分类页/隐私页共 25 页 ×2 = 50;条目数取自 0008 口径 `ls data/plugins/*.yml | wc -l`,按构建逻辑 ×2 推算,**非构建日志读数**)+ 十余个全站数据产物,并额外为首页与各有条目的分类页生成语言/分类专属 `catalog.json`;共最多 **48 个 catalog 文件**(每语言 1 首页 + 23 个分类页,当前 23 类均有条目)。静态 HTML 与 JSON 部署到 GitHub Pages(`site/assets/CNAME` = awesome-dsh-plugin.com),前端由 Cloudflare 加速。首页/分类页只 SSR 下载排名前 24 张卡;JavaScript 加载 catalog 后按视口窗口化渲染全量列表,失败则退回这 24 张,`<noscript>` 明示仅有首屏内容。catalog URL 带内容 hash query 防 CDN 旧缓存。统计(Cloudflare Web Analytics)无 cookie,但站点**有条件地**携带两个第三方:Google AdSense(构建变量 `ADSENSE_CLIENT` 设定时进入每个首页/分类/详情页,隐私页除外,当前变量未设=字节级无广告)与 Giscus 评论(仅当访客把评论面板滚到视口附近)。
 
 **0007 起站点上多了第二类数据:每仓 Release 历史分片。** 它不是页面,也不是新的边车——入口仍是既有的 `data/updates.json`(cache-only),只是那个文件里多了一个内部键 `$releaseHistoryV1`;build-site 把它拆成一棵 `docs/release-history/v1/<owner>/<repo>.json` 树,再在 `docs/updates.json` 里用 `releaseHistory: true` 当指针。之所以拆:市场每次打开都要拉 `updates.json`,把每仓最多 256 条 release notes 内嵌进去会把这个聚合文件撑爆(0006 的注释已写过同一理由);拆完单个分片受 1 MB 与 Pages 全站 1 GB 两条上限约束。机制细节见下文 §0007 的改动,探针侧怎么填这个键见 [probes-and-decay/01](../probes-and-decay/01-probe-family.md)。
+
+**0008 给 `docs/plugins.json` 的截图字段加了内容版本,站点自身没有任何消费面。** 每条 screenshot URL 的 `v` 参数来自该图最近一次探测应答的 ETag(剔除非字母数字后截 12 字符),动机写在 `lib/screenshot-bust.mjs` 头注释里:门店(dsh-market)把 `screenshots` 直接送进 images.weserv.nl 缩放代理,响应带 `Cache-Control: max-age=31536000`,缓存只按 URL 键控——作者换图不换路径时,只有让 URL 移动才能让新图被看见。版本只挂在发布载荷上:首页/详情页/catalog/sitemap 全不含 screenshots(`grep -rn screenshots site/` 零命中,`catalogPayload()` 无此字段)。完整流向:probe-screenshots 写 etag → `data/screenshots-live.json`(cache-only,`.gitignore:24`,**不在任何 workflow 缓存路径里**,每轮构建由当次探针现场重写)→ build-site 读出 `verdicts` 打 `v` → `docs/plugins.json`。细节见 §0008 与 [01](./01-build-site.md) §0008。
 
 **第三个发布面是文档而不是页面。** `docs/index.json` 是 DSH 0.2.1 引入的 plugin market index(format 1):host 在官方 Plugins → Discover 与 `plugin_market` agent tool 里把它当 market source 读。构建用 `@deepseek-ai/dsh-plugin-market-index`(host 端同一个 parser)校验,注释里的目标是"从这里出去的文档不可能是 DSH 拒绝的那一份"。同一份字节走两条路:Pages 根(`awesome-dsh-plugin.com/index.json`)与 npm 包 `dsh-plugin-catalog`;首页和两份 README 给的是后者(`cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json`),理由是 host 的取数预算固定 15 s,而当时 3.1 MB 的 Pages 版从大陆网络实测要 22.7 s、同一份文件走 jsDelivr 约 1 s(提交信息实测,非本地复算)。**覆盖面只有 npm 条目**:需要包名、精确版本与该版本发布时间三件套;纯 GitHub 条目在 format 1 里没有表达式(每个 Git 版本要 commit SHA,本仓库不记录),upstream 自述约占名单一半。
 
@@ -18,9 +22,38 @@
 
 **0004 换掉了取证点**:0003 起的首页是窗口化的,数首页 `href="/p/<slug>/"` 数的是那个窗口——2026-10-19 报 48 页对 5,945 条目录,且从 2026-10-10 起每天误报(1ae7fd858)。改数 sitemap 后两侧都成了页面级量:预期值仍是 `data/plugins/` 的文件数(`--catalog-dir`),实际值来自 sitemap 里两语言的详情页 URL(去掉 `/zh/` 后按 slug 去重)。代价是它仍然只回答"页面在不在",不回答"内容是否冻结",也不看 `index.json`——**0007 之后它同样不看 `release-history/`**。
 
-**0006 给详情页 URL 加了一条编码规则(`slugHref`,`lib/terms.mjs:37-39`)**:slug 是条目 URL 的原文投影,所以源路径里一个百分号编码的字节(monorepo 子目录带空格 → `%20`)在这里是**数据,不是转义**——直接插值进 href,浏览器会再解码一次,请求一个没有文件对应过的路径。修法只做一件事:`slug.replaceAll('%', '%25')`,把 `%` 二次编码;其余字符逐字节保留,所以 CJK slug(浏览器 URL 合法)与不含 `%` 的 slug 发出的 URL 与今天发布的逐字节相同。0007 后这些调用点的当前行号:卡片(:569/:573)、catalog `href`(:626)、详情页 canonical/hreflang(:906-910)、相关插件(:971)、语言切换按钮(:1063)、registry `page`(:1146)、sitemap `<loc>` 与 alternates(:1299/:1302);market-index 的 `homepage`(`lib/market-index.mjs:133`)**未随本轮改动**。giscus term(`termOf`,`lib/terms.mjs:42-44`)**不改**——giscus 要的是 slug 原文,不是路径段。
+**0006 给详情页 URL 加了一条编码规则(`slugHref`,`lib/terms.mjs:37-39`)**:slug 是条目 URL 的原文投影,所以源路径里一个百分号编码的字节(monorepo 子目录带空格 → `%20`)在这里是**数据,不是转义**——直接插值进 href,浏览器会再解码一次,请求一个没有文件对应过的路径。修法只做一件事:`slug.replaceAll('%', '%25')`,把 `%` 二次编码;其余字符逐字节保留,所以 CJK slug(浏览器 URL 合法)与不含 `%` 的 slug 发出的 URL 与今天发布的逐字节相同。0008 后这些调用点的当前行号:卡片(:573/:577)、catalog `href`(:630)、详情页 canonical/hreflang(:910-914)、相关插件(:975)、语言切换按钮(:1067)、registry `page`(:1150)、sitemap `<loc>` 与 alternates(:1306/:1308-1309);market-index 的 `homepage`(`lib/market-index.mjs:133`)**未随本轮改动**。giscus term(`termOf`,`lib/terms.mjs:42-44`)**不改**——giscus 要的是 slug 原文,不是路径段。
+
+## 0008 的改动
+
+本轮 `site/` 整目录零 diff(0007 的 locales 两行没有后续);build 侧实质变化两处(`build-site.mjs` +12/−4、`build-site.yml` +69/−21),外加 build 消费的新库 `lib/screenshot-bust.mjs`(96 行)、配套测试(`screenshot-bust.test.mjs` 90 行、`targeted-probes.test.mjs` 276 行)、targeted 定向刷新的探针侧新文件(`check-probe-target.mjs` 48 行、`lib/probe-target.mjs` 33 行、`targeted-refresh.md` 95 行;探针侧归 [probes-and-decay](../probes-and-decay/01-probe-family.md)),以及 `data/screenshots.json` 的 sync 噪声(+6/−2:新增 dsh-skill-doctor 一条三图 + 一处尾逗号格式,无机制变化)。`scripts/` 全景里 **build 侧其余文件零 diff**(entries/market-index/terms/release-history/added-dates/download-window 等都未动)。
+
+### 一、截图 URL 内容版本化(`docs/plugins.json` 数据面)
+
+流向(谁写、谁变、谁读、产物在哪):
+
+1. **写**:`probe-screenshots.mjs` 在已有的 1 字节探测里记下响应 `ETag`(`probe-screenshots.mjs:162-163`),写进 `data/screenshots-live.json` 的 verdict;无 ETag 整键省略(`:219-222`)——探针侧机制归另一档案,这里只记接口:verdict 多一个可选 `etag` 字段。
+2. **变**:`lib/screenshot-bust.mjs`——`etagToken()`(`:47-51`)去 `W/` 弱校验前缀与引号、剔非字母数字、截 12 字符,余长 <8 返回 null;`withContentVersion()`(`:68-81`)用 `searchParams.set('v', token)`(set 而非 append,作者已有 query 如 `?raw=1` 保留;URL 解析失败原样返回:"dropping a picture someone declared is worse than publishing it without a version");`versionShots()`(`:93-95`)逐条目映射,`undefined` 进 `undefined` 出。
+3. **读**:build-site.mjs 唯一消费点 `screenshots: versionShots(shotsMap[e.url], verdicts)`(`:1192`);`verdicts` 从截图块内(`:433-434`)提到模块顶层(`:417-421`),注释写明原因:"publishing needs the same map: it carries the ETag each image answered with, which becomes the URL's `v` parameter"。
+4. **产物**:只有 `docs/plugins.json` 的 `screenshots` 数组值(URL 字节)。**`docs/` 文件集合不变**,页面/catalog/sitemap/feed 全不含 screenshots。
+
+**退化即兼容**:无 ETag、token <8 字符、URL 解析失败 → 该条 URL 与 0008 前逐字节相同。ETag 不是内容哈希但语义恰够——上游注释给的实证是同一 PNG 四个 revision 四个 ETag、同 revision 两个 URL 同一个 ETag(自述,未复核)。
+
+### 二、Pages artifact 可见性等待(`build-site.yml`)
+
+`upload-pages-artifact@v3` 之后、`deploy-pages@v4` 之前插入一步(`:279-305`)。**等什么**:`github-pages` artifact(~455 MB)在 GitHub 读副本间复制。**为什么**:upload 一结束 REST 立即轮询可见 total_count=1,350ms 后 deploy-pages@v4 仍可能打到另一个副本而报 "Found 0 artifact(s)"(注释给三个 issue 号:#45656827345 / #45688462038 / #46035749542)。**怎么等**:固定 settle 10s → 最多 16 次循环,每次 `gh api repos/…/artifacts?name=github-pages --jq .total_count`(GH_TOKEN 用默认 `github.token`,间隔 5s)→ **连续两次** ≥1 才 exit 0(单次可见不满足;一次不可见 streak 归零)。**失败模式**:90s 超时只 echo "artifact still not stably visible after 90s; proceeding to deploy-pages" 然后 **exit 0 照常 deploy**——best-effort 硬化:把撞空副本的概率压进"90s 都没复制完"的尾部,不消除;API 报错按 0 计(`2>/dev/null || echo 0`),网络抖动只会延长等待,不会假阳性放行。
+
+### 三、`target_repo` 定向刷新通道(dispatch 第三语义)
+
+输入(`:18-22`;owner/repo 指根条目、完整 listed URL 指该键本身;与 `probe_all`/`skip_probes` 互斥)→ job env 三变量仅在 `workflow_dispatch` 时取 inputs(`:86-89`,其余事件恒空,三分支门退化回原两分支)→ checkout 后 `node scripts/check-probe-target.mjs` 先校验(`:102-103`;空值 exit 0、互斥冲突 throw;`--require-cache` 模式校验 restore 的 `npm-map.json`/`readmes.json` 对"其余 listed URL"的覆盖 ≥90%/≥50%,防 target-only 缓存蒙混)→ Build 步三分支(`:211-241`):targeted 只跑 probe-npm + probe-readmes 且**不 echo `probed=1`**(downloads 缓存因此不会把定向构建的产物存成新版本,0006 修复的守卫仍闭合);tarballs/screenshots/capabilities 三个常跑探针包进 `if [ -z "$PROBE_TARGET_REPO" ]`(`:247`),注释明言 "target mode must not refresh unrelated rows"(将来的 #11901 自动版本刷新也要进这道守卫)。**连带回退**:targeted 轮不跑 probe-screenshots,`verdicts` 为空 → 该轮截图既无 `v` 也不剪死图("缺席=活着"的既有语义)。测试接线:targeted-probes.test.mjs 进 build-site.yml(`:111`)与 pr-check;screenshot-bust.test.mjs 进 pr-check,点名测试 5→7。
+
+### 四、fork 门语义不变
+
+`build-site.yml:84` 的 `if: github.repository_owner == 'awesome-dsh-plugin' || github.event_name == 'workflow_dispatch'` 一字未动。0008 全部新逻辑(env、validate、targeted 分支、守卫、可见性等待)都在这个 job 内,fork 上行为仍是"三条自动触发全跳过,只剩手动 dispatch"。两点推论(推断,未实测):fork 的 Actions 缓存域与上游隔离,手动 dispatch 的 targeted 模式在冷缓存下会被 `--require-cache` 直接 throw——定向刷新在本 fork 大概率快失败而非半途而废;可见性等待在本 fork 同样只在手动 dispatch 时运行,未实测。
 
 ## 0007 的改动
+
+(本节行号按 0007 的 1317 行基线记录;0008 在 `:23`/`:417-421`/`:1185-1192` 三处插入,其后行号按位置 +1/+4/+8,当前值以下方速查表为准。)
 
 本轮 `scripts/` 侧的真实 diff 只落在 `build-site.mjs`(+24/−3)、新增的 `lib/release-history.mjs`(144 行)与 `site/locales.mjs`(+2/−2);`site/` 目录的 `git diff --stat` 只有 locales 一个文件。
 
@@ -99,30 +132,36 @@ jobs:
 
 中文 `TITLE`(:176)/`DESC`(:177)、`CAT_TITLE`/`CAT_DESC`/`P_TITLE` 模板、两语言各 64 条 `strings` 与 23 个分类译名全部零 diff,`site/template.html`(879 行)、`site/detail-template.html`(334 行,32 token)、`privacy-*.html` 也全部未动。也就是说这轮**没有 token 契约变化**,00→02 的接口仍是 0004/0006 那一套。
 
-## 0007 行号速查(当前 checkout)
+## 行号速查(0008 基线 `9dd2d8e54`,当前 checkout)
 
 | 位置 | 行号 |
 |---|---|
-| `releaseTarballCmd()` | `build-site.mjs:449-452` |
-| `e.cmdTarball` 派生 | `:467` |
-| `cardCmd()` | `:543-545` |
-| `FALLBACK_CARDS = 24` | `:534` |
-| `catalogPayload()` / 卡片 `href` | `:602-632` / `:626` |
-| `catalogHref()` | `:634-637` |
-| `INDEX_LINE` 定义 / 首页替换 | `:687-692` / `:725` |
-| 首页循环 | `:696-733` |
-| 分类页循环(**无** `__INDEX_LINE__` 替换) | `:745-802` |
-| 隐私页循环 | `:805-827` |
-| 详情页循环 / token 填充链 | `:834-1080` / `:1040-1075` |
-| registry 对象 / 写盘 | `:1128-1188` / `:1188` |
-| readmes 块 | `:1199-1221` |
-| updates + release-history 块 | `:1229-1260` |
-| sitemap 写盘 / `<loc>` / alternates | `:1278` / `:1299` / `:1302` |
-| `count.json` | `:1313` |
-| `slugOf` / `slugHref` / `termOf` | `lib/terms.mjs:22` / `:37-39` / `:42-44` |
-| `HISTORY_CACHE_KEY` / `catalogRepo()` | `lib/release-history.mjs:7` / `:14-18` |
-| `publishReleaseHistory()` | `lib/release-history.mjs:111-144` |
-| fork 门 | `build-site.yml:78` |
+| `versionShots` import / `verdicts` 顶层读取(**0008 新**) | `build-site.mjs:23` / `:417-421` |
+| registry `screenshots` 版本化调用(**0008 新**) | `:1192` |
+| `releaseTarballCmd()` | `:453-456` |
+| `e.cmdTarball` 派生 | `:471` |
+| `cardCmd()` | `:547-549` |
+| `FALLBACK_CARDS = 24` | `:538` |
+| `catalogPayload()` / 卡片 `href` | `:606-636` / `:630` |
+| `catalogHref()` | `:638-641` |
+| `INDEX_LINE` 定义 / 首页替换 | `:691-696` / `:729` |
+| 首页循环 | `:700-737` |
+| 分类页循环(**无** `__INDEX_LINE__` 替换) | `:749-806` |
+| 隐私页循环 | `:809-831` |
+| 详情页循环 / token 填充链 | `:838-1084` / `:1044-1079` |
+| registry 对象 / 写盘 | `:1132-1192` / `:1196` |
+| readmes 块 | `:1199-1225` |
+| updates + release-history 块 | `:1237-1268` |
+| sitemap 写盘 / `<loc>` / alternates | `:1286` / `:1306` / `:1308-1309` |
+| `count.json` | `:1321` |
+| `slugOf` / `slugHref` / `termOf` | `lib/terms.mjs:22` / `:37-39` / `:42-44`(0008 零 diff) |
+| `HISTORY_CACHE_KEY` / `catalogRepo()` | `lib/release-history.mjs:7` / `:14-18`(零 diff) |
+| `publishReleaseHistory()` | `lib/release-history.mjs:111-144`(零 diff) |
+| `etagToken` / `withContentVersion` / `versionShots`(**0008 新**) | `lib/screenshot-bust.mjs:47-51` / `:68-81` / `:93-95` |
+| fork 门 | `build-site.yml:84` |
+| job env / validate 步 / 测试步(**0008 新**) | `build-site.yml:86-89` / `:102-103` / `:111` |
+| targeted 分支 / 常跑探针守卫(**0008 新**) | `build-site.yml:211-214` / `:247-267` |
+| upload-pages / 可见性等待 / deploy(**等待步 0008 新**) | `build-site.yml:276` / `:279-305` / `:306` |
 
 ## 本专题最重要的一个架构事实
 
@@ -160,3 +199,7 @@ data/plugins/*.yml ──(PR, yml-only)──▶ merge ──sync-readme.yml bot
 - [ ] **0007 新增**:预算 `900_000_000 − currentBytes` 在站点字符数超过 900 MB 时会变负数,所有分片都会被 `skipped`;当前 `docs/` 实际体积无法本地测量(工作区没有 `docs/`,gitignored),余量未知
 - [ ] **0007 新增**:分片文件只有 `{repo, complete, releases}` 三字段,没有更新时间/条目 URL/版本;消费方要靠 `docs/updates.json` 的 `releaseHistory: true` 自己去推路径。这个契约没写进任何 README 或模板,是否会被 dsh-market 采用、路径大小写是否对齐,待验证
 - [ ] **0007 新增**:`release-history.test.mjs`(118 行)与 `card-install-command.test.mjs` 都没有接进任何 workflow——新机制的核心预算/截断逻辑目前只有本机 `node --test` 才会跑到
+- [ ] **0008 新增**:`v` 参数的实际覆盖率(多少截图 URL 拿到了 ETag)无本地证据——`data/screenshots-live.json` cache-only 且不在任何 workflow 缓存路径里,每轮由 probe-screenshots 现场重写;唯一核验途径是抽样线上 `plugins.json`(UNVERIFIED)
+- [ ] **0008 新增**:targeted dispatch 那一轮的截图质量回退(无 `v`、不剪死图)是有意设计还是疏漏——注释只覆盖探针面("target mode must not refresh unrelated rows"),若门店依赖 `v` 判变,定向刷新会让该条目的缓存判据暂时失效
+- [ ] **0008 新增**:可见性等待是 best-effort(90s 超时照常 deploy),"Found 0 artifact(s)" 只是概率被压低、未消除;失败时日志先出现 "artifact still not stably visible after 90s" 可作鉴别特征
+- [ ] **0008 新增**:ETag 语义实证(同图四 revision 四 ETag、同 revision 异 URL 同 ETag)是上游注释自述,未复核;若某 host 对同内容漂移 ETag,`v` 会无谓变动,代价=多一次缓存 miss(可接受但未测)

@@ -8,6 +8,8 @@
 - **进行中** — 有部分编号正文
 - **已核验** — 结论核对过当前基线源码;「核验 commit」记录最后一次核对点
 
+> **0008 复核方式(2026-12-05)**:`census.py` 在 **14730 条**上重跑(**一次通过、0 解析失败**,连续第二轮);上游本轮源码 13 文件(+805/−49)有**两个新机制族**——定向探针(`PROBE_TARGET_REPO` 精确刷单仓缓存:`probe-target.mjs` 三分选择 + `check-probe-target.mjs` CI 预检 90%/50% 覆盖率门,probe-npm/readmes 接入)与截图缓存击穿(`screenshot-bust.mjs` ETag→12字符 URL 版本号,build-site.mjs:1192 消费进 plugins.json);另 build-site.yml +69/−21(Pages artifact 可见性等待 + target_repo 通道)、pr-check +8 为两个测试步、contributing +40/−10 门禁文档(判据连续第三轮零改动)。四个子代理并行逐行 diff 复核并改写档案;registry-data 与 mechanics/00-map 由主代理补写;`stars.json` 全文件重排为序列化假象(值零改动),`screenshots.json` 首次增长(+1),CRLF 69→83。ecosystem 五篇全部结构数字换 14730 基线;下载/星标仍未自采(连续六轮),2026-11-27 三层声量快照早于本轮 +1594 条。
+
 > **0007 复核方式**:`census.py` 在 **13136 条**上重跑(**一次通过、0 解析失败**,连续六轮以来第一次不需要修解析器);上游本轮**源码有实质 diff**——Release 历史成为第三个发布面(`probe-release-history.mjs` + `docs/release-history/v1/` 分片)、tarball 安装命令加 `-w`、npm 身份例外(`publishedNpmName`)、**8 条 workflow 加 fork 安全门(本 fork 不再自动构建/部署)**、`contributing.md` 补发布时效、英文首页标题改用 "DSH Plugins"。mechanics 六专题中 site-surface / probes-and-decay / submission-gates 有真实 diff(档案改写),system / registry-data 为计数与边车变化,readme-pipeline 零 diff。ecosystem 五篇正文的全部结构数字换到新基线;下载/星标仍未自采(连续五轮),故仍标为部分核验。
 
 ## 按专题
@@ -19,13 +21,13 @@
 
 | 专题 | 状态 | 已有正文 | 最近核验 commit |
 |------|------|----------|-----------------|
-| [`ecosystem`](../ecosystem/00-map.md) | **部分已核验**(0007:census 已覆盖 13136 条;00/01/02/03/04 的分类、作者、标签、首录与新队列换到新基线;历史下载/星标仅按采样日期引用,本轮仍未自采) | 00-map · 01-scenario-taxonomy · 02-tech-landscape · 03-growth-maturity · 04-value-trend(+ _method/01) | `8f1a1800e` |
-| [`mechanics/system`](../mechanics/system/00-map.md) | **已核验**(0007:scripts 44→49 个 mjs、测试 11→13、lib 10→12,拓扑仍是 probe→lib→build;新增文件落在既有专题归组) | 仅 map | `8f1a1800e` |
-| [`mechanics/registry-data`](../mechanics/registry-data/00-map.md) | **已核验**(0007:entries.mjs/schema 零 diff;边车 capabilities 3813→3805、stars 1447→1445、screenshots 290→289、downloads 624、added-dates 625→645;npm 身份例外在探针侧) | 仅 map | `8f1a1800e` |
-| [`mechanics/readme-pipeline`](../mechanics/readme-pipeline/00-map.md) | **无对应 diff**(0007:generate-readme 零 diff;sync-readme 只加 fork 门;README 13326/13325 行可由 13136 条输入解释) | 00-map · 01-generate-readme | `8f1a1800e` |
-| [`mechanics/site-surface`](../mechanics/site-surface/00-map.md) | **已核验**(0007:build-site +24/−3——Release 历史分片发布、tarball `-w`、updates.json 压缩 + `releaseHistory` 标记;locales 英文标题;build-site 的 fork 门使本 fork 不再自动部署) | 01-build-site · 02-templates-locales | `8f1a1800e` |
-| [`mechanics/submission-gates`](../mechanics/submission-gates/00-map.md) | **已核验**(0007:8 条 workflow 加 repository_owner 门;pr-check 增 `npm-name.test.mjs`;pr-gate/check-submission 零 diff;contributing +8 是发布时效说明) | 01 · 02 · 03 | `8f1a1800e` |
-| [`mechanics/probes-and-decay`](../mechanics/probes-and-decay/00-map.md) | **已核验**(0007:新增 release-history 探针族(30 仓/查询、240 查询预算、7 天重扫);probe-updates 原子写 + `$releaseHistoryV1` 缓存;probe-npm 身份例外;probe-readmes 补 zh 候选。**新发现:Release 历史有生产者、有产物、无消费者**——`releaseHistory` 在 `site/`、`.github/`、`data/`、contributing 零命中,`publish-updates.mjs` 只发 `updates.json`,分片不进 npm;与 0006 的 `data/releases.json`(有消费者、无生产者)互为镜像) | 01 · 02 · 03 | `8f1a1800e` |
+| [`ecosystem`](../ecosystem/00-map.md) | **部分已核验**(0008:census 已覆盖 14730 条;00/01/02/03/04 的分类、作者、标签、首录与新队列换到新基线;历史下载/星标仅按采样日期引用,本轮仍未自采;11-27 声量快照早于 +1594 条) | 00-map · 01-scenario-taxonomy · 02-tech-landscape · 03-growth-maturity · 04-value-trend(+ _method/01) | `9dd2d8e54` |
+| [`mechanics/system`](../mechanics/system/00-map.md) | **已核验**(0008:scripts 49→54 个 mjs、测试 13→15、lib 12→14、7726→8301 行,probe→lib→build 三层仍成立;5 个新 .mjs 全落既有归组) | 仅 map | `9dd2d8e54` |
+| [`mechanics/registry-data`](../mechanics/registry-data/00-map.md) | **已核验**(0008:entries.mjs/schema 零 diff 连续第三轮;边车 capabilities 3805→3802、stars 1445→1444(序列化重写假象,值零改动)、screenshots 289→**290 首增**、downloads 624、added-dates 645→687;CRLF 69→83) | 仅 map | `9dd2d8e54` |
+| [`mechanics/readme-pipeline`](../mechanics/readme-pipeline/00-map.md) | **无对应 diff**(0008:generate-readme.mjs 215 行与 sync-readme.yml 零 diff;README 14920/14919 行可由 14730 条输入解释,+190 公式仍成立) | 00-map · 01-generate-readme | `9dd2d8e54` |
+| [`mechanics/site-surface`](../mechanics/site-surface/00-map.md) | **已核验**(0008:build-site.mjs +12/−4 截图 URL 版本化进 plugins.json(:1192 唯一 build 侧消费);build-site.yml +69/−21 artifact 可见性等待 + target_repo 通道;fork 门语义不变;site/ 零 diff;docs/ 文件集合不变) | 01-build-site · 02-templates-locales | `9dd2d8e54` |
+| [`mechanics/submission-gates`](../mechanics/submission-gates/00-map.md) | **已核验**(0008:pr-check +8 为两个测试步(targeted-probes 离线集成 + screenshot-bust 纯规则),判决零影响;contributing +40/−10 文档性且与代码逐条对齐;判据连续第三轮零改动;pr-gate/check-submission/check-bleed 零 diff) | 01 · 02 · 03 | `9dd2d8e54` |
+| [`mechanics/probes-and-decay`](../mechanics/probes-and-decay/00-map.md) | **已核验**(0008:定向探针族(`PROBE_TARGET_REPO` 三分选择、canonical 校验、CI 预检 90%/50% 覆盖率门)+ 截图 ETag 捕获入库(`screenshots-live.json` 多可选 etag 字段);定向 dispatch 是完整发布 run;scan-decay/decay-scan 零 diff。0007 的 release-history「有生产者、有产物、无消费者」结论不变) | 01 · 02 · 03 | `9dd2d8e54` |
 
 > 核验方式说明:0004 六个机制专题都有真实 diff,均由子代理逐行读 diff 后改写档案,主代理另核对 market-index/capabilities/entries/check-site-health 的关键实现。`ecosystem` 的当前结构总数可由 [`census.py`](../ecosystem/census.py)(标准库,无第三方依赖)重跑;生态 03/04 中仍有按历史日期标注的 4392/3552 名单口径,只作为各次星标/下载采样的历史分母,不可视为当前基线。仓库下载/星标边车冻结于 2026-08-19,能力边车冻结于 2026-09-24(`dsh-trust-check@0.1.13`),均未用于更新趋势判断。
 

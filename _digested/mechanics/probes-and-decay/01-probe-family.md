@@ -1,29 +1,31 @@
 # 01 · probe 家族:十二个采集器的机制参考(10 个 probe-* 脚本 + scan-decay + prune-legacy-screenshots)
 
-> 基线:`upstream@8f1a1800e`(0007 复核,2026-11-25;行号为当前 checkout)。**0007 加的是一个采集器,不是一次重构**:新增 `scripts/probe-release-history.mjs`(90 行)与 `scripts/lib/release-history.mjs`(144 行),前者**没有自己的入口**——它被 `probe-updates.mjs` 尾部调用(`:52-53` 导入、`:334-339` 调用),`.github/` 里没有一行提到它。同轮 `probe-updates.mjs` 331→**343**(内部键 `$releaseHistoryV1` 进出、原子写、压成单行 JSON)、`probe-npm.mjs` 181→**183**(`publishedNpmName()` 身份例外)、`probe-readmes.mjs` 310 行 +1(`docs/i18n/README.zh-CN.md` 候选)。**其余全部零 diff**:probe-stars 133、probe-downloads 236、probe-tarballs 125、probe-screenshots 239、probe-capabilities 230、probe-releases 55、scan-decay 388、capability-changes 44、prune-legacy-screenshots 114、`lib/github-statistics.mjs` 69、`lib/release-manifest.mjs` 37。测试 13 个(0007 新增 `release-history.test.mjs` 118 行 7 例、`npm-name.test.mjs`)。
+> 基线:`upstream@9dd2d8e54`(**0008 复核**,2026-12-04,merge commit `c8d628147`;行号为当前 checkout)。**已核验(0008: 定向探针 + 截图 ETag;其余采集器零 diff)**:新增 `scripts/lib/probe-target.mjs`(33 行)、`scripts/check-probe-target.mjs`(48 行)、`scripts/targeted-refresh.md`(95 行)、`scripts/targeted-probes.test.mjs`(276 行 12 例)、`scripts/lib/screenshot-bust.mjs`(96 行)、`scripts/screenshot-bust.test.mjs`(90 行 14 例);`probe-npm.mjs` 183→**190**(+14/−7)、`probe-readmes.mjs` 310→**318**(+13/−5)接 `PROBE_TARGET_REPO` 定向模式,`probe-screenshots.mjs` 239→**248**(+11/−2)在存活性 ranged GET 里顺带捕获 ETag。probe-stars 133、probe-downloads 236、probe-tarballs 125、probe-capabilities 230、probe-releases 55、probe-updates 343、probe-release-history 90、`lib/github-statistics.mjs` 69、`lib/release-manifest.mjs` 37、scan-decay 388 全部零 diff;`decay-scan.yml` 零行 diff。
+>
+> **0007 结论保留(标历史,基线 `8f1a1800e`,2026-11-25)**:**0007 加的是一个采集器,不是一次重构**:新增 `scripts/probe-release-history.mjs`(90 行)与 `scripts/lib/release-history.mjs`(144 行),前者**没有自己的入口**——它被 `probe-updates.mjs` 尾部调用(`:52-53` 导入、`:334-339` 调用),`.github/` 里没有一行提到它。同轮 `probe-updates.mjs` 331→**343**(内部键 `$releaseHistoryV1` 进出、原子写、压成单行 JSON)、`probe-npm.mjs` 181→**183**(`publishedNpmName()` 身份例外)、`probe-readmes.mjs` 310 行 +1(`docs/i18n/README.zh-CN.md` 候选)。**其余全部零 diff**:probe-stars 133、probe-downloads 236、probe-tarballs 125、probe-screenshots 239、probe-capabilities 230、probe-releases 55、scan-decay 388、capability-changes 44、prune-legacy-screenshots 114、`lib/github-statistics.mjs` 69、`lib/release-manifest.mjs` 37。测试 13 个(0007 新增 `release-history.test.mjs` 118 行 7 例、`npm-name.test.mjs`)。0008 起测试总数 **15**。
 >
 > **0006 结论保留(标历史,基线 `29b3ed46e`,2026-11-18)**:probe-stars 整体重写(REST 单仓 fetch → 批量 GraphQL,142→**133** 行,`checkedAt` 从 ISO date 变完整 ISO timestamp);新增 `probe-releases.mjs`(55 行)、`lib/github-statistics.mjs`(69 行)、`lib/release-manifest.mjs`(37 行)与两个测试;capability 与 npm 探针未动(0004 复核:probe-capabilities **230**、`lib/capabilities.mjs` **224**、`capability-changes.mjs` 44、`capabilities.test.mjs` **192**、probe-npm 181→现 183);downloads/readmes/updates/tarballs/screenshots 与 scan-decay、prune、publish-updates 当时零 diff。
-> 最近核验:`8f1a1800e`。
+> 最近核验:`9dd2d8e54`。
 
 ## 公共行为模式
 
-- **花名册来源**:tarballs/screenshots/capabilities/**releases(0006)** 四个直接 `readEntries()` 消费 YAML,其余解析 `README.md` 的条目行——README 与 YAML 各占一半。**0007 加了第五种**:**probe-release-history 吃的是上一轮的 `data/updates.json`**(`:15-18` 遍历 `Object.entries(updates)`,只留 `catalogRepo(url) !== null && entry.release?.tag` 的仓)——家族里第一个**探针吃探针**的采集器,名单 = 上一轮成功看到 release 的仓,不需要另读花名册。
-- **增量判据**:`fresh()` = 非 PROBE_ALL 且已有值且 checkedAt 在 `PROBE_RECHECK_DAYS`(默认 1,readmes 例外默认 7,capabilities 7)天内。probe-npm 的 `version` 字段只靠 nightly `PROBE_ALL` 全量刷新;unpublished 每天复查。**0004 新增三条通道**:probe-npm 现在是 full probe / version-backfill / publish-backfill 三条 pass 串行(probe-npm.mjs:79-81、172-174),后两条都是"键在即不再触发"的一次性回填。**0007 新增一对双判据**(release-history):头页用 **stamp**(`tag:publishedAt` 变了才认为头页换了,`probe-release-history.mjs:17、:19`)决定排序,旧页用 **`REVALIDATE_MS = 7 天`**(lib/release-history.mjs:12)决定何时整段重扫——时间不再是唯一维度。
+- **花名册来源**:tarballs/screenshots/capabilities/**releases(0006)** 四个直接 `readEntries()` 消费 YAML,其余解析 `README.md` 的条目行——README 与 YAML 各占一半。**0007 加了第五种**:**probe-release-history 吃的是上一轮的 `data/updates.json`**(`:15-18` 遍历 `Object.entries(updates)`,只留 `catalogRepo(url) !== null && entry.release?.tag` 的仓)——家族里第一个**探针吃探针**的采集器,名单 = 上一轮成功看到 release 的仓,不需要另读花名册。**0008 把 README 正则收编成单源**:`lib/probe-target.mjs` 的 `listedProbeUrls()`(`^- \[.+?\]\(https://github\.com/[^)]+\) [—-] `),probe-npm/probe-readmes/check-probe-target 三个消费者共用同一份名单解析——此前是两处复制的正则。
+- **增量判据**:`fresh()` = 非 PROBE_ALL 且已有值且 checkedAt 在 `PROBE_RECHECK_DAYS`(默认 1,readmes 例外默认 7,capabilities 7)天内。probe-npm 的 `version` 字段只靠 nightly `PROBE_ALL` 全量刷新;unpublished 每天复查。**0004 新增三条通道**:probe-npm 现在是 full probe / version-backfill / publish-backfill 三条 pass 串行(probe-npm.mjs:79-81、172-174),后两条都是"键在即不再触发"的一次性回填。**0007 新增一对双判据**(release-history):头页用 **stamp**(`tag:publishedAt` 变了才认为头页换了,`probe-release-history.mjs:17、:19`)决定排序,旧页用 **`REVALIDATE_MS = 7 天`**(lib/release-history.mjs:12)决定何时整段重扫——时间不再是唯一维度。**0008 的第四种开关是"定向"**:fresh 闸门对选中键失效——npm 的 `needsFullProbe` 加 `targeted ||`,readmes 的 `fresh()` 加 `!targeted &&`(`selectProbeUrls` 返回 `targeted` 标志);效果是"全量闸门只为这一行打开",普通构建的增量语义不变。
 - **公平调度(0002 新增)**:`lib/probe-order.mjs` 的 `leastRecentlyChecked(urls, map)` 按 `checkedAt` 升序排、并列保持 README 顺序,已被 probe-updates 采用(:261)。动机是实测:2026-09-14 的 nightly `3632 listed … 2364 repo(s) kept their previous update data`,README 位置 40–80% 的条目最后检查时间停在 09-05——**预算被砍的一轮会把同一段列表饿死**(#5149)。**0007 是同一哲学的第二种实现**:`pending` 按 `checked(repo, stamp)`(stamp 不匹配记 0)升序推送——**换了最新 release 的仓插队**,其余按最久没查的排(probe-release-history.mjs:19-21);旧页 backlog 另按 `advancedAt` 升序(:66),每轮每仓只推一页。
 - **monorepo**:stars/updates/tarballs/**releases** 取父 repo(0006 起 stars 经 `repoOf` 去重后批量);npm/readmes/screenshots/**capabilities** 进入子目录。**0007 的 release-history 取父仓并强制小写**(`catalogRepo` → `repoOf(...).toLowerCase()`,lib/release-history.mjs:14-18),同一仓的多条子路径条目因此合并成一个分片(测试第 ⑥ 例专门钉了大小写混写)。
-- **写盘前**:按 key localeCompare 排序。**0004 更正**:旧版说"所有脚本都会清理不在列表中的 key"——实际只有 stars/npm/readmes/updates 四个有 `listed` 删除循环(probe-stars.mjs:**92-93**、probe-npm.mjs:**176-177**),**capabilities 只排序不删键**:`const next = { ...stored }`(probe-capabilities.mjs:115)之后没有任何名单过滤,`flush()` 直接对全部键排序写盘(:125-129)。**0006 起清单变五个**:probe-releases 在全量跑(`!selected`)时有删除循环(probe-releases.mjs:**50-53**)。**0007 变六个**:probe-release-history 也有(probe-release-history.mjs:84-87),且它的注释把边界写清了——"partial legacy probe 要保住数据,只有仓真的被下架才删"(:82-83)。
+- **写盘前**:按 key localeCompare 排序。**0004 更正**:旧版说"所有脚本都会清理不在列表中的 key"——实际只有 stars/npm/readmes/updates 四个有 `listed` 删除循环(probe-stars.mjs:**92-93**、probe-npm.mjs:**176-177**),**capabilities 只排序不删键**:`const next = { ...stored }`(probe-capabilities.mjs:115)之后没有任何名单过滤,`flush()` 直接对全部键排序写盘(:125-129)。**0006 起清单变五个**:probe-releases 在全量跑(`!selected`)时有删除循环(probe-releases.mjs:**50-53**)。**0007 变六个**:probe-release-history 也有(probe-release-history.mjs:84-87),且它的注释把边界写清了——"partial legacy probe 要保住数据,只有仓真的被下架才删"(:82-83)。**0008 给删除循环加了总闸**:probe-npm/probe-readmes 的 `listed` 删除循环包进 `if (!targeted)`——定向刷新**保留无关行与历史行**(已下架仓的行原样在缓存里),普通 pass 语义不变(测试两面都钉了);有删除循环的清单仍是六个,capabilities 仍是那个例外。
 
 ## 各采集器速览
 
 | 脚本 | 目标 API | token | 输出 value 形状 | 特殊点 |
 |------|----------|-------|-----------------|--------|
 | probe-stars(**133,0006 重写**)| **GraphQL 批量 `repository(…)`(50 仓/查询)** | 需 | `{stars, checkedAt}` | 旧版 `repos/{repo}` REST 每仓一发 + CONCURRENCY=10 并发——**整个文件换芯**:probe 逻辑抽进共享 `repositoryStatistics`,自己只剩增量筛选、README 花名册、写盘与地板;`repoOf` 复用 `lib/probe-updates-graphql.mjs`(monorepo 子目录取父仓);**`checkedAt` 从 `.slice(0,10)` 的 ISO date 变完整 `toISOString()`**——GraphQL 是整仓批量刷新,同一仓里几十个条目共享一次观测,精确到秒才有意义;失败语义不变:该仓不在返回 map 里 → 保留旧值并计数;**66% 地板保留**(:41、:119-120,不写盘 exit);**无重试** |
-| probe-npm(**183,0007 +4/−2**)| raw package.json + registry.npmjs.org | 免 | `{npm: name\|null, version: latest\|null, **publishedAt, enginesDsh**, checkedAt}` | **repository 字段回链校验**防冒名;**version 三态**(键缺失/`version:null`/有键);弱值不覆盖强值;**0004** 新增 `publishedAt`(packument `time[latest]` → Unix 秒)+ `enginesDsh`(`versions[latest].engines.dsh`),取自同一份 packument,零额外请求;缺失一律写 `null`(publishFields,:100-111);**0007 改成 `publishedNpmName(repoPath, declaredName)`**(:121)——唯一硬编码例外是 `tests4gptplay/dsh-dots` → `@tests4gptplay/dsh-dots`(lib/npm-name.mjs:4-12),比对的是**全路径**,所以只对仓库根那条生效;下游不再只是 plugins.json,还有 `docs/index.json` |
+| probe-npm(**190,0008 +14/−7**)| raw package.json + registry.npmjs.org | 免 | `{npm: name\|null, version: latest\|null, **publishedAt, enginesDsh**, checkedAt}` | **repository 字段回链校验**防冒名;**version 三态**(键缺失/`version:null`/有键);弱值不覆盖强值;**0004** 新增 `publishedAt`(packument `time[latest]` → Unix 秒)+ `enginesDsh`(`versions[latest].engines.dsh`),取自同一份 packument,零额外请求;缺失一律写 `null`(publishFields,:100-111);**0007 改成 `publishedNpmName(repoPath, declaredName)`**(:121)——唯一硬编码例外是 `tests4gptplay/dsh-dots` → `@tests4gptplay/dsh-dots`(lib/npm-name.mjs:4-12),比对的是**全路径**,所以只对仓库根那条生效;下游不再只是 plugins.json,还有 `docs/index.json`;**0008**:接受 `PROBE_TARGET_REPO`——名单缩到选中键(三条 pass 都从 `urls` 过滤,targeted 时 backfill 恒空、只有目标行吃一次 full probe)、fresh 失效、删撤跳过、要求已恢复的 `npm-map.json` 存在否则 throw(见下文定向刷新一节) |
 | probe-downloads(**236**)| npm bulk `point/${start}:${end}` | 免 | `{downloads, checkedAt, **start, end**}` | **0002:相对时间窗 `last-month` 换成显式 UTC 30 天窗**(#5309),`downloadResult` 校验 package/start/end/downloads 四项;批量成功但缺某个名字 → **保留旧计数,绝不写 0**;`fresh()` 也要求 start/end 匹配;unscoped 批量 128/scoped 单发+2s pacing;分 population 双层 66% 地板不变 |
-| probe-readmes(**310,0007 +1/−1**)| **raw.githubusercontent.com/HEAD** | **免(冷启动才要)** | `{en?, zh?}`(**`missing` 字段已删**)| **0002 整体重写**:contents API → raw(完全不计 API 配额);批量 GraphQL 目录列举一次拿到 README 与兄弟文件名;`MAIN_NAMES/pickMain/pickSibling`;语言嗅探 CJK>3%;`MAX_BYTES=48KB`;并发 PROBE_ALL 4→**10**;raw() 重试 3 次;**404 也当失败保留旧值**;**0007 只在 `ZH_NAMES`(:54)里补了一个候选 `docs/i18n/README.zh-CN.md`**——那是一条只在"目录列举没给出答案"时才试的兜底路径(:218) |
+| probe-readmes(**318,0008 +13/−5**)| **raw.githubusercontent.com/HEAD** | **免(冷启动才要)** | `{en?, zh?}`(**`missing` 字段已删**)| **0002 整体重写**:contents API → raw(完全不计 API 配额);批量 GraphQL 目录列举一次拿到 README 与兄弟文件名;`MAIN_NAMES/pickMain/pickSibling`;语言嗅探 CJK>3%;`MAX_BYTES=48KB`;并发 PROBE_ALL 4→**10**;raw() 重试 3 次;**404 也当失败保留旧值**;**0007 只在 `ZH_NAMES`(:54)里补了一个候选 `docs/i18n/README.zh-CN.md`**——那是一条只在"目录列举没给出答案"时才试的兜底路径(:218);**0008**:同名定向模式(targeted 时要求 `readmes.json` 已存在否则 throw),且目标校验发生在 GITHUB_TOKEN 要求检查**之前**——坏输入先死,不消耗"被误跑"的语义 |
 | probe-updates(**343,0007 +14/−2**)| **GraphQL 批量 releases+commits** + REST 兜底 | 需 | `{release{…}, commits[…], checkedAt}`(**外加顶层内部键 `$releaseHistoryV1`**)| **0002 重写**:一条查询管 50 个仓的**两个事实**;REST `probe()` 保留为"两个字段的度量基准";`readEntries` 会拒绝 null/报错 alias 以及 `isDraft/isPrerelease` 的 latestRelease;限流等待抽成共享 `rateLimitDelayMs`;**冷缓存全失败改 exit(0) 不写盘**(#5731);**0007**:开头读 `map[HISTORY_CACHE_KEY]` 并从 map 里 `delete`(:80-81),写盘前 `sorted[HISTORY_CACHE_KEY] = await collectReleaseHistory(...)`(:335),catch 时回写旧缓存(:336-339),`tmp + rename` 原子写 + 单行 JSON(:340-342),日志计数改用 `have`(:343) |
 | probe-tarballs(125,未变)| release 资产 ranged GET(`bytes=0-0`)| 免 | `{tarball, ok(三值), status}` | 用 Range 不用 HEAD;URL 变更不继承旧 verdict;带版本号资产会打"下次发版就坏"预警 |
-| probe-screenshots(239,未变)| raw screenshots.json + 图片存活 | 免 | declared/live 两文件 | host 白名单镜像 build-site;相对路径禁 `/` 开头与 `..` |
+| probe-screenshots(**248,0008 +11/−2**)| raw screenshots.json + 图片存活(ranged GET)| 免 | declared/live 两文件(**0008 起 live 行含 `etag?`**)| host 白名单镜像 build-site;相对路径禁 `/` 开头与 `..`;**0008**:`ok/206` 判决的同一响应顺带读 `etag` 头入库,host 没发就**省略字段不写 null**(见截图缓存击穿一节) |
 | **probe-capabilities(230,0002 新增)** | npm tarball / 作者预构建 release / codeload 归档 | 免 | `{version, spec, capabilities[], redLines[], scannedAt, tool, **provenance?**, **previous?**}` | **静态能力披露(#401/#209)**,见下 |
 | **probe-releases(55,0006 新增)** | GraphQL 批量 releases(共用 github-statistics)+ raw `package.json` | 需(GitQL);manifest 走 raw 免配额 | `{statistics:{downloads,checkedAt}, manifest:{version,enginesDsh,peerDependencies,tarball,checkedAt}}` | **Release 附件累计下载 + 安装 tag 清单**,写 `data/releases.json`(.gitignore:17);只扫 **GitHub-only 条目**;**0007 仍未接任何 workflow**(`grep -r probe-releases .github/` 为空)|
 | **probe-release-history(90,0007 新增)** | GraphQL `releases(first:12, orderBy:{field:CREATED_AT, direction:DESC})` + `tagCommit{oid}` | 需(复用 probe-updates 的 token) | 每仓 `{releases[], next, fallback?, started, checkedAt, advancedAt, stamp, headCursor, headCount}` | **不新建 workflow**:probe-updates 尾部调用;**30 仓/查询、240 查询/轮**、每仓 ≤256 条、正文截 4 KB;失败**整仓作废**、配额见底**暂停整轮**;落 `updates.json` 的内部键,再由 build-site 拆成分片(见下节与 [03](./03-publish-layer.md))|
@@ -107,6 +109,50 @@ npm 30 天滚动 `downloads` 与 `githubReleaseDownloads`(公开仓库 Release �
 - **测试 `release-history.test.mjs`(118 行,7 例)**:①每仓独立游标 + 只收稳定 release + 4 KB 截断落在 UTF-8 边界(断言 ≤4101 字节);②新 release 出现后旧尾仍保留、7 天后过期重扫、`fallback` 生效与清空;③头页只有 prerelease 时不清空已有历史;④顶到 256 上限时保留已发布历史等重扫;⑤配额见底(`x-ratelimit-remaining: 49`)只发一次查询就停;⑥一个分片、大小写混写的子路径归并、<1 MB、`complete: false`;⑦总预算超限时不写第二份、`skipped = 1`、`publishedBytes ≤ budget`。
 - **消费侧(0007 实测缺口)**:在源码目录(`site/`、`.github/`、`data/`、`contributing.md`)里 `releaseHistory` / `release-history` **零命中**——`site/` 里没有任何代码读 `docs/updates.json` 的 `releaseHistory` 标记或 `release-history/v1/` 下的分片,contributing.md 也没有对应段落。**产出链路完整、消费端尚不存在**(见 [03](./03-publish-layer.md) 与"待复核")。
 
+## 0008 新增:定向刷新(PROBE_TARGET_REPO)——一条条目的探针(#8942,implements #8939)
+
+### `scripts/lib/probe-target.mjs`(33 行):名单解析与目标选择收进一个文件
+
+- **`listedProbeUrls(readme)`**:README 条目行正则从 probe-npm/probe-readmes 里收编成共享单源(见"公共行为模式")。
+- **`selectProbeUrls(urls, target)` 三分**:
+  - 空串 → `{targeted: false, urls}`,普通全量路径原样;
+  - **`owner/repo` 短格式 = 根条目**:匹配 GitHub 名字规则正则(repo 段不得以 `.` 开头),构造 `https://github.com/${target}` 并与名单 URL **两侧小写比较**;注释写明"仓库短格式刻意只指根条目——monorepo 子包有自己的 canonical URL 与缓存行",根目标不刷兄弟子包。现名单 **14730** 条里 **6127** 条含大写、**1482** 条是 `/tree/` 子包,这两个分支都不是摆设;
+  - **完整 URL = 精确缓存键**:必须是 canonical GitHub 条目 URL(根或 `/tree/<分支>/<路径>` 形态),含 `?` 或 `#` 直接 throw(**拒绝查询串/fragment/别名**),再与名单键**逐字节**相等(大小写敏感)——`…/issues`、`…/tree/main/packages/unlisted` 这类未列出路径落进零匹配;
+  - **零匹配 → throw**(`PROBE_TARGET_REPO is not listed`)。所有报错发生在任何网络请求与缓存写盘之前(测试断言 `requests.jsonl` 根本没被创建、缓存字节原样)。
+
+### `scripts/check-probe-target.mjs`(48 行)+ build-site.yml 接线:CI 的三道门
+
+- **第一道(输入面)**:build-site.yml 新 `target_repo` 字符串输入(:18);job 级 env 把 `PROBE_TARGET_REPO`/`TARGET_PROBE_ALL`/`TARGET_SKIP_PROBES` 只在 `workflow_dispatch` 时导出(:86-89,push/nightly 构建得到空串)。脚本先查冲突:`target_repo` 与 `probe_all`/`skip_probes` 并存即 throw——workflow 把三个开关同时铺给每个 step,组合必须显式拒绝。
+- **第二道(早失败)**:"Validate targeted refresh input" 步(:102-103)在 **npm ci 之前**跑 `check-probe-target.mjs`——坏输入死在装依赖之前;`PROBE_TARGET_REPO` 为空时它 exit 0,普通构建零开销。离线测试行(:111)同步加了 `scripts/targeted-probes.test.mjs`。
+- **第三道(缓存预检,`--require-cache`)**:探针分支再跑一次(:211-212)。两份 `data/npm-map.json`/`data/readmes.json` 必须存在、是合法 JSON **object**(缺文件/坏 JSON/数组都 throw);覆盖率按**除目标外的其他 listed URL** 计(baseline;无其他条目才退回目标自己)——npm 行 ≥ **ceil(90%)**(`npm` 为 null 或字符串都算:未发布包也有行)、README 行 ≥ **ceil(50%)**(en/zh 任一 `md` 非空即可)。90/50 的不对称是刻意的,注释原话:npm 行对未发布包也存在,README 行可以缺席;检查"其他"是为了让 **target-only 缓存无法蒙混过关**;给"最近新增"与"README 拉不到"留余量。不达标即报错,提示先跑一次普通全量探针恢复基线。
+
+### 探针侧语义(probe-npm/probe-readmes 的 targeted 分支)
+
+- **脚本级双保险**:targeted 且缓存文件不存在,脚本自己 throw(probe-npm "targeted refresh requires the restored npm-map.json cache",readmes 同构)——预检之外第二道;
+- **名单 = 选中键**:`urls` 只有目标(通常 1 条)。npm 的三条 pass(full/version-backfill/publish-backfill)全部从 `urls` 过滤,targeted 时后两条恒空,**只有目标行吃一次 full probe**——而 full probe 会重跑包名发现 + repository 回链校验,比"刷新已知包的版本号"覆盖面更宽(targeted-refresh.md 原话提醒);
+- **fresh 闸门失效**:npm `needsFullProbe` 加 `targeted ||`,readmes `fresh()` 加 `!targeted &&`;
+- **删撤跳过**:`listed` 删除循环包进 `if (!targeted)`——无关行与历史行(已下架仓的行)原样保留,普通 pass 仍删;
+- **序列化不变**:npm 保持一空格缩进,README 保持紧凑 JSON,两者都保留结尾换行(测试断言)。
+
+### 操作语义(`scripts/targeted-refresh.md`,95 行)
+
+- 入口:Actions → build site → Run workflow 的 `target_repo`,等价 `gh workflow run build-site.yml -f target_repo=owner/repo -f probe_all=false -f skip_probes=false`;**不是 dry run**——它启动的是既有构建+部署+发布链(publish 条件 `schedule||workflow_dispatch`,见 [03](./03-publish-layer.md)),且与 nightly 共享 `probe` 并发组(:75-77,`cancel-in-progress: true`),dispatch 前要查在跑的 nightly;
+- **run 成功 ≠ 远端真的给了新数据**:探针的失败路径会保留旧值,要查日志与目标行、部署与发布结果;
+- 文档还写了与 #9756(npm 重试)、#11901/#11337(普通构建里的自动版本刷新)的合入顺序约束:#11901 那类调用必须放进 `if [ -z "$PROBE_TARGET_REPO" ]` 守卫——build-site.yml 里守卫上方的注释已预先钉了这条规矩(:247)。
+
+### 测试(`targeted-probes.test.mjs`,276 行 12 例)
+
+fetch stub + 合成缓存,全部离线:根条目精确选中且其余行(含已下架仓的行)原样;README 同构;完整根 URL 只指根键;空 target 走原路径;完整子包 URL 只刷该条(并钉 compact JSON/尾换行/publishedAt);只列出子包时根短格式被拒(两脚本、缓存字节不动、零请求);查询串/fragment 即使出现在名单里也无效(4 种畸形);11 种未知/畸形 target 全部在网络与写盘之前失败;preflight 冲突开关、缺缓存、target-only 缓存、坏 JSON、90/50 覆盖边界(稀疏 README 允许、`npm: null` 行算覆盖);普通 pass 仍删名单外行、fresh 语义不变(npm/readmes 各一例)。
+
+## 0008 新增:截图缓存击穿(探针侧:ETag 入库,#19158)
+
+- **why(lib/screenshot-bust.mjs 头注释,96 行)**:dsh-market 把 `screenshots` 直接塞进 `<img>`、经 images.weserv.nl 代理,响应 `Cache-Control: max-age=31536000`——URL 是唯一缓存键。作者把 `docs/preview.png` 换成新图但路径不变 → URL 不动 → 浏览器与缩放缓存一年内都端旧字节,"换图不生效"。修法:**让 URL 在字节变化时跟着变**。
+- **探针侧(probe-screenshots.mjs 239→248)**:判定存活的那个 ranged GET(`Range: bytes=0-0`,GitHub 托管对 HEAD 不一致而 206 稳定)现在顺带读 `etag` 响应头,只在 `ok || 206`(活体判决)时随 verdict 返回;`data/screenshots-live.json` 的行多一个 `etag` 字段。**host 没发 ETag 就整个省略字段而不是写 null**——注释给出的理由:build-site 把缺字段读作"URL 原样发布"(与 0008 之前同一输出,降级不破坏),null 则会在人人要读的文件里放一个无意义的键。
+- **ETag 的性质(实测观察写进注释)**:不透明值、非内容哈希,但具备需要的那一条性质——"对象变它就变":同一 PNG 四个 revision 返回四个不同 ETag,同一 revision 在两个 URL 下返回同一个。图没变 → 版本不变 → 缓存继续有效;图变了 → 版本变 → 缓存正好 miss 一次。
+- **共享 lib `screenshot-bust.mjs`(探针产出、build-site 消费之间的契约)**:`etagToken()` 剥 `W/` 弱校验前缀与引号、剔除非 `[A-Za-z0-9]` 字符、取前 **12** 字符(`TOKEN_LENGTH = 12`;剩不足 **8** 字符返回 null——短到分不出 revision 的值不配当版本;12 字符的理由:URL 要给人读、会被抄进 bug 报告,而 12 字符内碰撞的两张图"对缓存来说是同一张图");`withContentVersion()` 用 `searchParams.set('v', token)`(**set 不是 append**,作者自带的 `?raw=1` 之类查询串保留;URL 解析失败原样返回——build 里丢别人声明的图比无版本发布更糟);`versionShots()` 按判决 map 给整个条目盖章,undefined 进 undefined 出("没声明图"与"声明了空数组"是两回事)。
+- **消费侧归 site-surface**:build-site.mjs(+12/−4)在 registry 组装处调 `versionShots`,把每张图的 URL 换成带 `v` 的版本号 URL;本档案只记探针契约一条:**活体判决带 etag 入库,404/410/未知判决不带**(它们本来就会被从发布数据里剔掉)。
+- **测试(`screenshot-bust.test.mjs`,90 行 14 例)**:12 字符截断、`W/` 与裸值同形、<8 与缺失/非字符串返回 null、`v` 参数 set 语义(幂等、不重复)、作者查询串保留、其余 URL 部分不变、不可解析 URL 原样、ETag 变则 URL 变/不变则不变、`versionShots` 不改输入数组、容忍缺席判决 map、无图条目不产生空数组。
+
 ## gh() 封装与限流(0002 后,0006/0007 部分被取代)
 
 - probe-readmes **不再有 gh()**(改走 raw,免配额)。
@@ -134,7 +180,7 @@ npm 30 天滚动 `downloads` 与 `githubReleaseDownloads`(公开仓库 Release �
 | probe-releases(0006) | 无地板 | 无 token/无数据时照常写盘(保留上次观测);单条失败只计数;**删撤只发生在全量跑**(`!selected`)|
 | **probe-release-history(0007)** | 无地板(它没有独立文件) | 配额见底/查询失败 → **暂停整轮**并保留已拿到的部分;`collectReleaseHistory` 抛错由 probe-updates catch 住并回写旧缓存(probe-updates.mjs:334-339);**单仓**失败只让该仓本轮不更新 |
 
-「判定对象是已有数据而非本次成功数」这个细节容易看漏:即使本轮全失败(ok===0),只要磁盘上存量仍 ≥66%,探针打印 "left as-is" 并 exit(0)——**保护的是数据的连续性,不是本轮的成就感**。**0007 有一个新副作用值得记下**:release-history 的调用点在 probe-updates 的两条 `exit(0)` 之后(probe-updates.mjs:324-331),所以"整晚探针全失败"或"冷缓存且全失败"的那一夜,**连历史也不推进**——文件不写,缓存里的 `$releaseHistoryV1` 就还是上一版。
+「判定对象是已有数据而非本次成功数」这个细节容易看漏:即使本轮全失败(ok===0),只要磁盘上存量仍 ≥66%,探针打印 "left as-is" 并 exit(0)——**保护的是数据的连续性,不是本轮的成就感**。**0007 有一个新副作用值得记下**:release-history 的调用点在 probe-updates 的两条 `exit(0)` 之后(probe-updates.mjs:324-331),所以"整晚探针全失败"或"冷缓存且全失败"的那一夜,**连历史也不推进**——文件不写,缓存里的 `$releaseHistoryV1` 就还是上一版。**0008 的定向模式同样没有地板,但多了一道"门"**:闸是探针前的预检(`check-probe-target --require-cache`,npm ≥90%/README ≥50% 覆盖)而非 exit 式地板——挡的是"缓存不足以支撑一次只刷一行的发布",不是本轮成功率;目标行本身探败时的语义与普通 pass 相同(保留旧值)。
 
 ## 待复核
 
@@ -151,3 +197,7 @@ npm 30 天滚动 `downloads` 与 `githubReleaseDownloads`(公开仓库 Release �
 - [ ] **0007 新增**:256 条上限 + 7 天重扫叠加时,历史长于 256 条的仓每 7 天会把 `fallback` 重播一遍;而 `fallback` 只有 `started` 一个隐含时期,下游分不清"这一版是新的"还是"正在重扫"。
 - [ ] **0007 新增**:Release 历史只收 `isPrerelease === false`,而 `githubReleaseDownloads` 是**含 prerelease** 的累计下载——两个数字出现在同一个详情页时口径不同,是否会被读者相加**未核验**(没有任何文档约束)。
 - [ ] **0007 新增**:`collectReleaseHistory` 只在 probe-updates 真正写盘时被调;**配额耗尽夜的 historical 新鲜度没有 CI 日志可查**(该 job 在本 fork 上还被 fork 门挡掉,build-site.yml:78)。
+- [ ] **0008 新增**:定向 dispatch 与 nightly 共享 `probe` 并发组且 `cancel-in-progress: true`,一次误 dispatch 会顶掉在跑的全量探针(targeted-refresh.md 明文警告);实际是否发生过无 CI 日志可查(本 fork 不跑 build)。
+- [ ] **0008 新增**:截图 host 白名单里非 GitHub 托管的那些若不发 ETag,对应 URL 永远无 `v`、缓存击穿对它们不生效——哪些 host 实际发 ETag 未核验(`data/screenshots-live.json` 不进 git,只能看 CI 日志或本地跑一次探针)。
+- [ ] **0008 新增**:目标选择对短格式小写比较、对完整 URL 逐字节比较——名单里含大写的 6127 条只能用**原样大小写的完整 URL** 命中;"维护者用错大小写报错后能否自助修正"是纯 UX,未观察。
+- [ ] **0008 新增**:`--require-cache` 的 90%/50% 覆盖阈值是写死常量,名单一轮涨了约 1600 条(13136→14730)后,"给最近新增留余量"的假设是否仍成立,待一次真实定向 dispatch 验证。
