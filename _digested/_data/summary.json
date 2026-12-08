@@ -1,36 +1,36 @@
 {
-  "asof_cards": "2026-11-27",
-  "asof_live": "2026-11-27",
-  "cards": 58,
+  "asof_cards": "2026-12-05",
+  "asof_live": "2026-12-05",
+  "cards": 61,
   "by_domain": {
     "memory": 8,
     "personal_agent": 12,
     "proactive_agent": 6,
     "session": 7,
-    "tools": 7,
-    "ui": 10,
+    "tools": 8,
+    "ui": 12,
     "workflow": 8
   },
   "by_status": {
-    "active": 53,
+    "active": 56,
     "stale": 1,
     "deprecated": 1,
     "watch": 2,
     "frozen": 1
   },
   "by_evidence": {
-    "3": 54,
-    "2": 4
+    "3": 55,
+    "2": 6
   },
   "live_coverage": {
-    "repos": "124/125",
-    "packages": "47/66",
+    "repos": "126/128",
+    "packages": "51/68",
     "unpublished": [
       "dsh-flowix-memory",
       "anymodel-bot",
-      "botharness",
       "dsh-windows-superagent",
       "dsh-superagent",
+      "dsh-plugin-aitoearn",
       "treg-dsh",
       "@dsh-external/dsh-visualize",
       "dsh-ouroboros",
@@ -47,18 +47,13 @@
     "errors": [
       {
         "kind": "repo",
-        "id": "revolutionla/dsh-dream-skin",
+        "id": "botharness/deepseekbot",
         "error": "gh: Not Found (HTTP 404)"
       },
       {
-        "kind": "npm",
-        "id": "@changfenhuang/dsh-annotation",
-        "error": "URLError: <urlopen error _ssl.c:1011: The handshake operation timed out>"
-      },
-      {
-        "kind": "npm",
-        "id": "@huiliyi37/dsh-tianshu-tui",
-        "error": "URLError: <urlopen error _ssl.c:1011: The handshake operation timed out>"
+        "kind": "repo",
+        "id": "revolutionla/dsh-dream-skin",
+        "error": "gh: Not Found (HTTP 404)"
       }
     ]
   }

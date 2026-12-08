@@ -1,7 +1,7 @@
 # ④ leverage — 干货与借鉴总索引
 
 > **这是什么**:看完 ① 冒出来的、② 哪里热闹、③ 谁是锚 之后,回答**「不用回原 repo 翻,哪些经过源码验证的机制可以直接拿走,哪些坑绝对别踩」**。
-> **数据口径**:汇总自 [`_digested/view_*`](README.md) 58 张源码级/参考单卡(`main@9dd2d8e54` + 2026-11-27 实采;0008 未新增卡片,实采早于 0008 的 +1594 条)与同级 [`_leverage/`](../../_leverage/README.md) 四册(226 篇,各自独立校验);**本页零原创**,每一条均可直达原卡或 `_leverage/` 原始论证。实时健康与活跃度见 [`_data/health.md`](../_data/health.md)。
+> **数据口径**:汇总自 [`_digested/view_*`](README.md) 61 张源码级/参考单卡(`main@9dd2d8e54`;2026-11-27 实采为主,aitoearn/eduwork/omnimux 三张 0008 新卡为 2026-12-05 定向实测)与同级 [`_leverage/`](../../_leverage/README.md) 四册(226 篇,各自独立校验);**本页零原创**,每一条均可直达原卡或 `_leverage/` 原始论证。实时健康与活跃度见 [`_data/health.md`](../_data/health.md)。
 
 ## 一屏路由:按你要做的事直接找干货
 
@@ -54,6 +54,7 @@
 | **24 行 YAML 纯配置包 + 显式凭据转发** | `ouroboros` | 零 JS 代码,用 `cordis.patch.yml` 挂自带 `dsh-mcp-client` 拉 `uvx` 进程;因 `dsh-subprocess` 默认剥离 `*KEY/*TOKEN/DSH_*`,用 `!!js process.env.X ?? ''` 显式白名单转发;配**契约测试**钉住文档诚实度(如禁止承诺自动恢复) | 依赖外部 `uv` 与 PyPI;未 pin 版本会漂;无 `cwd` 配置可能落错目录;缺凭据时工具照常列出、首调才炸 | [01-ouroboros](../view_workflow/external-engine/01-ouroboros.md) |
 | **环境变量 `!!js` 门控 + 零构建纯 ESM** | `treg` | `disabled: !!js (process.env.TREG_TOKEN ?? '') === ''`(切忌 `!!js !` 触发 YAML 双 tag 语法错),缺 token 时隐藏远程 MCP 避免刷屏 401;git 直装包不写 `prepare` 与 `dependencies`,保持零构建纯 ESM | DSH `mcp-client` 默认超时 60s 而上游可跑 180s,客户端超时可能仍被服务端扣费;托管服务有数据出网与归档共享风险 | [01-treg](../view_tools/single-purpose/01-treg.md) |
 | **不引驱动包,包 CLI + 版本化 Schema 目录** | `dsh-data-agent` | 把 9 种数据库客户端 CLI 统一包成 7 个窄工具,外加版本化 schema catalog 减少模型重复探库 | 依赖本机已装对应数据库 CLI 与凭据环境 | [01-dsh-data-agent](../view_tools/integration-bridge/01-dsh-data-agent.md) |
+| **skill bundle + OAuth 自管理远程 MCP 桥** | `dsh-plugin-aitoearn`(AiToEarn) | 双提供方:本地 13 个子技能注册为 skill provider(rank 600),业务工具面由远程 MCP 动态提供;OAuth 2.1 全套自实现(DCR/PKCE/设备码),令牌 0600 按 origin 分键;**15s mtime 轮询令牌文件热重同步**,CLI 重登录免重启;工具命名镜像官方 mcp-client(64 截断 + sha256 12 后缀)保证可预测 | 云中转(渠道账号关系与内容处理在服务端);令牌明文本地存储(chmod 失败静默);cn/ai 双站授权不通用,配错只给空工具列表;工具面服务端改即变,本地无钉版手段 | [02-aitoearn](../view_tools/integration-bridge/02-aitoearn.md) |
 | **一次性观测快照 + `stateHash` 执行前复核** | `dsh-computer-use` | GUI 操控把观测做成快照,发输入前用 `stateHash` 校验界面未被篡改/漂移,防误点 | 强绑 macOS Accessibility 权限与窗口焦点 | [04-dsh-computer-use](../view_tools/single-purpose/04-dsh-computer-use.md) |
 | **分段提炼 → 合并 + 预算与后台任务** | `dsh-deepread` | 长文档/多源精读统一走「切段提炼 → 归并」流水线,外层套 token 预算、结果缓存与后台执行 | 适合离线/长耗分析,不适合低延迟交互问答 | [05-dsh-deepread](../view_tools/single-purpose/05-dsh-deepread.md) |
 

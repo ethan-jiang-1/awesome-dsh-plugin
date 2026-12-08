@@ -7,7 +7,7 @@
 
 ## 读法(三站)
 
-> **只关心当前动向与干货的外部读者**:从 [`_view/`](_view/README.md) 进——①什么冒出来了、②哪里热闹、③热闹领域里谁说了算、④[**干货与借鉴总索引**](_view/04-leverage.md)(逻辑收口 `view_*` 58 张源码/参考卡与 `_leverage/` 四册);再往下是领域册 `view_<领域>/`(类目大册 + 跨域专题)→ 子分类 `view_<领域>/<子分类>/` → 单卡 `NN-<slug>.md`。前三块板每轮同步后覆盖式重建,`04-leverage.md` 按新机制增量更新,规则见本目录 [AGENTS.md](AGENTS.md)。
+> **只关心当前动向与干货的外部读者**:从 [`_view/`](_view/README.md) 进——①什么冒出来了、②哪里热闹、③热闹领域里谁说了算、④[**干货与借鉴总索引**](_view/04-leverage.md)(逻辑收口 `view_*` 61 张源码/参考卡与 `_leverage/` 四册);再往下是领域册 `view_<领域>/`(类目大册 + 跨域专题)→ 子分类 `view_<领域>/<子分类>/` → 单卡 `NN-<slug>.md`。前三块板每轮同步后覆盖式重建,`04-leverage.md` 按新机制增量更新,规则见本目录 [AGENTS.md](AGENTS.md)。
 
 ### 可视化导航(七领域)
 
@@ -17,8 +17,8 @@
 |------|------|------|
 | memory | [plugin-map.svg](view_memory/plugin-map.svg) | 8 |
 | session | [plugin-map.svg](view_session/plugin-map.svg) | 7 |
-| tools | [plugin-map.svg](view_tools/plugin-map.svg) | 7 |
-| ui | [plugin-map.svg](view_ui/plugin-map.svg) | 10 |
+| tools | [plugin-map.svg](view_tools/plugin-map.svg) | 8 |
+| ui | [plugin-map.svg](view_ui/plugin-map.svg) | 12 |
 | workflow | [plugin-map.svg](view_workflow/plugin-map.svg) | 8 |
 | proactive_agent | [plugin-map.svg](view_proactive_agent/plugin-map.svg) | 6 |
 | personal_agent | [plugin-map.svg](view_personal_agent/plugin-map.svg) | 12 |

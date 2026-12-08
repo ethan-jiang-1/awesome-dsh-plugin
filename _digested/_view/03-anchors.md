@@ -21,6 +21,7 @@
 | `modlens` | 5,096★\* | 4 候选(描述;新增 media-lens/quicksight/visionforge) | vision 参考实现,未逐条源码判定 | — ★ |
 | `treg` | 9,642★\* / —(未发 npm) | 3 候选(全为 `RestRegular` 子串假阳性)→ 真实扩散 **0** | **明星,非锚** | [single-purpose/01](../view_tools/single-purpose/01-treg.md) ★★★ |
 | `ouroboros` | 6,388★\* / —(未发 npm) | **0** | **明星,非锚** | [external-engine/01](../view_workflow/external-engine/01-ouroboros.md) ★★★ |
+| `AiToEarn`(主仓) | **29,096★**(2026-12-05 实测)/ 4,985f | 0(0008 ③b 无候选) | **明星,已立卡**:OAuth 自管理 MCP 桥 + 13 技能包,0008 轮 packages/→skills/ 形态迁移;29k★ 属主项目非 DSH 面 | [integration-bridge/02](../view_tools/integration-bridge/02-aitoearn.md) ★★★ |
 | `dsh-mnemon`(观察) | 1,139★(11-27) | **7 描述候选**(0008 新进模仿榜:`dsh-experience-recall`/`dsh-llm-wiki`/`dsh-home-sync` 等) | **扩散苗子**:描述级模仿首次成簇,待卡内判定 | [view_memory](../view_memory/README.md)(册内) |
 | `dsh-engramory`(观察) | 160★(08-19 边车) | 1 同名候选(`yffo/dsh-engramory-recall`) | 扩散苗子,单点 | — |
 
@@ -30,7 +31,8 @@
 
 1. **扩散轴真锚未变**:真正形成第三方生态的仍是 `better-sidebar`(69 候选,稳步涨)、`dsh-superagent`(9 真依赖 + 4 新同名待验)、`hindsight`(4 真记忆工具,但同名壳激增至 11)、`dsh-agent-teams`(6 真衍生)与 `dsh-genui`(30 候选);`ouroboros`/`treg` 扩散仍为零,明星而非锚。
 2. **0008 模仿信号全面上涨但判定欠账**:better-sidebar 66→69、genui 26→30、hindsight 同名 7→11、dsh-TUI 同名 2→5,且 `dsh-mnemon` 首次以 7 个描述候选进入模仿榜——**本轮只重算了原始候选,卡内逐条判定未重跑**,下轮雷达补采时应一并做。
-3. **0008 新增 1636 仓声量盲区**:delta ③ 各类"新增头部"全空是未采雷达的产物,不是"没有新锚";0007 波新苗子(`dsh-workflow-lite` 308★ 等)仍是 11-27 快照口径,见 [01-emerging](01-emerging.md)。
+3. **0008 补充实测产出三张新卡(2026-12-05)**:`AiToEarn` 29,096★ 明星入卡(★★★,内容变现桥)、`EduWork`/`OmniMux` 以发行版新形态入 replace-shell(★★)——都走的是「定向 gh api 实测 + 源码/README 分级取证」,而非等雷达。0008 新增其余 1636 仓仍是声量盲区。
+4. **0007 波新苗子仍是最近一次实测**(11-27 快照):`dsh-workflow-lite` 308★ 等,详见 [01-emerging](01-emerging.md)。
 
 ## 全 23 类实时头部总览(仍为 2026-11-27 全库 12,501/12,636 仓实采;0008 新增不在内)
 

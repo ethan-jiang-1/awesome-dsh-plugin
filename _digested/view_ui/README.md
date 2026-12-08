@@ -31,6 +31,8 @@
 | FSMargoo/dsh-at-file | 394 | 输入框 `@` 文件引用;官方 0.2.1 已内置 `@file`,本插件被取代并疑似在 0.2.1-rc.5 上 Host 半加载失败([02](enhance-shell/02-at-file.md) ★★★) |
 | omdsh-dev/dsh-genui | 224 | 同作者第二锚;模型写 `dsh-ui` JSON 围栏,宿主渲染 React 树([01](inline-genui/01-genui.md) ★★★) |
 | huiliyi37/dsh-tianshu-tui | 217 | 宿主进程内换壳:ANSI 引擎接管终端、零 IPC([02](replace-shell/02-dsh-tianshu-tui.md) ★★★) |
+| ECNU/EduWork | 476(2026-12-05 实测,主仓) | 教育发行版:桌面运行环境 + 12 子包 + OIDC 机构接入([03](replace-shell/03-eduwork.md) ★★) |
+| omnimux-ai/omnimux-client | 175(2026-12-05 实测,主仓) | 电商视频发行版:本地 AI 视频工作室 + 3 子包([04](replace-shell/04-omnimux.md) ★★) |
 | Nagi-ovo/dsh-visualize | 180 | 工具调用传整段 HTML;iframe 不透明来源 + 帧内 CSP([02](inline-genui/02-dsh-visualize.md) ★★★) |
 
 ## 子分类(册内目录)
@@ -38,10 +40,10 @@
 | 子分类 | 定义 | 成员数(已确认) |
 |--------|------|----------------|
 | [enhance-shell](enhance-shell/README.md) | 增强现有壳:侧栏、Tab、注记、导航 | 9 例,平台候选已出现 |
-| [replace-shell](replace-shell/README.md) | 换壳:接管整个界面(TUI) | 2 例 |
+| [replace-shell](replace-shell/README.md) | 换壳与发行版:接管整个界面(TUI)或垂直桌面发行版 | 4 例 |
 | [inline-genui](inline-genui/README.md) | 内联生成式 UI:模型在回复流渲染组件 | 3 例 |
 
-单卡落在子分类目录内:`<子分类>/NN-<slug>.md`;本册已有 10 张单卡(enhance-shell 6、replace-shell 2、inline-genui 2),全部 ★★★。
+单卡落在子分类目录内:`<子分类>/NN-<slug>.md`;本册已有 12 张单卡(enhance-shell 6、replace-shell 4、inline-genui 2);其中 10 张 ★★★,replace-shell 的 2 张发行版卡(EduWork/OmniMux)为 ★★(README/releases 级,未读源码,2026-12-05 新立)。
 
 ## 本期动向
 

@@ -25,6 +25,7 @@
 
 | 条目 | 星标 | 说明 |
 |------|------|------|
+| yikart/AiToEarn#dsh-plugin-aitoearn | 29,096(2026-12-05 实测,主仓) | 内容变现桥:OAuth 自管理 MCP 桥 + 13 子技能包;0008 轮从 packages/ 迁到 skills/ 路径([02](integration-bridge/02-aitoearn.md) ★★★) |
 | superdesigndev/treg | 477 | 类内最高,但**不足千星**;星标属主项目,DSH 面仅 150 行([01](single-purpose/01-treg.md) ★★★) |
 | zhaoolee/notes#dsh-plugin | 147(仓库级) | monorepo 子包;808 行 HTTP 客户端,PNG 在服务端渲染,默认出网([03](single-purpose/03-notes.md) ★★★) |
 | taxueseek/argo#dsh-plugin | 101 | 统一搜索 + 证据核验;插件 6,561 行,主项目约 20 万行 Python([02](single-purpose/02-argo.md) ★★★) |
@@ -37,9 +38,9 @@
 |--------|------|----------------|
 | [single-purpose](single-purpose/README.md) | 单点工具 | 5 例 |
 | [toolchain-meta](toolchain-meta/README.md) | 工具链元层(门控/注册) | 1 例,潜在锚 |
-| [integration-bridge](integration-bridge/README.md) | 集成桥(外部服务/协议) | 1 例 |
+| [integration-bridge](integration-bridge/README.md) | 集成桥(外部服务/协议) | 2 例 |
 
-单卡落在子分类目录内:`<子分类>/NN-<slug>.md`;本册已有 7 张单卡(single-purpose 5、toolchain-meta 1、integration-bridge 1),全部 ★★★。
+单卡落在子分类目录内:`<子分类>/NN-<slug>.md`;本册已有 8 张单卡(single-purpose 5、toolchain-meta 1、integration-bridge 2),全部 ★★★。
 
 ## 本期动向
 
