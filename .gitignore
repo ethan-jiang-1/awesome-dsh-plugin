@@ -48,3 +48,6 @@ _parse_errors.txt
 # own .git) plus one-off rewrite scripts. Never part of a commit — `git add -A`
 # would turn each clone into a gitlink and ship 43MB of vendored sources.
 .work/
+
+# pi harness 本地产物(任务/会话缓存)
+.pi/
