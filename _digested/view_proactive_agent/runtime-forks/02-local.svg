@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrEm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="650" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-superagent-local · 一图总览 —— 入口换成本机操作者,工单落回你的工作区</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @fe5929a · 2026-11-25</text>
+
+  <text x="28" y="76" font-size="10.5" fill="#64748b">左 = 宿主与 workspace 账 · 中 = 唯一新增的 Source「dsh」 · 右 = 与上游差分(D1) · 红虚线 = 进程级副作用;绿箭头 = 工单落点(入口即落点)</text>
+
+  <!-- 左:宿主与工作区 -->
+  <rect x="28" y="88" width="250" height="330" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="250" height="24" rx="10" fill="#2563eb"/>
+  <text x="153" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">DSH 宿主 · 一 workspace 一主会话</text>
+  <text x="44" y="130" font-size="10" fill="#0f172a" font-weight="600">masters 账:workspaceId→sessionId</text>
+  <text x="44" y="146" font-size="10" fill="#475569">(kv.ts:34-35),按需创建</text>
+  <text x="44" y="162" font-size="10" fill="#0f172a">主会话 id=orchestrator-&lt;key&gt;</text>
+  <text x="44" y="178" font-size="10" fill="#64748b">(runtime.ts:288,key=workspace.path)</text>
+  <text x="44" y="194" font-size="10" fill="#0f172a">isMaster「认一条」改「认一组」</text>
+  <text x="44" y="210" font-size="10" fill="#64748b">(runtime.ts:236-242)</text>
+  <text x="44" y="226" font-size="10" fill="#0f172a">查询 GET /orchestrator/api/</text>
+  <text x="44" y="242" font-size="10" fill="#64748b">master?workspace=(http.ts:259-263)</text>
+  <text x="44" y="258" font-size="10" fill="#0f172a">竞态:并发点击共用一次创建</text>
+  <text x="44" y="274" font-size="10" fill="#475569">(spawning,runtime.ts:257-266);</text>
+  <text x="44" y="290" font-size="10" fill="#475569">失败只回滚命中那次(forgetIf :309-320)</text>
+  <!-- 迷你 workspace 行 -->
+  <rect x="40" y="302" width="66" height="26" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="73" y="319" text-anchor="middle" font-size="9" fill="#1d4ed8">WS-A 会话A</text>
+  <rect x="114" y="302" width="66" height="26" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="147" y="319" text-anchor="middle" font-size="9" fill="#1d4ed8">WS-B 会话B</text>
+  <rect x="188" y="302" width="66" height="26" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="221" y="319" text-anchor="middle" font-size="9" fill="#1d4ed8">WS-C 会话C</text>
+  <text x="44" y="348" font-size="10" fill="#0f172a">入口 = 输入框旁圆形 M 气泡</text>
+  <text x="44" y="364" font-size="10" fill="#64748b">(client/index.tsx:229-240)</text>
+  <text x="44" y="380" font-size="10" fill="#0f172a">插件自建会话行用静态样式表收起</text>
+  <text x="44" y="396" font-size="10" fill="#64748b">(sidebar-hide.ts:1-27;宿主 FLIP 动画)</text>
+
+  <!-- 左 → 中 -->
+  <line x1="278" y1="246" x2="300" y2="246" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="289" y="238" text-anchor="middle" font-size="9" fill="#475569">事件</text>
+
+  <!-- 中:Source dsh -->
+  <rect x="302" y="88" width="256" height="330" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="302" y="88" width="256" height="24" rx="10" fill="#475569"/>
+  <text x="430" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">新增 Source kind「dsh」(sources/dsh.ts)</text>
+  <text x="316" y="130" font-size="10" fill="#0f172a">只听 session/event 里的</text>
+  <text x="316" y="146" font-size="10" fill="#64748b">user/message(:307-337)</text>
+  <text x="316" y="162" font-size="10" fill="#0f172a">只认主子+kind='user' 防回环</text>
+  <text x="316" y="178" font-size="10" fill="#64748b">(:203-206 注册「本机操作者」)</text>
+  <text x="316" y="194" font-size="10" fill="#0f172a">thread=会话 id,</text>
+  <text x="316" y="210" font-size="10" fill="#64748b">channel={sessionId}(:150,156)</text>
+  <text x="316" y="226" font-size="10" fill="#dc2626" font-weight="600">gate 只认 operator:一律</text>
+  <text x="316" y="242" font-size="10" fill="#dc2626" font-weight="600">human:true+direct(:249-279)</text>
+  <text x="316" y="258" font-size="10" fill="#92400e" font-weight="600">评估被短路:threadContext</text>
+  <text x="316" y="274" font-size="10" fill="#92400e" font-weight="600">=空(:236-242);只见 text 块</text>
+  <text x="316" y="290" font-size="10" fill="#64748b">(:45-47),图片不可见</text>
+  <text x="316" y="306" font-size="10" fill="#0f172a">附件 meta.attachments 只记 id,</text>
+  <text x="316" y="322" font-size="10" fill="#64748b">执行器复核路径不越附件库</text>
+  <text x="316" y="338" font-size="10" fill="#64748b">(:69,80-96;根写死 ~/.dsh)</text>
+  <text x="316" y="354" font-size="10" fill="#0f172a" font-weight="600">newTicket=true:不复活</text>
+  <text x="316" y="370" font-size="10" fill="#0f172a" font-weight="600">已结束单;正在跑的单</text>
+  <text x="316" y="386" font-size="10" fill="#0f172a" font-weight="600">接得住补话(:160-162)</text>
+  <text x="316" y="402" font-size="10" fill="#64748b">(intake.ts:36-45 刻意设计)</text>
+
+  <!-- 中 → 工单 -->
+  <line x1="430" y1="418" x2="430" y2="432" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="440" y="428" font-size="9" fill="#475569">accept 原子建单</text>
+
+  <!-- 工单盒 -->
+  <rect x="302" y="434" width="256" height="64" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="302" y="434" width="256" height="24" rx="10" fill="#475569"/>
+  <text x="430" y="451" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">工单(原子)· core/ 只改 17 行</text>
+  <text x="316" y="476" font-size="9.8" fill="#0f172a">accept 原子建 Ticket+Mandate;不复活结束单</text>
+  <text x="316" y="492" font-size="9.8" fill="#64748b">活单可补话(:160-162;intake:36-45)+2 错误码</text>
+
+  <!-- 右上:差分 -->
+  <rect x="582" y="88" width="350" height="182" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="582" y="88" width="350" height="24" rx="10" fill="#475569"/>
+  <text x="757" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">换坐标系的三处 · D1 深分叉:62 改+5 增+1 删</text>
+  <text x="598" y="132" font-size="10" fill="#0f172a" font-weight="600">core/ 只 4 文件 17 行(tickets/engine/intake)</text>
+  <text x="598" y="150" font-size="10" fill="#0f172a">Source:GitHub/飞书 → dsh 本机操作者</text>
+  <text x="598" y="168" font-size="10" fill="#0f172a">归属:单数主会话 → workspace→会话 账</text>
+  <text x="598" y="186" font-size="10" fill="#0f172a">落点:仓库 clone+worktree → 你的工作区</text>
+  <text x="598" y="204" font-size="9.8" fill="#64748b">(executor/dsh.ts:117-129 取 meta.workspace;</text>
+  <text x="598" y="220" font-size="9.8" fill="#64748b">目录已存在跳过 prepare(:506-521))</text>
+  <text x="598" y="238" font-size="9.8" fill="#0f172a">回执/结果回发起会话(runtime.ts:232-235;</text>
+  <text x="598" y="254" font-size="9.8" fill="#64748b">homeOf executor/dsh.ts:494-498)</text>
+
+  <!-- 右中:互斥 -->
+  <rect x="582" y="286" width="350" height="132" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <rect x="582" y="286" width="350" height="24" rx="10" fill="#dc2626"/>
+  <text x="757" y="303" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">与上游同名同 id → 一个 profile 互斥</text>
+  <text x="598" y="328" font-size="9.8" fill="#0f172a">包名同 dsh-superagent(package.json:2),</text>
+  <text x="598" y="344" font-size="9.8" fill="#0f172a">entry id 同 -github/-feishu(patch:5-15)</text>
+  <text x="598" y="360" font-size="9.8" fill="#b91c1c">→ 同 profile 只能二选一;失败形态未实测</text>
+  <text x="598" y="378" font-size="9.8" fill="#0f172a">stateDir 有默认 &lt;DSH_HOME&gt;/state/superagent</text>
+  <text x="598" y="394" font-size="9.8" fill="#64748b">(deployment.ts:17-20),patch 注释仍写必填</text>
+  <text x="598" y="410" font-size="9.8" fill="#475569">GitHub 无仓 → paused+localMode 稳态(github.ts:43,79,160)</text>
+
+  <!-- 右下:router preset -->
+  <rect x="582" y="434" width="350" height="64" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <rect x="582" y="434" width="350" height="24" rx="10" fill="#d97706"/>
+  <text x="757" y="451" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">router preset:把提示词约束落成工具面</text>
+  <text x="598" y="478" font-size="9.5" fill="#0f172a">tool-bash/pwsh disabled;tool-fs 关 write(patch:163-174)</text>
+  <text x="598" y="493" font-size="9.5" fill="#92400e">没有 shell 就写不了文件 → 一个请求只能变成工单</text>
+
+  <!-- 工单 → 工作区(落点环) -->
+  <path d="M 430 498 L 430 506 L 150 506 L 150 420" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arrEm)"/>
+  <text x="300" y="502" text-anchor="middle" font-size="9.5" fill="#059669" font-weight="600">工单在你的 workspace 目录里执行(跳过 prepare);产物就在你打开的目录</text>
+
+  <!-- 底部红区 -->
+  <rect x="28" y="514" width="904" height="86" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="44" y="534" font-size="10.5" fill="#dc2626" font-weight="700">进程级环境注入(宿主级副作用)——issue #1 的实测后果</text>
+  <text x="44" y="553" font-size="10" fill="#dc2626">Setup.resolve() 写完 shim 调 applyEnvironment:PATH 前置 worker-bin、GIT_CONFIG_GLOBAL 等直接写 process.env(environment.ts:149;setup.ts:108)</text>
+  <text x="44" y="571" font-size="10" fill="#b91c1c">issue #1(11-23,limian22):同宿主的 GitHub Forge 读不到 PR——worker 的 gh shim 抢先;原值存 environment-origin.json,停止才还原</text>
+  <text x="44" y="589" font-size="10" fill="#b91c1c">缓解只有「专用 profile」(插件不强制);附件根写死 ~/.dsh(dsh.ts:69),DSH_HOME 非默认即错;64 spec 兜底但无平台分支</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="612" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="632" font-size="12" fill="#f8fafc" font-weight="700">11★ / 1 fork(11-25)· issue #1 = 唯一使用实证</text>
+  <text x="330" y="632" font-size="11.5" fill="#94a3b8">v0.2.2 private · npm 404 · tarball 停在 v0.2.1</text>
+  <text x="630" y="632" font-size="11.5" fill="#94a3b8">src 115 文件(62+5+1)· 64 spec · 23 peer</text>
+  <text x="916" y="632" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

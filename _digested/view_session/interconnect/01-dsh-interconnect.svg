@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-interconnect · 一图总览 —— 一条共享 token 的 WS,文本投进对端 inbox</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @59f89789 · 2026-11-18</text>
+
+  <!-- ① 实例 A -->
+  <rect x="28" y="96" width="240" height="196" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="96" width="240" height="26" rx="10" fill="#2563eb"/>
+  <text x="148" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">实例 A · 发起方</text>
+  <text x="44" y="144" font-size="11.5" fill="#0f172a" font-weight="600">agent → interconnect_send</text>
+  <text x="44" y="162" font-size="10.5" fill="#475569">7 工具:send/ping/list/peers/</text>
+  <text x="44" y="177" font-size="10.5" fill="#475569">doctor/pair/reply(tool-interconnect)</text>
+  <text x="44" y="194" font-size="10.5" fill="#475569">ctx.interconnect.send(:580-594)</text>
+  <text x="44" y="211" font-size="10.5" fill="#475569">reply = 本机查最后发送方再 send</text>
+  <text x="44" y="226" font-size="10" fill="#64748b">(:606-626,非线上变体)</text>
+  <text x="44" y="247" font-size="10" fill="#64748b">inject=['agents','credentials']</text>
+  <text x="44" y="262" font-size="10" fill="#64748b">token = DSH_INTERCONNECT_TOKEN(:93)</text>
+
+  <!-- ② 链路 -->
+  <rect x="300" y="96" width="360" height="196" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <rect x="300" y="96" width="360" height="26" rx="10" fill="#0284c7"/>
+  <text x="480" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">链路 · WS /interconnect/link</text>
+  <text x="316" y="144" font-size="11.5" fill="#0f172a" font-weight="600">msg 帧 {reqId, sessionId(B), text}</text>
+  <text x="316" y="162" font-size="10.5" fill="#475569">(index.ts:944-955;reqId 只关联结果)</text>
+  <text x="316" y="179" font-size="10.5" fill="#475569">升级鉴权:Bearer → SHA-256 →</text>
+  <text x="316" y="194" font-size="10.5" fill="#475569">timingSafeEqual(:1453-1458)</text>
+  <text x="316" y="211" font-size="10.5" fill="#475569">hello 帧记对端 id;无版本字段/无协商</text>
+  <text x="316" y="228" font-size="10.5" fill="#475569">心跳 30s · 帧上限 1 MiB · 超时 10s</text>
+  <text x="316" y="245" font-size="10.5" fill="#475569">重连退避 min(30s, 1s·2^n)(:1845-1855)</text>
+  <text x="316" y="262" font-size="10.5" fill="#475569">pairing:HMAC 码 TTL 10min→写 sidecar</text>
+  <text x="316" y="277" font-size="10" fill="#64748b">(pairing.ts:38-42;原子替换 :904-923)</text>
+
+  <!-- ③ 实例 B -->
+  <rect x="692" y="96" width="240" height="196" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="692" y="96" width="240" height="26" rx="10" fill="#2563eb"/>
+  <text x="812" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">实例 B · 接收方</text>
+  <text x="708" y="144" font-size="11.5" fill="#0f172a" font-weight="600">deliver():agents.get → wake</text>
+  <text x="708" y="162" font-size="10.5" fill="#475569">(:1321-1338;resume 走 Host lookup)</text>
+  <text x="708" y="179" font-size="10.5" fill="#475569">createUserMessage:source=</text>
+  <text x="708" y="194" font-size="10.5" fill="#475569">plugin:dsh-interconnect, form notice</text>
+  <text x="708" y="211" font-size="10.5" fill="#475569">→ followup|steer|inject(:1382-1396)</text>
+  <text x="708" y="228" font-size="10.5" fill="#475569">写日志者 = 接收方 Host(唯一写入)</text>
+  <text x="708" y="245" font-size="10.5" fill="#475569">msg-result 回执(:1130)</text>
+  <text x="708" y="262" font-size="10" fill="#64748b">两实例不共享日志;无序号/无去重</text>
+
+  <!-- ④ 事件路径 -->
+  <rect x="300" y="308" width="360" height="84" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="316" y="330" font-size="11.5" fill="#0f172a" font-weight="600">事件路径(单向,给插件用,不进 session 日志)</text>
+  <text x="316" y="348" font-size="10.5" fill="#475569">6 类生命周期事实 fanout(:507-540)→ event 帧</text>
+  <text x="316" y="365" font-size="10.5" fill="#475569">→ logger.info + ctx.parallel('interconnect/event')</text>
+  <text x="316" y="382" font-size="10.5" fill="#b91c1c">本仓库 0 订阅者;对端 session 收不到事件</text>
+
+  <!-- 接入 -->
+  <rect x="28" y="308" width="240" height="84" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="330" font-size="11.5" fill="#0f172a" font-weight="600">接入:patch 3 条 insert</text>
+  <text x="44" y="348" font-size="10.5" fill="#475569">interconnect / tool-interconnect /</text>
+  <text x="44" y="365" font-size="10.5" fill="#475569">skill-interconnect(cordis.patch.yml:4-15)</text>
+  <text x="44" y="382" font-size="10" fill="#64748b">升级路由 ctx.inject(['webServer'])(:468-470)</text>
+
+  <!-- ⑤ 信任边界 -->
+  <rect x="28" y="412" width="904" height="142" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="44" y="436" font-size="12" font-weight="700" fill="#dc2626">信任边界 · 一把 token 通吃 mesh</text>
+  <rect x="44" y="448" width="432" height="94" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="56" y="468" font-size="10.5" font-weight="700" fill="#dc2626">无 per-peer 密钥/ACL/速率限制/审计</text>
+  <text x="56" y="485" font-size="10.5" fill="#b91c1c">sender 自报不鉴权(types.ts:22-37)</text>
+  <text x="56" y="502" font-size="10.5" fill="#b91c1c">resume 默认 true:对端一句话起计费回合</text>
+  <text x="56" y="519" font-size="10.5" fill="#b91c1c">10s 超时重试无幂等键 → 可能重复投递</text>
+  <rect x="492" y="448" width="424" height="94" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="504" y="468" font-size="10.5" font-weight="700" fill="#dc2626">默认只绑 127.0.0.1:3080(宿主拒通配绑定)</text>
+  <text x="504" y="485" font-size="10.5" fill="#b91c1c">跨机走 SSH 隧道;upgrade 不受 GUI 认证覆盖</text>
+  <text x="504" y="502" font-size="10.5" fill="#b91c1c">对端离线 → unreachable,无队列无补投</text>
+  <text x="504" y="519" font-size="10.5" fill="#b91c1c">新帧型被联合 schema 拒 → 整帧丢弃 warn</text>
+
+  <!-- 箭头 -->
+  <line x1="268" y1="170" x2="300" y2="170" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="272" y="162" font-size="9.5" fill="#2563eb">send</text>
+  <line x1="660" y1="170" x2="692" y2="170" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrCyan)"/>
+  <text x="662" y="162" font-size="9.5" fill="#0284c7">WS 帧</text>
+  <polyline points="812,292 812,400 148,400 148,292" fill="none" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrCyan)"/>
+  <text x="420" y="404" font-size="9.5" fill="#0284c7">msg-result:按 reqId 认领,不校验来源 socket(:1563-1583)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">42★(11-18 实时;08-19 采样 34)</text>
+  <text x="300" y="598" font-size="11.5" fill="#94a3b8">下载无记录(08-19 缺口) · 扩散 0</text>
+  <text x="600" y="598" font-size="11.5" fill="#94a3b8">src 3,182 行 · 208 用例 · npm 0.15.0(源码 0.17.0)</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

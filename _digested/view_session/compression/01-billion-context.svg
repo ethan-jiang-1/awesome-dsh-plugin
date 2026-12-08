@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">billion-context · 一图总览 —— 本地压缩代理顶掉宿主压缩车道</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @548e3960 · 2026-11-18</text>
+
+  <!-- ① DSH 宿主 -->
+  <rect x="28" y="88" width="212" height="240" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="212" height="26" rx="10" fill="#2563eb"/>
+  <text x="134" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主(agent loop)</text>
+  <text x="44" y="136" font-size="11.5" fill="#0f172a" font-weight="600">模型流量:fetch + Codex WS</text>
+  <text x="44" y="157" font-size="11" fill="#475569">每轮按已注册工具集重组请求</text>
+  <text x="44" y="180" font-size="11.5" fill="#0f172a" font-weight="600">宿主原生压缩 compaction-basic</text>
+  <text x="44" y="198" font-size="11" fill="#475569">patch :26-28 → auto:false 关停</text>
+  <text x="44" y="216" font-size="11" fill="#475569">patch :21-25 挂两条 entry</text>
+  <rect x="44" y="236" width="180" height="44" rx="6" fill="#fef3c7"/>
+  <text x="52" y="252" font-size="10" fill="#92400e" font-weight="600">⚠ 星/下载属主项目(22 宿主)</text>
+  <text x="52" y="268" font-size="10" fill="#92400e" font-weight="600">声量在代理层,不在 DSH 适配层</text>
+
+  <!-- ② 宿主进程内:两个 entry -->
+  <rect x="260" y="88" width="312" height="424" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="260" y="88" width="312" height="26" rx="10" fill="#475569"/>
+  <text x="416" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">宿主进程内 · 两个 cordis entry</text>
+
+  <rect x="276" y="126" width="280" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="288" y="147" font-size="12" font-weight="700" fill="#0f172a">bili-native · dsh-native.ts 3,171 行</text>
+  <text x="288" y="165" font-size="10.5" fill="#475569">installDshIntercepts :2964-2969</text>
+  <text x="288" y="180" font-size="10.5" fill="#475569">fetch 重写 &lt;proxy&gt;/bili/&lt;url&gt; + WS 腿</text>
+  <text x="288" y="195" font-size="10.5" fill="#475569">ctx.tools.register :1010 · /acp :2926</text>
+  <text x="288" y="210" font-size="10.5" fill="#475569">抢车道 declareDshCompactionActive :1967</text>
+
+  <rect x="276" y="250" width="200" height="96" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="288" y="271" font-size="11.5" font-weight="700" fill="#0f172a">bili-compaction-gate(20 行)</text>
+  <text x="288" y="289" font-size="10" fill="#475569">inject=[];预设等其 service</text>
+  <text x="288" y="303" font-size="10" fill="#475569">disable.ts:155-167 waterfall</text>
+  <text x="288" y="317" font-size="10" fill="#475569">waterfall 改嵌套行</text>
+  <text x="288" y="331" font-size="10" fill="#475569">→ disabled:true</text>
+
+  <!-- 工具回路(模型主动) -->
+  <line x1="496" y1="238" x2="496" y2="406" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrCyan)"/>
+  <line x1="508" y1="406" x2="508" y2="238" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrCyan)"/>
+  <text x="516" y="284" font-size="9.5" fill="#0284c7" font-weight="600">工具回路</text>
+  <text x="516" y="300" font-size="9.5" fill="#0284c7">compress</text>
+  <text x="516" y="316" font-size="9.5" fill="#0284c7">decompress ·</text>
+  <text x="516" y="332" font-size="9.5" fill="#0284c7">search_context</text>
+
+  <!-- 本地代理进程 -->
+  <rect x="276" y="406" width="280" height="100" rx="8" fill="#f0f9ff" stroke="#0284c7"/>
+  <text x="288" y="427" font-size="12" font-weight="700" fill="#0f172a">本地代理进程(bili start,独立)</text>
+  <text x="288" y="445" font-size="10.5" fill="#475569">kernel/acp-kernel 26,229 行(只编排)</text>
+  <text x="288" y="460" font-size="10.5" fill="#475569">processTurn→nudge→模型调 compress</text>
+  <text x="288" y="475" font-size="10.5" fill="#475569">prune.ts:4 摘要渲染 · 原文不删,可逆</text>
+  <text x="288" y="490" font-size="10.5" fill="#475569">ccr.ts:24-41 超大结果→占位符</text>
+
+  <!-- ③ 信任边界(右下) -->
+  <rect x="604" y="88" width="328" height="204" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="620" y="112" font-size="12" font-weight="700" fill="#dc2626">信任边界 · 代理层看全量流量</text>
+  <rect x="620" y="124" width="296" height="56" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="632" y="144" font-size="10.5" font-weight="700" fill="#dc2626">prompt/响应/凭据全过本地代理</text>
+  <text x="632" y="162" font-size="10.5" fill="#b91c1c">log-mask.ts:1-8 脱敏只护日志</text>
+  <rect x="620" y="192" width="296" height="84" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="632" y="212" font-size="10.5" font-weight="700" fill="#dc2626">落盘 paths.ts:96(清理工具的对象)</text>
+  <text x="632" y="228" font-size="10.5" fill="#b91c1c">~/.local/state/billion-context/</text>
+  <text x="632" y="243" font-size="10.5" fill="#b91c1c">index.db(SQLite WAL)+ blob</text>
+  <text x="632" y="258" font-size="10.5" fill="#b91c1c">扩散 6 条多为其清理/冲突工具</text>
+
+  <!-- ④ 上游模型 API -->
+  <rect x="604" y="312" width="328" height="130" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="620" y="337" font-size="12.5" font-weight="700" fill="#0f172a">上游模型 API(不感知压缩)</text>
+  <text x="620" y="358" font-size="10.5" fill="#475569">未折叠区间逐字转发</text>
+  <text x="620" y="373" font-size="10.5" fill="#475569">prefix-cache 硬约束:tokenSnapshot</text>
+  <text x="620" y="388" font-size="10.5" fill="#475569">首次渲染写死(types.ts:313-318)</text>
+  <text x="620" y="403" font-size="10.5" fill="#475569">CCR 到站即换占位(ccr.ts:39-41)</text>
+  <text x="620" y="418" font-size="10.5" fill="#475569">WS 腿不拦截 = 整段会话绕过代理</text>
+
+  <rect x="604" y="458" width="328" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="620" y="478" font-size="10.5" fill="#475569" font-weight="600">失败模式:代理挂→直发上游(未压缩)</text>
+  <text x="620" y="494" font-size="10.5" fill="#475569">manifest 拉不到→wire 模式+退避(:84-100)</text>
+
+  <!-- 箭头 -->
+  <line x1="240" y1="140" x2="276" y2="140" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="244" y="132" font-size="9.5" fill="#2563eb">entry 注入</text>
+  <line x1="276" y1="298" x2="242" y2="298" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="140" y="292" font-size="9.5" fill="#2563eb">嵌套行→disabled</text>
+  <polyline points="240,300 252,300 252,448 276,448" fill="none" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrCyan)"/>
+  <text x="284" y="384" font-size="10.5" fill="#0284c7" font-weight="600">模型流量重写为 &lt;proxy&gt;/bili/&lt;url&gt;(双腿 fetch+WS)</text>
+  <line x1="556" y1="436" x2="604" y2="436" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="562" y="428" font-size="9.5" fill="#475569">转发</text>
+  <line x1="556" y1="470" x2="604" y2="270" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrRed)"/>
+  <text x="600" y="366" text-anchor="end" font-size="9.5" fill="#dc2626">读全文 · 写状态</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">7,806★(11-18 实时,主项目)</text>
+  <text x="300" y="598" font-size="11.5" fill="#94a3b8">npm 周下载 935,148(11-10~16) · 扩散 6</text>
+  <text x="596" y="598" font-size="11.5" fill="#94a3b8">patch 55 行 · DSH 适配 4,694 行</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

@@ -14,6 +14,8 @@ asof: 2026-11-09
 > ★★★ 源码级，`jinghuaihuaxiang-star/dsh-superagent-desktop@e2cee41`（2026-11-09 20:12 +0800，`release 0.1.3`）。
 > 星标与 npm 下载为 2026-11-26 实时读数；结构事实截止 2026-11-09。深读材料见 [FAQ 03](../../../_faq_on_digested/02_superagent-dependents/lines/03-desktop-fork.md)。
 
+![dsh-superagent-desktop 一图总览](04-desktop.svg)
+
 ## 它替谁解决什么问题
 
 **角色**：已经在用 DSH desktop 的个人开发者，或 2–5 人小团队里那个负责装插件的人。DSH 常开着，模型、插件、会话都在里面，他要的是**侧栏多一个入口**，不是再开一个应用。

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="696" viewBox="0 0 960 696" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="696" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-mnemon · 一图总览 —— 每轮冻结 View,内容引擎外包 Go CLI</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @55b8a5cf · 2026-11-18</text>
+
+  <text x="150" y="86" font-size="12" font-weight="700" fill="#2563eb">① 每轮 View(读主线:组合 → 冻结 → 超期作废)</text>
+  <path d="M 422 94 L 422 74 L 134 74 L 134 94" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="278" y="68" text-anchor="middle" font-size="10" fill="#2563eb">Wake = 一条 user 消息 · 策略文本走 system prompt 三 section(guidance.ts:18-24)</text>
+
+  <!-- 宿主 -->
+  <rect x="28" y="94" width="212" height="216" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="94" width="212" height="26" rx="10" fill="#2563eb"/>
+  <text x="134" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · 事件绑定</text>
+  <text x="42" y="140" font-size="11" font-weight="700" fill="#0f172a">lifecycle.ts:283-296(prepend)</text>
+  <text x="42" y="157" font-size="10.5" fill="#475569">system-prompt/assemble→组合 View</text>
+  <text x="42" y="172" font-size="10.5" fill="#475569">pre-step→Wake 作 user 消息追加</text>
+  <text x="42" y="187" font-size="10.5" fill="#475569">(:387-431 · 一轮一个 View)</text>
+  <text x="42" y="204" font-size="10.5" fill="#475569">agent/request→idle review 准入</text>
+  <text x="42" y="219" font-size="10.5" fill="#475569">(:467-498)</text>
+  <text x="42" y="236" font-size="10.5" fill="#475569">turn-stopping→释放 View/记轮</text>
+  <text x="42" y="251" font-size="10.5" fill="#475569">(:452-465)</text>
+  <text x="42" y="268" font-size="10.5" fill="#475569">tools/pre-execute→写审批门</text>
+  <text x="42" y="283" font-size="10.5" fill="#475569">(write-approval.ts:11)</text>
+  <text x="42" y="300" font-size="10.5" fill="#64748b">16 个工具(tools.ts:71-118)</text>
+
+  <!-- Core -->
+  <rect x="272" y="94" width="300" height="216" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="272" y="94" width="300" height="26" rx="10" fill="#475569"/>
+  <text x="422" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Core 组合(composition.ts)</text>
+  <text x="286" y="140" font-size="11" font-weight="700" fill="#0f172a">Source 报 facts(:595-613)</text>
+  <text x="286" y="156" font-size="10.5" fill="#475569">Strategy 纯函数 compose 跑两遍,</text>
+  <text x="286" y="171" font-size="10.5" fill="#475569">比 canonical JSON,不等→拒(:641-646)</text>
+  <text x="286" y="189" font-size="11" font-weight="700" fill="#0f172a">冻结 View id: view:&lt;digest&gt;</text>
+  <text x="286" y="204" font-size="10.5" fill="#475569">+ ReadGrant 钉到轮号(:711,:719-720)</text>
+  <text x="286" y="222" font-size="11" font-weight="700" fill="#0f172a">快照退休:MAX 4 份 / 64KiB</text>
+  <text x="286" y="237" font-size="10.5" fill="#475569">(memory-snapshot.ts:7-9 · 审计 append-only)</text>
+  <text x="286" y="255" font-size="11" font-weight="700" fill="#0f172a">ABI:provide=['mnemonMemory']</text>
+  <text x="286" y="270" font-size="10.5" fill="#475569">(plugin.ts:40)——第三方 Source/Strategy</text>
+  <text x="286" y="285" font-size="10.5" fill="#475569">靠它挂上,扩散发生在这一层</text>
+
+  <!-- Sources -->
+  <rect x="604" y="94" width="328" height="216" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="604" y="94" width="328" height="26" rx="10" fill="#0f766e"/>
+  <text x="768" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">三个 Source → 落盘(全本地)</text>
+  <text x="618" y="140" font-size="11" font-weight="700" fill="#0f172a">Runtime:memories.json 真源</text>
+  <text x="618" y="155" font-size="10.5" fill="#475569">+USER.md/MEMORY.md 投影(:168-172)</text>
+  <text x="618" y="170" font-size="10.5" fill="#475569">写前 .memories.lock(wx · 30s 过期)</text>
+  <text x="618" y="185" font-size="10.5" fill="#475569">(controller.ts:880-903)</text>
+  <text x="618" y="202" font-size="11" font-weight="700" fill="#0f172a">Documents:每条一 md + index.json</text>
+  <text x="618" y="217" font-size="10.5" fill="#475569">乐观锁 revision-conflict(:369-371)</text>
+  <text x="618" y="232" font-size="10.5" fill="#475569">词法检索无 embedding(中文二字滑窗)</text>
+  <text x="618" y="247" font-size="10.5" fill="#475569">(search-tokens.ts:1-15)</text>
+  <text x="618" y="264" font-size="11" font-weight="700" fill="#0f172a">Memory Spaces:SQLite</text>
+  <text x="618" y="279" font-size="10.5" fill="#475569">&lt;root&gt;/data/&lt;spaceId&gt;/mnemon.db</text>
+  <text x="618" y="294" font-size="10.5" fill="#475569">(contracts.ts:733-737)</text>
+
+  <line x1="240" y1="190" x2="272" y2="190" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="256" y="182" text-anchor="middle" font-size="9.5" fill="#2563eb">事件</text>
+  <line x1="572" y1="190" x2="604" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="588" y="182" text-anchor="middle" font-size="9.5" fill="#475569">facts</text>
+
+  <!-- native Provider band -->
+  <rect x="28" y="336" width="904" height="150" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="336" width="904" height="26" rx="10" fill="#475569"/>
+  <text x="480" y="354" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Memory Spaces 默认 Provider:spawn 外部 Mnemon CLI(Go 独立仓,本仓 0 行 SQL)</text>
+  <text x="44" y="380" font-size="10.5" fill="#475569">driver.ts:126-403 命令面:status / recall / search / remember / forget / related / link / show / viz</text>
+  <text x="44" y="397" font-size="10.5" fill="#475569">runner.ts:96-101:--data-dir &lt;root&gt; --store &lt;spaceId&gt; · withMemoryStorageLock 同根全局串行(storage-lock.ts:3-16)</text>
+  <text x="44" y="414" font-size="10.5" fill="#475569">10s 超时 SIGTERM→1.5s SIGKILL(process.ts:56-62)· 输出 2MiB 上限,截断即失败(:76-85)· 图谱 viz 读上限 128MiB</text>
+  <text x="44" y="431" font-size="10.5" fill="#475569">CLI 不在→Spaces 只剩"只 inspect",Runtime/Documents 照常(service.ts:591-593)——没有 CLI 就没有语义召回</text>
+  <rect x="44" y="440" width="872" height="36" rx="6" fill="#fef3c7"/>
+  <text x="56" y="456" font-size="10" fill="#92400e" font-weight="600">embedding 不在 DSH:传 MNEMON_EMBED_ENDPOINT/MODEL/PROTOCOL 给 CLI(runner.ts:74-86);默认 localhost:11434 + nomic-embed-text</text>
+  <text x="56" y="470" font-size="10" fill="#92400e" font-weight="600">(contracts.ts:540-541)· 默认 enabled:false(patch:35-38)——改远端=记忆正文与查询上传;召回质量策略:混合分→similarity 夹 [0,1]</text>
+
+  <line x1="768" y1="310" x2="768" y2="336" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="776" y="328" font-size="9" fill="#475569">spawn</text>
+
+  <!-- 出网点 -->
+  <rect x="28" y="506" width="904" height="128" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="44" y="530" font-size="11.5" font-weight="700" fill="#dc2626">出网点与跨机器(选型先看数据存哪)</text>
+  <text x="44" y="549" font-size="10.5" fill="#b91c1c">① embedding endpoint 改远端 = 上传记忆正文与查询 ② 9 个 Provider 中 6 个远端/自建 HTTP:OpenViking/Honcho/mem0/Hindsight/RetainDB/Supermemory</text>
+  <text x="44" y="566" font-size="10.5" fill="#b91c1c">(docs/en/guides/memory-providers.md:18-26)③ Git sync/Pack 发布到"你自己名下的仓库"(README.md:155)④ idle review/和解会调模型(lifecycle.ts:650 起)</text>
+  <text x="44" y="585" font-size="10.5" fill="#b91c1c">跨机器 = 和解提案:模型读合并后记忆产出 ≤40 条操作,人接受才落地(reconcile.ts:1-16 · MAX_RECONCILE_OPERATIONS=40)</text>
+  <text x="44" y="604" font-size="10.5" fill="#b91c1c">默认路径(三本地 Source + native + embedding 关)无必需网络调用;凭据三种落法(apiKey/apiKeyEnv/apiKeyRef),Pack 不含凭据(config.md:342)</text>
+  <line x1="916" y1="490" x2="916" y2="506" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrRed)"/>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="652" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="672" font-size="12" fill="#f8fafc" font-weight="700">109★ ⚠(08-19)→1034(11-18 实测)</text>
+  <text x="296" y="671" font-size="11.5" fill="#94a3b8">npm dsh-mnemon@0.5.48 + 18 子包 · 下载 6,799 ⚠(08-19)</text>
+  <text x="636" y="671" font-size="11.5" fill="#94a3b8">src 41,340 行 · 扩散 5(4 硬依赖)</text>
+  <text x="916" y="672" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

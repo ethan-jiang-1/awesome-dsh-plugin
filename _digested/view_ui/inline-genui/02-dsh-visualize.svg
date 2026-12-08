@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="642" viewBox="0 0 960 642" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="642" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">visualize · 一图总览 —— 模型交出整段 HTML,宿主只负责把它关进不透明来源的 iframe</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @6a713a74 · 2026-11-18</text>
+
+  <text x="28" y="80" font-size="10.5" fill="#64748b">模型输出的是程序(HTML/CSS/JS 文本),宿主不解释它,只包文档、上 CSP、塞沙箱帧。与 genui 的组件 JSON 路线成本互补:这边把成本花在 lint + 沙箱 + 隧道</text>
+
+  <!-- 左:生成协议 -->
+  <rect x="28" y="88" width="230" height="250" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="88" width="230" height="24" rx="8" fill="#475569"/>
+  <text x="143" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">生成协议(工具调用)</text>
+  <text x="40" y="130" font-size="10" fill="#0f172a" font-weight="600">工具 visualize(fragment.ts:23):</text>
+  <text x="40" y="146" font-size="10" fill="#475569">一个字符串参数,无结构化 UI 字段</text>
+  <text x="40" y="161" font-size="10" fill="#64748b">(tool.ts:102-153)</text>
+  <text x="40" y="178" font-size="10" fill="#475569">action:create 全量 / update 补丁</text>
+  <text x="40" y="193" font-size="10" fill="#64748b">old_str 一击命中,不唯一即拒并回引</text>
+  <text x="40" y="207" font-size="10" fill="#64748b">卡片真实字节(fragment.ts:132-171)</text>
+  <text x="40" y="224" font-size="10" fill="#475569">skill 契约:fragment 不带骨架标签,</text>
+  <text x="40" y="239" font-size="10" fill="#64748b">壳由宿主补(skill.md:38-42;shell.ts:127-148)</text>
+  <text x="40" y="256" font-size="10" fill="#475569">mode:inline / wide 聊天内卡;</text>
+  <text x="40" y="271" font-size="10" fill="#64748b">page 只放启动卡,真页在独立标签页</text>
+  <text x="40" y="286" font-size="10" fill="#64748b">(tool.ts:125-132;VisualizeCard.tsx:540-569)</text>
+  <text x="40" y="303" font-size="10" fill="#64748b">inject 三必需,其余 feature-detect</text>
+  <text x="40" y="318" font-size="10" fill="#64748b">可选:缺了降级不启动失败(index.ts:34,142-151)</text>
+
+  <!-- 左下:lint 闸门 -->
+  <rect x="28" y="358" width="230" height="120" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="40" y="378" font-size="11" font-weight="700" fill="#1e40af">lint 闸门(1,817 行,占源码 19%)</text>
+  <text x="40" y="396" font-size="10" fill="#475569">11 error 拒调用 / 9 warn 只回模型(:51-155)</text>
+  <text x="40" y="412" font-size="10" fill="#475569">读不准自动降级 error→warn(:6-12,:1464-1543)</text>
+  <text x="40" y="428" font-size="10" fill="#64748b">(误杀挡合法卡片,漏放交给 CSP——取舍写在注释)</text>
+  <text x="40" y="444" font-size="10" fill="#475569">熔断:同 code 连续 3 次 → 勒令停手</text>
+  <text x="40" y="459" font-size="10" fill="#64748b">(lint-gate.ts:32,88-95);敌对输入预算 200ms 有测试钉</text>
+
+  <line x1="143" y1="356" x2="143" y2="340" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- 中:iframe 沙箱帧(红 dashed) -->
+  <rect x="300" y="88" width="340" height="390" rx="10" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="8 5"/>
+  <rect x="300" y="88" width="340" height="26" rx="10" fill="#dc2626"/>
+  <text x="470" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">沙箱帧 iframe(信任边界)</text>
+  <text x="314" y="132" font-size="10.5" font-weight="700" fill="#dc2626">sandbox="allow-scripts",无 allow-same-origin</text>
+  <text x="314" y="147" font-size="10" fill="#b91c1c">(window-doc.ts:20;VisualizeCard.tsx:365)→ 不透明来源</text>
+  <rect x="314" y="158" width="312" height="112" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="326" y="177" font-size="10.5" font-weight="700" fill="#0f172a">帧内 CSP(srcdoc 里,shell.ts:35-48)</text>
+  <text x="326" y="194" font-size="10" fill="#475569">default-src 'none';script-src inline+eval+wasm+7 CDN</text>
+  <text x="326" y="209" font-size="10" fill="#475569">connect-src blob: data: → fetch/XHR/WS 全不可用</text>
+  <text x="326" y="224" font-size="10" fill="#475569">frame/object/base/form 全 'none'(tests/shell.spec.ts:15-19 钉)</text>
+  <text x="326" y="239" font-size="10" fill="#475569">能:自己来源里跑 JS/canvas/WebGL/WASM;</text>
+  <text x="326" y="254" font-size="10" fill="#64748b">不能:读宿主 DOM/cookie/storage、发网络、开窗、表单、下载</text>
+  <rect x="314" y="282" width="312" height="110" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="326" y="301" font-size="10.5" font-weight="700" fill="#0f172a">fragment 的三条命(同一段 markup)</text>
+  <text x="326" y="318" font-size="10" fill="#475569">① 参数态:流式 150ms 节流推空壳帧预览</text>
+  <text x="326" y="333" font-size="10" fill="#64748b">(StreamingPreview.tsx:219,313-317)</text>
+  <text x="326" y="349" font-size="10" fill="#475569">② 文件态:$DSH_HOME/visualize/… 内容寻址,只增不减</text>
+  <text x="326" y="364" font-size="10" fill="#64748b">(storage.ts:1-9,README 自述不自动清理)</text>
+  <text x="326" y="380" font-size="10" fill="#475569">③ meta 态:tool/result 持久化 meta,重放只读 meta</text>
+  <text x="326" y="395" font-size="10" fill="#64748b">(tool.ts:195-207,fragment.ts:50-76)</text>
+  <rect x="314" y="404" width="312" height="62" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="326" y="423" font-size="10" fill="#475569">新标签页外壳零脚本,fragment 只在转义 srcdoc 属性里</text>
+  <text x="326" y="438" font-size="10" fill="#64748b">(window-doc.ts:63-82;tests/window-doc.spec.ts:24-38 断言</text>
+  <text x="326" y="453" font-size="10" fill="#64748b">外壳 script/img = 0;Blob URL 带宿主来源,靠零脚本守住)</text>
+
+  <line x1="258" y1="200" x2="298" y2="200" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="260" y="192" font-size="9.5" fill="#475569">srcDoc</text>
+
+  <!-- 右:三条隧道 -->
+  <rect x="680" y="88" width="252" height="250" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="680" y="88" width="252" height="24" rx="8" fill="#475569"/>
+  <text x="806" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">三条 postMessage 隧道(父侧设闸)</text>
+  <text x="692" y="130" font-size="10" fill="#0f172a" font-weight="600">高度:仅校验 type+token,不查</text>
+  <text x="692" y="145" font-size="10" fill="#475569">event.source(VisualizeCard.tsx:346-357)</text>
+  <text x="692" y="159" font-size="10" fill="#b91c1c">——与另两条不一致(判断:一致性缺陷非越权)</text>
+  <text x="692" y="176" font-size="10" fill="#0f172a" font-weight="600">dshViz.prompt:本帧焦点+userActivation</text>
+  <text x="692" y="191" font-size="10" fill="#475569">+300ms 间隔+2000 字符,只写空草稿或</text>
+  <text x="692" y="205" font-size="10" fill="#475569">卡片自己上次写的;永不代发</text>
+  <text x="692" y="220" font-size="10" fill="#64748b">(prompt-bridge.ts:62-109,26-32)</text>
+  <text x="692" y="237" font-size="10" fill="#0f172a" font-weight="600">dshViz.state:16KB/卡、256KB 总量,</text>
+  <text x="692" y="252" font-size="10" fill="#475569">key 由父页按 session+path 算</text>
+  <text x="692" y="266" font-size="10" fill="#64748b">(card-state.ts:37,44,112)</text>
+  <text x="692" y="283" font-size="10" fill="#475569">帧内 localStorage 只会抛 SecurityError</text>
+  <text x="692" y="298" font-size="10" fill="#64748b">(lint VZ108 注释即此语义)</text>
+  <text x="692" y="315" font-size="10" fill="#475569">新 turn 只能由人产生:点击 → 草稿 →</text>
+  <text x="692" y="329" font-size="10" fill="#64748b">人按发送;宿主侧唯一自动回环 =</text>
+
+  <line x1="640" y1="200" x2="678" y2="200" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="642" y="192" font-size="9.5" fill="#475569">postMessage ×3</text>
+
+  <!-- 右下:残余风险(红 dashed) -->
+  <rect x="680" y="358" width="252" height="150" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="692" y="378" font-size="11" font-weight="700" fill="#dc2626">残余风险(按可利用性)</text>
+  <text x="692" y="396" font-size="10" fill="#b91c1c">预览先于校验:已闭合 script 在 lint</text>
+  <text x="692" y="411" font-size="10" fill="#b91c1c">前就克隆执行(shell.ts:225-241)——</text>
+  <text x="692" y="426" font-size="10" fill="#b91c1c">CSP+沙箱才是边界,lint 只是质量闸</text>
+  <text x="692" y="443" font-size="10" fill="#b91c1c">CDN 7 域 = img 外带通道(:22-40);</text>
+  <text x="692" y="458" font-size="10" fill="#b91c1c">connect-src 挡不住 img src</text>
+  <text x="692" y="473" font-size="10" fill="#b91c1c">postMessage 目标 '*'(viz-helper.ts:</text>
+  <text x="692" y="488" font-size="10" fill="#b91c1c">250,264)——页面任何脚本都能收</text>
+  <text x="692" y="503" font-size="10" fill="#b91c1c">风格文件注入提示(style-guide.ts:28-35)</text>
+
+  <!-- 底部红条:回环说明 -->
+  <rect x="28" y="498" width="620" height="60" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="518" font-size="10.5" font-weight="700" fill="#dc2626">回环:卡片无法自己触发模型——三条通道都在父侧设闸(见右);唯一的自动回环在宿主侧:</text>
+  <text x="40" y="536" font-size="10.5" fill="#b91c1c">agent/turn-stopping 上的一次 steer 自我修复(self-repair.ts:385-419),subagent 跳过、每回合 2 次、指纹去重;图片路由带 SSRF 防护(images.ts:502-514,529)</text>
+  <text x="40" y="552" font-size="10.5" fill="#b91c1c">兼容成本:六代宿主分叉判断(0.1.1/0.1.2/0.1.5/0.1.6/0.1.7/0.2.1,README 自述兼容 0.1.1-rc.2 → 0.2.2-rc.3)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">180★(08-19 ⚠)→ 347(11-18)· 下载无记录(采样缺口)</text>
+  <text x="330" y="598" font-size="11.5" fill="#94a3b8">@nagi-ovo/dsh-visualize@0.1.10 · 零 runtime 依赖 · src/ 9,521 + 测试 5,307 行</text>
+  <text x="724" y="598" font-size="11.5" fill="#94a3b8">扩散 0(无可仿接缝)</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

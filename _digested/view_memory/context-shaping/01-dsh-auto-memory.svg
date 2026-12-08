@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="716" viewBox="0 0 960 716" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="716" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-auto-memory · 一图总览 —— 召回由宿主判定核决定,存储全在本地明文</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @a244cf03 · 2026-11-18</text>
+
+  <text x="150" y="86" font-size="12" font-weight="700" fill="#2563eb">① 主动召回(每轮,宿主发起,不问模型)</text>
+  <!-- 顶部回流箭头:注入面 → 宿主 -->
+  <path d="M 774 94 L 774 74 L 134 74 L 134 94" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="454" y="68" text-anchor="middle" font-size="10" fill="#2563eb">渲染即投递:下一请求的历史尾部 +1 条 user 消息 · system prompt 只放常量(前缀缓存锚)</text>
+
+  <!-- 宿主 -->
+  <rect x="28" y="94" width="212" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="94" width="212" height="26" rx="10" fill="#2563eb"/>
+  <text x="134" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主会话</text>
+  <text x="42" y="140" font-size="12" fill="#0f172a" font-weight="600">模型 + 用户对话</text>
+  <text x="42" y="160" font-size="11" fill="#475569">事件观察口(ctx.on):</text>
+  <text x="42" y="177" font-size="11" fill="#475569">session/event :17541</text>
+  <text x="42" y="194" font-size="11" fill="#475569">tools/result :17544</text>
+  <text x="42" y="211" font-size="11" fill="#475569">agent/pre-step :17440</text>
+  <text x="42" y="228" font-size="11" fill="#475569">agent/turn-stopping :17398</text>
+  <text x="42" y="252" font-size="10.5" fill="#64748b">另有 disposed ×2(:17532/:17535)</text>
+  <text x="42" y="269" font-size="10.5" fill="#64748b">19 个工具 ctx.tools.register(:21207)</text>
+  <text x="42" y="286" font-size="10.5" fill="#64748b">inject 五服务(:335,含 subagents/llm)</text>
+
+  <!-- 判定核 -->
+  <rect x="272" y="94" width="312" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="272" y="94" width="312" height="26" rx="10" fill="#475569"/>
+  <text x="428" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">宿主侧判定核 · lib/index.js 21,212 行</text>
+  <text x="286" y="140" font-size="11" fill="#475569">观察喂入 per-session runtime(:17541-17547)</text>
+  <text x="286" y="160" font-size="12" font-weight="700" fill="#0f172a">判定核 semantic-decide.js:1-20</text>
+  <text x="286" y="177" font-size="10.5" fill="#475569">仓库内 LR 工件 recall_intent_lr_v1.json:</text>
+  <text x="286" y="192" font-size="10.5" fill="#475569">Platt a/b + 46 系数 · 纯函数 fail closed</text>
+  <text x="286" y="212" font-size="12" font-weight="700" fill="#0f172a">组包 activation-inbox.js:29-31</text>
+  <text x="286" y="229" font-size="10.5" fill="#475569">Reference Tail 单包 4,096 字节封顶,</text>
+  <text x="286" y="244" font-size="10.5" fill="#475569">逐条装填,超预算整条丢(:269-312)</text>
+  <text x="286" y="264" font-size="12" font-weight="700" fill="#0f172a">claim 四重门 activation-host.js:63-64</text>
+  <text x="286" y="281" font-size="10.5" fill="#475569">双门默认关 · 渲染即投递(:1-14)</text>
+
+  <!-- 注入三面 -->
+  <rect x="616" y="94" width="316" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="616" y="94" width="316" height="26" rx="10" fill="#475569"/>
+  <text x="774" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">注入三面(语义完全不同)</text>
+  <text x="630" y="140" font-size="11" font-weight="700" fill="#0f172a">section 常量纪律 :18294 · order 10000</text>
+  <text x="630" y="156" font-size="10.5" fill="#475569">renderMemoryStatic 常量串(:8709-8752)</text>
+  <text x="630" y="174" font-size="11" font-weight="700" fill="#0f172a">context 动态记忆快照 :17551</text>
+  <text x="630" y="190" font-size="10.5" fill="#475569">三层装配 tier-layer-inject.js:44-52:</text>
+  <text x="630" y="205" font-size="10.5" fill="#475569">T0 目录≤800tok · T1 命中 top-8≤140字</text>
+  <text x="630" y="220" font-size="10.5" fill="#475569">T2 原文≤2400字 · 缺数据写[降级](:17-27)</text>
+  <text x="630" y="238" font-size="11" font-weight="700" fill="#0f172a">context 唤回尾注 :18304 · order 10001</text>
+  <text x="630" y="253" font-size="10.5" fill="#475569">只渲染已 claim 的 packet</text>
+  <rect x="628" y="262" width="292" height="34" rx="6" fill="#fef3c7"/>
+  <text x="638" y="276" font-size="10" fill="#92400e" font-weight="600">动态内容全追加在历史尾部成 user 消息,</text>
+  <text x="638" y="290" font-size="10" fill="#92400e" font-weight="600">已发出的前缀不动 → 前缀缓存友好</text>
+
+  <line x1="240" y1="190" x2="272" y2="190" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="256" y="182" text-anchor="middle" font-size="9.5" fill="#2563eb">喂入</text>
+  <line x1="584" y1="190" x2="616" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="600" y="182" text-anchor="middle" font-size="9.5" fill="#475569">命中</text>
+
+  <text x="28" y="346" font-size="12" font-weight="700" fill="#0f766e">② 自动沉淀(turn-stopping 后 600ms,写主线)</text>
+  <!-- 召回读:存储 → 判定核 -->
+  <line x1="520" y1="356" x2="520" y2="306" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="528" y="336" font-size="9.5" fill="#475569">召回读:Tier-0 目录 · Tier-1/2 检索</text>
+
+  <!-- 沉淀触发 -->
+  <rect x="28" y="356" width="300" height="160" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="28" y="356" width="300" height="26" rx="10" fill="#0f766e"/>
+  <text x="178" y="374" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">沉淀触发与闸门</text>
+  <text x="42" y="400" font-size="11" font-weight="700" fill="#0f172a">turn-stopping → 600ms → consolidateTurn</text>
+  <text x="42" y="416" font-size="10.5" fill="#475569">(:17430-17434)</text>
+  <text x="42" y="434" font-size="10.5" fill="#475569">硬判据跳过(:13269-13290):子代理会话、</text>
+  <text x="42" y="449" font-size="10.5" fill="#475569">不足 240 字符、30 分钟冷却(夜翻倍)、</text>
+  <text x="42" y="464" font-size="10.5" fill="#475569">每天 ≤8 次、同 turn 已处理</text>
+  <text x="42" y="483" font-size="10.5" fill="#475569">提炼=真实子代理调用(:1879-1918),登记</text>
+  <text x="42" y="498" font-size="10.5" fill="#475569">_ownSubagents 防套娃;过滤纯函数(:62-70)</text>
+
+  <!-- 落点 -->
+  <rect x="356" y="356" width="290" height="160" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="356" y="356" width="290" height="26" rx="10" fill="#0f766e"/>
+  <text x="501" y="374" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">落点:~/.dsh/memory/ 三层</text>
+  <text x="370" y="400" font-size="11" font-weight="700" fill="#0f172a">每日日志 YYYY-MM-DD.md</text>
+  <text x="370" y="416" font-size="10.5" fill="#475569">append-only(:3663,[自动沉淀] 标记)</text>
+  <text x="370" y="434" font-size="11" font-weight="700" fill="#0f172a">项目层 workspaces/--ws--/MEMORY.md</text>
+  <text x="370" y="449" font-size="10.5" fill="#475569">集中式,旧位置自动迁(:3600-3614)</text>
+  <text x="370" y="467" font-size="11" font-weight="700" fill="#0f172a">用户级候选 → PENDING-USER-MEMORY.md</text>
+  <text x="370" y="482" font-size="10.5" fill="#475569">[USER] 不得直接进全局(:13486-13501)</text>
+  <rect x="368" y="489" width="266" height="20" rx="5" fill="#fee2e2"/>
+  <text x="378" y="503" font-size="10" fill="#b91c1c" font-weight="600">人工确认后才晋升;用户级写入有人工门</text>
+
+  <!-- 技能固化 -->
+  <rect x="674" y="356" width="258" height="160" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="674" y="356" width="258" height="26" rx="10" fill="#0f766e"/>
+  <text x="803" y="374" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">技能固化与中枢</text>
+  <text x="688" y="400" font-size="11" font-weight="700" fill="#0f172a">procedure 状态机</text>
+  <text x="688" y="416" font-size="10.5" fill="#475569">observed→validated→active→deprecated</text>
+  <text x="688" y="431" font-size="10.5" fill="#475569">(procedure-store.js:71,:102-103)</text>
+  <text x="688" y="449" font-size="11" font-weight="700" fill="#0f172a">active 后导出 SKILL.md</text>
+  <text x="688" y="464" font-size="10.5" fill="#475569">~/.dsh/skills/mem-skill-*(host.js:28-40)</text>
+  <text x="688" y="479" font-size="10.5" fill="#475569">与 DSH 技能系统共用目录;改标题→清扫</text>
+  <text x="688" y="494" font-size="10.5" fill="#475569">旧目录(:60-78)</text>
+  <text x="688" y="509" font-size="10.5" fill="#475569">中枢 hub/procedures.json(:16135,16163)</text>
+
+  <line x1="328" y1="436" x2="356" y2="436" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="342" y="428" text-anchor="middle" font-size="9.5" fill="#0f766e">三类落点</text>
+  <line x1="646" y1="436" x2="674" y2="436" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="660" y="428" text-anchor="middle" font-size="9.5" fill="#0f766e">晋升</text>
+
+  <text x="28" y="534" font-size="12" font-weight="700" fill="#dc2626">③ 水位续命与数据边界</text>
+
+  <!-- 水位 -->
+  <rect x="28" y="544" width="272" height="116" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="544" width="272" height="26" rx="10" fill="#475569"/>
+  <text x="164" y="562" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">水位 → 换窗口,不裁剪</text>
+  <text x="42" y="586" font-size="10.5" fill="#475569">tokenMeter(:5186-5192)+三源窗口</text>
+  <text x="42" y="601" font-size="10.5" fill="#475569">(water-window.js:1-10,fallback 131072)</text>
+  <text x="42" y="618" font-size="10.5" fill="#475569">镜像官方公式 ×0.9 先触发(:517-538)</text>
+  <text x="42" y="635" font-size="10.5" fill="#475569">armAutoContinue(:5612)→建新会话,</text>
+  <text x="42" y="650" font-size="10.5" fill="#475569">18,000 字接续=首条 user 消息(:5925)</text>
+
+  <!-- 边界 -->
+  <rect x="328" y="544" width="604" height="116" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="344" y="566" font-size="11.5" font-weight="700" fill="#dc2626">信任与隐私边界:数据全部在本机,明文</text>
+  <text x="344" y="584" font-size="10.5" fill="#b91c1c">~/.dsh/memory/ 明文 Markdown+JSON,无加密(:344);73 条 HTTP 路由默认回环(:14086),</text>
+  <text x="344" y="600" font-size="10.5" fill="#b91c1c">私网白名单要四条同时满足(:793-800);memory_external 只写指针不抄内容(:18590)</text>
+  <text x="344" y="620" font-size="10.5" fill="#b91c1c">成本:精简版每轮约 900 字符(:8198-8199);沉淀=真实子代理调用;语义档 e5 资产可选下(5 文件)</text>
+  <text x="344" y="638" font-size="10.5" fill="#b91c1c">读/写全程不出网(lib/ 只 import node: 内建);"零依赖"=零第三方 npm,不零磁盘</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="672" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="692" font-size="12" fill="#f8fafc" font-weight="700">16★(08-19 ⚠)→204(11-18 实测)</text>
+  <text x="264" y="691" font-size="11.5" fill="#94a3b8">下载 3,782(08-19 ⚠)· @a9i5k4/dsh-auto-memory@3.3.17</text>
+  <text x="616" y="691" font-size="11.5" fill="#94a3b8">lib 115 文件 / 75,564 行 · 扩散 0</text>
+  <text x="916" y="692" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

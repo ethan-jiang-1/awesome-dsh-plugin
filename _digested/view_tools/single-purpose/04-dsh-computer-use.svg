@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-computer-use · 一图总览 —— 快照 + stateHash 重校验 + 定向输入</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @90444cf1 · 2026-11-18</text>
+
+  <!-- ① DSH 宿主 -->
+  <rect x="28" y="88" width="210" height="182" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="210" height="26" rx="10" fill="#2563eb"/>
+  <text x="133" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · 渐进工具面</text>
+  <text x="44" y="132" font-size="10" fill="#0f172a" font-weight="600">bundle patch 16 行(:3-16)</text>
+  <text x="44" y="148" font-size="10" fill="#475569">初始只挂 computer_use_activate</text>
+  <text x="44" y="164" font-size="10" fill="#475569">Skill 加载证据后注册 11 个工具</text>
+  <text x="44" y="180" font-size="10" fill="#475569">+ restrict deny 藏掉引导工具</text>
+  <text x="44" y="195" font-size="10" fill="#475569">(exposure.ts:211-232)</text>
+  <text x="44" y="212" font-size="10" fill="#0f172a" font-weight="600">OCR 反向 guard:bash 调 tesseract</text>
+  <text x="44" y="227" font-size="10" fill="#475569">/screencapture 直接拒(:172-179)</text>
+  <text x="44" y="245" font-size="10" fill="#475569">helper 过 SHA-256 校验才 spawn</text>
+  <text x="44" y="260" font-size="10" fill="#475569">(native-helper.ts:182-233)</text>
+
+  <!-- ② 中列:核心循环 -->
+  <rect x="266" y="88" width="330" height="430" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="266" y="88" width="330" height="26" rx="10" fill="#475569"/>
+  <text x="431" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">ComputerUseService · service.ts 861 行</text>
+
+  <rect x="282" y="120" width="298" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="294" y="137" font-size="11" font-weight="700" fill="#0f172a">① observe:resolve-app 只列 regular 应用</text>
+  <text x="294" y="154" font-size="9.5" fill="#475569">有界 DFS:maxNodes 500 · maxDepth 14(config.ts:92-94)</text>
+
+  <rect x="282" y="182" width="298" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="294" y="199" font-size="11" font-weight="700" fill="#0f172a">② stateHash = SHA-256(pid+window+元素行)</text>
+  <text x="294" y="216" font-size="9.5" fill="#475569">(main.swift:520-539);secure 值先换 [secure](:465-471)</text>
+
+  <rect x="282" y="244" width="298" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="294" y="261" font-size="11" font-weight="700" fill="#0f172a">③ 租约与确认:读=Session · 控制=turn</text>
+  <text x="294" y="277" font-size="10" fill="#475569">敏感动作 = 一次性 token(confirmations.ts:32-35)</text>
+
+  <rect x="282" y="300" width="298" height="68" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="294" y="317" font-size="11" font-weight="700" fill="#b91c1c">④ 输入前重校验(stateHash 的意义)</text>
+  <text x="294" y="332" font-size="10" fill="#475569">service 重新观测并解析(:507-515)→ helper</text>
+  <text x="294" y="346" font-size="10" fill="#475569">再观测比 stateHash(main.swift:913-929,1000-1019)</text>
+  <text x="294" y="360" font-size="10" fill="#b91c1c" font-weight="600">不符 = COMPUTER_STALE_OBSERVATION</text>
+
+  <rect x="282" y="376" width="298" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="294" y="393" font-size="11" font-weight="700" fill="#0f172a">⑤ 输入路由:AXPress → AXValue → pid 键盘</text>
+  <text x="294" y="409" font-size="10" fill="#475569">→ pid+窗口定向指针;永不全局 HID(:39-41)</text>
+
+  <rect x="282" y="440" width="298" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="294" y="457" font-size="11" font-weight="700" fill="#0f172a">⑥ settle:重观测,stateHash 变了就停</text>
+  <text x="294" y="473" font-size="10" fill="#475569">(service.ts:637-649);始终返回新 observation</text>
+
+  <!-- ③ 右列:Swift helper -->
+  <rect x="630" y="88" width="302" height="210" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="630" y="88" width="302" height="26" rx="10" fill="#475569"/>
+  <text x="781" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Swift helper · native/macos(2,695 行)</text>
+  <text x="646" y="134" font-size="10" fill="#0f172a" font-weight="600">universal 二进制 901,040 字节</text>
+  <text x="646" y="150" font-size="10" fill="#475569">manifest 钉源码+二进制双 SHA-256</text>
+  <text x="646" y="170" font-size="10" fill="#475569">命令面:resolve-app/list-apps/observe/</text>
+  <text x="646" y="185" font-size="10" fill="#475569">act/activate-for-cursor/health(:1253-1340)</text>
+  <text x="646" y="204" font-size="10" fill="#0f172a" font-weight="600">启动先验:独立进程组+三管道由直接</text>
+  <text x="646" y="219" font-size="10" fill="#475569">父进程持有(:137-163);另附 TCC 状态</text>
+
+  <!-- TCC 红色虚线边界 -->
+  <rect x="630" y="312" width="302" height="206" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="646" y="334" font-size="11.5" font-weight="700" fill="#dc2626">系统边界(TCC)与默认值</text>
+  <text x="646" y="352" font-size="10" fill="#b91c1c">Accessibility + Screen Recording;插件</text>
+  <text x="646" y="366" font-size="10" fill="#b91c1c">不能代授,只开设置面板(:1278-1290)</text>
+  <text x="646" y="384" font-size="10" fill="#b91c1c">observationTtlMs=0:默认不过期 — 防线</text>
+  <text x="646" y="398" font-size="10" fill="#b91c1c">是动作前重校验,不是 TTL(patch.yml:7)</text>
+  <text x="646" y="415" font-size="10" fill="#b91c1c">sensitive 由模型声明,host 无语义分类</text>
+  <text x="646" y="429" font-size="10" fill="#b91c1c">(confirmations.ts:88-94)</text>
+  <text x="646" y="446" font-size="10" fill="#b91c1c">allowAllApps 总开关越过 grants(:117-120)</text>
+  <text x="646" y="463" font-size="10" fill="#b91c1c">无出网:src/ 无出站调用;运行时依赖</text>
+  <text x="646" y="477" font-size="10" fill="#b91c1c">仅 zod</text>
+
+  <!-- 箭头 -->
+  <line x1="238" y1="150" x2="266" y2="150" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="240" y="138" font-size="9.5" fill="#2563eb">注册</text>
+  <line x1="596" y1="150" x2="630" y2="150" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="598" y="138" font-size="9.5" fill="#475569">JSON 命令</text>
+  <line x1="630" y1="205" x2="596" y2="205" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="598" y="221" font-size="9" fill="#475569">obs+hash</text>
+  <line x1="781" y1="298" x2="781" y2="312" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrRed)"/>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">22★(08-19 ⚠)→ 106(11-18)</text>
+  <text x="290" y="598" font-size="11.5" fill="#94a3b8">npm @anionex/dsh-computer-use@0.3.9</text>
+  <text x="560" y="598" font-size="11.5" fill="#94a3b8">6,570↓/月(11-18 实时)· macOS 14+ · 扩散 0</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

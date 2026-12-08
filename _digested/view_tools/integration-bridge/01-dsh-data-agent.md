@@ -14,6 +14,8 @@ asof: 2026-11-18
 > 证据等级:★★★(源码级;`omdsh-dev/dsh-data-agent@6a649fe930aeab4247d3e8b936b6bf393aa71e8c`,2026-11-18)。
 > 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 55 为 2026-08-19 历史采样;下载 1746 同为该日。`main` 的 HEAD 停在 2026-09-29。
 
+![dsh-data-agent 一图总览](01-dsh-data-agent.svg)
+
 ## 一屏事实
 
 | 项 | 值 |

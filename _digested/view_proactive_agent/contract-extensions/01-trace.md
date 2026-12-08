@@ -13,6 +13,8 @@ asof: 2026-11-25
 
 > 证据等级 ★★★：`luckyxiang6688/dsh-superagent-trace@5d6feab72868eb9caa6c93b7fd28f9721033424c`(2026-11-13，`0.1.1`)。读了 `README.md`、`package.json`、`cordis.patch.yml`，以及 `src/` 的 `index.ts`、`adapter/superagent/{db,stage}.ts`、`service/{routes,explain,reader,health,thoughts}.ts`、`adapter/session/zstd.ts`、`presenter/swimlane.ts`（头部）、`client/mount.tsx`；其余文件只按目录与行数统计。并与上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc` 的 `src/app/store.ts`、`src/kv.ts`、`src/core/stage.ts`、`src/deployment.ts` 逐点对位。**没有**装进 profile 跑，也没有拿一份真实 `orchestrator.sqlite` 验过面板。
 
+![dsh-superagent-trace 一图总览](01-trace.svg)
+
 ## 它替谁解决什么问题
 
 **角色**：已经装了一个 `superagent` profile 的维护者或值班者——不是插件作者,而是那个被问「这条消息怎么没接」的人;也包括要给团队写接入说明、需要一个能直接指给人看的界面的人。

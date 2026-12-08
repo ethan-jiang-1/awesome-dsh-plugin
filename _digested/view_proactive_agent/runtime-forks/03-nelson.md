@@ -14,6 +14,8 @@ asof: 2026-11-25
 > ★★★ 源码级，`NelsonLongXiang/dsh-open-a2a-net@4151721`（2026-11-25 15:51 +0100，工作树干净）。
 > 星标/npm 为 2026-11-26 实时读数；结构事实截止 2026-11-25。逐条深读见 [FAQ 06](../../../_faq_on_digested/02_superagent-dependents/lines/06-vendored-engine-a2a.md)。
 
+![dsh-open-a2a-net 一图总览](03-nelson.svg)
+
 ## 它替谁解决什么问题
 
 **角色**：已经在跑 A2A 网络、管着几台宿主的人——通常是那个既写插件又管部署的运营者。他手上有 DSH 宿主和 `a2a-net` CLI 身份，想把上游的 Source → Trigger → Ticket+Mandate → Assignment 领域引擎放进**自己的**宿主进程里用。

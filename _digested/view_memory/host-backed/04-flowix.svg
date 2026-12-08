@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="684" viewBox="0 0 960 684" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="684" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">flowix · 一图总览 —— 宿主发行 DSH:memo 经 stdio 到 Rust CLI,全本地</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @aad24946 · 2026-11-18</text>
+
+  <!-- 反向宿主 -->
+  <rect x="28" y="92" width="904" height="116" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="92" width="904" height="26" rx="10" fill="#2563eb"/>
+  <text x="480" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">反向宿主:Flowix 桌面(Tauri 2)自己发行 DSH —— 不是"插件接外部系统"</text>
+  <text x="44" y="136" font-size="10.5" fill="#475569">dsh/upstream.lock.json:2-3 钉 DSH @477b4f42 · 下载签名归档、SHA-256+minisign 校验、版本化目录、stdio 子进程拉起(dsh.rs:1470-1504)</text>
+  <text x="44" y="153" font-size="10.5" fill="#475569">flowix profile 固定挂三 bundle:dsh-base / dsh-appserver / dsh-flowix-memory(dsh.rs:677 · build-dsh-prod.mjs:59)</text>
+  <text x="44" y="172" font-size="10.5" fill="#dc2626" font-weight="600">DSH_PROFILE_DIR 由 Flowix 注入(host_registry.rs:36-43 · dsh.rs:1500-1503)——patch 在配置装载期求值,读 DSH 进程 env;</text>
+  <text x="44" y="188" font-size="10.5" fill="#dc2626" font-weight="600">手动 dsh plugin add 后独立启动没有它 → args 成 "undefined/…"、工具消失(判断,未实跑)——README 教的路只在自家产品里成立</text>
+
+  <!-- bundle -->
+  <rect x="28" y="228" width="272" height="242" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="228" width="272" height="26" rx="10" fill="#475569"/>
+  <text x="164" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">本 bundle · 380 行</text>
+  <text x="42" y="272" font-size="11" font-weight="700" fill="#0f172a">cordis.patch.yml:8-16 一行 insert</text>
+  <text x="42" y="288" font-size="10.5" fill="#475569">name @deepseek-ai/dsh-mcp-client(自带)</text>
+  <text x="42" y="303" font-size="10.5" fill="#475569">serverName flowix · transport stdio</text>
+  <text x="42" y="318" font-size="10.5" fill="#475569">有效配置 9 行;env/cwd/超时全默认</text>
+  <text x="42" y="336" font-size="11" font-weight="700" fill="#0f172a">launcher.mjs 162 行</text>
+  <text x="42" y="351" font-size="10.5" fill="#475569">:23-48 探测 CLI(/Applications/Flowix.app/…)</text>
+  <text x="42" y="366" font-size="10.5" fill="#475569">:75-95 透明代理 stdio</text>
+  <text x="42" y="381" font-size="10.5" fill="#475569">:97-158 找不到→冒充 MCP server:</text>
+  <text x="42" y="396" font-size="10.5" fill="#475569">tools/call 恒 isError+安装提示(:140-150)</text>
+  <text x="42" y="414" font-size="11" font-weight="700" fill="#0f172a">memo-tool-schema.json 54 行</text>
+  <text x="42" y="429" font-size="10.5" fill="#475569">24 参数键 · 17 action 单一工具</text>
+  <text x="42" y="444" font-size="10.5" fill="#475569">mcp.rs:84-86 include_str! 编译期嵌入</text>
+  <text x="42" y="459" font-size="10.5" fill="#475569">同一份 schema——挪走文件 Rust 编译失败</text>
+
+  <!-- CLI -->
+  <rect x="332" y="228" width="286" height="242" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="332" y="228" width="286" height="26" rx="10" fill="#475569"/>
+  <text x="475" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">flowix-cli(Rust)· 3,206 行</text>
+  <text x="346" y="272" font-size="11" font-weight="700" fill="#0f172a">mcp.rs 778 行:行分隔 JSON-RPC(:23-64)</text>
+  <text x="346" y="288" font-size="10.5" fill="#475569">tools/list 永远只回一个工具(:54)</text>
+  <text x="346" y="306" font-size="11" font-weight="700" fill="#0f172a">入参防线(模型侧无法变 shell)</text>
+  <text x="346" y="321" font-size="10.5" fill="#475569">参数键白名单硬拒(:157-190)</text>
+  <text x="346" y="336" font-size="10.5" fill="#475569">action 与旧 command 互斥(:113-117)</text>
+  <text x="346" y="351" font-size="10.5" fill="#475569">reject_shell_syntax 拒元字符(:641-652)</text>
+  <text x="346" y="366" font-size="10.5" fill="#475569">--file 一律拒,只收 content(:448-451)</text>
+  <text x="346" y="384" font-size="11" font-weight="700" fill="#0f172a">annotations(mcp.rs:93)</text>
+  <text x="346" y="399" font-size="10.5" fill="#475569">destructiveHint:true——delete/edit 同工具,</text>
+  <text x="346" y="414" font-size="10.5" fill="#475569">DSH 侧无法按动作分级授权</text>
+  <text x="346" y="432" font-size="11" font-weight="700" fill="#0f172a">地址语法 &lt;notebook-id&gt;::&lt;path&gt;</text>
+  <text x="346" y="447" font-size="10.5" fill="#475569">越界→note is outside configured</text>
+  <text x="346" y="462" font-size="10.5" fill="#475569">notebooks(path_store.rs:12-31)</text>
+
+  <!-- 落盘 -->
+  <rect x="650" y="228" width="282" height="242" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="650" y="228" width="282" height="26" rx="10" fill="#0f766e"/>
+  <text x="791" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">落盘:全本地</text>
+  <text x="664" y="272" font-size="11" font-weight="700" fill="#0f172a">~/.flowix/db/local.db</text>
+  <text x="664" y="287" font-size="10.5" fill="#475569">笔记本注册表(paths.rs:14-22)</text>
+  <text x="664" y="302" font-size="10.5" fill="#475569">FLOWIX_HOME 可覆盖根(:29-31)</text>
+  <text x="664" y="320" font-size="11" font-weight="700" fill="#0f172a">笔记 = Markdown 文件</text>
+  <text x="664" y="335" font-size="10.5" fill="#475569">定位键 (notebook_id, relative_path),</text>
+  <text x="664" y="350" font-size="10.5" fill="#475569">不为笔记生成独立 ID(types.rs:6-12)</text>
+  <text x="664" y="365" font-size="10.5" fill="#475569">frontmatter YAML(frontmatter.rs:36)</text>
+  <text x="664" y="383" font-size="11" font-weight="700" fill="#0f172a">SQLite 笔记索引</text>
+  <text x="664" y="398" font-size="10.5" fill="#475569">每次调用先 stat 对账 reconcile</text>
+  <text x="664" y="413" font-size="10.5" fill="#475569">(path_store.rs:207-214)</text>
+  <text x="664" y="428" font-size="10.5" fill="#475569">依赖只有 rusqlite,无 HTTP 客户端</text>
+  <text x="664" y="443" font-size="10.5" fill="#475569">(Cargo.toml:14-27)</text>
+  <text x="664" y="459" font-size="10.5" fill="#475569">mindmap 产物:…/.flowix/plugin/mindmap/</text>
+
+  <line x1="300" y1="300" x2="332" y2="300" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="316" y="292" text-anchor="middle" font-size="9" fill="#475569">stdio</text>
+  <line x1="618" y1="300" x2="650" y2="300" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="634" y="292" text-anchor="middle" font-size="9" fill="#0f766e">读写</text>
+  <line x1="650" y1="420" x2="618" y2="420" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="332" y1="420" x2="300" y2="420" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="480" y="486" text-anchor="middle" font-size="10" fill="#475569">← 结果同时给 text 摘要与 structuredContent(mcp.rs:674-697)· CLI 崩溃→launcher 退出,mcp-client 重连 10 次后掉线</text>
+
+  <!-- 边界 -->
+  <rect x="28" y="500" width="904" height="118" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="44" y="524" font-size="11.5" font-weight="700" fill="#dc2626">边界与隐私</text>
+  <text x="44" y="542" font-size="10.5" fill="#b91c1c">本层不出网:launcher 全文一个 URL 字符串、无 fetch;flowix-cli 依赖无 HTTP 客户端</text>
+  <text x="44" y="559" font-size="10.5" fill="#b91c1c">但 agent 触达 = 整个 ~/.flowix + 全部已注册笔记本,非当前工作目录;DSH sandbox 管不到 MCP server 内部的文件访问</text>
+  <text x="44" y="578" font-size="10.5" fill="#dc2626" font-weight="600">Flowix Cloud 同步引擎独立存在(app/flowix-sync/src/lib.rs:1-5):同步开启后被 agent 改过的笔记会进云通道</text>
+  <text x="44" y="595" font-size="10.5" fill="#b91c1c">——不是本 bundle 的行为,但它是这些数据实际会走的路;CLI 缺失时工具列表照常、调用必败(launcher.mjs:126-150)</text>
+  <text x="44" y="612" font-size="10.5" fill="#b91c1c">显式覆写 FLOWIX_DSH_MCP_CLI / FLOWIX_CLI_PATH 过期→不再回退 PATH(:23-25)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="640" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="660" font-size="12" fill="#f8fafc" font-weight="700">320★ ⚠(08-19)→518(11-18)· 属主项目(桌面应用)</text>
+  <text x="384" y="659" font-size="11.5" fill="#94a3b8">非 npm 包(registry 404)· AGPL-3.0</text>
+  <text x="616" y="659" font-size="11.5" fill="#94a3b8">bundle 380 行 · CLI 3,206 行 · 扩散 0</text>
+  <text x="916" y="660" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

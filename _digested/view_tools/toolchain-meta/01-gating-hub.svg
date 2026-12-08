@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">gating-hub · 一图总览 —— 补丁当控制面:预检 / 回滚 / 隔离 / 市场</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @3d257995 · 2026-11-18</text>
+
+  <!-- ① 左列:写宿主文件(边界) -->
+  <rect x="28" y="88" width="264" height="300" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="28" y="88" width="264" height="26" rx="10" fill="#dc2626"/>
+  <text x="160" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">它直接写宿主文件(无 API 中介)</text>
+
+  <rect x="44" y="122" width="232" height="44" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="56" y="139" font-size="10" fill="#475569">profile cordis.patch.yml:追加停用/</text>
+  <text x="56" y="153" font-size="10" fill="#475569">启用行(patch.js:100-110,155-183)</text>
+
+  <rect x="44" y="172" width="232" height="40" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="56" y="189" font-size="10" fill="#475569">profile package.json 的 dsh.profile</text>
+  <text x="56" y="203" font-size="10" fill="#475569">.bundles(install.js:37-49)</text>
+
+  <rect x="44" y="218" width="232" height="44" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="56" y="235" font-size="10" fill="#475569">.agent-presets/*.cordis.yml:迁移旧</text>
+  <text x="56" y="249" font-size="10" fill="#475569">字段(:59-94);隔离改名 .broken-&lt;ts&gt;</text>
+
+  <rect x="44" y="268" width="232" height="44" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="56" y="285" font-size="10" fill="#475569">DSH 安装树:全树 checkpoint + 给</text>
+  <text x="56" y="299" font-size="10" fill="#475569">dsh-app-boot 容错补丁(:97-115)</text>
+
+  <rect x="44" y="318" width="232" height="44" rx="6" fill="#fee2e2"/>
+  <text x="56" y="335" font-size="10" fill="#991b1b" font-weight="600">与官方插件管理器是共同写目标,</text>
+  <text x="56" y="349" font-size="10" fill="#991b1b">无跨进程锁(patch.js:143-154)</text>
+
+  <!-- ② 中列:控制台四环 -->
+  <rect x="328" y="88" width="312" height="300" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="328" y="88" width="312" height="26" rx="10" fill="#475569"/>
+  <text x="484" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">控制台 · lib/ 47,405 行 · 零依赖</text>
+
+  <rect x="344" y="120" width="280" height="52" rx="8" fill="#eff6ff"/>
+  <text x="356" y="137" font-size="10" fill="#1e40af" font-weight="600">一条 insert(id plugin-console);inject</text>
+  <text x="356" y="151" font-size="10" fill="#1e40af">['webServer','loader'] → /plugin-console</text>
+  <text x="356" y="165" font-size="10" fill="#1e40af">76 条路由(lib/index.js:102-131)</text>
+
+  <rect x="344" y="180" width="134" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="352" y="196" font-size="10.5" font-weight="700" fill="#0f172a">环1 契约预检</text>
+  <text x="352" y="211" font-size="9" fill="#475569">npm 拉迁移边(:179-188)</text>
+  <text x="352" y="224" font-size="9" fill="#475569">扫描生产方(:172-221)</text>
+  <text x="352" y="237" font-size="9" fill="#475569">就地重写 kind+备份</text>
+  <text x="352" y="250" font-size="9" fill="#475569">(format-scan:370-415)</text>
+
+  <rect x="486" y="180" width="134" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="494" y="196" font-size="10.5" font-weight="700" fill="#0f172a">环2 升级与回滚</text>
+  <text x="494" y="211" font-size="9" fill="#475569">三件备份(:449-462)</text>
+  <text x="494" y="224" font-size="9" fill="#475569">PowerShell 仅 win32</text>
+  <text x="494" y="237" font-size="9" fill="#475569">(非 win32 501,:287-301)</text>
+  <text x="494" y="250" font-size="9" fill="#475569">隔离 ≤3 轮(:613-626)</text>
+
+  <rect x="344" y="280" width="134" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="352" y="296" font-size="10.5" font-weight="700" fill="#0f172a">环3 常驻门控</text>
+  <text x="352" y="311" font-size="9" fill="#475569">指纹三字段(:110-129)</text>
+  <text x="352" y="324" font-size="9" fill="#475569">变化 → 只读预检 4s</text>
+  <text x="352" y="337" font-size="9" fill="#475569">(auto-preflight:27-33)</text>
+  <text x="352" y="350" font-size="9" fill="#475569">证据禁用+快照(safe-boot)</text>
+
+  <rect x="486" y="280" width="134" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="494" y="296" font-size="10.5" font-weight="700" fill="#0f172a">环4 市场与安装</text>
+  <text x="494" y="311" font-size="9" fill="#475569">5 个索引源指向自家仓</text>
+  <text x="494" y="324" font-size="9" fill="#475569">(jsDelivr+ghproxy+raw)</text>
+  <text x="494" y="337" font-size="9" fill="#475569">装包写 profile(:37-49)</text>
+  <text x="494" y="350" font-size="9" fill="#475569">npm/GitHub/Gitee 多源</text>
+
+  <!-- 结构性代价 -->
+  <rect x="328" y="404" width="312" height="96" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="344" y="422" font-size="11.5" font-weight="700" fill="#dc2626">结构性代价</text>
+  <text x="344" y="438" font-size="10" fill="#b91c1c">safeMode 一轮禁掉全部第三方行(:598-604)</text>
+  <text x="344" y="452" font-size="10" fill="#b91c1c">被禁行写进 cordis.patch.yml,面板</text>
+  <text x="344" y="466" font-size="10" fill="#b91c1c">再启用吃 409 软锁(plugins.js:77-107)</text>
+  <text x="344" y="480" font-size="10" fill="#b91c1c">无 ctx.provide——没有人能调用它(:69-83)</text>
+
+  <!-- ③ 右列:外部源 -->
+  <rect x="668" y="88" width="264" height="280" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="668" y="88" width="264" height="26" rx="10" fill="#d97706"/>
+  <text x="800" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">外部源:发现层+安装器</text>
+
+  <rect x="684" y="120" width="232" height="40" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="696" y="137" font-size="10" fill="#475569">npm registry:npmmirror 主 /</text>
+  <text x="696" y="151" font-size="10" fill="#475569">npmjs 备(sources.js:266-304)</text>
+
+  <rect x="684" y="168" width="232" height="52" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="696" y="185" font-size="10" fill="#475569">api.github.com + gh CLI 并行竞速;</text>
+  <text x="696" y="199" font-size="10" fill="#475569">gh 走 GH_TOKEN env,不上命令行</text>
+  <text x="696" y="213" font-size="10" fill="#475569">(http.js:79-86,223-251)</text>
+
+  <rect x="684" y="228" width="232" height="52" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="696" y="245" font-size="10" fill="#475569">自家仓库 5 个索引 URL:index.json</text>
+  <text x="696" y="259" font-size="10" fill="#475569">@main 可变指针,无签名校验</text>
+  <text x="696" y="273" font-size="10" fill="#475569">(market.js:408-498)</text>
+
+  <rect x="684" y="288" width="232" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="696" y="305" font-size="10" fill="#b91c1c" font-weight="600">Gitee OAuth secrets 存 0600 文件:</text>
+  <text x="696" y="319" font-size="9" fill="#b91c1c">~/.dsh/plugin-console-sources.secrets.json</text>
+  <text x="696" y="333" font-size="9.5" fill="#b91c1c">(sources.js:184);/sources 响应打码</text>
+
+  <!-- 信任模型 -->
+  <rect x="668" y="404" width="264" height="96" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="684" y="422" font-size="11.5" font-weight="700" fill="#dc2626">信任模型</text>
+  <text x="684" y="438" font-size="10" fill="#b91c1c">索引取回直接进缓存,无摘要/签名</text>
+  <text x="684" y="452" font-size="10" fill="#b91c1c">——能改该仓库/CDN 的人能改推荐</text>
+  <text x="684" y="466" font-size="10" fill="#b91c1c">但装什么仍要过 pnpm 与安装校验</text>
+  <text x="684" y="480" font-size="10" fill="#b91c1c">遥测:无(telemetry grep 0 命中)</text>
+
+  <!-- 箭头 -->
+  <line x1="292" y1="180" x2="328" y2="180" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="298" y="172" font-size="9" fill="#475569">读</text>
+  <line x1="328" y1="224" x2="292" y2="224" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <text x="296" y="240" font-size="9" fill="#dc2626">写(.bak)</text>
+  <line x1="640" y1="180" x2="668" y2="160" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="628" y="146" font-size="9" fill="#475569">拉契约/索引</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">54★(08-19 ⚠)→ 131(11-18)· forks 7</text>
+  <text x="290" y="598" font-size="11.5" fill="#94a3b8">npm @noob-stupid/dsh-plugin-console@0.5.110</text>
+  <text x="560" y="598" font-size="11.5" fill="#94a3b8">零运行时依赖 · 950 提交/126 版 · 扩散 0</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级:★★(README + 官方文档 `docs/` + `compose.yaml` + `package.json` 核验);**未逐行读源码**(参考卡,不要求八段)。参考坐标:`milind-soni/OpenMausBot@b2286fcc7aa3a28aee730ce88ac8fae4ca405c4b`(2026-11-27 `main` 头)。
 > **未收录于 `awesome-dsh-plugin` 注册表**(外部开源独立产品,但原生支持通过 `customAcp` 零代码挂载 DSH 为工作引擎,也可通过 `openmausbot mcp` 被 DSH 编排)。实时星标为 2026-11-27 GitHub API 读数。
 
+![OpenMausBot 一图总览](01-openmausbot.svg)
+
 ## 它替谁解决什么问题
 
 **想在本地或自托管服务器上复刻 Grok Bot / Meta Muse / OpenAI Dots 多 Bot 联系人体验、但又想自带订阅/执行引擎(包括 DSH)的个人重度用户与插件架构师。** 闭源商业个人 Agent 面临地区封锁、订阅上限和平台锁死;而社区现存的轻量 DSH 插件大多只做单个切面(只做 IM 或只做浏览器)。OpenMausBot 把“多 Bot 联系人侧栏 + 每 Bot 独立沙箱/浏览器 + 定时/Webhook 触发 + 凭证库 + 可移植 Playbook”做成了一个完整的本地优先宿主壳。

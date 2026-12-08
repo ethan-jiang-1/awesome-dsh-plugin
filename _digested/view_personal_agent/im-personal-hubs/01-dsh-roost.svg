@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#2563eb"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-roost · 一图总览 —— QQ 常驻入口:6 级说话人剪枝 + 三层夜间整理记忆</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#2563eb" font-weight="700">★★★ @04af0822 · 2026-11-27</text>
+
+  <!-- ① QQ 侧 -->
+  <rect x="28" y="88" width="204" height="196" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="204" height="26" rx="10" fill="#2563eb"/>
+  <text x="130" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">QQ 官方开放平台</text>
+  <text x="44" y="132" font-size="10.5" fill="#0f172a" font-weight="600">c2c / group / guild / dm</text>
+  <text x="44" y="152" font-size="10" fill="#475569">主动召回 4 窗 1/3/7/30 天</text>
+  <text x="44" y="166" font-size="10" fill="#475569">硬截断(wakeup.js);群主动推送</text>
+  <text x="44" y="180" font-size="10" fill="#475569">需专门授权</text>
+  <text x="44" y="200" font-size="10" fill="#475569">单条 1,500 字 · 图池上限 100 张</text>
+  <text x="44" y="214" font-size="10" fill="#475569">撤回仅 2 分钟(channel.js:580-667)</text>
+  <text x="44" y="236" font-size="10" fill="#475569">不可自动化三步:建应用·开</text>
+  <text x="44" y="250" font-size="10" fill="#475569">「接收所有消息」·拉群进群</text>
+  <text x="44" y="264" font-size="10" fill="#64748b">(setup.js:7-11)</text>
+
+  <!-- 内核 -->
+  <rect x="28" y="304" width="204" height="92" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+  <text x="44" y="324" font-size="11" font-weight="700" fill="#0f172a">qq-bot-roost 独立内核</text>
+  <text x="44" y="340" font-size="10" fill="#475569">(QQ Official OpenAPI;</text>
+  <text x="44" y="354" font-size="10" fill="#475569">源码不在本仓,外部进程)</text>
+  <text x="44" y="372" font-size="10" fill="#475569">roost-host/1:WS/HTTP+SSE</text>
+  <text x="44" y="386" font-size="10" fill="#475569">断线带 seq gap 检测 + POST /rpc</text>
+  <line x1="130" y1="284" x2="130" y2="302" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+
+  <!-- ② 宿主每回合管线 -->
+  <rect x="262" y="88" width="400" height="308" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="262" y="88" width="400" height="26" rx="10" fill="#475569"/>
+  <text x="462" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">dsh-roost 宿主(src/host.js 18,489 行)每回合管线</text>
+
+  <rect x="276" y="122" width="372" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="288" y="140" font-size="11" font-weight="700" fill="#0f172a">① 入站定级(permissions.js:26-53,180-206)</text>
+  <text x="288" y="156" font-size="10" fill="#475569">owner(0) &gt; admin(1) &gt; manager(2) &gt; helper(3)</text>
+  <text x="288" y="170" font-size="10" fill="#475569">&gt; member(9999) &gt; unknown;bucketOfLevel 先拒空串</text>
+
+  <rect x="276" y="186" width="372" height="62" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="288" y="204" font-size="11" font-weight="700" fill="#1d4ed8">② tools.restrict 动态剪枝(host.js:9264-9274)</text>
+  <text x="288" y="220" font-size="10" fill="#475569">先读 tools.schemas() 再算 deny=pool\allow,规避</text>
+  <text x="288" y="234" font-size="10" fill="#475569">未知工具名整批抛错;普通成员默认仅留</text>
+  <text x="288" y="242" font-size="10" fill="#475569">memory_search / qq_send / qq_close(排除 qq_send_file)</text>
+
+  <rect x="276" y="256" width="372" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="288" y="274" font-size="11" font-weight="700" fill="#0f172a">③ 工具执行纵深(tools.js:165-172)</text>
+  <text x="288" y="290" font-size="10" fill="#475569">memory_note 执行期二次验 caller 为 owner 防污染;</text>
+  <text x="288" y="304" font-size="10" fill="#475569">memory_search 非 owner/admin 禁查 global 跨群记忆</text>
+
+  <rect x="276" y="320" width="372" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="288" y="337" font-size="11" font-weight="700" fill="#0f172a">④ 回合结束 finally 无条件恢复工具集(host.js:9838-9843)</text>
+  <text x="288" y="350" font-size="10" fill="#475569">下一位说话人进入时重新从 ① 开始</text>
+
+  <rect x="276" y="360" width="372" height="26" rx="6" fill="#fef3c7"/>
+  <text x="286" y="377" font-size="10" fill="#92400e" font-weight="600">危险命令确认门(safety.js:21-194):10 类破坏正则,QQ 回「确认」5 分钟 TTL+命令指纹</text>
+
+  <!-- 剪枝循环箭头 -->
+  <path d="M282,342 C258,300 258,220 274,190" fill="none" stroke="#2563eb" stroke-width="1.3" marker-end="url(#arrBlue)"/>
+
+  <!-- ③ 记忆 -->
+  <rect x="692" y="88" width="240" height="308" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="692" y="88" width="240" height="26" rx="10" fill="#16a34a"/>
+  <text x="812" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">三层记忆(零外部 DB)</text>
+  <text x="708" y="132" font-size="10.5" fill="#0f172a" font-weight="600">白天:规则分类 critical/important/</text>
+  <text x="708" y="147" font-size="10.5" fill="#475569">normal 写 SQLite,零 LLM 调用</text>
+  <text x="708" y="165" font-size="10.5" fill="#0f172a" font-weight="600">夜间单次 consolidate(consolidate.js)</text>
+  <text x="708" y="180" font-size="10" fill="#475569">≤5 群 / 80 行 / 6,000 字批量蒸馏</text>
+  <text x="708" y="202" font-size="10.5" fill="#166534" font-weight="700">L1 memory.json(memory.js)</text>
+  <text x="708" y="217" font-size="10" fill="#475569">衰减 R=exp(-age/tau);低置信不覆高置信</text>
+  <text x="708" y="238" font-size="10.5" fill="#166534" font-weight="700">L2 journal.sqlite(journal.js)</text>
+  <text x="708" y="253" font-size="10" fill="#475569">node:sqlite FTS5 中文 bigram+向量,只压不删</text>
+  <text x="708" y="274" font-size="10.5" fill="#166534" font-weight="700">L3 graph.sqlite(graph.js)</text>
+  <text x="708" y="289" font-size="10" fill="#475569">双时态边 + suppress 墓碑,防删除关系夜间回生</text>
+  <text x="708" y="310" font-size="10.5" fill="#0f172a" font-weight="600">1:1 会话映射(sessions.js:56-354)</text>
+  <text x="708" y="325" font-size="10" fill="#475569">sessions.json 写前合并 + 10 分钟删除墓碑</text>
+  <text x="708" y="339" font-size="10" fill="#475569">防复活 + 原子替换 + 坏 JSON 隔离留 3 份</text>
+  <text x="708" y="360" font-size="10" fill="#475569">主动面:SpeakUp 默认关,8–23 时 ≤3 次/日,</text>
+  <text x="708" y="374" font-size="10" fill="#475569">未回复自动止骚扰(speakup.js:23-447)</text>
+
+  <line x1="662" y1="160" x2="690" y2="160" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="664" y="150" font-size="9.5" fill="#166534">夜间批处理</text>
+
+  <!-- 底部:接入 + 红界 -->
+  <rect x="28" y="416" width="440" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="44" y="436" font-size="11.5" font-weight="700" fill="#1e40af">接入与提示面</text>
+  <text x="44" y="455" font-size="10" fill="#475569">cordis.patch.yml:16-101:roost + roost-private/social 两 preset,</text>
+  <text x="44" y="470" font-size="10" fill="#475569">同挂 dsh-tool-fs+bash/pwsh;persona complete:true 剥编程基底</text>
+  <text x="44" y="488" font-size="10" fill="#475569">12 槽 systemPrompt(host.js:8528-8944):上下文/表情包/场景/</text>
+  <text x="44" y="503" font-size="10" fill="#475569">静态记忆/情绪/人设世界书/权限说明/末尾 roost-guard(910);</text>
+  <text x="44" y="518" font-size="10" fill="#475569">动态召回塞用户消息保前缀缓存(L8853-8865)</text>
+  <text x="44" y="536" font-size="10" fill="#475569">inject 4 服务;回环 127.0.0.1:17321(server.js:62-225);</text>
+  <text x="44" y="551" font-size="10" fill="#475569">首启向导按 Gitee→npm→GitHub 拉内核(setup.js:37-41,853-871)</text>
+
+  <rect x="492" y="416" width="440" height="150" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="508" y="436" font-size="11.5" font-weight="700" fill="#dc2626">出站防越权的已知缺口(源码实锤)</text>
+  <text x="508" y="456" font-size="10" fill="#7f1d1d">· 群聊 confirmGate 未核对回复者身份(host.js:9037-9056,</text>
+  <text x="508" y="471" font-size="10" fill="#7f1d1d">  只验 chatId 与 !fromApi):主人触发危险命令的 5 分钟窗口内,</text>
+  <text x="508" y="486" font-size="10" fill="#7f1d1d">  其他群成员回「确认」理论上可代放行(待验证前置分支)</text>
+  <text x="508" y="505" font-size="10" fill="#7f1d1d">· 不是 OS 沙箱:README L137 明示跑在宿主 OS 用户权限下,</text>
+  <text x="508" y="520" font-size="10" fill="#7f1d1d">  工具限制仅约束 LLM 侧调用;未做凭据盲填隔离</text>
+  <text x="508" y="539" font-size="10" fill="#7f1d1d">· src/host.js 单文件 18,489 行 / client 27,320 行,审计门槛高;</text>
+  <text x="508" y="554" font-size="10" fill="#7f1d1d">  内核 qq-bot-roost 源码不在本仓(待验证 token 落盘与回调签名)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="582" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="602" font-size="12" fill="#f8fafc" font-weight="700">55★ / 3 forks · npm 月下载 22,012(10-28~11-26)</text>
+  <text x="320" y="602" font-size="11.5" fill="#94a3b8">AGPL-3.0-only · v1.4.7 · 已入注册表(remote 类)</text>
+  <text x="640" y="602" font-size="11.5" fill="#94a3b8">src 9.99 万行 · 292 测试套件 7.9 万行 · 零 npm 依赖</text>
+  <text x="916" y="602" text-anchor="end" font-size="11" fill="#2563eb" font-weight="700">证据 ★★★</text>
+</svg>

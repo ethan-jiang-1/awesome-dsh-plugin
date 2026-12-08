@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="726" viewBox="0 0 960 726" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="726" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">agent-team-gui · 小队是 Settings 里的持久数据,不是能被接过去的协议</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @9e952e0 · 2026-11-18</text>
+
+  <!-- ① DSH 宿主注入面 -->
+  <rect x="28" y="88" width="218" height="472" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="218" height="26" rx="10" fill="#2563eb"/>
+  <text x="137" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · 硬依赖 7 个服务</text>
+  <text x="44" y="134" font-size="10.5" fill="#0f172a" font-weight="600">static inject:storageDomain / tools /</text>
+  <text x="44" y="150" font-size="10.5" fill="#0f172a" font-weight="600">subagents / llm / agents / sessions /</text>
+  <text x="44" y="166" font-size="10.5" fill="#0f172a" font-weight="600">systemPrompt(index.ts:36)</text>
+  <text x="44" y="184" font-size="10.5" fill="#475569">工具 ×2:dispatch_to_squad /</text>
+  <text x="44" y="200" font-size="10.5" fill="#475569">continue_squad_run + 执行闸(:72-74)</text>
+  <text x="44" y="218" font-size="10.5" fill="#475569">systemPrompt.section:agent-team:</text>
+  <text x="44" y="234" font-size="10.5" fill="#475569">squad-mode,order 118 动态生成(:76-80)</text>
+  <text x="44" y="252" font-size="10.5" fill="#475569">RPC 复用宿主 connection.fetch,</text>
+  <text x="44" y="268" font-size="10.5" fill="#475569">path /api/agentTeamGui(rpc.ts:583-592)</text>
+  <text x="44" y="286" font-size="10.5" fill="#475569">AgentTeamService 自开存储域、自挂表、</text>
+  <text x="44" y="302" font-size="10.5" fill="#475569">自起子代理、自落运行记录(:35-83)</text>
+  <rect x="44" y="316" width="186" height="70" rx="6" fill="#fef3c7"/>
+  <text x="54" y="335" font-size="10" fill="#92400e" font-weight="700">可选服务软降级:</text>
+  <text x="54" y="351" font-size="10" fill="#92400e">jobs 缺 → backgroundRuns=false;</text>
+  <text x="54" y="367" font-size="10" fill="#92400e">connection 缺 → host 仍工作、浏览器侧全挂</text>
+  <text x="44" y="404" font-size="10" fill="#64748b">(execution-service.ts:109-111 · rpc.ts:584)</text>
+  <text x="44" y="424" font-size="10.5" fill="#475569">无自建 server、无侧栏、无 websocket;</text>
+  <text x="44" y="440" font-size="10.5" fill="#475569">manifest 只有一条 insert + client 声明,</text>
+  <text x="44" y="456" font-size="10.5" fill="#475569">不改宿主一行代码(cordis.patch.yml:1-10)</text>
+  <text x="44" y="474" font-size="10.5" fill="#475569">工具策略 allow 名单必须能在父会话作用域</text>
+  <text x="44" y="490" font-size="10.5" fill="#475569">解析,否则 INVALID_DISPATCH(:735-745)</text>
+  <text x="44" y="508" font-size="10.5" fill="#475569">写通道:进程内 FIFO + 补偿写</text>
+  <text x="44" y="524" font-size="10.5" fill="#475569">(write-coordinator.ts:1-6,41-51)</text>
+  <text x="44" y="544" font-size="10" fill="#1d4ed8" font-weight="600">与 DSH agent preset 零代码关系(grep 0 命中)</text>
+
+  <!-- ② 派工流水线 -->
+  <rect x="270" y="88" width="318" height="472" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="270" y="88" width="318" height="26" rx="10" fill="#475569"/>
+  <text x="429" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">派工流水线 · agent/pre-step 一次走完(index.ts:86-171)</text>
+
+  <circle cx="290" cy="136" r="9" fill="#2563eb"/>
+  <text x="290" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">1</text>
+  <text x="306" y="136" font-size="10.5" fill="#0f172a">认领一次性 next_modes:claimedMessageId</text>
+  <text x="306" y="151" font-size="10" fill="#64748b">绑定到具体人类消息(definition-service.ts:609-631)</text>
+
+  <circle cx="290" cy="170" r="9" fill="#2563eb"/>
+  <text x="290" y="174" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">2</text>
+  <text x="306" y="170" font-size="10.5" fill="#0f172a">模式解析:一次性选择 &gt; 会话级覆盖 &gt; 项目默认</text>
+  <text x="306" y="185" font-size="10" fill="#64748b">(project_defaults 按 cwd 键)(definition-service.ts:636-648)</text>
+
+  <circle cx="290" cy="204" r="9" fill="#2563eb"/>
+  <text x="290" y="208" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">3</text>
+  <text x="306" y="204" font-size="10.5" fill="#0f172a">门:triggerMode=guaranteed 在 lead 之前派工;</text>
+  <text x="306" y="219" font-size="10" fill="#64748b">activationMode=manual 直接不派(index.ts:113-115)</text>
+
+  <circle cx="290" cy="238" r="9" fill="#2563eb"/>
+  <text x="290" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">4</text>
+  <text x="306" y="238" font-size="10.5" fill="#0f172a">幂等 claim 这条人类消息:同时查 message_claims</text>
+  <text x="306" y="253" font-size="10" fill="#64748b">与 runs.sourceMessageId,重复派工挡在门外(:655-665)</text>
+
+  <circle cx="290" cy="272" r="9" fill="#2563eb"/>
+  <text x="290" y="276" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">5</text>
+  <text x="306" y="272" font-size="10.5" fill="#0f172a">先写 run 行再规划(:1426);planner 子代理:</text>
+  <text x="306" y="287" font-size="10" fill="#64748b">fork 继承历史 / spawn 喂截断文本,禁工具、maxDepth 1(:939-1045)</text>
+
+  <circle cx="290" cy="306" r="9" fill="#2563eb"/>
+  <text x="290" y="310" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">6</text>
+  <text x="306" y="306" font-size="10.5" fill="#0f172a">executionWaves() 按依赖切波(有界 DAG,环在校验</text>
+  <text x="306" y="321" font-size="10" fill="#64748b">阶段就拒),波内按 min(maxConcurrency,成员数) 分批(:1522)</text>
+
+  <circle cx="290" cy="340" r="9" fill="#2563eb"/>
+  <text x="290" y="344" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">7</text>
+  <text x="306" y="340" font-size="10.5" fill="#0f172a">runMember:ctx.subagents.start(provider,</text>
+  <text x="306" y="355" font-size="10" fill="#64748b">{agentOptions, persona, toolFilter})(:620-636)</text>
+
+  <circle cx="290" cy="374" r="9" fill="#2563eb"/>
+  <text x="290" y="378" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">8</text>
+  <text x="306" y="374" font-size="10.5" fill="#0f172a">qualityGate:review → repair 最多 2 轮,拒绝只让</text>
+  <text x="306" y="389" font-size="10" fill="#64748b">repair 改再回同一 reviewer(:1221-1305)</text>
+
+  <circle cx="290" cy="408" r="9" fill="#2563eb"/>
+  <text x="290" y="412" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">9</text>
+  <text x="306" y="408" font-size="10.5" fill="#0f172a">结果 + 官方 usage 写回 run 行;压成一条 plugin</text>
+  <text x="306" y="423" font-size="10" fill="#64748b">来源 user notice 回灌给 lead(index.ts:161-170)</text>
+
+  <rect x="286" y="436" width="286" height="108" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="300" y="457" font-size="11" font-weight="800" fill="#1d4ed8">状态词(spec.ts:314-358 · run-history.ts:123-142)</text>
+  <text x="300" y="475" font-size="10.5" fill="#1e40af">runs.status 九态 / phase 七态;一次派工 = 一条人类消息</text>
+  <text x="300" y="491" font-size="10.5" fill="#1e40af">重启收敛:planning/queued/running → interrupted</text>
+  <text x="300" y="507" font-size="10.5" fill="#1e40af">interrupted 不在可续跑集合:只能显式重试,</text>
+  <text x="300" y="523" font-size="10.5" fill="#1e40af">且是重放持久化 plan,不是重新规划</text>
+  <text x="300" y="538" font-size="10" fill="#1d4ed8">(execution-service.ts:247-259,1939-1983;每链 ≤1 次)</text>
+
+  <!-- ③ 状态存储 8 表 -->
+  <rect x="612" y="88" width="320" height="472" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="612" y="88" width="320" height="26" rx="10" fill="#475569"/>
+  <text x="772" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">状态存储 · 宿主 storage domain 8 张表</text>
+
+  <rect x="628" y="124" width="288" height="152" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="640" y="144" font-size="11" font-weight="700" fill="#0f172a">defineDomain('agent_team_gui', version: 0)</text>
+  <text x="640" y="160" font-size="10" fill="#dc2626">version 0 是刻意的:拒绝版本上调、无迁移 API(spec.ts:378-393)</text>
+  <text x="640" y="177" font-size="10.5" fill="#475569">agents:systemPrompt 5 万字符即"人设";无 persona 字段</text>
+  <text x="640" y="193" font-size="10.5" fill="#475569">squads:≤32 成员 · triggerMode/failurePolicy/</text>
+  <text x="640" y="209" font-size="10.5" fill="#475569">maxConcurrency/tokenBudget/qualityGate(:82-107)</text>
+  <text x="640" y="225" font-size="10.5" fill="#475569">runs:九态 + definitionSnapshot + 逐成员 attempts/usage</text>
+  <text x="640" y="241" font-size="10.5" fill="#475569">session_modes · next_modes · message_claims</text>
+  <text x="640" y="257" font-size="10.5" fill="#475569">squad_versions · project_defaults(spec.ts:31-47,314-358)</text>
+  <text x="640" y="272" font-size="10" fill="#64748b">删成员有保护:不删最后一名/qualityGate owner,级联写新版本(:290-312)</text>
+
+  <rect x="628" y="286" width="288" height="72" rx="8" fill="#fef3c7"/>
+  <text x="640" y="306" font-size="10.5" fill="#92400e" font-weight="800">定义在派工时冻结</text>
+  <text x="640" y="323" font-size="10.5" fill="#92400e">run 行存 definitionSnapshot;续跑前比对当前定义,</text>
+  <text x="640" y="339" font-size="10.5" fill="#92400e">变了就要求人重新审阅(execution-service.ts:1394,325-329)</text>
+  <text x="640" y="353" font-size="10" fill="#a16207">8 表在宿主 storage domain 里:后端被重置 = 小队全丢,只靠手工导出</text>
+
+  <rect x="628" y="368" width="288" height="134" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="640" y="389" font-size="11.5" font-weight="700" fill="#0f172a">Web 面 · 4 个 slot + 1 条 RPC(client/index.ts:59-87)</text>
+  <text x="640" y="407" font-size="10.5" fill="#475569">settings.section(id agent-teams):小队/成员编辑器</text>
+  <text x="640" y="423" font-size="10.5" fill="#475569">conversation.input.right / input.dock:Composer 选择器</text>
+  <text x="640" y="439" font-size="10.5" fill="#475569">conversation.view:Run Center(重试/取消/导出/洞察)</text>
+  <text x="640" y="455" font-size="10.5" fill="#475569">RPC 32 endpoint 一个 handler switch 分发(rpc.ts:298-553)</text>
+  <text x="640" y="471" font-size="10.5" fill="#475569">握手 AGENT_TEAM_RPC_API_VERSION=6;不一致 →</text>
+  <text x="640" y="486" font-size="10.5" fill="#475569">报「客户端/宿主版本不一致,重启 DSH 并刷新」不静默降级</text>
+  <text x="640" y="500" font-size="10" fill="#64748b">(client/controller.ts:65,540-546)</text>
+
+  <text x="628" y="520" font-size="10" fill="#64748b">Run Center 轮询:有 live 运行 850 ms 一次,settled 后 5 s</text>
+  <text x="628" y="535" font-size="10" fill="#64748b">(run-store.ts:53)· token 用量取宿主官方投影,0 不伪造(:42-75)</text>
+
+  <!-- 箭头 -->
+  <line x1="246" y1="300" x2="268" y2="300" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="257" y="290" text-anchor="middle" font-size="10" fill="#2563eb">pre-step</text>
+  <line x1="588" y1="300" x2="610" y2="300" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="599" y="290" text-anchor="middle" font-size="10" fill="#475569">读写</text>
+  <line x1="588" y1="420" x2="610" y2="420" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="599" y="410" text-anchor="middle" font-size="10" fill="#475569">快照/轮询</text>
+
+  <!-- 红虚线 -->
+  <rect x="28" y="576" width="292" height="92" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="44" y="597" font-size="12" font-weight="800" fill="#dc2626">宿主被钉死在 0.1.5.x</text>
+  <text x="44" y="616" font-size="10.5" fill="#b91c1c">21 个 peer 全部 >=0.1.5-rc.1 &lt;0.1.6-0</text>
+  <text x="44" y="632" font-size="10.5" fill="#b91c1c">(package.json:102-123);0.2.x 把 toolFilter/</text>
+  <text x="44" y="648" font-size="10.5" fill="#b91c1c">persona 换成 agentPreset → 需改造后使用,</text>
+  <text x="44" y="661" font-size="10" fill="#b91c1c">保留作团队/UI 机制参考</text>
+
+  <rect x="334" y="576" width="292" height="92" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="350" y="597" font-size="12" font-weight="800" fill="#dc2626">过滤器 + 执行闸,不是沙箱</text>
+  <text x="350" y="616" font-size="10.5" fill="#b91c1c">成员工具策略在启动时以 toolFilter 下发,</text>
+  <text x="350" y="632" font-size="10.5" fill="#b91c1c">deny 集合排除 run_code;子代理内硬拒递归</text>
+  <text x="350" y="648" font-size="10.5" fill="#b91c1c">派工(delegation-policy.ts:19-50);作者自述</text>
+  <text x="350" y="661" font-size="10" fill="#b91c1c">自定义工具与外部程序不在 OS 级沙箱内</text>
+
+  <rect x="640" y="576" width="292" height="92" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="656" y="597" font-size="12" font-weight="800" fill="#dc2626">重启 = interrupted,不可续</text>
+  <text x="656" y="616" font-size="10.5" fill="#b91c1c">活动 run 一律 interrupted,diagnose recovery</text>
+  <text x="656" y="632" font-size="10.5" fill="#b91c1c">改 failed;续跑只放行 failed|partial,</text>
+  <text x="656" y="648" font-size="10.5" fill="#b91c1c">每条链最多 1 次(run-history.ts:123-142,</text>
+  <text x="656" y="661" font-size="10" fill="#b91c1c">execution-service.ts:1379)· 默认不清理,run 膨胀</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="684" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="704" font-size="12" fill="#f8fafc" font-weight="700">★ 84⚠(08-19,v1.0.0 当天)→ 288(11-18)</text>
+  <text x="312" y="704" font-size="11.5" fill="#94a3b8">npm 404,走 GitHub release tgz 分发</text>
+  <text x="548" y="704" font-size="11.5" fill="#94a3b8">扩散 0(15 条同名前缀无一提及本插件)</text>
+  <text x="768" y="704" font-size="11.5" fill="#94a3b8">src 9,460 行 / 229 it</text>
+  <text x="916" y="704" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

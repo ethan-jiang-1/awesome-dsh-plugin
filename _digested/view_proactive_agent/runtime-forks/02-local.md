@@ -14,6 +14,8 @@ asof: 2026-11-25
 > 证据等级 ★★★(源码级;`mengzhongjie/dsh-superagent-local@fe5929a`,2026-11-08)。**没有**在干净机器上装/跑,同名冲突的失败形态未实测。
 > 星标/forks 为 2026-11-25 GitHub API 实时值。上游基线 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`(0.1.0,schema 11)。
 
+![dsh-superagent-local 一图总览](02-local.svg)
+
 ## 它替谁解决什么问题
 
 **一个人,或两三个人的小组,活从自己机器的工作区来,却没有一个能派活的入口。** 他手上是编辑器里打开的一个目录和一个跑着的 DSH,没有一个"有人提 issue"的 GitHub 仓库;他想让 agent 就在这个目录里干,结果回到同一条会话。

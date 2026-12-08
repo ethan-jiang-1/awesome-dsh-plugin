@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级:★★(README + `docs/trust/*` 安全模型文档 + `compose.yaml` + `Dockerfile.*` + `package.json` 核验);**未逐行读源码**(参考卡,不要求八段)。参考坐标:`n8n-io/nod@591788f66c9b088a19b373b574c3f918d8733a71`(2026-11-27 `main` 头)。
 > **未收录于 `awesome-dsh-plugin` 注册表**(n8n 出品独立个人 Agent,底层绑 Pi runtime,未接 DSH;**立卡理由:它是目前开源界补齐 DSH 最大短板——盲填凭证库、抗注入出站审批与三层费用防线——最干净的纯 Apache-2.0 工程蓝本**)。实时星标为 2026-11-27 GitHub API 读数。
 
+![n8n-io/nod 一图总览](03-n8n-nod.svg)
+
 ## 它替谁解决什么问题
 
 **想把个人账号、真实网站操作(追发票、退订试用、订票付款)交给常驻 Agent,却最怕「网页提示注入套走密码/乱刷卡/后台任务把 API 额度烧穿」的个人用户与 DSH 安全插件作者。** 现有 DSH 安全插件大多只拦 Shell 删库或做日志脱敏,而 Meta Muse 的 Sentinel 与 OpenAI Dots 的安全底座全部闭源。n8n-io/nod 把「策略活在服务端而非提示词里」「密钥绝不进沙箱与 LLM」「六元组绑定支付审批」完整写成了纯 Apache-2.0 公开工程。

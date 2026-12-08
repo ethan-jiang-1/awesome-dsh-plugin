@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="582" viewBox="0 0 960 582" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="582" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">tianshu-tui · 一图总览 —— 宿主进程内换壳:移植的 ANSI 引擎管两个写屏面,零 IPC</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @fc6aa32b · 2026-11-18</text>
+
+  <!-- 移植来源横幅 -->
+  <rect x="28" y="66" width="904" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="40" y="84" font-size="10.5" font-weight="700" fill="#92400e">⚠ 渲染核心移植自作者上游 Tianshu-Tui@bc2aa2a0c(SOURCE-MAP.md:17 ported / 57 modified / 107 new;ui/app.ts 为 new)——40,853 行不是 6 天写出来的,</text>
+  <text x="40" y="99" font-size="10.5" fill="#92400e">首波声量(6 天 217★)来自天枢社区互链,不是 registry 自然发现</text>
+
+  <!-- 左:零 IPC -->
+  <rect x="28" y="122" width="230" height="230" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="122" width="230" height="24" rx="8" fill="#475569"/>
+  <text x="143" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">同进程零 IPC</text>
+  <text x="40" y="164" font-size="10" fill="#0f172a" font-weight="600">runtimeCtx 直接交 TuiApp</text>
+  <text x="40" y="180" font-size="10" fill="#64748b">(src/index.ts:141-160)</text>
+  <text x="40" y="197" font-size="10" fill="#475569">ctx.sessions.get(app.ts:2381)</text>
+  <text x="40" y="213" font-size="10" fill="#475569">agents.resume(:2439)</text>
+  <text x="40" y="229" font-size="10" fill="#475569">session/event 订阅(:2513)</text>
+  <text x="40" y="245" font-size="10" fill="#475569">grep node:http/net/WebSocket = 0</text>
+  <text x="40" y="261" font-size="10" fill="#475569">出网仅 2 处:自更新查 npm</text>
+  <text x="40" y="276" font-size="10" fill="#64748b">(self-update.ts:1-6)/ key 对话框(:85)</text>
+  <text x="40" y="292" font-size="10" fill="#475569">无「断线重连」——没有可断的线;</text>
+  <text x="40" y="307" font-size="10" fill="#475569">代价 = 进程内耦合:宿主 API 一断,</text>
+  <text x="40" y="322" font-size="10" fill="#475569">界面直接起不来</text>
+  <text x="40" y="341" font-size="10" fill="#64748b">纯展示层:不注册 prompt/工具/上下文</text>
+  <text x="40" y="352" font-size="10" fill="#64748b">(ADAPTER.md:9-20;grep ctx.tools = 0)</text>
+
+  <!-- 中:终端窗口 -->
+  <rect x="290" y="122" width="380" height="300" rx="10" fill="#0f172a" stroke="#0f172a"/>
+  <rect x="290" y="122" width="380" height="24" rx="10" fill="#334155"/>
+  <text x="480" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">dsh --profile tui(bundle 层 = dsh-base + tianshu-tui)</text>
+  <rect x="302" y="156" width="356" height="168" rx="6" fill="#1e293b"/>
+  <text x="314" y="176" font-size="10.5" font-weight="700" fill="#93c5fd">scrollback(append-only)</text>
+  <text x="314" y="193" font-size="10" fill="#cbd5e1">已落定内容只追加、不可擦、不可重绘</text>
+  <text x="314" y="208" font-size="10" fill="#64748b">(commit-engine.ts:1-12;1000 行环缓存 :20)</text>
+  <text x="314" y="230" font-size="10" fill="#cbd5e1">流式:按语义切块(100-200 字符/180ms idle)</text>
+  <text x="314" y="245" font-size="10" fill="#64748b">(block-stream-writer.ts:12-17)</text>
+  <text x="314" y="261" font-size="10" fill="#cbd5e1">→ 稳定前缀 commit(空行段落/闭合围栏),</text>
+  <text x="314" y="276" font-size="10" fill="#64748b">尾部留 live(stream-renderer.ts:37 findStableBoundary)</text>
+  <text x="314" y="298" font-size="10" fill="#64748b">未闭合围栏不解析高亮,防闪烁</text>
+  <rect x="302" y="332" width="356" height="76" rx="6" fill="#334155"/>
+  <text x="314" y="351" font-size="10.5" font-weight="700" fill="#fbbf24">live region(屏幕底部,增量重绘)</text>
+  <text x="314" y="367" font-size="10" fill="#cbd5e1">行预算 ≤ min(28, rows−1) 按 display rows 记账(:528-558)</text>
+  <text x="314" y="382" font-size="10" fill="#cbd5e1">行级 diff 仅结构未变时启用(:431-437);永不全屏清屏(:1-18)</text>
+  <text x="314" y="397" font-size="10" fill="#cbd5e1">CPR 自愈:DSR 探针判污染,1s 节流 5s 超时(:95-236)</text>
+  <rect x="302" y="412" width="356" height="0" fill="none"/>
+  <text x="302" y="436" font-size="10" fill="#94a3b8">输入:raw mode;孤立 ESC 80ms / 不完整 CSI 500ms 双超时(input-handler.ts:99-113)</text>
+
+  <rect x="290" y="436" width="380" height="52" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="302" y="454" font-size="10" fill="#475569">会话模型:历史按 100 行/片重放(app.ts:3326-3356);损坏日志 catch 成</text>
+  <text x="302" y="469" font-size="10" fill="#475569">空历史(adapter/sessions.ts:243-247);/rewind = 截断+快照回退双模(:2360-2424)</text>
+
+  <line x1="258" y1="240" x2="288" y2="240" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="256" y="230" text-anchor="end" font-size="9.5" fill="#475569">进程内直调</text>
+
+  <!-- 右:patch 结构 -->
+  <rect x="700" y="122" width="232" height="200" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="700" y="122" width="232" height="24" rx="8" fill="#475569"/>
+  <text x="816" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">patch 里有什么(596 行)</text>
+  <text x="712" y="164" font-size="10" fill="#475569">唯一自己行 tui-runner(:13-14)</text>
+  <text x="712" y="180" font-size="10" fill="#475569">4 条 preset 行(:60-64,:191,:319,:394)</text>
+  <text x="712" y="196" font-size="10" fill="#475569">agent 面搬进 preset →</text>
+  <text x="712" y="211" font-size="10" fill="#475569">22 条 disable(:526-596)</text>
+  <text x="712" y="227" font-size="10" fill="#475569">自带 LSP 三件套(:38-57)</text>
+  <text x="712" y="243" font-size="10" fill="#475569">订阅只读:approval/questions/</text>
+  <text x="712" y="258" font-size="10" fill="#64748b">workflow/*(ADAPTER.md:61-75)</text>
+  <text x="712" y="274" font-size="10" fill="#475569">唯一对外接缝:tui.commands</text>
+  <text x="712" y="289" font-size="10" fill="#64748b">(app.ts:1219)——扩散 0 的结构性</text>
+  <text x="712" y="304" font-size="10" fill="#64748b">原因之一:没有可对接的协议面</text>
+  <text x="712" y="319" font-size="10" fill="#64748b">inject 仅 sessions/agents/model(:115)</text>
+
+  <line x1="700" y1="240" x2="672" y2="240" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="698" y="230" text-anchor="end" font-size="9.5" fill="#475569">boot 时组合</text>
+
+  <!-- 右:版本硬边界(红) -->
+  <rect x="700" y="338" width="232" height="130" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="712" y="358" font-size="11" font-weight="700" fill="#dc2626">版本硬边界(最硬的成本)</text>
+  <text x="712" y="376" font-size="10" fill="#b91c1c">16 个 @deepseek-ai/* peer 精确钉</text>
+  <text x="712" y="391" font-size="10" fill="#b91c1c">0.2.2-rc.3(package.json:61-77)</text>
+  <text x="712" y="406" font-size="10" fill="#b91c1c">宿主对 bundle 硬校验,不匹配直接</text>
+  <text x="712" y="421" font-size="10" fill="#b91c1c">throw(app-boot lib/index.js:1025-1026)</text>
+  <text x="712" y="436" font-size="10" fill="#b91c1c">补救仅升级或 allow-version 豁免;</text>
+  <text x="712" y="451" font-size="10" fill="#b91c1c">Node ≥24.9(过旧 = 静默 no-op)</text>
+
+  <!-- 左下:需注意 -->
+  <rect x="28" y="366" width="230" height="122" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="40" y="386" font-size="11" font-weight="700" fill="#92400e">⚠ 需注意</text>
+  <text x="40" y="403" font-size="10" fill="#92400e">审批 waterfall 60s 超时静默</text>
+  <text x="40" y="418" font-size="10" fill="#92400e">cancelled(:63,:257-262)——离开</text>
+  <text x="40" y="433" font-size="10" fill="#92400e">一分钟 = 这一步被拒</text>
+  <text x="40" y="449" font-size="10" fill="#92400e">非 TTY 无全局闸门(9 处 isTTY</text>
+  <text x="40" y="464" font-size="10" fill="#92400e">全是局部降级);启动自更新会改</text>
+  <text x="40" y="479" font-size="10" fill="#92400e">自己 profile(index.ts:191-210,</text>
+  <text x="40" y="489" font-size="10" fill="#92400e">DSH_TUI_SKIP_UPDATE=1 可关)</text>
+
+  <!-- 底注 -->
+  <text x="290" y="510" font-size="10.5" fill="#475569">与 dsh-TUI 同为换壳但选择相反:不外包客户端、不用 React/Ink 树;自写 ANSI 引擎解决 Ink 的全屏清屏、</text>
+  <text x="290" y="526" font-size="10.5" fill="#475569">贴底滚屏、CJK 宽度误算与外来写入污染;守护测试把设计约束钉成红绿(architecture-guards.spec.ts:1-30)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="540" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="560" font-size="12" fill="#f8fafc" font-weight="700">217★(08-19 ⚠)→ 313(11-18)· 下载 1,763(08-19 ⚠)</text>
+  <text x="330" y="560" font-size="11.5" fill="#94a3b8">@huiliyi37/dsh-tianshu-tui@1.0.0-rc.6 · Apache-2.0 · src/ 40,853 + 测试 41,535 行</text>
+  <text x="716" y="560" font-size="11.5" fill="#94a3b8">338 提交 / 33 版 · 扩散 0</text>
+  <text x="916" y="560" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

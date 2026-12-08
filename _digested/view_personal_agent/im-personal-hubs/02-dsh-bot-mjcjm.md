@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级 ★★★(源码级;`MJ-CJM/DSH-Bot@4f08cf12`)。未运行 Vitest / TLA+ TLC / 实机 DSH `0.2.1-rc.2` 联调;信息流控制(IFC)、审批链、Supergroup 防注入与 TLA+ 规格均经源码逐文件核验。
 > 星标 100★ / 8 forks 为 2026-11-27 GitHub API 实时值(`stars-2026-11-27.json` 为 99★);npm 真实包名为 **`dsh-botgroup`**(近 30 天下载 **1,854**,切勿错装无关包 `dsh-bot`)。
 
+![MJ-CJM/DSH-Bot(dsh-botgroup) 一图总览](02-dsh-bot-mjcjm.svg)
+
 ## 它替谁解决什么问题
 
 **想在 DSH Web 原生界面里养一批长期分角色的个人 Bot(各自有独立人设、技能目录、私有记忆与定时任务),还能拉进群聊自动组队协作、同时绝不允许某个 Bot 把私聊记忆偷偷带出群聊或发给外部的个人重度用户与安全洁癖型开发者。** 现有多 Bot 插件常见三个痛点:

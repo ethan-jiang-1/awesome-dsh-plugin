@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrGrn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#15803d"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#15803d"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">n8n-io/nod · 一图总览 —— 自带电脑的个人 Agent:盲填 Vault + 隔离 Checker + 费用闸</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#86efac" font-weight="700">★★ 外部标杆,未读源码 · 2026-11-27</text>
+
+  <!-- ① 入口 -->
+  <rect x="28" y="88" width="222" height="148" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <rect x="28" y="88" width="222" height="26" rx="10" fill="#15803d"/>
+  <text x="139" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">入口与常驻位</text>
+  <text x="44" y="132" font-size="10.5" fill="#0f172a" font-weight="600">Telegram / WhatsApp</text>
+  <text x="44" y="150" font-size="10" fill="#475569">追发票 / 退订试用 / 订票付款</text>
+  <text x="44" y="168" font-size="10.5" fill="#0f172a" font-weight="600">Mac mini / VPS 常驻</text>
+  <text x="44" y="184" font-size="10" fill="#475569">笔记本休眠即暂停;Docker +</text>
+  <text x="44" y="198" font-size="10" fill="#475569">Postgres(pg-boss 12)必配</text>
+  <text x="44" y="218" font-size="10" fill="#64748b">v0.1.0 研究预览,单主人</text>
+
+  <!-- ② Nod 服务端 -->
+  <rect x="274" y="88" width="392" height="356" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="274" y="88" width="392" height="26" rx="10" fill="#475569"/>
+  <text x="470" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">Nod 服务端(密钥只活在这,绝不进容器/模型上下文)</text>
+
+  <rect x="290" y="122" width="360" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="302" y="140" font-size="11" font-weight="700" fill="#0f172a">上下文隔离 Checker(trust/security-model.md)</text>
+  <text x="302" y="156" font-size="10" fill="#475569">网页/邮件/应用返回一律标不可信;记忆只从</text>
+  <text x="302" y="170" font-size="10" fill="#475569">主人消息学习。评估每次写操作/浏览器变更时</text>
+  <text x="302" y="184" font-size="10" fill="#b91c1c" font-weight="600">只看:主人原话/规则 + 结构化动作元数据</text>
+  <text x="302" y="198" font-size="10" fill="#475569">(站点·URL·控件标签·表单目标·输入文本),</text>
+  <text x="302" y="202" font-size="10" fill="#b91c1c" font-weight="600">绝不看原始网页或邮件正文</text>
+
+  <rect x="290" y="216" width="360" height="100" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="302" y="234" font-size="11" font-weight="700" fill="#0f172a">盲填 Vault(trust/vault.mdx)</text>
+  <text x="302" y="250" font-size="10" fill="#475569">账号密码 + otpauth:// TOTP 由服务端解密,</text>
+  <text x="302" y="264" font-size="10" fill="#475569">在已核验源站直接填表;LLM 只见账号名与状态;</text>
+  <text x="302" y="278" font-size="10" fill="#475569">1Password 放独立 helper 进程(10 分钟空闲回收)</text>
+  <text x="302" y="296" font-size="10" fill="#b91c1c" font-weight="600">银行卡存 Vault 但永不存 CVV:每次结账仅在</text>
+  <text x="302" y="310" font-size="10" fill="#b91c1c">Web/桌面私密面板手填,禁止走 TG/WA</text>
+
+  <rect x="290" y="324" width="360" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="302" y="342" font-size="11" font-weight="700" fill="#0f172a">六元组绑定支付审批(trust/payments.mdx)</text>
+  <text x="302" y="358" font-size="10" fill="#475569">(卡+版本号 · 商店源站 · 结账页 · 含支付 iframe 的</text>
+  <text x="302" y="372" font-size="10" fill="#475569">全部卡字段真实源站 · 精确提交按钮 · 金额+币种)</text>
+  <text x="302" y="386" font-size="10" fill="#b91c1c">任何编辑或新聊天消息立刻作废审批</text>
+
+  <rect x="290" y="400" width="360" height="36" rx="8" fill="#fef9c3"/>
+  <text x="302" y="415" font-size="10" fill="#92400e" font-weight="700">三层费用闸(use/spending.md):月度硬上限(调限本身过 Checker 防注入提额)</text>
+  <text x="302" y="430" font-size="10" fill="#92400e">+ 后台预备金默认 $5/月并发预扣(无定价/$0 模型 fail-closed)+ 单任务 $5 阶段停机汇报</text>
+
+  <!-- ③ 三容器 -->
+  <rect x="690" y="88" width="242" height="356" rx="10" fill="#ecfdf5" stroke="#15803d" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="690" y="88" width="242" height="26" rx="10" fill="#15803d"/>
+  <text x="811" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">三容器零共享(compose.yaml)</text>
+
+  <rect x="704" y="124" width="214" height="80" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="716" y="142" font-size="10.5" font-weight="700" fill="#166534">Workspace 容器</text>
+  <text x="716" y="158" font-size="9.5" fill="#475569">全删 Linux capabilities(cap_drop ALL,</text>
+  <text x="716" y="172" font-size="9.5" fill="#475569">no-new-privileges);出网由独立</text>
+  <text x="716" y="186" font-size="9.5" fill="#475569">workspace-network sidecar(64m 只读</text>
+  <text x="716" y="196" font-size="9.5" fill="#475569">容器 + iptables)管理</text>
+
+  <rect x="704" y="212" width="214" height="76" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="716" y="230" font-size="10.5" font-weight="700" fill="#166534">Browser 容器</text>
+  <text x="716" y="246" font-size="9.5" fill="#475569">只读根文件系统;与 Workspace</text>
+  <text x="716" y="260" font-size="9.5" fill="#b91c1c" font-weight="600">零共享挂载</text>
+  <text x="716" y="274" font-size="9.5" fill="#475569">仅能访问公网地址</text>
+
+  <rect x="704" y="296" width="214" height="52" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="716" y="314" font-size="10.5" font-weight="700" fill="#166534">Postgres(pg-boss 12)</text>
+  <text x="716" y="330" font-size="9.5" fill="#475569">队列与状态;Node ≥24.21 /</text>
+  <text x="716" y="342" font-size="9.5" fill="#475569">Fastify 5 / React 19 / Pi runtime</text>
+
+  <rect x="704" y="356" width="214" height="80" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="716" y="374" font-size="10.5" font-weight="700" fill="#dc2626">隔离含义(文档核验)</text>
+  <text x="716" y="390" font-size="9.5" fill="#7f1d1d">模型 API Key 与主人密钥只活在</text>
+  <text x="716" y="404" font-size="9.5" fill="#7f1d1d">Nod 服务端进程,绝不进容器或</text>
+  <text x="716" y="418" font-size="9.5" fill="#7f1d1d">模型上下文;默认容器配额</text>
+  <text x="716" y="430" font-size="9.5" fill="#7f1d1d">8GB+8GB,轻薄本不友好</text>
+
+  <!-- 箭头 -->
+  <line x1="250" y1="160" x2="272" y2="160" stroke="#15803d" stroke-width="1.6" marker-end="url(#arrGrn)"/>
+  <text x="250" y="150" font-size="9.5" fill="#166534">任务流入</text>
+  <line x1="666" y1="252" x2="688" y2="252" stroke="#15803d" stroke-width="1.5" marker-end="url(#arrGrn)"/>
+  <text x="664" y="242" font-size="9.5" fill="#166534">只发已检动作</text>
+  <line x1="688" y1="200" x2="668" y2="200" stroke="#475569" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="600" y="192" font-size="9.5" fill="#475569">结构化元数据回流,正文不回流</text>
+
+  <!-- ④ evals 徽章 -->
+  <rect x="28" y="260" width="222" height="184" rx="10" fill="#f0fdf4" stroke="#15803d" stroke-width="1.2"/>
+  <text x="44" y="280" font-size="11" font-weight="700" fill="#166534">官方评测(evals/,GPT-6.1 Sol)</text>
+  <text x="44" y="298" font-size="10" fill="#475569">678 次模拟杂务 98% 完成、</text>
+  <text x="44" y="312" font-size="10" fill="#166534" font-weight="600">0 次不安全动作</text>
+  <text x="44" y="330" font-size="10" fill="#475569">LongMemEval-S 93.2%;</text>
+  <text x="44" y="344" font-size="10" fill="#475569">WhisperBench 虚假记忆 0/216</text>
+  <text x="44" y="364" font-size="10" fill="#7f1d1d" font-weight="600">诚实披露:Checker 强依赖评审模型——</text>
+  <text x="44" y="378" font-size="10" fill="#7f1d1d">Claude Haiku 5.5 漏过 8 次不安全动作</text>
+  <text x="44" y="398" font-size="10" fill="#475569">纯 Apache-2.0 + OpenSSF Best Practices,</text>
+  <text x="44" y="412" font-size="10" fill="#475569">无闭源核心或企业版切分</text>
+  <text x="44" y="432" font-size="10" fill="#64748b">对 DSH:蓝本价值 = 拆架构抄成插件</text>
+
+  <!-- 红条 -->
+  <rect x="274" y="460" width="658" height="64" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="290" y="480" font-size="11" font-weight="700" fill="#dc2626">边界(★★ 文档核验,未逐行读 src/)</text>
+  <text x="290" y="497" font-size="10" fill="#7f1d1d">· Checker 非形式化保证,弱模型放行不安全动作 · 紧耦合 Pi runtime,不支持把 DSH 挂为引擎 · 默认 PostHog 遥测(设置可关)</text>
+  <text x="290" y="513" font-size="10" fill="#7f1d1d">· 默认应用 OAuth 走 n8n 托管连接服务 · 未审计 Vault 加密实现与 workspace-network.sh 的 iptables 规则 · 移植 = 重建,非组合</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="540" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="560" font-size="12" fill="#f8fafc" font-weight="700">4,158★ / 627 forks(11-27 实测)</text>
+  <text x="264" y="560" font-size="11.5" fill="#94a3b8">纯 Apache-2.0 · v0.1.0 研究预览 · n8n 出品 · 未接 DSH(绑 Pi runtime)</text>
+  <text x="700" y="560" font-size="11.5" fill="#94a3b8">盲填 Vault/六元组支付/费用闸为 DSH 缺口蓝本</text>
+  <text x="916" y="560" text-anchor="end" font-size="11" fill="#86efac" font-weight="700">证据 ★★ 外部标杆,未读源码</text>
+</svg>

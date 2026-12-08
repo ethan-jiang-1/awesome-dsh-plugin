@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">notes · 一图总览 —— 一个工具的 if/else:匿名出网截 PNG 或读写便签</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @416035cd · 2026-11-18</text>
+
+  <!-- ① DSH 宿主 -->
+  <rect x="28" y="88" width="204" height="190" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="204" height="26" rx="10" fill="#2563eb"/>
+  <text x="130" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · 一个工具</text>
+  <text x="44" y="134" font-size="10" fill="#0f172a" font-weight="600">inject ['tools'];notes_export_</text>
+  <text x="44" y="150" font-size="10" fill="#475569">conversation(index.ts:62-64)</text>
+  <text x="44" y="170" font-size="10" fill="#475569">timeoutMs 60_000 · exclusive(:140)</text>
+  <text x="44" y="190" font-size="10" fill="#475569">peer 不打包;预编译 lib/ 随源码</text>
+  <text x="44" y="205" font-size="10" fill="#475569">提交;测试逐字节比对锁产物</text>
+  <text x="44" y="220" font-size="10" fill="#475569">(package-metadata.test.ts:33-116)</text>
+
+  <!-- ② 中列:if/else 两个分支 -->
+  <rect x="256" y="88" width="300" height="330" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="256" y="88" width="300" height="26" rx="10" fill="#475569"/>
+  <text x="406" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">dsh-plugin/src · 808 行 TS</text>
+
+  <rect x="272" y="122" width="268" height="32" rx="8" fill="#eff6ff"/>
+  <text x="284" y="142" font-size="10.5" font-weight="700" fill="#1d4ed8">判据:readConfiguredBaseUrl(:143)</text>
+
+  <rect x="272" y="162" width="268" height="92" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="284" y="180" font-size="11" font-weight="700" fill="#b45309">A · 图片模式 —— 默认!未配置即走</text>
+  <text x="284" y="196" font-size="10" fill="#475569">NotesClient.exportImage(:466-509)</text>
+  <text x="284" y="210" font-size="10" fill="#475569">POST demo /api/export {markdown,theme}</text>
+  <text x="284" y="224" font-size="10" fill="#475569">PNG 落地 mkdtemp 0700 + 文件 0600(:201-211)</text>
+  <text x="284" y="238" font-size="10" fill="#475569">返回 exported-image + 公开 URL</text>
+
+  <rect x="272" y="262" width="268" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="284" y="280" font-size="11" font-weight="700" fill="#0f172a">B · 写入模式 —— 配了 baseUrl 才走</text>
+  <text x="284" y="296" font-size="10" fill="#475569">resolveToken:用户名密码换 notes_sk_v1.*</text>
+  <text x="284" y="310" font-size="10" fill="#475569">只存内存(:305-327);GET /api/workspace</text>
+  <text x="284" y="324" font-size="10" fill="#475569">内存改一张 → PUT expectedUpdatedAt</text>
+  <text x="284" y="338" font-size="10" fill="#475569">409 回读重试 ≤4(:446-456)</text>
+
+  <rect x="272" y="374" width="268" height="40" rx="6" fill="#fef3c7"/>
+  <text x="284" y="390" font-size="10" fill="#92400e" font-weight="600">两条路径默认方向相反:读不到配置不报错</text>
+  <text x="284" y="404" font-size="10" fill="#92400e">直接出网;写模式缺地址才抛错(:86-91)</text>
+
+  <!-- ③ 右列:服务端(信任边界) -->
+  <rect x="616" y="88" width="316" height="316" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="616" y="88" width="316" height="26" rx="10" fill="#d97706"/>
+  <text x="774" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">服务端 server/index.ts · 5,419 行</text>
+  <text x="632" y="138" font-size="10.5" fill="#92400e" font-weight="600">(不在 npm 包里;插件只是它的 HTTP 客户端)</text>
+
+  <rect x="632" y="148" width="284" height="104" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="644" y="165" font-size="11.5" font-weight="700" fill="#0f172a">PNG 真身 = Playwright headless Chromium</text>
+  <text x="644" y="181" font-size="10" fill="#475569">newPage(scale 3 · 1280×960)(:3429-3437)</text>
+  <text x="644" y="195" font-size="10" fill="#475569">goto 本前端?renderMode=playwright →</text>
+  <text x="644" y="209" font-size="10" fill="#475569">fill #markdown-editor → 等字体/图片/高度</text>
+  <text x="644" y="223" font-size="10" fill="#475569">稳定 → screenshot .note-sheet</text>
+
+  <rect x="632" y="260" width="284" height="48" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="644" y="277" font-size="10" fill="#475569">长文:高×3 超过 30000 → 切 2,999px 块</text>
+  <text x="644" y="291" font-size="10" fill="#475569">自写拼接器重写 IHDR/IDAT(:3088-3123)</text>
+
+  <rect x="632" y="316" width="284" height="44" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="644" y="333" font-size="10" fill="#475569">storage/images 公开静态托管(:4194)</text>
+  <text x="644" y="347" font-size="10" fill="#475569">X-Export-Url 回传公开 URL(响应头)</text>
+
+  <rect x="632" y="368" width="284" height="30" rx="6" fill="#fef3c7"/>
+  <text x="644" y="387" font-size="10" fill="#92400e" font-weight="600">凭据:无 token 匿名也可调 /api/export</text>
+
+  <!-- 隐私边界 -->
+  <rect x="616" y="412" width="316" height="92" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="632" y="430" font-size="11.5" font-weight="700" fill="#dc2626">隐私:默认路径出网且公开</text>
+  <text x="632" y="446" font-size="10" fill="#b91c1c">不配置也匿名 POST 到演示服务器(:25 默认)</text>
+  <text x="632" y="460" font-size="10" fill="#b91c1c">notes.fangyuanxiaozhan.com · immutable 一年缓存</text>
+  <text x="632" y="474" font-size="10" fill="#b91c1c">公开图带作者水印(footer.ts:6-11)</text>
+
+  <!-- 箭头 -->
+  <line x1="232" y1="150" x2="272" y2="150" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="234" y="138" font-size="9.5" fill="#2563eb">调用</text>
+  <line x1="556" y1="200" x2="616" y2="168" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <text x="556" y="152" font-size="9.5" fill="#dc2626">markdown 明文出网</text>
+  <line x1="616" y1="244" x2="556" y2="232" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="560" y="254" font-size="9.5" fill="#475569">PNG 字节</text>
+  <line x1="556" y1="310" x2="616" y2="336" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="556" y="298" font-size="9.5" fill="#475569">token + 读改写</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">147★(08-19 ⚠,仓库级)→ 334(11-18)</text>
+  <text x="290" y="598" font-size="11.5" fill="#94a3b8">@zhaoolee/dsh-notes@0.1.2 · ⚠ 239↓(08-19)</text>
+  <text x="560" y="598" font-size="11.5" fill="#94a3b8">插件 08-15 冻结 · 808 行 · 扩散 0</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

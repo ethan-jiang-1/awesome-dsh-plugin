@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrSky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#0ea5e9"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">AnyModelBot · 一图总览 —— DSH 打成 dsh.asar,每 Bot 一个隔离子进程</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#0ea5e9" font-weight="700">★★★ @06b05e26 · 2026-11-27</text>
+
+  <!-- ① 入口 -->
+  <rect x="28" y="88" width="220" height="180" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <rect x="28" y="88" width="220" height="26" rx="10" fill="#0284c7"/>
+  <text x="138" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">入口(独立产品,不发 npm)</text>
+  <text x="44" y="136" font-size="11" fill="#0f172a" font-weight="600">Electron DMG/NSIS/AppImage</text>
+  <text x="44" y="154" font-size="11" fill="#0f172a" font-weight="600">Docker:ghcr.io/modelflare-ai</text>
+  <text x="44" y="176" font-size="10.5" fill="#475569">package.json private:true(npm 404)</text>
+  <text x="44" y="194" font-size="10.5" fill="#475569">MIT · 桌面/NAS 一键装,零 profile 配置</text>
+  <text x="44" y="216" font-size="10.5" fill="#475569">5 渠道 IM 均默认仅限主人;</text>
+  <text x="44" y="232" font-size="10.5" fill="#475569">每活跃 Bot 基线约 160 MB</text>
+  <text x="44" y="252" font-size="10.5" fill="#64748b">对标 Grok Bot / Dots / Duet</text>
+
+  <!-- ② 宿主 -->
+  <rect x="272" y="88" width="360" height="404" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="272" y="88" width="360" height="26" rx="10" fill="#475569"/>
+  <text x="452" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">AnyModelBot 宿主(SQLite + 连接器 + Go 网关)</text>
+
+  <rect x="286" y="122" width="332" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="298" y="141" font-size="11.5" font-weight="700" fill="#0f172a">SQLite 统一审批中心(approvals.ts:8-247)</text>
+  <text x="298" y="158" font-size="10" fill="#475569">4 位数字码:对话 10m / 后台 12h / 规则 1h</text>
+  <text x="298" y="172" font-size="10" fill="#475569">微信回 y 1234 / n 1234;飞书交互卡片</text>
+  <text x="298" y="186" font-size="10" fill="#475569">超时/重启/回环故障全 fail-closed</text>
+
+  <rect x="286" y="206" width="332" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="298" y="225" font-size="11.5" font-weight="700" fill="#0f172a">Go magpie 网关 + 本地 AgentBridge</text>
+  <text x="298" y="242" font-size="10" fill="#475569">真模型 Key 与 10 类连接器凭据</text>
+  <text x="298" y="256" font-size="10" fill="#475569">(app-secrets.json)只活在宿主进程</text>
+  <text x="298" y="270" font-size="10" fill="#b91c1c" font-weight="600">绝不进 DSH 子进程环境变量</text>
+
+  <rect x="286" y="290" width="332" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="298" y="309" font-size="11.5" font-weight="700" fill="#0f172a">4 级应用门 + 防删门</text>
+  <text x="298" y="326" font-size="10" fill="#475569">read / write / delete / send 四级分类</text>
+  <text x="298" y="340" font-size="10" fill="#475569">delete/send 全档强制逐问禁「总是允许」</text>
+  <text x="298" y="354" font-size="10" fill="#475569">(apps/service.ts:1416-1425)</text>
+  <text x="298" y="368" font-size="10" fill="#475569">amb-delete-gate:full 档仍拦 rm -rf /</text>
+  <text x="298" y="378" font-size="10" fill="#475569">git clean / Base64 命令(.mjs:1-250)</text>
+
+  <rect x="286" y="390" width="332" height="94" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="298" y="409" font-size="11.5" font-weight="700" fill="#0f172a">Linux 读围栏 + 防自批(值得抄的范式)</text>
+  <text x="298" y="426" font-size="10" fill="#475569">bwrap --tmpfs &lt;dataDir&gt; 盖住宿主库与密钥,</text>
+  <text x="298" y="440" font-size="10" fill="#475569">缺失即 fail-closed 拒跑(host.ts:1022-1121)</text>
+  <text x="298" y="454" font-size="10" fill="#475569">peer-guard 用 /proc/net/tcp + /proc/pid/fd</text>
+  <text x="298" y="468" font-size="10" fill="#475569">拒绝 DSH 子进程树的 403 自批请求</text>
+  <text x="298" y="478" font-size="10" fill="#475569">(peer-guard.ts:1-76;amb-bridge 进程内再拦)</text>
+
+  <!-- ③ 每 Bot 子进程 -->
+  <rect x="656" y="88" width="276" height="404" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <rect x="656" y="88" width="276" height="26" rx="10" fill="#059669"/>
+  <text x="794" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">每 Bot 1 个独立 DSH 子进程</text>
+
+  <rect x="670" y="124" width="248" height="70" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="682" y="143" font-size="11.5" font-weight="700" fill="#0f172a">懒启动·隔离 DSH_HOME</text>
+  <text x="682" y="160" font-size="10" fill="#475569">@deepseek-ai/dsh 0.2.1-rc.4</text>
+  <text x="682" y="174" font-size="10" fill="#475569">打成 resources/dsh/dsh.asar</text>
+  <text x="682" y="188" font-size="10" fill="#475569">(bundle-dsh.mjs:1-65,原生二进制旁置)</text>
+
+  <rect x="670" y="202" width="248" height="82" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="682" y="221" font-size="11.5" font-weight="700" fill="#0f172a">启动期动态生成 0600 Patch</text>
+  <text x="682" y="238" font-size="10" fill="#475569">写 &lt;data&gt;/dsh/&lt;botId&gt;/amb.patch.yml</text>
+  <text x="682" y="252" font-size="10" fill="#475569">(host.ts:815-895):挂 18 个 amb-*.mjs</text>
+  <text x="682" y="266" font-size="10" fill="#475569">llm-pi-ai 指向回环 AgentBridge + 临时</text>
+  <text x="682" y="280" font-size="10" fill="#475569">bridge.token(子进程只见假 Key)</text>
+
+  <rect x="670" y="292" width="248" height="70" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="682" y="311" font-size="11.5" font-weight="700" fill="#0f172a">进程回收补偿</text>
+  <text x="682" y="328" font-size="10" fill="#475569">SDK 无法单关会话(每会话 +0.25MB)</text>
+  <text x="682" y="342" font-size="10" fill="#475569">满 100 会话空闲自动重启回收</text>
+  <text x="682" y="356" font-size="10" fill="#475569">(host.ts:198-203)</text>
+
+  <rect x="670" y="370" width="248" height="114" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="682" y="389" font-size="11.5" font-weight="700" fill="#0f172a">记忆与协作(致谢 DS-Bot 设计)</text>
+  <text x="682" y="406" font-size="10" fill="#475569">3 层 Markdown 记忆(memory.ts:12-14)</text>
+  <text x="682" y="420" font-size="10" fill="#475569">+ 跨 Bot 共享 about-me.json</text>
+  <text x="682" y="434" font-size="10" fill="#475569">(拦身份证/卡号/密码,存邮箱电话先确认)</text>
+  <text x="682" y="448" font-size="10" fill="#475569">Bot 互聊限单跳·默认 $1/4h/30 次日</text>
+  <text x="682" y="462" font-size="10" fill="#475569">走 looksSecret 脱敏(collab/service.ts)</text>
+  <text x="682" y="476" font-size="10" fill="#475569">内置 4 套垂直模板(研报/PPT/股研…)</text>
+
+  <!-- 箭头 -->
+  <line x1="248" y1="150" x2="270" y2="150" stroke="#0284c7" stroke-width="1.6" marker-end="url(#arrSky)"/>
+  <line x1="632" y1="150" x2="654" y2="150" stroke="#475569" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="634" y="141" font-size="10" fill="#475569">spawn</text>
+  <line x1="654" y1="244" x2="634" y2="244" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrSky)"/>
+  <text x="560" y="236" font-size="10" fill="#0284c7">回环补审批/提问(rc.4 SDK 不转发)</text>
+  <line x1="618" y1="318" x2="654" y2="318" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+  <text x="622" y="338" font-size="10" fill="#dc2626">真 Key 永不出宿主</text>
+
+  <!-- 红界:高危默认 -->
+  <rect x="28" y="512" width="904" height="74" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="44" y="530" font-size="12" font-weight="700" fill="#dc2626">高危默认与平台落差(源码实锤,装前必读)</text>
+  <text x="44" y="549" font-size="10.5" fill="#7f1d1d">· Computer Use 默认 enabled+approval:auto,点击/打字免审批,权限查询报错时 fail-open(bot-settings.ts:111)</text>
+  <text x="44" y="565" font-size="10.5" fill="#7f1d1d">· Docker 默认 AMB_ALLOW_LANDLOCK=1 → dataDir 对沙箱可读(host.ts:1110-1113);macOS/Win 无 bwrap,凭据明文 0o600(Win 无效)</text>
+  <text x="44" y="581" font-size="10.5" fill="#7f1d1d">· peer-guard 恒 false(peer-guard.ts:9);非微信 IM「先私聊者自动成 Owner」(access.ts:4-5);无出站 llm/stream 密文脱敏</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="598" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="618" font-size="12" fill="#f8fafc" font-weight="700">5,006★ / 124 forks(11-27 实测)</text>
+  <text x="264" y="618" font-size="11.5" fill="#94a3b8">MIT · dsh.asar 钉 0.2.1-rc.4 · src 55.6k 行 + 18 插件 2,512 行 + 135 测试套件</text>
+  <text x="760" y="618" font-size="11.5" fill="#94a3b8">未入注册表</text>
+  <text x="916" y="618" text-anchor="end" font-size="11" fill="#0ea5e9" font-weight="700">证据 ★★★</text>
+</svg>

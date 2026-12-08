@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级:★★(README + `docs/` + `docker-compose.yml` + 顶层目录核验);**未逐行读源码**(且核心服务端为预构建镜像 `ghcr.io/copilotkit/openbot`,未开放全部后端源码)。参考坐标:`CopilotKit/OpenBot@8b185ee1b7883c7f629ebd27fbaf37125737fdc9`(2026-11-27 `main` 头)。
 > **未收录于 `awesome-dsh-plugin` 注册表**(外部开源平台参考,原生提供 AG-UI + 受治理 MCP 接入任意 Agent 框架,仓库内已含 15 个框架适配器目录)。实时星标为 2026-11-27 GitHub API 读数。
 
+![OpenBot 一图总览](02-openbot.svg)
+
 ## 它替谁解决什么问题
 
 **想把 Grok Bot / OpenAI Dots / Claude Duet 的体验搬进可控的企业或个人容器工作台,同时把「浏览器容器隔离、策略审批、不可篡改审计、人机接管」沉在平台层、让底层 Agent 框架可自由替换(BYO Harness)的平台架构师。** 之前 CopilotKit 生态同时维护 `OpenDots`(6,786★)与 `openfuse`(6,599★)两套独立产品;现在两者都已正式归档为 OpenBot 的前端皮肤(`app/src/skins/`),共享同一套 `/api/v2` 与容器编排底座。

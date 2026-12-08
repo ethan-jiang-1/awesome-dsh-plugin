@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="542" viewBox="0 0 960 542" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="542" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">better-sidebar · 一图总览 —— 官方右列里的插件注册表 + 宿主适配层</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @2811573c · 2026-11-27</text>
+
+  <text x="28" y="80" font-size="10.5" fill="#64748b">灰 = 本插件代码 · 蓝 = DSH 宿主原生 · 红 dashed = 信任边界 · 琥珀 = 需注意 · 组件框均标卡内「关键实现」文件名:行号</text>
+
+  <!-- 主行:提供方 → 注册表 → 适配层 → 宿主右列 -->
+  <rect x="28" y="88" width="170" height="84" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="88" width="170" height="24" rx="8" fill="#475569"/>
+  <text x="113" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">第三方插件</text>
+  <text x="40" y="130" font-size="10.5" fill="#0f172a">inject:['betterSidebar']</text>
+  <text x="40" y="147" font-size="10.5" fill="#475569">registerTab → disposer</text>
+  <text x="40" y="164" font-size="10.5" fill="#475569">交 ctx.effect 自动注销</text>
+
+  <rect x="28" y="180" width="170" height="108" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="180" width="170" height="24" rx="8" fill="#475569"/>
+  <text x="113" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">内置功能(dogfood)</text>
+  <text x="40" y="226" font-size="10.5" fill="#0f172a">registerBuiltins():</text>
+  <text x="40" y="243" font-size="10.5" fill="#475569">6 内置 tab + 5 viewer</text>
+  <text x="40" y="260" font-size="10.5" fill="#475569">与第三方同一等公民</text>
+  <text x="40" y="277" font-size="10" fill="#64748b">builtins/index.ts:1-31</text>
+
+  <rect x="246" y="88" width="250" height="200" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="246" y="88" width="250" height="24" rx="8" fill="#475569"/>
+  <text x="371" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">客户端半 · 服务注册表</text>
+  <text x="258" y="134" font-size="10.5" fill="#0f172a" font-weight="600">ctx.provide('betterSidebar', service)</text>
+  <text x="258" y="151" font-size="10" fill="#64748b">src/client/index.tsx:176 · inject×7 :54</text>
+  <text x="258" y="168" font-size="10.5" fill="#475569">少 remote.session → 整块面板白屏</text>
+  <text x="258" y="185" font-size="10.5" fill="#475569">service.ts:764-800 五个 register*</text>
+  <text x="258" y="202" font-size="10.5" fill="#475569">均返回 disposer,幂等可注销</text>
+  <text x="258" y="219" font-size="10.5" fill="#475569">重复 id 直接 throw(:1116-1122)</text>
+  <text x="258" y="236" font-size="10.5" fill="#475569">VERSION '0.32.1'(:1014)</text>
+  <text x="258" y="253" font-size="10.5" fill="#475569">FEATURES 16 项只增不减(:1050-1075)</text>
+
+  <rect x="524" y="88" width="210" height="200" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="524" y="88" width="210" height="24" rx="8" fill="#475569"/>
+  <text x="629" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">native/index.ts · 适配层</text>
+  <text x="536" y="134" font-size="10.5" fill="#0f172a">一描述符 → 一个原生类型</text>
+  <text x="536" y="151" font-size="10.5" fill="#475569">+ 两个 slot;成组注册成组回滚</text>
+  <text x="536" y="168" font-size="10.5" fill="#475569">tabs.register:keepMounted:true</text>
+  <text x="536" y="185" font-size="10.5" fill="#475569">priority:'extension'(:470-497)</text>
+  <text x="536" y="202" font-size="10" fill="#475569">认领 dsh-resource://file/**(:495)</text>
+  <text x="536" y="219" font-size="10.5" fill="#475569">HOST_OWNED_EXTS 拒收 xlsx/pdf</text>
+  <text x="536" y="236" font-size="10.5" fill="#475569">图片/Office(:72-84)→ 让位宿主</text>
+  <text x="536" y="253" font-size="10" fill="#64748b">editor 接管 files 内置 page kind</text>
+
+  <rect x="762" y="88" width="170" height="200" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="762" y="88" width="170" height="24" rx="8" fill="#2563eb"/>
+  <text x="847" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">DSH 宿主原生右列</text>
+  <text x="774" y="134" font-size="10.5" fill="#0f172a">右列归 DSH 自渲染</text>
+  <text x="774" y="151" font-size="10" fill="#64748b">(0.1.5 起,Sidebar.tsx:1-20)</text>
+  <text x="774" y="168" font-size="10.5" fill="#475569">宿主按(kind,地址)去重;</text>
+  <text x="774" y="185" font-size="10.5" fill="#475569">dedupeKey 不参与;点 ×</text>
+  <text x="774" y="202" font-size="10.5" fill="#475569">不触发 onClose(guide §0)</text>
+  <text x="774" y="219" font-size="10.5" fill="#475569">keepMounted:隐藏不销毁</text>
+  <text x="774" y="236" font-size="10.5" fill="#475569">插件侧 React 状态</text>
+
+  <line x1="198" y1="130" x2="244" y2="150" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="198" y1="240" x2="244" y2="220" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="496" y1="188" x2="522" y2="188" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="734" y1="188" x2="760" y2="188" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 连接带标注 -->
+  <text x="140" y="312" font-size="10" fill="#475569">五个 register*(service.ts:764-800)· dogfood 同一张表(builtins/index.ts:1-31)</text>
+  <text x="500" y="312" font-size="10" fill="#475569">描述符 → 原生类型 + 双 slot,成组回滚</text>
+  <text x="742" y="312" font-size="10" fill="#475569">翻译为原生 tab(:470-497)</text>
+
+  <!-- B 底部 → 宿主半 -->
+  <path d="M 330 288 L 330 294 L 123 294 L 123 348" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 宿主半 -->
+  <rect x="160" y="318" width="14" height="14" fill="#0f172a"/>
+  <text x="182" y="330" font-size="12.5" font-weight="800" fill="#0f172a">宿主半 · src/index.ts — inject ['webServer','sessions','connection','tools'](:116)· apply(:1438)</text>
+
+  <rect x="28" y="350" width="190" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="40" y="368" font-size="11" font-weight="700" fill="#0f172a">客户端 api.ts</text>
+  <text x="40" y="385" font-size="10" fill="#475569">POST /sidebar/api/&lt;method&gt;</text>
+  <text x="40" y="400" font-size="10" fill="#475569">{sessionId, cwd?}</text>
+
+  <rect x="236" y="350" width="150" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="248" y="368" font-size="11" font-weight="700" fill="#0f172a">fence(:1442)</text>
+  <text x="248" y="385" font-size="10" fill="#475569">buildApi(:1608)44 方法</text>
+  <text x="248" y="400" font-size="10" fill="#475569">+sidechat×9;</text>
+  <text x="248" y="414" font-size="10" fill="#475569">Object.hasOwn 防原型链</text>
+
+  <rect x="392" y="342" width="272" height="92" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="402" y="350" width="252" height="58" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="414" y="368" font-size="11" font-weight="700" fill="#0f172a">fs-* · git.ts(1,198 行)</text>
+  <text x="414" y="385" font-size="10" fill="#475569">sidechat(1,728+1,137)· changes</text>
+  <text x="414" y="400" font-size="10" fill="#475569">执行身份 = 宿主进程;fence 外无准入</text>
+  <text x="414" y="424" font-size="10" font-weight="700" fill="#dc2626">path-security.ts:1-16:不再限制 workspace 越界</text>
+
+  <rect x="684" y="342" width="248" height="92" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="696" y="362" font-size="11" font-weight="700" fill="#92400e">双挂载守卫(cordis.patch.yml:42)</text>
+  <text x="696" y="380" font-size="10" fill="#92400e">!!js 探测同名已启用 entry → 退让</text>
+  <text x="696" y="396" font-size="10" fill="#92400e">loader 只见前面的行 → 聚合包须排前</text>
+  <text x="696" y="412" font-size="10" fill="#92400e">反序无解、无运行时单例(:26-38)</text>
+
+  <line x1="218" y1="385" x2="234" y2="385" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="386" y1="379" x2="400" y2="379" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <text x="28" y="442" font-size="10" fill="#2563eb">WS×3 回推:fs-watch · agent-opens · sidechat(推送分工明确,正文仍走增量 API)</text>
+
+  <text x="28" y="460" font-size="10.5" font-weight="700" fill="#dc2626">信任边界:path-security.ts:1-16 主动取消 workspace 越界限制,能过 fence 的请求 = 宿主用户的一切读写;8 HTTP + 3 WS 全部不经过 DSH 沙箱策略链</text>
+  <text x="28" y="477" font-size="10.5" fill="#dc2626">另:contributes.tools=[] 与运行期 sidebar_open 错位(src/index.ts:1526,默认关)——市场页能力清单 ≠ 真实能力</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="500" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="520" font-size="12" fill="#f8fafc" font-weight="700">2,216★ · 39,717 月下载(均 08-19 采样 ⚠)</text>
+  <text x="356" y="520" font-size="11.5" fill="#94a3b8">npm dsh-better-sidebar@0.32.1 · MIT · src/ 81,551 行</text>
+  <text x="660" y="520" font-size="11.5" fill="#94a3b8">DSH ≥0.2.2-rc.2 · 扩散 66 条提及</text>
+  <text x="916" y="520" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">turn-rewind · 一图总览 —— 每轮一张全树快照;文件还原 + 借宿主 fork 新会话</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @f357dad5 · 2026-11-18</text>
+
+  <!-- ① DSH 宿主 -->
+  <rect x="28" y="88" width="230" height="240" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="230" height="26" rx="10" fill="#2563eb"/>
+  <text x="143" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · 两个钩子一进一出</text>
+  <text x="44" y="136" font-size="11.5" fill="#0f172a" font-weight="600">agent/pre-step(step=1, prepend)</text>
+  <text x="44" y="154" font-size="10.5" fill="#475569">不 await 先放行(rewind-host.ts:187-190)</text>
+  <text x="44" y="171" font-size="10.5" fill="#475569">tools/execute 根调用等抓取落定(:192-197)</text>
+  <text x="44" y="188" font-size="10.5" fill="#475569">→ 首个副作用工具前状态已落盘</text>
+  <text x="44" y="207" font-size="10" fill="#64748b">sessionController.fork/create(:815-847)</text>
+  <text x="44" y="222" font-size="10" fill="#64748b">session 日志 append-only:fork ≠ 截断</text>
+  <text x="44" y="241" font-size="11.5" fill="#0f172a" font-weight="600">入口只有人:无工具无命令</text>
+  <text x="44" y="258" font-size="10" fill="#64748b">4 条同源路由,无 DSH 鉴权包装</text>
+  <text x="44" y="273" font-size="10" fill="#64748b">设置命名空间 'turn-rewind'(:24)</text>
+  <text x="44" y="290" font-size="10" fill="#64748b">patch 4 行 1 insert;dsh.client web+5 包</text>
+  <text x="44" y="308" font-size="10" fill="#64748b">UI 桥:DOM portal + MutationObserver</text>
+
+  <!-- ② 插件引擎 -->
+  <rect x="278" y="88" width="310" height="352" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="278" y="88" width="310" height="26" rx="10" fill="#475569"/>
+  <text x="433" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">插件引擎 · engine + store + host 适配</text>
+
+  <rect x="294" y="126" width="278" height="108" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="146" font-size="12" font-weight="700" fill="#0f172a">抓取 TurnCheckpointCoordinator</text>
+  <text x="306" y="164" font-size="10.5" fill="#475569">turn/start 的 seq,step1 前读取(:232-238)</text>
+  <text x="306" y="180" font-size="10.5" fill="#475569">v1:blobs/&lt;sha256&gt;;v2:git 私有 ref</text>
+  <text x="306" y="195" font-size="10.5" fill="#475569">refs/dsh-turn-rewind/v2/…(:253)</text>
+  <text x="306" y="212" font-size="10.5" fill="#475569">按 workspace 串行;失败写 skip,</text>
+  <text x="306" y="227" font-size="10.5" fill="#475569">永不阻断本轮(:218-220)</text>
+
+  <rect x="294" y="246" width="278" height="182" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="266" font-size="12" font-weight="700" fill="#0f172a">恢复(人在回路)</text>
+  <text x="306" y="284" font-size="10.5" fill="#475569">GET /turn-rewind → inspect:清单 vs 当前树</text>
+  <text x="306" y="299" font-size="10.5" fill="#475569">diffTrees(engine.ts:518-539)→ diff 预览</text>
+  <text x="306" y="316" font-size="10.5" fill="#475569">plan:15min TTL + confirmation(:189-202)</text>
+  <text x="306" y="333" font-size="10.5" fill="#475569">POST → rescue 点 → 写 operation(running)</text>
+  <text x="306" y="348" font-size="10.5" fill="#475569">删深→浅,还原浅→深(:1044-1081)</text>
+  <text x="306" y="363" font-size="10.5" fill="#475569">双读验证,否则 RESTORE_VERIFY_FAILED</text>
+  <text x="306" y="380" font-size="10.5" fill="#475569">四道闸(path-utils):路径校验/每级父目录</text>
+  <text x="306" y="395" font-size="10.5" fill="#475569">lstat 防软链/只删单项不 rm -r(:175-195)</text>
+  <text x="306" y="412" font-size="10.5" fill="#475569">崩溃 → journal interrupted + rescue(:104-107)</text>
+
+  <!-- ③ 落盘 -->
+  <rect x="608" y="88" width="324" height="150" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="624" y="112" font-size="12.5" font-weight="700" fill="#0f172a">落盘 · ~/.dsh/change-ledger/v1/</text>
+  <text x="624" y="134" font-size="10.5" fill="#475569">manifests/ · operations/ · blobs/</text>
+  <text x="624" y="151" font-size="10.5" fill="#475569">lock.json(PID+hostId 独占,:216-263)</text>
+  <text x="624" y="168" font-size="10.5" fill="#475569">worktree-claims 防两仓共用(FORMAT.md:5-17)</text>
+  <text x="624" y="185" font-size="10.5" fill="#475569">原子写:tmp + fsync + rename(:62-79)</text>
+  <text x="624" y="202" font-size="10.5" fill="#475569">上限 50 点/30 检查点,超限报错(:965-970)</text>
+  <text x="624" y="219" font-size="10.5" fill="#475569">v2 回收交 git gc;v1 blob 按内容去重</text>
+
+  <!-- ④ 会话分叉 -->
+  <rect x="608" y="254" width="324" height="186" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="624" y="278" font-size="12.5" font-weight="700" fill="#0f172a">会话分叉(mode=both|messages)</text>
+  <text x="624" y="300" font-size="10.5" fill="#475569">messageTarget 重解析边界(:850-884)</text>
+  <text x="624" y="317" font-size="10.5" fill="#475569">fork({atSeq=上一 turn/end})或 create</text>
+  <text x="624" y="334" font-size="10" fill="#64748b">(rewind-host.ts:815-826)</text>
+  <text x="624" y="351" font-size="10.5" fill="#475569">浏览器 openSession + 草稿回填原文</text>
+  <text x="624" y="368" font-size="10" fill="#64748b">(client/index.tsx:2136-2168)</text>
+  <text x="624" y="387" font-size="10.5" fill="#0f172a" font-weight="600">原会话完整保留;附件字节回放</text>
+  <text x="624" y="404" font-size="10" fill="#64748b">(/turn-rewind/attachment-bytes :1015-1063)</text>
+  <text x="624" y="421" font-size="10" fill="#64748b">兄弟会话血统:inheritedEventCount(:884-902)</text>
+
+  <!-- ⑤ 信任边界 -->
+  <rect x="28" y="452" width="904" height="104" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="44" y="474" font-size="12" font-weight="700" fill="#dc2626">信任边界与脆点</text>
+  <rect x="44" y="486" width="432" height="58" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="56" y="504" font-size="10.5" font-weight="700" fill="#dc2626">权限=宿主用户,无沙箱;subagent 也各拍(判断)</text>
+  <text x="56" y="521" font-size="10.5" fill="#b91c1c">抓取上限 60s/2 万文件/512 MiB;同树并发会话排队</text>
+  <rect x="492" y="486" width="424" height="58" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="504" y="504" font-size="10.5" font-weight="700" fill="#dc2626">UI 靠类名 [class*=actions] + data-chat-turn 属性</text>
+  <text x="504" y="521" font-size="10.5" fill="#b91c1c">宿主改渲染 → 按钮静默消失;ctx.changeLedger 无人用</text>
+
+  <!-- 箭头 -->
+  <line x1="258" y1="144" x2="294" y2="144" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="260" y="136" font-size="9.5" fill="#2563eb">pre-step 触发</text>
+  <line x1="572" y1="150" x2="608" y2="150" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+  <text x="574" y="142" font-size="9.5" fill="#d97706">写 manifest/blob</text>
+  <line x1="572" y1="346" x2="608" y2="346" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="574" y="338" font-size="9.5" fill="#2563eb">mode=both</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">150★(11-18;08-19 83,session 类第一)</text>
+  <text x="310" y="598" font-size="11.5" fill="#94a3b8">下载 2,373(08-19) · 扩散 0</text>
+  <text x="520" y="598" font-size="11.5" fill="#94a3b8">npm 0.3.13(21 版) · src 10,287 行 · 149 例</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

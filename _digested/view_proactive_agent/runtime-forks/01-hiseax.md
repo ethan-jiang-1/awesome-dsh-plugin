@@ -14,6 +14,8 @@ asof: 2026-11-25
 > 证据等级 ★★★(源码级;`HiSeax/dsh-windows-superagent@2f3dd46`)。Windows 上的实际运行**未做**,平台结论只到代码、作者实测声明与 `WINDOWS-ADAPT.md`。
 > 星标/forks 是 2026-11-25 GitHub API 实时值。上游基线 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`(0.1.0,schema 11)。
 
+![dsh-windows-superagent 一图总览](01-hiseax.svg)
+
 ## 它替谁解决什么问题
 
 **一个 Windows 工作站上、只有一个 GitHub 仓库的团队**(README 的 good fit 只承诺 "one repository and one team")。需求本来就长在 issue / PR 评论或群里,他们想让 agent 接单、在自己的目录里干、把 PR 与答复送回原对话——但没人愿意为此维护一台 Linux 机器或 WSL。

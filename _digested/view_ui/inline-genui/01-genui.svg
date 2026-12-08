@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="652" viewBox="0 0 960 652" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="652" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">genui · 一图总览 —— 模型写 dsh-ui JSON 围栏,guard 分级修复,一份协议喂四个表面</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @382a4a61 · 2026-11-27</text>
+
+  <text x="28" y="80" font-size="10.5" fill="#64748b">模型只产出文本:正文里一段 ```dsh-ui JSON。主通道不需要任何工具调用——没有 tools 服务的宿主照样渲染(plugin/index.ts:186-191)</text>
+
+  <!-- 左:模型侧 -->
+  <rect x="28" y="88" width="200" height="280" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="88" width="200" height="24" rx="8" fill="#475569"/>
+  <text x="128" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">模型侧(教学层)</text>
+  <text x="40" y="130" font-size="10" fill="#0f172a" font-weight="600">系统提示 genui:fence</text>
+  <text x="40" y="146" font-size="10" fill="#475569">≤1,600 字符/轮(plugin/index.ts:</text>
+  <text x="40" y="161" font-size="10" fill="#64748b">131-161;测试钉 :141-170)</text>
+  <text x="40" y="178" font-size="10" fill="#0f172a" font-weight="600">SKILL.md 64KB bundled</text>
+  <text x="40" y="193" font-size="10" fill="#475569">rank 600 按需加载(:252-281)</text>
+  <text x="40" y="208" font-size="10" fill="#64748b">——不是把 60 组件 schema</text>
+  <text x="40" y="223" font-size="10" fill="#64748b">塞进每轮系统提示</text>
+  <text x="40" y="240" font-size="10" fill="#0f172a" font-weight="600">工具二枚:</text>
+  <text x="40" y="255" font-size="10" fill="#475569">render_ui:宽松 schema,只挡</text>
+  <text x="40" y="270" font-size="10" fill="#64748b">「spec 序列化成字符串」(tool.ts:20-79)</text>
+  <text x="40" y="285" font-size="10" fill="#475569">validate_dsh_ui:≥3 节点/含</text>
+  <text x="40" y="300" font-size="10" fill="#64748b">table 才需要(tool.ts:264-280)</text>
+  <text x="40" y="317" font-size="10" fill="#475569">无 skill 工具 → 退化短版</text>
+  <text x="40" y="332" font-size="10" fill="#64748b">GENUI_QUICK_REFERENCE(:172-178)</text>
+  <text x="40" y="352" font-size="10" fill="#64748b">包名陷阱:@changfenhuang/ 前缀,</text>
+  <text x="40" y="364" font-size="10" fill="#64748b">非 scoped 同名是无关 Vue 包</text>
+
+  <line x1="228" y1="228" x2="258" y2="228" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="230" y="219" font-size="9.5" fill="#475569">围栏 JSON</text>
+
+  <!-- 中:guard 流水线 -->
+  <rect x="260" y="88" width="330" height="280" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="260" y="88" width="330" height="24" rx="10" fill="#475569"/>
+  <text x="425" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">浏览器 guard 流水线(主通道 = 围栏)</text>
+  <text x="274" y="131" font-size="10" fill="#0f172a" font-weight="600">① MutationObserver 找代码块(dom-fence.tsx:1304-1333)</text>
+  <text x="274" y="146" font-size="10" fill="#64748b">　 兼容 5 类宿主 DOM 表面(:1-30)——最脆的耦合</text>
+  <text x="274" y="163" font-size="10" fill="#0f172a" font-weight="600">② 流式 partial parser:首个组件闭合即渲染</text>
+  <text x="274" y="178" font-size="10" fill="#64748b">　 正文继续增长则重渲染(parse-partial.ts)</text>
+  <text x="274" y="195" font-size="10" fill="#0f172a" font-weight="600">③ resolveFence:tier-1 修复 → settled 后 tier-2</text>
+  <text x="274" y="210" font-size="10" fill="#64748b">　 补括号/引号(fence-resolve.ts:53-85)</text>
+  <text x="274" y="227" font-size="10" fill="#0f172a" font-weight="600">④ processGenuiSpec(guard.ts:2037-2100):</text>
+  <text x="274" y="242" font-size="10" fill="#64748b">　 别名归一化/确定性修复/夹紧数值;</text>
+  <text x="274" y="257" font-size="10" fill="#64748b">　 上限 200 节点/8 层/2,000 字符(limits.ts:4-40)</text>
+  <text x="274" y="274" font-size="10" fill="#0f172a" font-weight="600">⑤ 校验败 → partialRepair 丢坏节点(:2174-2220)</text>
+  <text x="274" y="289" font-size="10" fill="#64748b">　 一个坏组件不拖垮整块;根不可修 →</text>
+  <text x="274" y="304" font-size="10" fill="#64748b">　 保留原代码块 + 可见诊断(fence-render.tsx:87-135)</text>
+  <text x="274" y="321" font-size="10" fill="#0f172a" font-weight="600">⑥ createRoot 挂到代码块旁,原块 display:none</text>
+  <text x="274" y="336" font-size="10" fill="#64748b">　(dom-fence.tsx:1310-1333;卸载/切分支恢复 :1579-1590)</text>
+  <text x="274" y="353" font-size="10" fill="#64748b">ECharts option 深度清洗拒 url(/on*=(guard.ts:1449-1517)</text>
+
+  <line x1="590" y1="228" x2="620" y2="228" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 右:四个表面 -->
+  <rect x="622" y="88" width="310" height="280" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="622" y="88" width="310" height="24" rx="10" fill="#475569"/>
+  <text x="777" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">一份协议 → 四个表面</text>
+  <rect x="636" y="124" width="282" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="648" y="142" font-size="10.5" font-weight="700" fill="#0f172a">正文围栏 → 聊天内 React 树(60 组件)</text>
+  <text x="648" y="158" font-size="10" fill="#64748b">本地交互优先:quiz 带 correct 原地判题,</text>
+  <text x="648" y="171" font-size="10" fill="#64748b">不发请求(advanced.tsx:621-690)</text>
+  <rect x="636" y="184" width="282" height="64" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="648" y="202" font-size="10.5" font-weight="700" fill="#0f172a">render_ui → 工具卡(keyed toolview)</text>
+  <text x="648" y="218" font-size="10" fill="#475569">(tool.ts:205-256;client/index.tsx:186-199)</text>
+  <text x="648" y="233" font-size="10" fill="#b91c1c">卡上 action 无 relay(toolview.tsx:40-52)</text>
+  <text x="648" y="246" font-size="10" fill="#b91c1c">→ 交互要从面板走(判断,未实测)</text>
+  <rect x="636" y="256" width="282" height="52" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="648" y="274" font-size="10.5" font-weight="700" fill="#0f172a">panel:true → 会话面板 dock</text>
+  <text x="648" y="290" font-size="10" fill="#64748b">sourceId 去重 + replayBarrier(panel-store.ts:1-17,</text>
+  <text x="648" y="303" font-size="10" fill="#64748b">80-93);折叠预算 200 节点(:34-39)</text>
+  <rect x="636" y="316" width="282" height="42" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="648" y="334" font-size="10.5" font-weight="700" fill="#0f172a">dsh-go 原生面板(bridge)</text>
+  <text x="648" y="349" font-size="10" fill="#64748b">idle + inbox 空才投(dsh-go-native.ts:215-216)</text>
+
+  <!-- 回环两块 -->
+  <rect x="260" y="392" width="330" height="56" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="272" y="410" font-size="10.5" font-weight="700" fill="#1e40af">回环① 动作 → 新用户消息</text>
+  <text x="272" y="426" font-size="10" fill="#475569">conversation.send 排 [genui-action] 队</text>
+  <text x="272" y="440" font-size="10" fill="#64748b">(client/index.tsx:140-150);无幂等键,连点连发(:46-72)</text>
+
+  <rect x="260" y="456" width="330" height="56" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="272" y="474" font-size="10.5" font-weight="700" fill="#1e40af">回环② 同回合修正(steer)</text>
+  <text x="272" y="490" font-size="10" fill="#475569">agent/turn-stopping 塞回当前回合(fence-feedback.ts:691-725)</text>
+  <text x="272" y="504" font-size="10" fill="#64748b">每回合 2 条、每围栏一次、子代理跳过(:4-22,49)</text>
+
+  <path d="M 777 368 L 777 380 L 620 380 L 620 414 L 592 414" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+  <path d="M 260 484 L 128 484 L 128 370" fill="none" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+  <text x="136" y="420" font-size="9.5" fill="#2563eb">下一轮模型</text>
+  <text x="136" y="433" font-size="9.5" fill="#2563eb">重写围栏</text>
+
+  <!-- 红边界 -->
+  <rect x="28" y="520" width="904" height="72" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="538" font-size="11" font-weight="700" fill="#dc2626">安全边界(红):模型只能写声明式 JSON,但渲染器跑在宿主页面同源环境——没有 iframe,没有沙箱</text>
+  <text x="40" y="554" font-size="10.5" fill="#b91c1c">createRoot 直挂宿主 DOM(dom-fence.tsx:1310-1333);mermaid strict + 正则黑名单是最后闸不是 sanitizer(mermaid-safe.ts:15-24)→ 任一 0-day = 宿主同源失守</text>
+  <text x="40" y="570" font-size="10.5" fill="#b91c1c">password 字段不进 submit 聚合,但单独 action 仍回传(forms.tsx:403-405);image/audio/video 的 http(s) src 可作打点信标(value-utils.ts:35-44)</text>
+  <text x="40" y="586" font-size="10.5" fill="#b91c1c">地图/3D 由宿主配置锁死(map-config.ts:1;scene3d-core.ts:9-11);本地 quiz 判题不发请求,本地优先(advanced.tsx:621-690)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="602" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="622" font-size="12" fill="#f8fafc" font-weight="700">224★(08-19 冻结 ⚠)→ 1,014(11-18 实时)</text>
+  <text x="300" y="622" font-size="11.5" fill="#94a3b8">@changfenhuang/dsh-genui@0.16.0 · src/ 33,821 + 测试 28,655 行 · 60 组件/27 diagram/14 preset</text>
+  <text x="736" y="622" font-size="11.5" fill="#94a3b8">扩散 10(3 依赖+3 同类+4 互操作)</text>
+  <text x="916" y="622" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

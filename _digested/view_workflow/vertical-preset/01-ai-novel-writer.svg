@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="722" viewBox="0 0 960 722" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="722" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">ai-novel-writer · V1 审批直写 vs V2 提案箱:两代互不兼容的数据模型(⛔ 已冻结)</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @3f24e58 · 2026-11-18</text>
+
+  <!-- ① 接入与隔离 -->
+  <rect x="28" y="88" width="230" height="470" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="230" height="26" rx="10" fill="#2563eb"/>
+  <text x="143" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">接入 · 掩码 · 审批(全用宿主机制)</text>
+  <text x="44" y="134" font-size="10.5" fill="#0f172a" font-weight="600">patch 6 行只有一行 insert:id: ai-novel-writer</text>
+  <text x="44" y="150" font-size="10.5" fill="#475569">(cordis.patch.yml:1-3);根入口不注册任何模型</text>
+  <text x="44" y="166" font-size="10.5" fill="#475569">工具 —— 工具面完全由 preset 挂载(注释原话)</text>
+  <text x="44" y="184" font-size="10.5" fill="#0f172a" font-weight="600">loopback RPC /ai-novel,authority: loopback,</text>
+  <text x="44" y="200" font-size="10.5" fill="#475569">18 个 endpoint 白名单分发(index.ts:324,215-268);</text>
+  <text x="44" y="216" font-size="10.5" fill="#475569">只读投影只收 workspace UUID + 章节号,</text>
+  <text x="44" y="231" font-size="10" fill="#64748b">UUID 正则硬校验、拒绝多余字段,浏览器拿不到路径(:238-256)</text>
+
+  <rect x="44" y="244" width="198" height="86" rx="6" fill="#fef3c7"/>
+  <text x="54" y="263" font-size="10.5" fill="#92400e" font-weight="800">preset 安装器:显式安装+原子发布+永不覆盖</text>
+  <text x="54" y="279" font-size="10" fill="#92400e">mkdtemp 暂存 → writeFileAtomic → rename(:54-80);</text>
+  <text x="54" y="294" font-size="10" fill="#92400e">冲突判定极严:条目须恰为 agent.cordis.yml+</text>
+  <text x="54" y="309" font-size="10" fill="#92400e">preset.yml 且字节相等 —— 多一文件/符号链接/</text>
+  <text x="54" y="324" font-size="10" fill="#a16207">差一字节都 conflict,一个字节都不改(:129-159)</text>
+
+  <text x="44" y="348" font-size="10.5" fill="#0f172a" font-weight="600">agent 面:./agent(V1)+ ./agent-v2(V2),</text>
+  <text x="44" y="364" font-size="10.5" fill="#0f172a" font-weight="600">三层掩码(agent.ts:125-204):</text>
+  <text x="44" y="381" font-size="10.5" fill="#475569">① tools.restrict 只留两个小说工具(:143)</text>
+  <text x="44" y="397" font-size="10.5" fill="#475569">② tools/pre-execute 对非白名单 deny(:189-195)</text>
+  <text x="44" y="413" font-size="10.5" fill="#475569">③ system-prompt/assemble 每轮重建数组,</text>
+  <text x="44" y="428" font-size="10" fill="#64748b">数量或重名不符就抛错 —— 宁可整轮失败(:167-188)</text>
+  <text x="44" y="446" font-size="10.5" fill="#0f172a" font-weight="600">V1 写路径 novel_apply_change(kind=replace,</text>
+  <text x="44" y="462" font-size="10.5" fill="#0f172a" font-weight="600">整文替换非补丁):tools/pre-execute 返回</text>
+  <text x="44" y="478" font-size="10.5" fill="#dc2626">{kind:'ask'} → DSH 原生审批(一次一资产,</text>
+  <text x="44" y="493" font-size="10.5" fill="#dc2626">card:'diff' 单文件差异,agent.ts:408-441)</text>
+  <text x="44" y="509" font-size="10.5" fill="#475569">→ 进锁前+锁内两次比对 SHA-256 →</text>
+  <text x="44" y="524" font-size="10.5" fill="#475569">writeFileAtomic → CommitReceipt{old,new}</text>
+  <text x="44" y="540" font-size="10" fill="#64748b">(novel-project.ts:451-502,56-58;拒绝/取消/无应答者/policy=never 磁盘零改动,agent-approval.spec:55-144)</text>
+
+  <!-- ② 状态存储 -->
+  <rect x="282" y="88" width="300" height="470" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="282" y="88" width="300" height="26" rx="10" fill="#475569"/>
+  <text x="432" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">状态存储 .ai-novel/ · 两代互不兼容</text>
+
+  <rect x="298" y="124" width="268" height="112" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="310" y="144" font-size="11.5" font-weight="800" fill="#0f172a">V1 · 文件资产 + SHA-256 修订</text>
+  <text x="310" y="162" font-size="10" fill="#475569">novelAssetSource() 硬编码五资产,不含调用方路径段(:369-378):</text>
+  <text x="310" y="177" font-size="10" fill="#475569">project.json · characters.json · blueprints/story.json</text>
+  <text x="310" y="192" font-size="10" fill="#475569">blueprints/chapters/NNNN.json · chapters/NNNN.md</text>
+  <text x="310" y="207" font-size="10" fill="#475569">修订号 = 写入字节的 SHA-256(:56-58);非清单资产</text>
+  <text x="310" y="222" font-size="10" fill="#64748b">返回 revision:'absent' 哨兵而不报错(:513-518)</text>
+
+  <rect x="298" y="244" width="268" height="126" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="310" y="264" font-size="11.5" font-weight="800" fill="#0f172a">V2 · 本地 SQLite 聚合(novel-store.ts)</text>
+  <text x="310" y="282" font-size="10" fill="#475569">novel.db:node:sqlite DatabaseSync,APPLICATION_ID</text>
+  <text x="310" y="297" font-size="10" fill="#475569">=0x41_4e_4f_56(ANOV)· USER_VERSION=4(:14-16)</text>
+  <text x="310" y="312" font-size="10" fill="#475569">15 张表(:726-889):project 同时存 global_revision</text>
+  <text x="310" y="327" font-size="10" fill="#475569">与 project_revision;每个聚合各有自己的 revision;</text>
+  <text x="310" y="342" font-size="10" fill="#475569">正文是 artifacts + chapter_finals 的版本链;</text>
+  <text x="310" y="357" font-size="10" fill="#dc2626">提案三层:proposals / proposal_changes / proposal_items</text>
+
+  <rect x="298" y="378" width="268" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="310" y="397" font-size="11" font-weight="700" fill="#0f172a">显式迁移(novel-migration.ts,789 行)</text>
+  <text x="310" y="414" font-size="10" fill="#475569">五个源文件按内容指纹归档 .ai-novel/v1-archive/&lt;指纹&gt;/(:494),</text>
+  <text x="310" y="428" font-size="10" fill="#475569">不覆盖已存在数据库;回滚无 undo:V1 重写旧内容,V2 提反向 change</text>
+
+  <rect x="298" y="442" width="268" height="104" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="310" y="462" font-size="11" font-weight="700" fill="#0f172a">工作区绑定与降级(真正的门槛)</text>
+  <text x="310" y="480" font-size="10" fill="#475569">V1 根 = agent.session.cwd,无 cwd 直接抛错(agent.ts:371-375)</text>
+  <text x="310" y="495" font-size="10" fill="#475569">V2 把 workspace_id + 规范 realpath 写进 meta 表(:3039-3045),</text>
+  <text x="310" y="510" font-size="10" fill="#475569">每次打开比对,不一致就降级只读而非报错(:3195-3198);</text>
+  <text x="310" y="525" font-size="10" fill="#64748b">恢复必须显式 workspace/reattach 或 clone(给副本换新 projectId,:2991-3074)—— 复制目录打开的是只读项目</text>
+
+  <!-- ③ V2 提案路径 -->
+  <rect x="606" y="88" width="326" height="470" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="606" y="88" width="326" height="26" rx="10" fill="#475569"/>
+  <text x="769" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">V2 提案路径 · 模型永远不能写权威状态</text>
+
+  <rect x="622" y="124" width="294" height="150" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="634" y="144" font-size="11" font-weight="700" fill="#0f172a">模型侧 → 提案箱(两条 RPC 之外)</text>
+  <text x="634" y="162" font-size="10" fill="#475569">novel_read{kind:'state'} 读有界投影(单资产 512 KiB)</text>
+  <text x="634" y="177" font-size="10" fill="#475569">novel_propose_change:恰好一条 typed change →</text>
+  <text x="634" y="192" font-size="10" fill="#475569">submitProposal:argsHash = sha256(canonical JSON)</text>
+  <text x="634" y="207" font-size="10" fill="#dc2626">工具 description 直说 "this tool never writes</text>
+  <text x="634" y="222" font-size="10" fill="#dc2626">authoritative project state"(agent.ts:557)</text>
+  <text x="634" y="238" font-size="10" fill="#475569">人点「应用」→ proposal/apply → 逐项 BEGIN IMMEDIATE</text>
+  <text x="634" y="253" font-size="10" fill="#475569">→ aggregate_revision 与 global_revision 双比对成功才</text>
+  <text x="634" y="268" font-size="10" fill="#475569">receipt;失败项标 stale|failed 并停在该项(:2565-2622,2845-2849)</text>
+
+  <rect x="622" y="282" width="294" height="106" rx="8" fill="#fef3c7"/>
+  <text x="634" y="302" font-size="11" font-weight="800" fill="#92400e">工作台(浏览器):3 个 slot(client/index.ts:760-778)</text>
+  <text x="634" y="320" font-size="10" fill="#92400e">sidebar.footer.action + shell.overlay 非模态抽屉(440px)</text>
+  <text x="634" y="335" font-size="10" fill="#92400e">+ settings.plugin.item;V2 ≥1360px 接管宿主</text>
+  <text x="634" y="350" font-size="10" fill="#92400e">layout.acquireSidebarRail,没有就显式抛错(:120-128)</text>
+  <text x="634" y="366" font-size="10" fill="#a16207">工作台→模型不走 RPC:拼成普通用户消息(带</text>
+  <text x="634" y="381" font-size="10" fill="#a16207">[AI_NOVEL_UI_CORRELATION:…] 标记),从会话事件回读结果</text>
+
+  <rect x="622" y="396" width="294" height="162" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="634" y="417" font-size="11" font-weight="800" fill="#1d4ed8">提案项状态机(novel-store.ts:1225,346)</text>
+  <rect x="634" y="428" width="72" height="26" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="670" y="445" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">pending</text>
+  <line x1="706" y1="441" x2="732" y2="441" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="734" y="428" width="172" height="26" rx="13" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+  <text x="820" y="445" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">applied|stale|failed|discarded|superseded</text>
+  <text x="634" y="474" font-size="10.5" fill="#1e40af">stale 不是终态,可 retry;failed 只能 discard 或 regenerate</text>
+  <text x="634" y="489" font-size="10.5" fill="#1e40af">(一次性 regenerationTicket,旧项转 superseded,:2332-2337)</text>
+  <text x="634" y="505" font-size="10.5" fill="#1e40af">部分应用:逐项独立事务,失败停在该项,前面已应用的不回收</text>
+  <text x="634" y="520" font-size="10.5" fill="#1e40af">(README:59 专门提醒「不要因一项成功就假设全成」)</text>
+  <text x="634" y="536" font-size="10.5" fill="#1e40af">提案箱满:PROPOSAL_LIMIT_REACHED,maxPendingProposals</text>
+  <text x="634" y="551" font-size="10" fill="#1d4ed8">默认 20;同参数重提返回旧提案 duplicate:true 防刷箱(:2292-2303)</text>
+
+  <!-- 红虚线 -->
+  <rect x="28" y="574" width="292" height="88" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="44" y="595" font-size="12" font-weight="800" fill="#dc2626">⛔ 已冻结 · 版本断代</text>
+  <text x="44" y="614" font-size="10.5" fill="#b91c1c">0.1.0 preview frozen,无短期功能计划;20 个 peer</text>
+  <text x="44" y="630" font-size="10.5" fill="#b91c1c">里 17 个精确 0.1.0-rc.6,其中 6 个在 0.2.x 已不存在</text>
+  <text x="44" y="646" font-size="10.5" fill="#b91c1c">(dsh-agent-presets 改名等);仓库已改名 Pagekin,</text>
+  <text x="44" y="658" font-size="10" fill="#b91c1c">package.json 三处旧名被测试锁死(package.spec.ts:26-32)</text>
+
+  <rect x="334" y="574" width="292" height="88" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="350" y="595" font-size="12" font-weight="800" fill="#dc2626">看到生成文本 ≠ 已保存</text>
+  <text x="350" y="614" font-size="10.5" fill="#b91c1c">没落库 = 什么都没发生;落库没 apply = 状态不变</text>
+  <text x="350" y="630" font-size="10.5" fill="#b91c1c">提案还在箱里;content 超 maxProposalBytes</text>
+  <text x="350" y="646" font-size="10.5" fill="#b91c1c">(默认 2 MiB)= PROPOSAL_TOO_LARGE;按章节设计,</text>
+  <text x="350" y="658" font-size="10" fill="#b91c1c">无批量生成、无自动重试、无断点续写(README:37,57,59)</text>
+
+  <rect x="640" y="574" width="292" height="88" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="656" y="595" font-size="12" font-weight="800" fill="#dc2626">备份陷阱</text>
+  <text x="656" y="614" font-size="10.5" fill="#b91c1c">novel.db 与 sidecar 被 .ai-novel/.gitignore 排除</text>
+  <text x="656" y="630" font-size="10.5" fill="#b91c1c">(novel-store.ts:18-26):git commit 不备份小说;</text>
+  <text x="656" y="646" font-size="10.5" fill="#b91c1c">插件无导出功能;网络盘/云同步盘不支持</text>
+  <text x="656" y="658" font-size="10" fill="#b91c1c">(SQLite 在同步盘上最易损坏,作者自觉)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="678" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="698" font-size="12" fill="#f8fafc" font-weight="700">★ 393⚠(08-19,主应用仓库级)→ 2,684(11-18)</text>
+  <text x="330" y="698" font-size="11.5" fill="#94a3b8">npm 1,617 次/月(10-18~11-16,实时)</text>
+  <text x="556" y="698" font-size="11.5" fill="#94a3b8">扩散 0(三种 token 均仅命中自身)</text>
+  <text x="754" y="698" font-size="11.5" fill="#94a3b8">src 15,323 行 · ⛔ frozen 0.1.0</text>
+  <text x="916" y="698" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-deepread · 一图总览 —— 五模式共用「分段提炼 → 1 次汇总」流水线</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @9462f1e5 · 2026-11-18</text>
+
+  <!-- ① DSH 宿主 -->
+  <rect x="28" y="88" width="210" height="190" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="210" height="26" rx="10" fill="#2563eb"/>
+  <text x="133" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · 反向依赖</text>
+  <text x="44" y="132" font-size="10" fill="#0f172a" font-weight="600">inject = ['fs','llm','tools','web',</text>
+  <text x="44" y="148" font-size="10" fill="#475569">'agentDefaultModel','sandboxPolicy']</text>
+  <text x="44" y="163" font-size="10" fill="#475569">(plugin.ts:67-68)</text>
+  <text x="44" y="183" font-size="10" fill="#0f172a" font-weight="600">LLM 全由宿主注入:agentDefaultModel</text>
+  <text x="44" y="198" font-size="10" fill="#475569">优先,listProviders 兜底;没有即抛</text>
+  <text x="44" y="213" font-size="10" fill="#475569">(llm.ts:107-132)</text>
+  <text x="44" y="232" font-size="10" fill="#475569">permissions: [] · 无命令声明</text>
+
+  <!-- ② 中列:同一条骨架 -->
+  <rect x="266" y="88" width="352" height="306" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="266" y="88" width="352" height="26" rx="10" fill="#475569"/>
+  <text x="442" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">同一骨架的五种参数化(host 3,985 行)</text>
+
+  <rect x="282" y="120" width="320" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="294" y="137" font-size="11" font-weight="700" fill="#0f172a">① resolveSource(source.ts:161-248)</text>
+  <text x="294" y="153" font-size="10" fill="#475569">url 仅 mp.weixin.qq.com 白名单(:168-172)</text>
+  <text x="294" y="167" font-size="10" fill="#475569">path:.pdf 自写解析,超 2MB 采样前 2 页外推</text>
+  <text x="294" y="181" font-size="10" fill="#475569">(pdf.ts:817-826);text 粘贴;batch 2-10 篇</text>
+
+  <rect x="282" y="198" width="320" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="294" y="215" font-size="11" font-weight="700" fill="#0f172a">② splitChunks:6,000 字/段 · 上限 20 段</text>
+  <text x="294" y="230" font-size="10" fill="#475569">(llm.ts:53-84)</text>
+
+  <rect x="282" y="248" width="320" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="294" y="265" font-size="11" font-weight="700" fill="#0f172a">③ 逐段 callModelJson(plugin.ts:682-691)</text>
+  <text x="294" y="280" font-size="10" fill="#475569">每段只留 3 条 arguments(:697)</text>
+
+  <rect x="282" y="298" width="320" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="294" y="315" font-size="11" font-weight="700" fill="#0f172a">④ 1 次汇总 callModelJson(:698)</text>
+  <text x="294" y="330" font-size="10" fill="#475569">→ sanitizeMap 结构清洗(plugin.ts:265-318)</text>
+
+  <rect x="282" y="348" width="320" height="44" rx="6" fill="#eff6ff"/>
+  <text x="294" y="364" font-size="10" fill="#1e40af" font-weight="600">调用数(budget.ts:39-73):quick 1 · deep/book N+1</text>
+  <text x="294" y="378" font-size="10" fill="#1e40af">map 1或N+1 · feynman N+2 · batch M+1</text>
+
+  <!-- 横切面 -->
+  <rect x="266" y="412" width="352" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="282" y="430" font-size="10" fill="#0f172a" font-weight="600">横切:预算 preflight 零模型调用(features.mjs:72-74)</text>
+  <text x="282" y="444" font-size="10" fill="#475569">中文 0.6 token/字;后台 jobs.start 256KB(:813-815)</text>
+  <text x="282" y="458" font-size="10" fill="#475569">导出 deepread-output/ md/.mm/html(export.ts:626-657)</text>
+
+  <!-- 结构性代价 -->
+  <rect x="266" y="488" width="352" height="82" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="282" y="506" font-size="11.5" font-weight="700" fill="#dc2626">结构性代价</text>
+  <text x="282" y="522" font-size="10" fill="#b91c1c">微信白名单在重定向之前,302 落点不校验(:168-172)</text>
+  <text x="282" y="536" font-size="10" fill="#b91c1c">超 20 段静默截断,meta 无 note(:615,642,684)</text>
+  <text x="282" y="550" font-size="10" fill="#b91c1c">HTML 报告含 Google Fonts 外链,离线打开也出网(:609)</text>
+
+  <!-- ③ 右列:外部接触面 -->
+  <rect x="646" y="88" width="286" height="306" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="646" y="88" width="286" height="26" rx="10" fill="#d97706"/>
+  <text x="789" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">外部接触面(仅两类)</text>
+
+  <rect x="662" y="120" width="254" height="56" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="674" y="137" font-size="11" font-weight="700" fill="#0f172a">宿主 LLM provider —— 唯一模型来源</text>
+  <text x="674" y="153" font-size="10" fill="#475569">pickConfig:agentDefaultModel 优先,</text>
+  <text x="674" y="167" font-size="10" fill="#475569">listProviders 兜底(llm.ts:107-132)</text>
+
+  <rect x="662" y="184" width="254" height="56" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="674" y="201" font-size="11" font-weight="700" fill="#0f172a">微信抓取(唯一允许的 url 域)</text>
+  <text x="674" y="217" font-size="10" fill="#475569">web.fetch 优先 → 全局 fetch 回退,</text>
+  <text x="674" y="231" font-size="10" fill="#475569">redirect follow(source.ts:109-129)</text>
+
+  <rect x="662" y="248" width="254" height="56" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="674" y="265" font-size="11" font-weight="700" fill="#0f172a">URL 全文缓存:TTL 168h · 上限 200</text>
+  <text x="674" y="281" font-size="10" fill="#475569">(cache.ts:24-25);只存原文——命中免抓,</text>
+  <text x="674" y="295" font-size="10" fill="#475569">换模式重跑不省 LLM 调用</text>
+
+  <rect x="662" y="312" width="254" height="74" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="674" y="329" font-size="11" font-weight="700" fill="#0f172a">速率校准:EWMA 0.8/0.2</text>
+  <text x="674" y="345" font-size="10" fill="#475569">写 deepread_stats 域(calibration.ts:108-116)</text>
+  <text x="674" y="359" font-size="10" fill="#475569">延迟分支代数退化,恒 800ms(:110)</text>
+  <text x="674" y="373" font-size="10" fill="#b45309" font-weight="600">——本卡标注待复核</text>
+
+  <!-- 置信度与恢复边界 -->
+  <rect x="646" y="412" width="286" height="94" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="662" y="430" font-size="11.5" font-weight="700" fill="#dc2626">边界:置信度与恢复</text>
+  <text x="662" y="446" font-size="10" fill="#b91c1c">四档置信度是模型自评;无子串/页码核对</text>
+  <text x="662" y="460" font-size="10" fill="#b91c1c">(sanitizeMap 只清格式,不验事实)</text>
+  <text x="662" y="476" font-size="10" fill="#b91c1c">后台任务无 checkpoint:取消或重启后</text>
+  <text x="662" y="490" font-size="10" fill="#b91c1c">重跑 = 重新执行全部 LLM 调用(:790-799)</text>
+
+  <!-- 箭头 -->
+  <line x1="238" y1="150" x2="266" y2="150" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="240" y="138" font-size="9.5" fill="#2563eb">六服务</text>
+  <line x1="618" y1="146" x2="662" y2="200" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="600" y="176" font-size="9.5" fill="#475569">抓微信</text>
+  <line x1="618" y1="270" x2="662" y2="152" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="600" y="244" font-size="9.5" fill="#475569">逐段模型调用</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">20★(08-19 ⚠)→ 71(11-18)</text>
+  <text x="290" y="598" font-size="11.5" fill="#94a3b8">npm dsh-deepread@1.0.1 · ⚠ 1,974↓(08-19)</text>
+  <text x="560" y="598" font-size="11.5" fill="#94a3b8">src 5,196 行 · 09-11 后停更 · 扩散 0</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

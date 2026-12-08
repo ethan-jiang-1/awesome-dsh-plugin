@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-message-edit · 一图总览 —— 编辑即分叉:版本=真实子 session,树是读时投影</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @b78a1670 · 2026-11-18</text>
+
+  <!-- 状态条:停更 -->
+  <rect x="28" y="70" width="904" height="24" rx="6" fill="#dc2626"/>
+  <text x="44" y="87" font-size="11.5" font-weight="700" fill="#ffffff">⚠ 停更 · 最后 push 2026-08-16 · 0 测试 · 对 0.2.1-rc.5 三处疑似不兼容 · 不建议新装,仅作「消息级分支」机制参考</text>
+
+  <!-- ① 源会话 -->
+  <rect x="28" y="110" width="220" height="200" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="110" width="220" height="26" rx="10" fill="#2563eb"/>
+  <text x="138" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">源会话 · append-only 不改写</text>
+  <text x="44" y="158" font-size="11.5" fill="#0f172a" font-weight="600">closedTurns(:183-212)</text>
+  <text x="44" y="176" font-size="10.5" fill="#475569">只认 turn/start+end 闭合回合,</text>
+  <text x="44" y="191" font-size="10.5" fill="#475569">用户事件 source.kind=user</text>
+  <text x="44" y="208" font-size="10.5" fill="#475569">操作边界 = turn.startSeq - 1</text>
+  <text x="44" y="227" font-size="10.5" fill="#0f172a" font-weight="600">三种操作:edit / reroll / retry</text>
+  <text x="44" y="244" font-size="10" fill="#64748b">reroll=新分支重采样,非原地替换</text>
+  <text x="44" y="259" font-size="10" fill="#64748b">旧回复所在会话 = 树中兄弟节点</text>
+  <text x="44" y="276" font-size="10" fill="#64748b">无删除操作:删逆链祖先即破链,</text>
+  <text x="44" y="291" font-size="10" fill="#64748b">时间线直接抛错(:754-759)</text>
+
+  <!-- ② 宿主半 -->
+  <rect x="268" y="110" width="312" height="306" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="268" y="110" width="312" height="26" rx="10" fill="#475569"/>
+  <text x="424" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">宿主半 · src/index.ts(885 行)</text>
+
+  <rect x="284" y="148" width="280" height="118" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="296" y="168" font-size="12" font-weight="700" fill="#0f172a">POST /message-edit(:858-876)</text>
+  <text x="296" y="186" font-size="10.5" fill="#475569">planOperation → inheritedSeed 前缀拷贝</text>
+  <text x="296" y="201" font-size="10.5" fill="#475569">(:430-437,slice 复制进内存)</text>
+  <text x="296" y="218" font-size="10.5" fill="#475569">+ message-edit/version 事件</text>
+  <text x="296" y="233" font-size="10.5" fill="#475569">(shared.ts:20-43;effect+inverse 成对)</text>
+  <text x="296" y="250" font-size="10.5" fill="#475569">块编辑另构手工闭合回合(:309-335)</text>
+
+  <rect x="284" y="278" width="280" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="296" y="298" font-size="12" font-weight="700" fill="#0f172a">ctx.agents.create 子会话(:513-524)</text>
+  <text x="296" y="316" font-size="10.5" fill="#475569">meta:parentSession + seedLength + cwd</text>
+  <text x="296" y="333" font-size="10.5" fill="#475569">→ sessions.flush 耐久屏障(:525-531)</text>
+  <text x="296" y="350" font-size="10.5" fill="#475569">→ followup × queuedUsers(preserve 克隆)</text>
+  <text x="296" y="367" font-size="10.5" fill="#475569">失败恢复=结构性逆:dispose 子 agent,</text>
+  <text x="296" y="382" font-size="10.5" fill="#475569">不删已持久化的子会话 → 孤儿分支</text>
+  <text x="296" y="397" font-size="10.5" fill="#b91c1c">并发 POST 无锁/无 nonce</text>
+
+  <!-- ③ 版本树 -->
+  <rect x="600" y="110" width="332" height="188" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="616" y="134" font-size="12.5" font-weight="700" fill="#0f172a">版本树 · 不存储,读时投影</text>
+  <text x="616" y="156" font-size="10.5" fill="#475569">traceSession + parentSession 链重建</text>
+  <text x="616" y="173" font-size="10.5" fill="#475569">(:701-777;宿主 fork 也入树=外部分支)</text>
+  <text x="616" y="190" font-size="10.5" fill="#475569">own 段 = events.slice(seedLength)</text>
+  <text x="616" y="207" font-size="10.5" fill="#475569">undoStack 沿 inverse 链;redo=直接子</text>
+  <text x="616" y="222" font-size="10" fill="#64748b">(:752-763,均为谱系派生值)</text>
+  <text x="616" y="243" font-size="11.5" fill="#0f172a" font-weight="600">契约靠运行时 throw,无测试钉</text>
+  <text x="616" y="260" font-size="10.5" fill="#475569">每分支恰一 own 事件 / schema=2 /</text>
+  <text x="616" y="275" font-size="10.5" fill="#475569">inverse 指向 parentSession / 逆链无环</text>
+
+  <!-- 浏览器半 -->
+  <rect x="600" y="314" width="332" height="102" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="616" y="336" font-size="12" font-weight="700" fill="#0f172a">浏览器半 · 两个 slot + 一处 DOM 注入</text>
+  <text x="616" y="354" font-size="10.5" fill="#475569">conversation.view Timeline(order 15)</text>
+  <text x="616" y="371" font-size="10.5" fill="#475569">header.actions 控制器(:36-41)</text>
+  <text x="616" y="388" font-size="10.5" fill="#475569">InlineMessageEdit:MutationObserver 扫</text>
+  <text x="616" y="403" font-size="10.5" fill="#475569">[class*=actions] + 文本前 24 字匹配(:214-286)</text>
+
+  <!-- ④ 信任边界 -->
+  <rect x="28" y="432" width="904" height="122" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="44" y="454" font-size="12" font-weight="700" fill="#dc2626">停更后的硬伤 · 宿主已到 0.2.x,插件停在 rc.6</text>
+  <rect x="44" y="466" width="432" height="76" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="56" y="486" font-size="10.5" font-weight="700" fill="#dc2626">seedLength 不在 0.2.x header 白名单 → 被丢</text>
+  <text x="56" y="503" font-size="10.5" fill="#b91c1c">二代分支误计继承事件 → 409「多个自身版本效果」</text>
+  <text x="56" y="520" font-size="10.5" fill="#b91c1c">版本事件缺 ignorable → restore 可能拒载</text>
+  <rect x="492" y="466" width="424" height="76" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="504" y="486" font-size="10.5" font-weight="700" fill="#dc2626">助手块编辑 sourceEventSeqs 被宿主拒绝</text>
+  <text x="504" y="503" font-size="10.5" fill="#b91c1c">路由无鉴权:一 POST 即建分支 + followup</text>
+  <text x="504" y="520" font-size="10.5" fill="#b91c1c">工具副作用不回滚;压缩摘要不参与建模</text>
+
+  <!-- 箭头 -->
+  <line x1="248" y1="200" x2="284" y2="200" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="250" y="192" font-size="9.5" fill="#2563eb">取闭合回合</text>
+  <line x1="564" y1="332" x2="600" y2="250" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+  <text x="566" y="300" font-size="9.5" fill="#d97706">读谱系</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">56★(11-18;08-19 32)</text>
+  <text x="250" y="598" font-size="11.5" fill="#94a3b8">下载 1,250(08-19) · 扩散 3(2 fork+1 vendor)</text>
+  <text x="560" y="598" font-size="11.5" fill="#94a3b8">src 2,292 行 · 0 测试 · 概念活着,实现停着</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

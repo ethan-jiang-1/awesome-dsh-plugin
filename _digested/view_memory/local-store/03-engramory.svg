@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="684" viewBox="0 0 960 684" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="684" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">engramory · 一图总览 —— 一事一文 + 手写索引:唯一硬拒绝是索引上限</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @5ea1e2aa · 2026-11-18</text>
+
+  <!-- 宿主接缝 -->
+  <rect x="28" y="94" width="224" height="236" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="94" width="224" height="26" rx="10" fill="#2563eb"/>
+  <text x="140" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 接缝(adapters/dsh/plugin)</text>
+  <text x="42" y="140" font-size="11" font-weight="700" fill="#0f172a">ctx.tools.guard()(:222-234)</text>
+  <text x="42" y="156" font-size="10.5" fill="#475569">同步·单调拒绝:一旦返回理由,</text>
+  <text x="42" y="171" font-size="10.5" fill="#475569">后面的监听器不能改回允许</text>
+  <text x="42" y="189" font-size="11" font-weight="700" fill="#0f172a">agent/pre-step(prepend)</text>
+  <text x="42" y="204" font-size="10.5" fill="#475569">追加索引消息(:410-422)</text>
+  <text x="42" y="222" font-size="11" font-weight="700" fill="#0f172a">fs/write-intent / fs/edit-intent</text>
+  <text x="42" y="237" font-size="10.5" fill="#475569">(prepend :240-251)搬家期再判</text>
+  <text x="42" y="255" font-size="11" font-weight="700" fill="#0f172a">agent/request-error(prepend)</text>
+  <text x="42" y="270" font-size="10.5" fill="#475569">被压缩后重试时补回(:423-433)</text>
+  <text x="42" y="288" font-size="11" font-weight="700" fill="#0f172a">0 个注册工具 · 不走 MCP</text>
+  <text x="42" y="303" font-size="10.5" fill="#475569">全文唯一 ctx.tools 用法是 guard</text>
+  <text x="42" y="318" font-size="10.5" fill="#475569">inject=['tools'] 唯一硬依赖(:45)</text>
+
+  <!-- 写入闸门 -->
+  <rect x="284" y="94" width="300" height="236" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="284" y="94" width="300" height="26" rx="10" fill="#dc2626"/>
+  <text x="434" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">写入闸门:唯一硬拒绝</text>
+  <text x="298" y="140" font-size="11" font-weight="700" fill="#0f172a">gatedWrite 只认 5 个文件工具(:3911-3917)</text>
+  <text x="298" y="155" font-size="10.5" fill="#475569">——shell 重定向 / node -e / MCP 文件工具 /</text>
+  <text x="298" y="170" font-size="10.5" fill="#475569">外部编辑器全部绕过(协议承认的边界)</text>
+  <text x="298" y="188" font-size="11" font-weight="700" fill="#0f172a">edit/insert 先重放算结果再按整文件判</text>
+  <text x="298" y="203" font-size="10.5" fill="#475569">simulateEdit(:4106-4245)</text>
+  <text x="298" y="218" font-size="10.5" fill="#475569">两种参数名都读 old_string/old_str(:4097-4105)</text>
+  <text x="298" y="236" font-size="11" font-weight="700" fill="#0f172a">verdict(:4015-4043)</text>
+  <text x="298" y="251" font-size="10.5" fill="#475569">行数&gt;200 且 &gt;当前行数 → 拒</text>
+  <text x="298" y="266" font-size="10.5" fill="#475569">字节&gt;25,600 且 &gt;当前字节 → 拒</text>
+  <text x="298" y="281" font-size="10.5" fill="#0f172a" font-weight="600">收缩永远放行,不会锁死</text>
+  <text x="298" y="299" font-size="10.5" fill="#475569">非 UTF-8 按原始 buffer 计字节(:4026-4034)</text>
+  <text x="298" y="314" font-size="10.5" fill="#b91c1c">guard 异常→放行(:229-233)· 读永不拒(:19-22)</text>
+
+  <!-- 存储目录 -->
+  <rect x="616" y="94" width="316" height="236" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="616" y="94" width="316" height="26" rx="10" fill="#0f766e"/>
+  <text x="774" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">存储:两个库,纯 markdown</text>
+  <text x="630" y="140" font-size="11" font-weight="700" fill="#0f172a">全局 ~/.dsh/.engramory-memory/(:2517-2524)</text>
+  <text x="630" y="156" font-size="10.5" fill="#475569">项目库 &lt;根&gt;/.engramory-memory/</text>
+  <text x="630" y="171" font-size="10.5" fill="#475569">只按 .git 认根(:1029-1070);索引不可软链</text>
+  <text x="630" y="189" font-size="11" font-weight="700" fill="#0f172a">MEMORY.md 索引 = 模型手写</text>
+  <text x="630" y="204" font-size="10.5" fill="#475569">插件不生成(sync.py:1-12 "never writes")</text>
+  <text x="630" y="219" font-size="10.5" fill="#475569">建库仅从模板原子拷一份(init.py:269-276)</text>
+  <text x="630" y="237" font-size="11" font-weight="700" fill="#0f172a">一事实一文件 + frontmatter</text>
+  <text x="630" y="252" font-size="10.5" fill="#475569">name/description/type/created/updated</text>
+  <text x="630" y="267" font-size="10.5" fill="#475569">type 七种(index.js:795)· archive/ 折叠</text>
+  <text x="630" y="285" font-size="11" font-weight="700" fill="#0f172a">索引形状:一行一指针,不写正文</text>
+  <text x="630" y="300" font-size="10.5" fill="#475569">按 user/feedback/project/reference 分节</text>
+  <text x="630" y="315" font-size="10.5" fill="#475569">(templates/MEMORY.md:1-29 · SKILL.md:326-355)</text>
+
+  <line x1="252" y1="240" x2="284" y2="240" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <text x="268" y="232" text-anchor="middle" font-size="9" fill="#dc2626">判</text>
+  <line x1="584" y1="240" x2="616" y2="240" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="600" y="232" text-anchor="middle" font-size="9" fill="#0f766e">落盘</text>
+
+  <text x="28" y="358" font-size="12" font-weight="700" fill="#2563eb">② 召回注入(pre-step → role:'user' 消息,不进 system prompt)</text>
+
+  <!-- 召回 -->
+  <rect x="28" y="368" width="556" height="136" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="44" y="392" font-size="11" font-weight="700" fill="#0f172a">pre-step → recallFor(:2276-2297)</text>
+  <text x="44" y="408" font-size="10.5" fill="#475569">indexRecall 读全局+项目库(:2329-2401),只读到上限</text>
+  <text x="44" y="423" font-size="10.5" fill="#475569">min(maxBytes, readLimit)(:2332)· 目录上溯缓存 10s</text>
+  <text x="44" y="441" font-size="11" font-weight="700" fill="#0f172a">digest 与 RECALL projection 一致 → 不发(:2238-2256)</text>
+  <text x="44" y="456" font-size="10.5" fill="#475569">(seq+sha256;内容变了或被压缩掉才重发)</text>
+  <text x="44" y="474" font-size="11" font-weight="700" fill="#0f172a">role:'user' 消息 source.kind:'engramory'(:2300-2311)</text>
+  <text x="44" y="489" font-size="10.5" fill="#475569">不进 system prompt:0.2.1-rc.5 上 13 步会话曾现</text>
+  <text x="44" y="497" font-size="10.5" fill="#475569">6 份 20KB 索引副本(:320-326)· renderIndex 超限截断并说明(:3840-3861)</text>
+
+  <!-- 边界 -->
+  <rect x="616" y="368" width="316" height="136" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="632" y="392" font-size="11.5" font-weight="700" fill="#dc2626">明文与边界</text>
+  <text x="632" y="410" font-size="10.5" fill="#b91c1c">项目库必须 git-ignore(README 明说);</text>
+  <text x="632" y="425" font-size="10.5" fill="#b91c1c">社交模式不是安全边界(shell 照样能读)</text>
+  <text x="632" y="443" font-size="10.5" fill="#b91c1c">上限只挡 dsh 文件工具(SKILL.md:678-704)</text>
+  <text x="632" y="458" font-size="10.5" fill="#b91c1c">并发无锁(SKILL.md:702-705)——</text>
+  <text x="632" y="473" font-size="10.5" fill="#b91c1c">唯一锁 .engramory-memory.lock 只护搬家(:3697-3754)</text>
+  <text x="632" y="491" font-size="10.5" fill="#b91c1c">索引写坏无重建通道,只能 check/doctor 报告</text>
+
+  <!-- 协议与衍生 -->
+  <rect x="28" y="524" width="904" height="96" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="44" y="548" font-size="11.5" font-weight="700" fill="#0f172a">协议与衍生(仓库级:主项目 + 4 宿主适配器共用,160/208 都是仓库星)</text>
+  <text x="44" y="568" font-size="10.5" fill="#475569">协议本体:SKILL.md 41KB + rules-snippet + PORTING.md;Claude Code 同类闸门 hooks/engramory_index_guard.py:341 deny</text>
+  <text x="44" y="585" font-size="10.5" fill="#475569">唯一衍生 yffo/dsh-engramory-recall:读侧扫 *.md 兼容、写侧按自己的命名规则拒(docs/format.md:107-113)——照文档重写而非依赖</text>
+  <text x="44" y="602" font-size="10.5" fill="#475569">"约定强、接口弱":无版本协商、无 schema 校验;能被看懂不等于能被接上,扩散预计长期个位数(卡内判断)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="636" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="656" font-size="12" fill="#f8fafc" font-weight="700">160★ ⚠(08-19)→208(11-18)· 均为仓库级</text>
+  <text x="320" y="655" font-size="11.5" fill="#94a3b8">npm dsh-engramory@1.5.5 · 下载 946 ⚠(08-19)</text>
+  <text x="624" y="655" font-size="11.5" fill="#94a3b8">6,779 行 · 232+51 用例 · 扩散 1</text>
+  <text x="916" y="656" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrRose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e11d48"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#e11d48"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-Go · 一图总览 —— 口袋真 DSH(266 补丁)+ Kotlin SafetyGate 硬墙 + 双模远控</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#e11d48" font-weight="700">★★★ @3b9fbbbb · 2026-11-27</text>
+
+  <!-- 左:本地引擎模式 -->
+  <rect x="28" y="88" width="414" height="332" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="1.5"/>
+  <rect x="28" y="88" width="414" height="26" rx="10" fill="#e11d48"/>
+  <text x="235" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">模式一:手机本地真跑(约 1GB 运行时)</text>
+
+  <rect x="44" y="122" width="382" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="140" font-size="11" font-weight="700" fill="#0f172a">Flutter 外壳:50.8 万行 Dart / 语音 ONNX+Silero VAD</text>
+  <text x="56" y="156" font-size="10" fill="#475569">原生插件卡片 · 酒馆引擎 dsh_tavern 25 万行 · 2,638 测试套件</text>
+  <text x="56" y="170" font-size="10" fill="#475569">分享链接客户端 AES-256-GCM(gzip),密钥仅放 #k= 片段</text>
+
+  <rect x="44" y="186" width="382" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="204" font-size="11" font-weight="700" fill="#0f172a">三模启动(DshProcess.kt:21-288)</text>
+  <text x="56" y="220" font-size="10" fill="#475569">PRoot(默认)/ Direct glibc / tawcroot(约 3 倍速)</text>
+  <text x="56" y="234" font-size="10" fill="#475569">2 次启动失败自动进 Safe Mode(无三方插件);</text>
+  <text x="56" y="248" font-size="10" fill="#475569">Ubuntu 24.04 + Node 24.22 + pnpm 11.28 + Python 3.12</text>
+
+  <rect x="44" y="266" width="382" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="284" font-size="11" font-weight="700" fill="#0f172a">真 DSH 0.2.2-rc.1:SHA-256 锁定 266 份补丁(23,488 行)</text>
+  <text x="56" y="300" font-size="10" fill="#475569">逐文件校验 before/after 哈希(build-runtime.sh:12-91,</text>
+  <text x="56" y="314" font-size="10" fill="#475569">patches/{series,pins.json})</text>
+  <text x="56" y="330" font-size="10" fill="#475569">route-guard.diff:42-67:全路由过 requestRejection</text>
+
+  <rect x="44" y="346" width="382" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="364" font-size="11" font-weight="700" fill="#0f172a">dsh-go-bridge + 手机插件生态</text>
+  <text x="56" y="380" font-size="10" fill="#475569">叠加 dsh-web.patch.yml + phone.patch.yml 启 dsh web;</text>
+  <text x="56" y="394" font-size="10" fill="#475569">手机 pnpm 直装标准 npm 插件(approvedBuilds 确认);</text>
+  <text x="56" y="406" font-size="10" fill="#475569">bridge.json 凭据 0600(PhoneGuest.kt:8-250)</text>
+
+  <!-- SafetyGate 墙 -->
+  <rect x="452" y="88" width="96" height="332" rx="10" fill="#9f1239" stroke="#e11d48" stroke-width="1.5"/>
+  <rect x="452" y="88" width="96" height="26" rx="10" fill="#e11d48"/>
+  <text x="500" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">SafetyGate</text>
+  <text x="500" y="130" text-anchor="middle" font-size="9.5" fill="#fecdd3" font-weight="700">Kotlin 原生层</text>
+  <text x="500" y="144" text-anchor="middle" font-size="9.5" fill="#fecdd3">LLM/PRoot 之外</text>
+  <text x="462" y="168" font-size="9.5" fill="#ffffff">硬拒自身包</text>
+  <text x="462" y="181" font-size="9.5" fill="#ffffff">(防自点确认)</text>
+  <text x="462" y="200" font-size="9.5" fill="#ffffff">29 款银行/支付/</text>
+  <text x="462" y="213" font-size="9.5" fill="#ffffff">券商 App 读写全禁</text>
+  <text x="462" y="226" font-size="9.5" fill="#ffffff">(支付宝/云闪付/</text>
+  <text x="462" y="239" font-size="9.5" fill="#ffffff">数币/工农中建招)</text>
+  <text x="462" y="258" font-size="9.5" fill="#ffffff">系统设置/权限页</text>
+  <text x="462" y="271" font-size="9.5" fill="#ffffff">密码/OTP 框禁写</text>
+  <text x="462" y="290" font-size="9.5" fill="#ffffff">微信每写必问</text>
+  <text x="462" y="309" font-size="9.5" fill="#ffffff">任务忙时禁止放宽</text>
+  <text x="462" y="322" font-size="9.5" fill="#ffffff">lifts() &amp;&amp; busy()</text>
+  <text x="462" y="335" font-size="9.5" fill="#ffffff">→ 拒绝</text>
+  <text x="462" y="358" font-size="9.5" fill="#fda4af">android_shell</text>
+  <text x="462" y="371" font-size="9.5" fill="#fda4af">独立逐条确认</text>
+  <text x="462" y="392" font-size="9" fill="#fecdd3">SafetyGate.kt</text>
+  <text x="462" y="404" font-size="9" fill="#fecdd3">:44-70,140-173</text>
+
+  <!-- 右:远控模式 -->
+  <rect x="558" y="88" width="374" height="332" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="558" y="88" width="374" height="26" rx="10" fill="#64748b"/>
+  <text x="745" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">模式二:免装 1GB,双通道远控 PC/VPS</text>
+
+  <rect x="574" y="122" width="342" height="88" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="586" y="140" font-size="11" font-weight="700" fill="#0f172a">SSH 隧道(app/lib/remote/ssh/ssh_link.dart)</text>
+  <text x="586" y="157" font-size="10" fill="#475569">vendored dartssh2 + TOFU 主机指纹锁死</text>
+  <text x="586" y="171" font-size="10" fill="#475569">隧道直连远端 127.0.0.1 的 dsh web,</text>
+  <text x="586" y="185" font-size="10" fill="#475569">伪装 Host: 127.0.0.1:&lt;port&gt; 过远端围栏</text>
+  <text x="586" y="202" font-size="10" fill="#64748b">该模式仅图片附件;不能远程装插件/DS Bot</text>
+
+  <rect x="574" y="218" width="342" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="586" y="236" font-size="11" font-weight="700" fill="#0f172a">DSH Remote:真 E2EE(dsh_remote/)</text>
+  <text x="586" y="253" font-size="10" fill="#475569">Noise_IK_25519_ChaChaPoly_SHA256</text>
+  <text x="586" y="267" font-size="10" fill="#475569">over WebRTC DataChannel / Relay(noise_ik.dart)</text>
+  <text x="586" y="281" font-size="10" fill="#475569">12 位十六进制主机指纹固定,变更 fail-closed;</text>
+  <text x="586" y="295" font-size="10" fill="#475569">严格单调 nonce,乱序/重复即断连(secure_channel.dart)</text>
+
+  <rect x="574" y="318" width="342" height="94" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="586" y="336" font-size="11" font-weight="700" fill="#0f172a">回环路由总闸(双保险)</text>
+  <text x="586" y="353" font-size="10" fill="#475569">补丁层:route-guard.diff:42-67 强制每路由过</text>
+  <text x="586" y="367" font-size="10" fill="#475569">connection.requestRejection(未就绪 503)</text>
+  <text x="586" y="381" font-size="10" fill="#475569">桥层:dsh-go-bridge/lib/index.js:180-239 对未打</text>
+  <text x="586" y="395" font-size="10" fill="#475569">补丁远端 monkey-patch 兜底;凭据 0600 bridge.json</text>
+  <text x="586" y="407" font-size="10" fill="#475569">会话/调用带溯源元数据</text>
+
+  <!-- 红条 -->
+  <rect x="28" y="440" width="904" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="44" y="460" font-size="12" font-weight="700" fill="#dc2626">隐私与维护边界(源码实锤)</text>
+  <text x="44" y="480" font-size="10.5" fill="#7f1d1d">· UsageStatsState.enabled 默认 true;安卓端即便关闭统计开关,v4 账本仍继续发不含内容的匿名日活心跳至 go.dshtui.com(usage_stats.dart:4-6,129-154)</text>
+  <text x="44" y="497" font-size="10.5" fill="#7f1d1d">· 默认启用 ML Kit 中文 OCR,独立上报 Google SDK 遥测(docs/guide/zh/11-faq.md:115)· 266 补丁钉死 rc.1,宿主每次升级 = 重度 rebase</text>
+  <text x="44" y="514" font-size="10.5" fill="#7f1d1d">· AGPL-3.0 主许可 + 品牌/吉祥物资产全权保留(ASSETS.md:1-25);iOS/鸿蒙未签名且无真 Linux;侧载 233MB APK + 电池白名单</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="544" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="564" font-size="12" fill="#f8fafc" font-weight="700">33,066★ / 1,599 forks / 1,038 issues(11-27 实测)</text>
+  <text x="332" y="564" font-size="11.5" fill="#94a3b8">AGPL-3.0(sdk/bridge MIT)· v1.3.0 APK 下载 98,436 · v1.4.1 差分包 .dshdelta 25.5MB</text>
+  <text x="916" y="564" text-anchor="end" font-size="11" fill="#e11d48" font-weight="700">证据 ★★★</text>
+</svg>

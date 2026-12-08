@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="562" viewBox="0 0 960 562" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="562" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">at-file · 一图总览 —— @ 补全只交路径,文件字节从不进上下文</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @da602d1a · 2026-11-18</text>
+
+  <!-- 弃用横幅 -->
+  <rect x="28" y="66" width="904" height="30" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="6 4"/>
+  <text x="40" y="86" font-size="11.5" font-weight="700" fill="#b91c1c">⛔ 弃用:DSH 0.2.1 已内置官方 @file;0.2.1-rc.5 上 ctx.settings.register 消失(settings.ts:48-50)→ Host 半加载失败;本图为 v0.7.0 的机制存档</text>
+
+  <!-- 泳区标题 -->
+  <rect x="28" y="110" width="380" height="24" rx="8" fill="#2563eb"/>
+  <text x="218" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">浏览器 · client 半(src/client/ 2,085 行)</text>
+  <rect x="520" y="110" width="412" height="24" rx="8" fill="#475569"/>
+  <text x="726" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">宿主进程 · host 半(src/ 1,144 行)</text>
+
+  <!-- wire 边界线 -->
+  <line x1="474" y1="140" x2="474" y2="438" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="474" y="248" text-anchor="middle" font-size="10" fill="#2563eb" font-weight="700">只过路径</text>
+  <text x="474" y="264" text-anchor="middle" font-size="10" fill="#2563eb" font-weight="700">不传字节</text>
+
+  <!-- 左列 -->
+  <rect x="44" y="146" width="348" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="164" font-size="11" font-weight="700" fill="#0f172a">@ 触发源:inputTriggers.registerSource</text>
+  <text x="56" y="180" font-size="10" fill="#475569">client/index.ts:231 · source.ts:165-175</text>
+  <text x="56" y="195" font-size="10" fill="#64748b">受设置开关动态挂/卸(:221-247)</text>
+
+  <rect x="44" y="222" width="348" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="240" font-size="11" font-weight="700" fill="#0f172a">per-session 索引缓存,30s TTL</text>
+  <text x="56" y="256" font-size="10" fill="#475569">在飞请求 join 不重发(source.ts:117-125)</text>
+  <text x="56" y="271" font-size="10" fill="#64748b">失败删 key 重试 :139-142 · session 出生预热 :176-180</text>
+
+  <rect x="44" y="298" width="348" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="316" font-size="11" font-weight="700" fill="#0f172a">浏览器内本地排序,取前 50</text>
+  <text x="56" y="332" font-size="10" fill="#475569">basename 优先:精确 5000/前缀 4500/子串 4000</text>
+  <text x="56" y="347" font-size="10" fill="#64748b">search.ts:79-96 · onPick 落纯文本 source.ts:181-188</text>
+
+  <rect x="44" y="374" width="348" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="392" font-size="11" font-weight="700" fill="#0f172a">引用条 + 三 slot(纯客户端,可整体卸载)</text>
+  <text x="56" y="408" font-size="10" fill="#475569">dock 引用条 / overlay 目录导航 / settings</text>
+  <text x="56" y="423" font-size="10" fill="#64748b">client/index.ts:276-323 · 注册全在 ctx.effect disposer</text>
+
+  <!-- 右列 -->
+  <rect x="536" y="146" width="380" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="548" y="164" font-size="11" font-weight="700" fill="#0f172a">atFile/search → 有界 BFS 工作区索引(上限 5,000)</text>
+  <text x="548" y="180" font-size="10" fill="#475569">索引根 = agent.session.header.cwd(runtime.ts:61)</text>
+  <text x="548" y="195" font-size="10" fill="#64748b">files.ts:111-217 · 忽略按 basename,不解析 .gitignore</text>
+
+  <rect x="536" y="222" width="380" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="548" y="240" font-size="11" font-weight="700" fill="#0f172a">agent/pre-step 扫描(只扫 user 文本块)</text>
+  <text x="548" y="256" font-size="10" fill="#475569">@([^\s@]+);自己注入的消息不再被扫(mention.ts:115)</text>
+  <text x="548" y="271" font-size="10" fill="#64748b">mention.ts:34,106-121 · 粘贴 U+2060 标记剥除 :162-173</text>
+
+  <rect x="536" y="298" width="380" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="548" y="316" font-size="11" font-weight="700" fill="#0f172a">路径校验:词法包含,不是沙箱</text>
+  <text x="548" y="332" font-size="10" fill="#475569">拒绝对路径;resolve+relative 不以 .. 开头(:69-74)</text>
+  <text x="548" y="347" font-size="10" fill="#64748b">stat 存在(:76-78)——stat 跟随符号链接</text>
+
+  <rect x="536" y="374" width="380" height="64" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="548" y="392" font-size="11" font-weight="700" fill="#0f172a">每条提及注入 1 条独立 user 消息</text>
+  <text x="548" y="408" font-size="10" fill="#475569">&lt;workspace-reference path=… kind=file|directory /&gt;</text>
+  <text x="548" y="423" font-size="10" fill="#64748b">mention.ts:93-96,127-130 → 读不读 = 模型自己决定</text>
+
+  <!-- 跨 wire 箭头 -->
+  <line x1="392" y1="164" x2="534" y2="164" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="464" y="157" text-anchor="middle" font-size="9.5" fill="#475569">atFile/search</text>
+  <line x1="536" y1="192" x2="394" y2="192" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="464" y="205" text-anchor="middle" font-size="9.5" fill="#475569">FileEntry[](无内容)</text>
+  <line x1="392" y1="312" x2="534" y2="312" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="464" y="305" text-anchor="middle" font-size="9.5" fill="#475569">提交 → pre-step</text>
+  <line x1="536" y1="414" x2="394" y2="414" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="464" y="407" text-anchor="middle" font-size="9.5" fill="#475569">消息回渲染</text>
+
+  <!-- 底部三块结论 -->
+  <rect x="28" y="446" width="290" height="64" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="40" y="464" font-size="11" font-weight="700" fill="#15803d">✓ 设计边界(contract.ts:5-6)</text>
+  <text x="40" y="481" font-size="10" fill="#166534">文件字节从不越过 wire:没有 token</text>
+  <text x="40" y="496" font-size="10" fill="#166534">预算/截断/编码问题;PDF 与文本同路径</text>
+
+  <rect x="330" y="446" width="330" height="64" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="342" y="464" font-size="11" font-weight="700" fill="#dc2626">⚠ 信任边界:词法包含 ≠ 真实边界</text>
+  <text x="342" y="481" font-size="10" fill="#b91c1c">符号链接 realpath 跟随(files.ts:172-193):</text>
+  <text x="342" y="496" font-size="10" fill="#b91c1c">ws/ext→/etc 以 ext/… 进菜单,@ext/passwd 被判「工作区内」(:69-78)</text>
+
+  <rect x="672" y="446" width="260" height="64" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="684" y="464" font-size="11" font-weight="700" fill="#92400e">⚠ 需注意</text>
+  <text x="684" y="481" font-size="10" fill="#92400e">5,000 上限静默截断:truncated 不过 wire</text>
+  <text x="684" y="496" font-size="10" fill="#92400e">(runtime.ts:65-70);官方 reference 源同名 @ 共存</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="520" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="540" font-size="12" fill="#f8fafc" font-weight="700">394★(08-19 冻结 ⚠)→ 570(11-18 实时)</text>
+  <text x="300" y="540" font-size="11.5" fill="#94a3b8">v0.7.0 · src/ 3,229 行 · 测试 2,910 行</text>
+  <text x="560" y="540" font-size="11.5" fill="#94a3b8">扩散 3:1 硬分叉 / 2 只抄交互</text>
+  <text x="916" y="540" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">⛔ 弃用 · 证据 ★★★</text>
+</svg>

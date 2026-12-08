@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级 ★★★(源码级;`BotHarness/DeepSeekBot@b296cac7`)。未执行 Vitest、Maestro 与实机 DSH `0.2.2-rc.1` 联调;架构、多 Bot 调度、Git 记忆、私有凭据与隔离边界均经源码逐文件核验。
 > **未收录于 `awesome-dsh-plugin` 注册表**(GitHub 与 npm `@botharness/tobs` / `deepseekbot` 独立分发)。星标 1,076★ / 81 forks 为 2026-11-27 GitHub API 实时值;npm `latest`(`1.7.0`,2026-11-12)落后 `main`(11-27)15 天。
 
+![Tobs(DeepSeekBot) 一图总览](03-deepseekbot.svg)
+
 ## 它替谁解决什么问题
 
 **想在现有 DeepSeek Harness 生态里拥有一套完整对标 xAI Grok Bot 的“多 PersonaBot 个人工作台 + 手机端远程操控 + 跨渠道 IM 接入”、又希望把长期记忆纳入 Git 版本管理、并复用本机已有 Claude Code / Codex 订阅的个人重度用户与小团队。** 自己拼装 DSH 插件面临四个痛点:

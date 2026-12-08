@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">openpencil · 一图总览 —— 三层外部系统的 DSH 适配层(渲染/生成/编辑三循环)</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @56650083 · 2026-11-18</text>
+
+  <text x="28" y="80" font-size="10.5" fill="#64748b">三泳道:模型工具调用 → 本插件适配层(无一行光栅化/画布代码)→ 外部系统。每条泳道是一条独立数据流</text>
+
+  <!-- DSH 会话列 -->
+  <rect x="28" y="88" width="160" height="394" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="160" height="24" rx="8" fill="#2563eb"/>
+  <text x="108" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">DSH 会话</text>
+  <text x="40" y="132" font-size="10.5" fill="#0f172a" font-weight="600">模型 + 14 个工具</text>
+  <text x="40" y="149" font-size="10" fill="#475569">(tool-names.ts:2-16,36-45)</text>
+  <text x="40" y="166" font-size="10" fill="#475569">5 直连 + 9 pipeline</text>
+  <text x="40" y="190" font-size="10.5" fill="#0f172a">render 只回纯 JSON,</text>
+  <text x="40" y="206" font-size="10" fill="#475569">故意不返回 ImageBlock</text>
+  <text x="40" y="221" font-size="10" fill="#64748b">(index.ts:10-14:adapter</text>
+  <text x="40" y="236" font-size="10" fill="#64748b">拒 image block)</text>
+  <text x="40" y="260" font-size="10.5" fill="#0f172a">bundled skill + 系统提示</text>
+  <text x="40" y="275" font-size="10" fill="#64748b">(design-skill.ts:66-93,</text>
+  <text x="40" y="290" font-size="10" fill="#64748b">order 130)</text>
+  <text x="40" y="314" font-size="10.5" fill="#0f172a">草稿期关 reasoningEffort</text>
+  <text x="40" y="329" font-size="10" fill="#64748b">(index.ts:285-312,</text>
+  <text x="40" y="344" font-size="10" fill="#64748b">轮末恢复 :327-335)</text>
+  <text x="40" y="368" font-size="10.5" fill="#0f172a">PNG 走签名 URL</text>
+  <text x="40" y="383" font-size="10" fill="#64748b">/_dsh/dsh-openpencil/render</text>
+  <text x="40" y="398" font-size="10" fill="#64748b">/·路由不可用→纯 JSON 卡</text>
+  <text x="40" y="413" font-size="10" fill="#64748b">(renderer.ts:1006)</text>
+
+  <!-- 插件适配层三条泳道 -->
+  <rect x="208" y="126" width="372" height="108" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="220" y="146" font-size="12" font-weight="800" fill="#0f172a">① 渲染(同步,单次进程)</text>
+  <text x="220" y="165" font-size="10" fill="#475569">resolveInputFile:~ 展开 / realpath / .op 后缀(renderer.ts:498-515)</text>
+  <text x="220" y="181" font-size="10" fill="#475569">快照按 sha 落 cache/snapshots(:519-544)→ 二进制发现链(:576-600)</text>
+  <text x="220" y="197" font-size="10" fill="#475569">spawn --render-shots(:896),--mcp JSON-RPC 回退(:763-800)</text>
+  <text x="220" y="213" font-size="10" fill="#475569">PNG 魔数+尺寸校验(:1186)→ HMAC 能力令牌(:394-400)→ img</text>
+
+  <rect x="208" y="250" width="372" height="108" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="220" y="270" font-size="12" font-weight="800" fill="#0f172a">② 生成与发布(事务,owner 隔离)</text>
+  <text x="220" y="289" font-size="10" fill="#475569">pipeline_begin:sandboxPolicy.resolve,read-only 直接拒(:1127-1129)</text>
+  <text x="220" y="305" font-size="10" fill="#475569">私有草稿(:1060-1280);两批 QuickJS 脚本 I(...)/K(...)(:611-624)</text>
+  <text x="220" y="321" font-size="10" fill="#475569">每次调用前后取 version,必须单调增;读工具不许改版(:936-948)</text>
+  <text x="220" y="337" font-size="10" fill="#475569">finish:质量门(design-quality.ts:1-30)→ createIfAbsent 落盘(:2238-2244)</text>
+
+  <rect x="208" y="374" width="372" height="108" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="220" y="394" font-size="12" font-weight="800" fill="#0f172a">③ 编辑(长连接,浏览器持有全文)</text>
+  <text x="220" y="413" font-size="10" fill="#475569">grantFor:绝对 .op + 合法 sha256 才发令牌(editor-host.ts:600-613)</text>
+  <text x="220" y="429" font-size="10" fill="#475569">launch:spawn daemon + 握手 + 版本校验(:1040-1051;2h/24h 令牌 :46-47)</text>
+  <text x="220" y="445" font-size="10" fill="#475569">save:baseline SHA 不符 → 409 不覆盖(:1217-1220)</text>
+  <text x="220" y="461" font-size="10" fill="#475569">同目录 tmp + fsync + rename(:518-527)→ successor 令牌(:1231-1252)</text>
+
+  <!-- 外部系统列(琥珀信任边界) -->
+  <rect x="600" y="88" width="332" height="394" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="600" y="88" width="332" height="24" rx="10" fill="#d97706"/>
+  <text x="766" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">外部系统(信任边界:不可钉版)</text>
+
+  <rect x="616" y="126" width="300" height="100" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="628" y="146" font-size="11" font-weight="700" fill="#0f172a">OpenPencil 原生二进制</text>
+  <text x="628" y="163" font-size="10" fill="#475569">--render-shots / --mcp get_screenshot</text>
+  <text x="628" y="178" font-size="10" fill="#475569">jian 降级 fidelity:'runtime-preview'</text>
+  <text x="628" y="193" font-size="10" fill="#475569">(renderer.ts:604-671,663 裸 ENOENT)</text>
+  <text x="628" y="208" font-size="10" fill="#64748b">submodule 钉 442c484 = 0.8.5(platforms.json:4-6)</text>
+
+  <rect x="616" y="250" width="300" height="104" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="628" y="270" font-size="11" font-weight="700" fill="#0f172a">受管 daemon:op-host-web-server</text>
+  <text x="628" y="287" font-size="10" fill="#475569">loopback 127.0.0.1 + token</text>
+  <text x="628" y="302" font-size="10" fill="#64748b">(managed-editor-daemon.ts:117-125)</text>
+  <text x="628" y="317" font-size="10" fill="#475569">握手 20s · 空闲 4h 回收(editor-host.ts:48-50)</text>
+  <text x="628" y="332" font-size="10" fill="#475569">平台包编入 2 个协作端点</text>
+  <text x="628" y="347" font-size="10" fill="#64748b">(scripts/collab-bootstrap-config.mjs:6-9,26-28)</text>
+
+  <rect x="616" y="374" width="300" height="76" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="628" y="394" font-size="11" font-weight="700" fill="#0f172a">iframe /?embed=vscode:Web 宿主 + WASM</text>
+  <text x="628" y="411" font-size="10" fill="#475569">viewer-assets 4 资产哈希清单,缺失即降级</text>
+  <text x="628" y="426" font-size="10" fill="#475569">(editor-host.ts:1063;viewer-assets.ts:41-46,204-210)</text>
+  <text x="628" y="442" font-size="10" fill="#b91c1c">本插件 0 行光栅化/画布代码:无二进制无 PNG,无宿主无画布</text>
+
+  <!-- 泳道箭头 -->
+  <line x1="188" y1="170" x2="206" y2="170" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="206" y1="200" x2="188" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="580" y1="156" x2="598" y2="156" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+  <text x="589" y="146" text-anchor="middle" font-size="9.5" fill="#d97706">spawn</text>
+  <line x1="598" y1="212" x2="580" y2="212" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+  <text x="589" y="228" text-anchor="middle" font-size="9.5" fill="#d97706">PNG</text>
+
+  <line x1="188" y1="290" x2="206" y2="290" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="206" y1="330" x2="188" y2="330" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="580" y1="282" x2="598" y2="282" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+  <text x="589" y="272" text-anchor="middle" font-size="9.5" fill="#d97706">I/K 脚本</text>
+  <line x1="598" y1="334" x2="580" y2="334" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+  <text x="589" y="350" text-anchor="middle" font-size="9.5" fill="#d97706">version</text>
+
+  <line x1="188" y1="410" x2="206" y2="410" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="206" y1="452" x2="188" y2="452" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="580" y1="402" x2="598" y2="402" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+  <text x="589" y="392" text-anchor="middle" font-size="9.5" fill="#d97706">launch</text>
+  <line x1="598" y1="466" x2="580" y2="466" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+  <text x="589" y="482" text-anchor="middle" font-size="9.5" fill="#d97706">docJson</text>
+
+  <!-- 底部红边界 + 琥珀 -->
+  <rect x="28" y="498" width="572" height="78" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="518" font-size="11" font-weight="700" fill="#dc2626">权限不对称(最该注意):读侧与写侧不同层</text>
+  <text x="40" y="536" font-size="10.5" fill="#b91c1c">读侧:openpencil_render 裸 node:fs(:498-515),不经 ctx.fs/sandboxPolicy(tool.ts 0 命中)→ 模型触发的越层读取</text>
+  <text x="40" y="552" font-size="10.5" fill="#b91c1c">写侧相反:先 sandboxPolicy(read-only 拒)再 fs.writeText;编辑器 save = 宿主进程权限(:518-527)</text>
+  <text x="40" y="568" font-size="10.5" fill="#b91c1c">资源硬顶均硬编码:PNG 32MiB · 文档 64MiB · 渲染 60s(renderer.ts:42-52)</text>
+
+  <rect x="616" y="498" width="316" height="78" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="628" y="518" font-size="11" font-weight="700" fill="#92400e">⚠ 双向耦合的维护成本</text>
+  <text x="628" y="536" font-size="10" fill="#92400e">钉 OpenPencil 442c484/0.8.5:升级要重编</text>
+  <text x="628" y="552" font-size="10" fill="#92400e">wasm + 原生二进制 + 6 平台包;DSH 侧跟</text>
+  <text x="628" y="568" font-size="10" fill="#92400e">reasoningEffort 锁与 slot 契约(3 处)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="596" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="616" font-size="12" fill="#f8fafc" font-weight="700">119★(08-19 ⚠)→ 263(11-18)· 下载 2,562(08-19 ⚠)</text>
+  <text x="360" y="616" font-size="11.5" fill="#94a3b8">@zseven-w/dsh-openpencil@0.1.0-rc.15 · src/ 20,875 + 测试 14,165 行</text>
+  <text x="740" y="616" font-size="11.5" fill="#94a3b8">扩散 0 · Node ≥24.11</text>
+  <text x="916" y="616" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="678" viewBox="0 0 960 678" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="678" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-memento · 一图总览 —— 写过五道闸,读冻结快照,零依赖 SQLite</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @26b5bf61 · 2026-11-18</text>
+
+  <text x="28" y="84" font-size="12" font-weight="700" fill="#dc2626">① 写路径(会话 N):预算 → 审批 → 复审 → 事务 → 审计</text>
+
+  <!-- 入口 -->
+  <rect x="28" y="94" width="214" height="274" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="94" width="214" height="26" rx="10" fill="#2563eb"/>
+  <text x="135" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">入口与 seam(index.mjs)</text>
+  <text x="42" y="140" font-size="11" font-weight="700" fill="#0f172a">inject=['tools','systemPrompt',</text>
+  <text x="42" y="155" font-size="10.5" fill="#475569">'approval'](:130)——没有 approval</text>
+  <text x="42" y="170" font-size="10.5" fill="#475569">服务,fiber 永远 PENDING:</text>
+  <text x="42" y="185" font-size="10.5" fill="#475569">记忆面整体不存在,无只读降级</text>
+  <text x="42" y="204" font-size="11" font-weight="700" fill="#0f172a">provide('memory')(:1108)</text>
+  <text x="42" y="219" font-size="10.5" fill="#475569">独占槽位:第二个同名服务</text>
+  <text x="42" y="234" font-size="10.5" fill="#475569">直接抛(cordis :813)</text>
+  <text x="42" y="252" font-size="11" font-weight="700" fill="#0f172a">写入口</text>
+  <text x="42" y="267" font-size="10.5" fill="#475569">memory 工具(:1160)· /memory 命令</text>
+  <text x="42" y="282" font-size="10.5" fill="#475569">(:1516)· 其它插件 seed</text>
+  <text x="42" y="300" font-size="11" font-weight="700" fill="#0f172a">读入口</text>
+  <text x="42" y="315" font-size="10.5" fill="#475569">memory_recall(:1214)两段式召回</text>
+  <text x="42" y="333" font-size="11" font-weight="700" fill="#0f172a">manifest 自相矛盾</text>
+  <text x="42" y="348" font-size="10.5" fill="#475569">capabilities 声明 network:egress,</text>
+  <text x="42" y="363" font-size="10.5" fill="#475569">而代码无出站 HTTP(:77-108)</text>
+
+  <!-- 写流水线 -->
+  <rect x="274" y="94" width="320" height="274" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="274" y="94" width="320" height="26" rx="10" fill="#dc2626"/>
+  <text x="434" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">写流水线:五道闸(lib/protocol.mjs)</text>
+  <text x="288" y="140" font-size="11" font-weight="700" fill="#0f172a">① 预算预检 checkBudget(:321)</text>
+  <text x="288" y="155" font-size="10.5" fill="#475569">四格 2,000/4,000 字符;超限抛错,</text>
+  <text x="288" y="170" font-size="10.5" fill="#475569">不截断、无自动压缩、无 LRU</text>
+  <text x="288" y="188" font-size="11" font-weight="700" fill="#0f172a">② 审批门 #ask(:509-535)</text>
+  <text x="288" y="203" font-size="10.5" fill="#475569">只认 toolName='memory'+[dsh-memento]</text>
+  <text x="288" y="218" font-size="10.5" fill="#475569">(gate.mjs:23-29)· writePolicy ask/auto/off</text>
+  <text x="288" y="233" font-size="10.5" fill="#475569">拒→denied 审计行 + 零写入</text>
+  <text x="288" y="251" font-size="11" font-weight="700" fill="#0f172a">③ 复审:重定位+按此刻用量重算(:360-363)</text>
+  <text x="288" y="269" font-size="11" font-weight="700" fill="#0f172a">④ BEGIN IMMEDIATE 事务</text>
+  <text x="288" y="284" font-size="10.5" fill="#475569">(store.mjs:606-617)· 整合失败整体回滚</text>
+  <text x="288" y="302" font-size="11" font-weight="700" fill="#0f172a">⑤ 审计行:outcome 写真实裁决(:537-543)</text>
+  <rect x="286" y="312" width="296" height="46" rx="6" fill="#fee2e2"/>
+  <text x="298" y="329" font-size="10" fill="#b91c1c" font-weight="600">⚠ 进程内旁路:service.store 公开(:263)、</text>
+  <text x="298" y="344" font-size="10" fill="#b91c1c" font-weight="600">write.gate 可注入——模型面不可绕,</text>
+  <text x="298" y="356" font-size="10" fill="#b91c1c" font-weight="600">同进程持 ctx.memory 可绕(信任边界,非沙箱)</text>
+
+  <!-- Provider -->
+  <rect x="626" y="94" width="306" height="274" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="626" y="94" width="306" height="26" rx="10" fill="#0f766e"/>
+  <text x="779" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">SQLite Provider(lib/store.mjs)</text>
+  <text x="640" y="140" font-size="11" font-weight="700" fill="#0f172a">$DSH_HOME/dsh-memento/memory.db</text>
+  <text x="640" y="156" font-size="10.5" fill="#475569">(store.mjs:154-165)· 本地,零 npm 依赖</text>
+  <text x="640" y="174" font-size="10.5" fill="#475569">WAL · busy_timeout=5000 · NORMAL(:121)</text>
+  <text x="640" y="189" font-size="10.5" fill="#475569">库与 -wal/-shm chmod 0600(:130-146)</text>
+  <text x="640" y="207" font-size="11" font-weight="700" fill="#0f172a">表:meta / entries / audit / proposals</text>
+  <text x="640" y="222" font-size="10.5" fill="#475569">v3+agent_key/last_recalled · v4+tags/version</text>
+  <text x="640" y="237" font-size="10.5" fill="#475569">(store.mjs:619-725 · SCHEMA_VERSION=4)</text>
+  <text x="640" y="255" font-size="11" font-weight="700" fill="#0f172a">迁移逐级独立 DDL(:619-657)</text>
+  <text x="640" y="270" font-size="10.5" fill="#b91c1c">版本号最后写——中断重开 =</text>
+  <text x="640" y="285" font-size="10.5" fill="#b91c1c">STORE_CORRUPT,无自动回滚(实测复现)</text>
+  <text x="640" y="303" font-size="11" font-weight="700" fill="#0f172a">检索</text>
+  <text x="640" y="318" font-size="10.5" fill="#475569">默认 substring(instr 绕 LIKE :373-398);</text>
+  <text x="640" y="333" font-size="10.5" fill="#475569">不用 FTS5:trigram 不索引单字 CJK</text>
+  <text x="640" y="348" font-size="10.5" fill="#475569">(ARCHITECTURE.md:104-108)</text>
+
+  <line x1="242" y1="240" x2="274" y2="240" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <text x="258" y="232" text-anchor="middle" font-size="9" fill="#dc2626">写</text>
+  <line x1="594" y1="240" x2="626" y2="240" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="610" y="232" text-anchor="middle" font-size="9" fill="#0f766e">落盘</text>
+
+  <text x="28" y="398" font-size="12" font-weight="700" fill="#2563eb">② 读路径(会话 N+1):冻结快照 + 协议外推</text>
+
+  <!-- 快照 -->
+  <rect x="28" y="406" width="556" height="134" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="44" y="430" font-size="11" font-weight="700" fill="#0f172a">首个 assemble → listEntries → visibleEntries</text>
+  <text x="44" y="446" font-size="10.5" fill="#475569">按 cwd/agentKey 过滤(snapshot.mjs:31-35)</text>
+  <text x="44" y="461" font-size="10.5" fill="#475569">→ 渲染带 used/limit 头(:90-115)</text>
+  <text x="44" y="479" font-size="11" font-weight="700" fill="#0f172a">WeakMap 按 Session 冻结(:1165)</text>
+  <text x="44" y="494" font-size="10.5" fill="#475569">同会话逐字相同;空库也冻结 ''(:1175-1190)——</text>
+  <text x="44" y="509" font-size="10.5" fill="#475569">会话内新增写入不可见(设计:前缀缓存稳定)</text>
+  <text x="44" y="527" font-size="10.5" fill="#0f172a" font-weight="600">注入 section order -50(:1166-1206);快照文本同时写 audit(snapshot) 行(:1191-1199)</text>
+
+  <!-- 协议 -->
+  <rect x="616" y="406" width="316" height="134" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="632" y="430" font-size="11" font-weight="700" fill="#0f172a">协议 v1 外推:dsh-memory-protocol/v1(:24-30)</text>
+  <text x="632" y="446" font-size="10.5" fill="#475569">官方没有 ctx.memory——社区提案</text>
+  <text x="632" y="461" font-size="10.5" fill="#475569">(docs/upstream-proposal.md:1-13)</text>
+  <text x="632" y="479" font-size="11" font-weight="700" fill="#0f172a">JSON Schema 165 行 + 适配器注册表</text>
+  <text x="632" y="494" font-size="10.5" fill="#475569">mem0 / Hermes memory.md / CLAUDE.md</text>
+  <text x="632" y="509" font-size="10.5" fill="#475569">22 例一致性套件可分发(run.mjs:25-67):</text>
+  <text x="632" y="524" font-size="10.5" fill="#475569">--provider 对任意实现跑同一套 · 22/22 全绿</text>
+
+  <!-- 边界带 -->
+  <rect x="28" y="556" width="904" height="60" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="44" y="578" font-size="10.5" fill="#b91c1c">只读 MCP server(bin/mcp-server.mjs:1-18)· Web 面板 3 路由全量只读、无插件侧鉴权(index.mjs:2150-2200)· 跨进程 last-writer-wins</text>
+  <text x="44" y="598" font-size="10.5" fill="#b91c1c">审计链缺口:条目与审计行不同事务(protocol.mjs:328-337)· /memory 命令路径无 approval/asked 对 · audit 默认不裁剪、query 即长一行</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="634" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="654" font-size="12" fill="#f8fafc" font-weight="700">58★ ⚠(08-19)→144(11-18 实测)</text>
+  <text x="296" y="653" font-size="11.5" fill="#94a3b8">npm dsh-memento · 0 运行时依赖 · 下载 910 ⚠ / 近月 7,731</text>
+  <text x="652" y="653" font-size="11.5" fill="#94a3b8">host 5,559 行 · 209 用例+22 一致性 · 扩散 0</text>
+  <text x="916" y="654" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

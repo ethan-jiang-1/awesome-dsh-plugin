@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#0d9488"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-world · 一图总览 —— 单依赖(ws)常驻个人世界:自唤醒时间线 + 夜间复盘</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#0d9488" font-weight="700">★★★ @aab873ab · 2026-11-27</text>
+
+  <!-- ① 24h 时间线 -->
+  <rect x="28" y="88" width="904" height="104" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+  <rect x="28" y="88" width="904" height="26" rx="10" fill="#0d9488"/>
+  <text x="480" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">homeSessionId 永不彻底沉睡的一天(life/runtime.ts)</text>
+
+  <rect x="44" y="122" width="206" height="60" rx="8" fill="#ffffff" stroke="#5eead4"/>
+  <text x="54" y="139" font-size="10.5" font-weight="700" fill="#0f766e">自唤醒 plan_next(life/alarm.ts)</text>
+  <text x="54" y="155" font-size="9.5" fill="#475569">写盘 state.delivering,日志现 messageId</text>
+  <text x="54" y="169" font-size="9.5" fill="#475569">才算送达;5 分钟停滞自动重试</text>
+
+  <rect x="284" y="122" width="192" height="60" rx="8" fill="#ffffff" stroke="#5eead4"/>
+  <text x="294" y="139" font-size="10.5" font-weight="700" fill="#0f766e">白天:对话 + 办事</text>
+  <text x="294" y="155" font-size="9.5" fill="#475569">主会话生活对话;浏览器 CDP /</text>
+  <text x="294" y="169" font-size="9.5" fill="#475569">Win32 桌面替你操作(右列)</text>
+
+  <rect x="510" y="122" width="206" height="60" rx="8" fill="#ffffff" stroke="#5eead4"/>
+  <text x="520" y="139" font-size="10.5" font-weight="700" fill="#0f766e">23:00 夜间复盘(self.ts)</text>
+  <text x="520" y="155" font-size="9.5" fill="#475569">先备份 我.md → 我.history/ 再自改</text>
+  <text x="520" y="169" font-size="9.5" fill="#475569">(注入 ≤5,000 字);didSince 账本核自述</text>
+
+  <rect x="750" y="122" width="166" height="60" rx="8" fill="#ffffff" stroke="#5eead4"/>
+  <text x="760" y="139" font-size="10.5" font-weight="700" fill="#0f766e">兜底:不静默</text>
+  <text x="760" y="155" font-size="9.5" fill="#475569">turn-stopping 无闹钟催一次,</text>
+  <text x="760" y="169" font-size="9.5" fill="#475569">仍无则次日 09:00 兜底</text>
+
+  <line x1="250" y1="152" x2="282" y2="152" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arrTeal)"/>
+  <line x1="476" y1="152" x2="508" y2="152" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arrTeal)"/>
+  <line x1="716" y1="152" x2="748" y2="152" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arrTeal)"/>
+  <path d="M833,184 C833,206 96,206 96,186" fill="none" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrTeal)"/>
+
+  <!-- ② 入口与渠道 -->
+  <rect x="28" y="208" width="284" height="210" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="208" width="284" height="26" rx="10" fill="#2563eb"/>
+  <text x="170" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">入口与渠道</text>
+  <text x="44" y="254" font-size="10.5" fill="#0f172a" font-weight="600">cordis.patch.yml:1-6 仅 6 行 patch;</text>
+  <text x="44" y="270" font-size="10" fill="#475569">控制台 settings.section order 28,</text>
+  <text x="44" y="284" font-size="10" fill="#475569">client/index.js 无构建 IIFE(1,467 行)</text>
+  <text x="44" y="306" font-size="10.5" fill="#0f172a" font-weight="600">QQ:SnowLuma OneBot11 WS</text>
+  <text x="44" y="320" font-size="10" fill="#475569">30 秒看门狗自动拉起(supervisor.ts);</text>
+  <text x="44" y="334" font-size="10" fill="#475569">roomFilesOnly 防群外传主机文件</text>
+  <text x="44" y="356" font-size="10.5" fill="#0f172a" font-weight="600">微信 Win:解密 xwechat_files SQLite 读</text>
+  <text x="44" y="370" font-size="10" fill="#475569">+ C++ DLL 注入 Weixin.exe 发信</text>
+  <text x="44" y="384" font-size="10" fill="#475569">(adapter.py;outbox+EXIT_NEEDS_HUMAN 对账)</text>
+  <text x="44" y="404" font-size="10" fill="#475569">Windows 任务栏 / Toast 通知</text>
+
+  <!-- ③ 沉淀(记忆) -->
+  <rect x="336" y="208" width="284" height="210" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="336" y="208" width="284" height="26" rx="10" fill="#475569"/>
+  <text x="478" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">沉淀:&lt;dshHome&gt;/worlds/&lt;worldId&gt;/</text>
+  <text x="352" y="254" font-size="10.5" fill="#0f172a" font-weight="600">archive.sqlite:WAL+FULL,零向量纯子串查</text>
+  <text x="352" y="270" font-size="10" fill="#475569">(默认 8 条/200 字,store.ts;多 worldId 隔离)</text>
+  <text x="352" y="292" font-size="10.5" fill="#0f172a" font-weight="600">无工具压缩(compaction.ts)</text>
+  <text x="352" y="308" font-size="10" fill="#475569">toolFreeMessages 剥全部 tool 角色留名单,</text>
+  <text x="352" y="322" font-size="10" fill="#475569">75% 窗口压成单段中文;首启替换宿主</text>
+  <text x="352" y="336" font-size="10" fill="#475569">compaction-basic(compactionSwap.ts:28-45)</text>
+  <text x="352" y="358" font-size="10.5" fill="#0f172a" font-weight="600">日记只读门(diary.ts:14-40)</text>
+  <text x="352" y="374" font-size="10" fill="#475569">拦 write/edit 篡改往日封存日记与非主会话</text>
+  <text x="352" y="388" font-size="10" fill="#dc2626">改 wikiDir(注:不拦 shell 工具)</text>
+  <text x="352" y="408" font-size="10" fill="#475569">作用域围栏:切离工作区即撤记忆块并以</text>
+  <text x="352" y="414" font-size="10" fill="#475569">DSH_WORLD_SCOPE_CHANGED 中止请求(runtime.ts:60-169)</text>
+
+  <!-- ④ 行动面 -->
+  <rect x="644" y="208" width="288" height="210" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <rect x="644" y="208" width="288" height="26" rx="10" fill="#ea580c"/>
+  <text x="788" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">行动面(computer/)</text>
+  <text x="660" y="254" font-size="10.5" fill="#0f172a" font-weight="600">独立 --user-data-dir Edge/Chrome CDP</text>
+  <text x="660" y="270" font-size="10" fill="#475569">禁扩展与同步;9 个 page_* + 4 个</text>
+  <text x="660" y="284" font-size="10" fill="#475569">procedure_* 自学习步骤,失败自动回滚</text>
+  <text x="660" y="298" font-size="10" fill="#475569">2 版本;闹钟前只读预执行(tools.ts)</text>
+  <text x="660" y="320" font-size="10.5" fill="#0f172a" font-weight="600">Win32 后台:PrintWindow+PostMessage</text>
+  <text x="660" y="336" font-size="10" fill="#475569">不抢鼠标,拒碰提权窗口(desktop/driver.ts)</text>
+  <text x="660" y="358" font-size="10.5" fill="#0f172a" font-weight="600">前台:每次重新过 UAC(RunAs),不落盘</text>
+  <text x="660" y="374" font-size="10" fill="#475569">提权进程回连随机管道 \\.\pipe\dsh-world-</text>
+  <text x="660" y="388" font-size="10" fill="#475569">+24 字节一次性密钥;双按 Esc(0.5 秒)急停</text>
+  <text x="660" y="408" font-size="10" fill="#b91c1c">浏览器路径探测 edge.ts:9-15 全 Windows 专属</text>
+
+  <!-- 红条 -->
+  <rect x="28" y="434" width="904" height="106" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="44" y="454" font-size="12" font-weight="700" fill="#dc2626">许可与安全缺口(源码实锤,常驻前必读)</text>
+  <text x="44" y="474" font-size="10.5" fill="#7f1d1d">· 微信 C++ 引擎为非商用许可 LicenseRef-helper-noncommercial-1.0(顶层仓库却标 MIT),README 自警 2026-01-29 微信安全中心整治封号风险,仅匹配 8 个 4.1.15–4.2.1.9 构建号</text>
+  <text x="44" y="491" font-size="10.5" fill="#7f1d1d">· /console/* 与 /qq/* 写路由无 Bearer Token,仅 knownHost + sec-fetch-site + x-dsh-world 头(console/routes.ts:218-230)——本机其他进程可操控世界甚至拉起 UAC</text>
+  <text x="44" y="508" font-size="10.5" fill="#7f1d1d">· 白名单微信私聊与 bindHomeSession 的 QQ 私聊直进主会话,继承完整桌面/浏览器工具(wechat/windows/README.md:110)· QQ 通道单点绑非官方 SnowLuma</text>
+  <text x="44" y="525" font-size="10.5" fill="#7f1d1d">· 强绑 Windows x64(浏览器探测/桌面/Toast);默认每天联网 registry.npmjs.org 查更新(updateCheck: true);首启改写宿主 profile 的压缩插件</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="556" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="576" font-size="12" fill="#f8fafc" font-weight="700">454★ / 21 forks / 10 issues(11-27 实测)</text>
+  <text x="264" y="576" font-size="11.5" fill="#94a3b8">顶层 MIT(微信引擎非商用)· npm dsh-world@0.8.5 · 仅 1 个 runtime dep(ws)</text>
+  <text x="736" y="576" font-size="11.5" fill="#94a3b8">非测试 2.5 万行 · 97 测试文件 1.6 万行</text>
+  <text x="916" y="576" text-anchor="end" font-size="11" fill="#0d9488" font-weight="700">证据 ★★★</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="664" viewBox="0 0 960 664" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrEm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="664" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-superagent-trace · 一图总览 —— 只读一张私有 SQLite,把黑箱摊成泳道图</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @5d6feab · 2026-11-25</text>
+
+  <text x="28" y="76" font-size="10.5" fill="#64748b">自上而下是一条「读」的管线:接入 → 事实(上游写 / trace 读) → 加工(事实与解释分开) → 呈现;红虚线 = 上游改形状时的安静失败;组件框标卡内文件:行号</text>
+
+  <!-- 接入层 -->
+  <rect x="28" y="88" width="904" height="88" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="88" width="904" height="24" rx="10" fill="#475569"/>
+  <text x="480" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">接入层 · D2 contract-extensions:零上游代码 · 零 @deepseek-ai 依赖 · 不注册工具、不写配置、不发遥测</text>
+  <text x="44" y="130" font-size="10" fill="#0f172a">inject ['orchestrator','sessionQuery','webServer','llm'] 只按名字(index.ts:30);patch 只 insert 不带本机 config(patch:1-10)</text>
+  <text x="44" y="146" font-size="10" fill="#0f172a">stateDir 三档:显式 config → orchestrator.machine.stateDir → 都没有(origin:'none')(index.ts:44-58);继承值不 trim(:55-56)</text>
+  <text x="44" y="162" font-size="10" fill="#475569">路由 /agent-trace 只前缀 GET,其余 405(routes.ts:57,92);未配置也注册并 503+hint(index.ts:128-133)——页面要说得出「为什么是空的」</text>
+
+  <line x1="480" y1="176" x2="480" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 事实源:上游写入侧 -->
+  <rect x="28" y="192" width="240" height="176" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="192" width="240" height="24" rx="10" fill="#2563eb"/>
+  <text x="148" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">上游写入侧(别人的地盘)</text>
+  <text x="44" y="234" font-size="9.8" fill="#0f172a">orchestrator 服务写 KV.store.schema,</text>
+  <text x="44" y="249" font-size="9.8" fill="#475569">拒未知版本(store.ts:64-69;kv.ts:22-23)</text>
+  <text x="44" y="265" font-size="9.8" fill="#0f172a">stage 不落库,每次现算</text>
+  <text x="44" y="280" font-size="9.8" fill="#0f172a">按事件 id 去重:直接返回不写行</text>
+  <text x="44" y="295" font-size="9.8" fill="#0f172a">评估起点压根没记录</text>
+  <text x="44" y="314" font-size="9.8" fill="#92400e" font-weight="600">→ 手工回看必有洞,</text>
+  <text x="44" y="329" font-size="9.8" fill="#92400e" font-weight="600">洞的位置还不固定</text>
+  <text x="44" y="350" font-size="9.5" fill="#64748b">上游只保证幂等一致,</text>
+  <text x="44" y="364" font-size="9.5" fill="#64748b">不保证可解释</text>
+
+  <line x1="268" y1="280" x2="288" y2="280" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="278" y="272" text-anchor="middle" font-size="9" fill="#2563eb">写</text>
+
+  <!-- 事实源:库标本 -->
+  <rect x="290" y="192" width="330" height="176" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="290" y="192" width="330" height="24" rx="10" fill="#d97706"/>
+  <text x="455" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">事实:orchestrator.sqlite(私有形状)</text>
+  <text x="306" y="234" font-size="9.8" fill="#0f172a">6 表:trigger(id,value,at)·disposition(id=trigger.id)</text>
+  <text x="306" y="249" font-size="9.8" fill="#475569">thread(key)·ticket·decision·outbox(db.ts:270-323)</text>
+  <text x="306" y="265" font-size="9.8" fill="#0f172a">kv:master-id(reader.ts:461)·settings-version:</text>
+  <text x="306" y="280" font-size="9.8" fill="#475569">&lt;rev&gt;(新→旧,坏行跳过 :419-432)·source-labels(:435-442)</text>
+  <text x="306" y="296" font-size="9.8" fill="#475569">settings-block-revision 前缀只补「已删来源」(:408-412)</text>
+  <text x="306" y="312" font-size="9.8" fill="#0f172a">分页游标按 at+id(:380-391);只 select value,</text>
+  <text x="306" y="327" font-size="9.8" fill="#64748b">JSON 在应用层解</text>
+  <text x="306" y="343" font-size="9.8" fill="#0f172a">会话日志:多帧 zstd 自备切帧解码(zstd.ts:1-7);</text>
+  <text x="306" y="358" font-size="9.8" fill="#475569">ack/reply 箭头依赖日志真有该事件(reader.ts:525,544)</text>
+
+  <line x1="620" y1="280" x2="640" y2="280" stroke="#059669" stroke-width="1.5" marker-end="url(#arrEm)"/>
+  <text x="630" y="272" text-anchor="middle" font-size="9" fill="#059669">只读</text>
+
+  <!-- 只读三道闸 -->
+  <rect x="642" y="192" width="290" height="176" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="642" y="192" width="290" height="24" rx="10" fill="#475569"/>
+  <text x="787" y="209" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">只读三道闸(唯一非 GET = 可选翻译)</text>
+  <text x="658" y="234" font-size="9.8" fill="#0f172a">连接级:DatabaseSync readOnly,失败</text>
+  <text x="658" y="249" font-size="9.8" fill="#475569">返回 undefined 由调用方降级(db.ts:267)</text>
+  <text x="658" y="265" font-size="9.8" fill="#0f172a">查询级:json_valid 兜底+逐行 parse</text>
+  <text x="658" y="280" font-size="9.8" fill="#475569">失败即跳过——一行坏数据不毁整页(:466-474)</text>
+  <text x="658" y="296" font-size="9.8" fill="#0f172a">宿主级:未配置统一 503+hint;非 GET</text>
+  <text x="658" y="311" font-size="9.8" fill="#475569">一律 405(routes.ts:57,92)</text>
+  <text x="658" y="327" font-size="9.8" fill="#dc2626" font-weight="600">同源校验缺口:无 Origin 头直接放行</text>
+  <text x="658" y="342" font-size="9.8" fill="#dc2626" font-weight="600">(routes.ts:194-203)——只读吸收,非鉴权</text>
+  <text x="658" y="362" font-size="9.5" fill="#64748b">POST /agent-trace/translate 只影响显示文本(:82)</text>
+
+  <line x1="480" y1="368" x2="480" y2="382" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 加工层 -->
+  <rect x="28" y="384" width="904" height="80" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="384" width="904" height="24" rx="10" fill="#475569"/>
+  <text x="480" y="401" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">加工:五段单向依赖 adapter→domain→service→presenter→client(domain/presenter 不 import DSH,swimlane.ts:1-5)</text>
+  <text x="44" y="426" font-size="9.8" fill="#0f172a">db.ts 481 行 = 全仓唯一含 SQL 的文件(爆炸半径收口);reader.ts 820 行组装 chain 与分页(master-id 指针 :461);thoughts 取评估前最近 assistant 消息(:1-11)</text>
+  <text x="44" y="442" font-size="9.8" fill="#92400e" font-weight="600">解释层(界面明确标注「解释」,非记录):stage 判据顺序复刻:结束→投递失败→待回答→待验收→等人→排队→空闲→执行中(stage.ts:49-64)</text>
+  <text x="44" y="458" font-size="9.8" fill="#92400e" font-weight="600">「人跟进后不算等人」也照抄(:70-84);理由码译名表,查不到=NOT_IN_TABLE 不推测(explain.ts:38-69,:91-95)</text>
+
+  <line x1="480" y1="464" x2="480" y2="478" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 呈现层 -->
+  <rect x="28" y="480" width="904" height="76" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="480" width="904" height="24" rx="10" fill="#475569"/>
+  <text x="480" y="497" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">呈现:侧栏「来源与工单」+ 泳道时间线(只回看,不打断)</text>
+  <text x="44" y="522" font-size="9.8" fill="#0f172a">两个 slot:main + sidebar.panellist(id agent-trace,order 10,mount.tsx:57-66);swimlane.ts 944 行纯函数出坐标</text>
+  <text x="44" y="538" font-size="9.8" fill="#0f172a">EventDrawer 六段固定:原文→事实→解释(标注)→没记录的事实→线程→关联工单(EventDrawer.tsx:5-10)——事实与解释分栏</text>
+  <text x="44" y="554" font-size="9.8" fill="#475569">打开面板 3 个请求,点开工单只多 1 个(README:145);不轮询不推送——「现在卡在哪」仍要看上游管理页</text>
+
+  <!-- 安静失败 -->
+  <rect x="28" y="568" width="904" height="48" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="44" y="588" font-size="10.5" fill="#dc2626" font-weight="700">上游改形状的三种安静表现(全不告警):①库/目录打不开 → 页面说明原因(有出口) ②value 的 JSON 路径变 → 行在字段空(页面正常、数据为空)</text>
+  <text x="44" y="606" font-size="10.5" fill="#dc2626" font-weight="700">③列名/表名变 → 查询抛错转 500;全仓 0 处读 kv['schema'];stage/explain 是上游语义的第二重绑定,改了错得很安静</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="628" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="648" font-size="12" fill="#f8fafc" font-weight="700">0★ / 0 fork / 0 issue(11-26 实测)</text>
+  <text x="290" y="648" font-size="11.5" fill="#94a3b8">npm 0.1.1(11-13)· 月下载 854(含镜像/CI)</text>
+  <text x="565" y="648" font-size="11" fill="#94a3b8">41 文件 / 8,978 行 · 26 test · dsh 0.2.1–0.3.0</text>
+  <text x="916" y="648" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级:★★★(源码级;`Q00/ouroboros@c0a64b7d1b3fd792a2ffe13aedcb3e65c96fbc8b`,2026-11-18)。
 > 数据截止 `8f1a1800e`(2026-11-25)。⚠ 星标 5565 为 2026-08-19 历史采样;实时快照见 [`_data/health.md`](../../_data/health.md)。
 
+![ouroboros 一图总览:24 行 YAML 接线器,挂外部 Python 引擎](01-ouroboros.svg)
+
 ## 它替谁解决什么问题
 
 **已经认同 Ouroboros 的「先访谈澄清需求 → 生成 Seed 规格 → 执行与隐藏 AC 评估 → 演化」方法论、但不想离开 DSH 会话切到外部 CLI 去跑完整套流程的研发人员。** 以前的笨办法是手动把需求抄进 Ouroboros CLI 跑完访谈和 Seed,再把产物搬回 DSH 让 agent 写代码,两套上下文割裂。

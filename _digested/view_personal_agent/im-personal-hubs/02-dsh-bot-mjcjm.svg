@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrPur" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9333ea"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#9333ea"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">MJ-CJM/DSH-Bot(dsh-botgroup)· 一图总览 —— 三层信息流控制锁死私密记忆外泄</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#9333ea" font-weight="700">★★★ @4f08cf12 · 2026-11-27</text>
+
+  <!-- ① 入口与注册 -->
+  <rect x="28" y="88" width="250" height="176" rx="10" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <rect x="28" y="88" width="250" height="26" rx="10" fill="#9333ea"/>
+  <text x="153" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">入口与 Bot 注册</text>
+  <text x="44" y="132" font-size="10.5" fill="#0f172a" font-weight="600">用户私聊 / 群消息 → pre-step</text>
+  <text x="44" y="148" font-size="10" fill="#475569">单调记污点标签(flow_sessions),</text>
+  <text x="44" y="162" font-size="10" fill="#475569">读记忆记 versionIds 血缘(egress.ts)</text>
+  <text x="44" y="182" font-size="10.5" fill="#0f172a" font-weight="600">composer.ts:47-113 动态编译</text>
+  <text x="44" y="196" font-size="10" fill="#475569">bot-&lt;botId&gt; preset(克隆 standard/minimal,</text>
+  <text x="44" y="210" font-size="10" fill="#475569">补 dsh-tool-schedule·独立 customSkillDirs)</text>
+  <text x="44" y="230" font-size="10.5" fill="#0f172a" font-weight="600">代次 {botId, botCreatedAt}(registry.ts:78-94)</text>
+  <text x="44" y="244" font-size="10" fill="#475569">删后重建同名 Bot 绝不继承旧会话/任务/记忆</text>
+
+  <!-- ② tools.guard -->
+  <rect x="302" y="88" width="250" height="128" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="302" y="88" width="250" height="26" rx="10" fill="#475569"/>
+  <text x="427" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">tools.guard 工具闸</text>
+  <text x="318" y="132" font-size="10.5" fill="#0f172a" font-weight="600">28 个 rc.2 原生工具白名单</text>
+  <text x="318" y="148" font-size="10" fill="#475569">(NATIVE_TOOL_NAMES 硬编码)</text>
+  <text x="318" y="164" font-size="10" fill="#b91c1c" font-weight="600">硬拦未知外部 MCP 与 run_code</text>
+  <text x="318" y="178" font-size="10" fill="#475569">(tool-guard.ts:75-84)</text>
+  <text x="318" y="196" font-size="10" fill="#475569">首轮 pre-step 锁 ToolDefinition 对象</text>
+  <text x="318" y="203" font-size="10" fill="#475569">身份防影子替换;启动自检 SHA-256</text>
+
+  <!-- ③ EgressChecker -->
+  <rect x="302" y="240" width="250" height="112" rx="10" fill="#fdf4ff" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="302" y="240" width="250" height="26" rx="10" fill="#a855f7"/>
+  <text x="427" y="258" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">EgressChecker(egress.ts)</text>
+  <text x="318" y="284" font-size="10.5" fill="#0f172a" font-weight="600">跨边界外发三核:标签 · forgetEpoch · 代次</text>
+  <text x="318" y="302" font-size="10" fill="#475569">私转共享 / 群回复 / 外部出口全过检;</text>
+  <text x="318" y="316" font-size="10" fill="#475569">外部出口硬判「Shared is not public」</text>
+  <text x="318" y="334" font-size="10" fill="#475569">(outlets.ts:124-161)</text>
+
+  <!-- ④ 记忆 -->
+  <rect x="302" y="376" width="250" height="150" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="302" y="376" width="250" height="26" rx="10" fill="#475569"/>
+  <text x="427" y="394" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">op-log 记忆(v3)</text>
+  <text x="318" y="418" font-size="10.5" fill="#0f172a" font-weight="600">权威 ops+payloads 与投影分离(domain-v2.ts)</text>
+  <text x="318" y="434" font-size="10" fill="#475569">注入按 audience canReadLabel 过滤:</text>
+  <text x="318" y="448" font-size="10" fill="#b91c1c" font-weight="600">私密记忆永不自动进群;JSON 引用防注入</text>
+  <text x="318" y="466" font-size="10.5" fill="#0f172a" font-weight="600">bot_memory_forget 递增 forgetEpoch,</text>
+  <text x="318" y="480" font-size="10" fill="#475569">挂起受影响会话直至清理核验</text>
+  <text x="318" y="496" font-size="10" fill="#475569">(强遗忘;删后旧会话不可继续引用)</text>
+
+  <!-- ⑤ 同步出口 -->
+  <rect x="576" y="120" width="356" height="110" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="592" y="140" font-size="11.5" font-weight="700" fill="#5b21b6">路径 A·直推/同步出口 → 一次性授权</text>
+  <text x="592" y="158" font-size="10" fill="#475569">原生 approval.request('allowed-once') → OnceGrant</text>
+  <text x="592" y="172" font-size="10" fill="#475569">仅存内存不走 JSON 序列化(不可窃取持久副本),</text>
+  <text x="592" y="186" font-size="10" fill="#475569">5 分钟 TTL,原子消费落账(grants.ts/confirmation.ts)</text>
+  <text x="592" y="204" font-size="10" fill="#475569">失败/过期即作废;TLA+ 以 stale_grant_negative.cfg</text>
+  <text x="592" y="218" font-size="10" fill="#475569">负对照验证 NoStaleGrant</text>
+
+  <!-- ⑥ 群异步审核 -->
+  <rect x="576" y="246" width="356" height="122" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="592" y="266" font-size="11.5" font-weight="700" fill="#5b21b6">路径 B·群工作器异步外发 → 离回合人工审核</text>
+  <text x="592" y="284" font-size="10" fill="#475569">触碰私有记忆即停 awaiting-approval(重启不放行)</text>
+  <text x="592" y="298" font-size="10" fill="#475569">(export-review.ts:19-249);审核界面强制纯文本</text>
+  <text x="592" y="312" font-size="10" fill="#475569">+SHA256,防 Markdown 隐藏图片外泄;</text>
+  <text x="592" y="330" font-size="10" fill="#475569">approveReview 先擦审核行再发 OnceGrant,</text>
+  <text x="592" y="344" font-size="10" fill="#475569">防崩溃后重放;先脱敏消费再发</text>
+
+  <!-- ⑦ Supergroup/群根 -->
+  <rect x="576" y="384" width="356" height="88" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+  <text x="592" y="404" font-size="11.5" font-weight="700" fill="#334155">防注入结构(supergroup/ + groups/)</text>
+  <text x="592" y="421" font-size="10" fill="#475569">bot_supergroup 拒绝模型传入自由任务文本,</text>
+  <text x="592" y="435" font-size="10" fill="#475569">只校验并共享最新真实人类消息(supergroup/tool.ts:16)</text>
+  <text x="592" y="452" font-size="10" fill="#475569">群根会话零 LLM,仅单次指纹 SetupPermit</text>
+  <text x="592" y="460" font-size="10" fill="#475569">(root-guard.ts:52-55)——网页注入无从借壳传话</text>
+
+  <!-- ⑧ TLA+ -->
+  <rect x="28" y="288" width="250" height="150" rx="10" fill="#fdf4ff" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="44" y="308" font-size="11.5" font-weight="700" fill="#86198f">形式化自证(formal/bot_message.tla)</text>
+  <text x="44" y="326" font-size="10" fill="#475569">TLA+ 验证 6 条不变量:NoStaleGrant /</text>
+  <text x="44" y="340" font-size="10" fill="#475569">NoCrossBirth / NoResurrection 等,</text>
+  <text x="44" y="354" font-size="10" fill="#475569">附故意关 epoch 校验的负对照</text>
+  <text x="44" y="368" font-size="10" fill="#475569">(stale_grant_negative.cfg)</text>
+  <text x="44" y="388" font-size="10" fill="#475569">评测:60 红队 + 160 记忆冲突 + 64 回放</text>
+  <text x="44" y="402" font-size="10" fill="#475569">+319 离线用例;262 个 Vitest 套件</text>
+  <text x="44" y="416" font-size="10" fill="#475569">(73,448 行);src 491 文件 64,195 行</text>
+
+  <!-- 箭头 -->
+  <line x1="278" y1="150" x2="300" y2="150" stroke="#9333ea" stroke-width="1.6" marker-end="url(#arrPur)"/>
+  <line x1="427" y1="216" x2="427" y2="238" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="552" y1="170" x2="574" y2="170" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="554" y="161" font-size="9.5" fill="#5b21b6">需确认</text>
+  <line x1="552" y1="300" x2="574" y2="300" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="554" y="291" font-size="9.5" fill="#5b21b6">群异步</text>
+  <line x1="754" y1="242" x2="754" y2="244" stroke="#475569" stroke-width="1.2"/>
+  <line x1="427" y1="352" x2="427" y2="374" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="435" y="368" font-size="9.5" fill="#475569">注入按 audience 过滤</text>
+
+  <!-- 红条 -->
+  <rect x="28" y="546" width="904" height="40" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="44" y="563" font-size="10.5" fill="#7f1d1d" font-weight="600">显式关闭而非假装安全:effectiveAutoShare:false(auto-share.ts:32-35)与 workspaceExecutionAvailable:false(workspace-process.ts:4-8,宿主 rc.2 缺不可伪造用户输入证明与读+网沙箱)</text>
+  <text x="44" y="579" font-size="10.5" fill="#7f1d1d">全部 Bot 共享 'Bots' 工作区根,无 OS 文件隔离(bot-context.ts:176)· 14 条 peer 钉 &gt;=0.2.1-rc.2 &lt;0.3.0,rc.3+ 易触发白名单失配或不可装</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="598" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="618" font-size="12" fill="#f8fafc" font-weight="700">100★ / 8 forks · npm dsh-botgroup 月下载 1,854(勿错装无关包 dsh-bot)</text>
+  <text x="452" y="618" font-size="11.5" fill="#94a3b8">MIT · v0.7.4 · 已入注册表(workflow 类)· 13 行 patch + 7 UI 插槽</text>
+  <text x="916" y="618" text-anchor="end" font-size="11" fill="#9333ea" font-weight="700">证据 ★★★</text>
+</svg>

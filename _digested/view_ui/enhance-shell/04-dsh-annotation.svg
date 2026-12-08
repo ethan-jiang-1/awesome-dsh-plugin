@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-annotation · 一图总览 —— 批注块 = 一段纯文本提示词;气泡里「看不见」是发完从 DOM 剪掉</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @48eac63b · 2026-11-18</text>
+
+  <text x="28" y="80" font-size="10.5" fill="#64748b">左:五步生命周期(纯浏览器端)· 中:一条消息的三种形态 · 右:接入面与残留。剪掉只发生在显示层,协议层批注块长存</text>
+
+  <!-- 左:五步时间线 -->
+  <rect x="28" y="110" width="300" height="64" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="40" y="128" font-size="11" font-weight="800" fill="#0f172a">① 选区</text>
+  <text x="40" y="145" font-size="10" fill="#475569">selectionchange + 锚 data-chat-anchor-key</text>
+  <text x="40" y="160" font-size="10" fill="#64748b">client.js:1201-1211 · captureAnchor :1807-1858</text>
+
+  <rect x="28" y="184" width="300" height="64" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="40" y="202" font-size="11" font-weight="800" fill="#0f172a">② 攒批注</text>
+  <text x="40" y="219" font-size="10" fill="#475569">内存数组 + localStorage 按会话分键</text>
+  <text x="40" y="234" font-size="10" fill="#64748b">client.js:923-926 · live Range 不落盘 :957-969</text>
+
+  <rect x="28" y="258" width="300" height="64" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="40" y="276" font-size="11" font-weight="800" fill="#0f172a">③ 拼稿发送</text>
+  <text x="40" y="293" font-size="10" fill="#475569">setDraft(批注块 + 提问)= 同一条消息</text>
+  <text x="40" y="308" font-size="10" fill="#64748b">client.js:1962-1963 · 模板 :200-207 · 拼装 :1890-1903</text>
+
+  <rect x="28" y="332" width="300" height="64" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="40" y="350" font-size="11" font-weight="800" fill="#0f172a">④ 剪气泡</text>
+  <text x="40" y="367" font-size="10" fill="#475569">微任务里从用户气泡 DOM 剪掉 + 贴「批注 ×N」</text>
+  <text x="40" y="382" font-size="10" fill="#64748b">client.js:2369-2425 · 标签挂 DOM 属性 :2458-2525</text>
+
+  <rect x="28" y="406" width="300" height="64" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="40" y="424" font-size="11" font-weight="800" fill="#0f172a">⑤ 回复映射</text>
+  <text x="40" y="441" font-size="10" fill="#475569">Annotation N 正则 → 悬浮芯片,回查条目</text>
+  <text x="40" y="456" font-size="10" fill="#64748b">client.js:2589,2609 · 定位回溯 locateQuote :702-857</text>
+
+  <line x1="178" y1="174" x2="178" y2="182" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="178" y1="248" x2="178" y2="256" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="178" y1="322" x2="178" y2="330" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="178" y1="396" x2="178" y2="404" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 中:一条消息的三种形态 -->
+  <rect x="360" y="110" width="290" height="360" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="360" y="110" width="290" height="24" rx="10" fill="#475569"/>
+  <text x="505" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">一条消息的三种形态</text>
+
+  <rect x="374" y="146" width="262" height="58" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="386" y="165" font-size="10.5" font-weight="700" fill="#0f172a">屏幕上的用户气泡(④ 剪后)</text>
+  <text x="386" y="182" font-size="10" fill="#475569">「我的问题……」+ [批注 ×2 标签]</text>
+  <text x="386" y="196" font-size="10" fill="#64748b">用户看到 ≠ 模型收到</text>
+
+  <rect x="374" y="216" width="262" height="130" rx="8" fill="#ffffff" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="386" y="235" font-size="10.5" font-weight="700" fill="#dc2626">宿主实际收到的正文(e2e 断言)</text>
+  <text x="386" y="252" font-size="10" fill="#475569">我批注了以下 2 处……1. 原文A</text>
+  <text x="386" y="267" font-size="10" fill="#475569">批注:note A  2. [docs/a.md] 原文B</text>
+  <text x="386" y="282" font-size="10" fill="#475569">请用 Annotation N 逐条回应,再答:</text>
+  <text x="386" y="297" font-size="10" fill="#475569">提问:&lt;用户问题&gt;(client.js:1890-1903)</text>
+  <text x="386" y="316" font-size="10" fill="#b91c1c">批注不是字段,是提示词;模型是序列化</text>
+  <text x="386" y="331" font-size="10" fill="#b91c1c">器也是反序列化器(host-enter.e2e.ts:354-355)</text>
+
+  <rect x="374" y="358" width="262" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="386" y="377" font-size="10.5" font-weight="700" fill="#0f172a">模型回复 → ⑤ 换芯片</text>
+  <text x="386" y="394" font-size="10" fill="#475569">Annotation 1:…… Annotation 2:……</text>
+  <text x="386" y="409" font-size="10" fill="#64748b">流式期间不替换,防与 React 冲突(:2570-2573)</text>
+  <text x="386" y="424" font-size="10" fill="#64748b">编号越界保留原文,防装饰自激(:2613-2635)</text>
+
+  <!-- ③→正文 / 正文→④ / 回复→⑤ -->
+  <line x1="328" y1="290" x2="358" y2="272" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="358" y1="342" x2="330" y2="356" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrRed)"/>
+  <text x="330" y="340" font-size="9.5" fill="#dc2626">④ 只剪显示层</text>
+  <line x1="358" y1="400" x2="330" y2="428" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 右:接入面 -->
+  <rect x="682" y="110" width="250" height="204" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="682" y="110" width="250" height="24" rx="8" fill="#475569"/>
+  <text x="807" y="127" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">接入面(极小)</text>
+  <text x="694" y="152" font-size="10" fill="#475569">patch 3 行(cordis.patch.yml:1-3)</text>
+  <text x="694" y="169" font-size="10" fill="#475569">__ModuleLoader__.load 自注册</text>
+  <text x="694" y="184" font-size="10" fill="#64748b">(client.js:48-52,id 与包名逐字一致)</text>
+  <text x="694" y="201" font-size="10" fill="#475569">inject×4: sessions/conversation/</text>
+  <text x="694" y="216" font-size="10" fill="#64748b">locale/uiSession(client.js:2864-2866)</text>
+  <text x="694" y="233" font-size="10" fill="#475569">官方 API 仅 setDraft / submit</text>
+  <text x="694" y="248" font-size="10" fill="#64748b">(facade.d.ts:110,178;非模拟点击)</text>
+  <text x="694" y="265" font-size="10" fill="#475569">Node 半 9 行空实现(src/index.ts:1-9)</text>
+  <text x="694" y="282" font-size="10" fill="#64748b">零网络调用(grep fetch/WS 只中 SVG ns)</text>
+  <text x="694" y="299" font-size="10" fill="#64748b">功能全在一个 2,870 行 DOM 脚本里</text>
+
+  <!-- 右:卸载残留(红) -->
+  <rect x="682" y="330" width="250" height="118" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="694" y="350" font-size="11" font-weight="700" fill="#dc2626">卸载残留(红边界)</text>
+  <text x="694" y="368" font-size="10" fill="#b91c1c">批注块已是消息正文,卸载后没人剪</text>
+  <text x="694" y="383" font-size="10" fill="#b91c1c">→ 气泡里长回整段(e2e :354-355)</text>
+  <text x="694" y="398" font-size="10" fill="#b91c1c">localStorage 明文 pending 不回收</text>
+  <text x="694" y="413" font-size="10" fill="#b91c1c">(:923-926);style 标签不删(:59-61)</text>
+  <text x="694" y="432" font-size="10" fill="#b91c1c">剪气泡靠「提问：」lastIndexOf,</text>
+  <text x="694" y="444" font-size="10" fill="#b91c1c">可能切进用户文字(:2394-2400)</text>
+
+  <!-- 底注 -->
+  <text x="28" y="500" font-size="10.5" fill="#475569">①–⑤ 全部不经 DSH 结构化接口:不注册 slot/工具/路由;宿主没有「给单条消息加装饰」的槽(view-registry.d.ts:1-15)→ 消息级功能只能走 DOM,行判别/锚点/裁剪全靠猜属性</text>
+  <text x="28" y="518" font-size="10.5" fill="#475569">扩散形态是交互被复制而非代码复用:7 个同名条目全是独立实现(grep -ril 'dsh-annotation' 命中 8 减自身;17 个 GitHub fork 全 0 星,都不在 registry)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="546" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="566" font-size="12" fill="#f8fafc" font-weight="700">76★(08-19 冻结 ⚠)→ 169(11-18 实时)</text>
+  <text x="300" y="566" font-size="11.5" fill="#94a3b8">@changfenhuang/dsh-annotation@1.4.11 · client.js 2,870 行 + host 9 行</text>
+  <text x="668" y="566" font-size="11.5" fill="#94a3b8">扩散 7 同名(全独立实现)</text>
+  <text x="916" y="566" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

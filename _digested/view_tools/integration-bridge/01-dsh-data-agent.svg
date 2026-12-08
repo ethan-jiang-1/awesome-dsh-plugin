@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-data-agent · 一图总览 —— 九库不引驱动:7 工具 + 版本化 Catalog</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @6a649fe9 · 2026-11-18</text>
+
+  <!-- ① DSH 宿主 -->
+  <rect x="28" y="88" width="216" height="158" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="216" height="26" rx="10" fill="#2563eb"/>
+  <text x="136" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · preset 作用域</text>
+  <text x="44" y="134" font-size="10" fill="#0f172a" font-weight="600">installPreset() → agent-presets/</text>
+  <text x="44" y="150" font-size="10" fill="#475569">data-agent/(index.ts:256-278)</text>
+  <text x="44" y="167" font-size="10" fill="#475569">tool/command 两行 file:// URL 续写</text>
+  <text x="44" y="184" font-size="10" fill="#475569">(:378-385)→ agentPresets.register</text>
+  <text x="44" y="200" font-size="10" fill="#475569">(:386-393);失败只 warn 不阻断</text>
+  <text x="44" y="222" font-size="10" fill="#0f172a" font-weight="600">/database · /catalog 命令:</text>
+  <text x="44" y="238" font-size="10" fill="#475569">dsh-tui 在场才注册(:88-97)</text>
+
+  <!-- ② 插件本地(中列) -->
+  <rect x="292" y="88" width="300" height="398" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="292" y="88" width="300" height="26" rx="10" fill="#475569"/>
+  <text x="442" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">插件本地 · src 15,201 行 / 测试 9,088 行</text>
+
+  <rect x="308" y="122" width="268" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="320" y="140" font-size="11.5" font-weight="700" fill="#0f172a">cordis.patch.yml · 两条 insert(:14-18)</text>
+  <text x="320" y="156" font-size="10" fill="#475569">data-agent(服务)+ data-agent-routes(路由)</text>
+  <text x="320" y="170" font-size="10" fill="#475569">routes.ts:107-118 挂 /plugins/data-agent</text>
+
+  <rect x="308" y="186" width="268" height="78" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="320" y="204" font-size="11.5" font-weight="700" fill="#0f172a">7 个工具 · 只在 preset 作用域可见</text>
+  <text x="320" y="220" font-size="10" fill="#475569">tool.ts:sql-query:255 · sql-write:319</text>
+  <text x="320" y="234" font-size="10" fill="#475569">sql-cmd:370 · render-analysis:423</text>
+  <text x="320" y="248" font-size="10" fill="#475569">catalog-tools.ts:search:36 · get:97 · metric:140</text>
+  <text x="320" y="262" font-size="10" fill="#475569">冷启动实跑断言同一清单(spec:63-72)</text>
+
+  <rect x="308" y="272" width="268" height="36" rx="6" fill="#fef3c7"/>
+  <text x="320" y="287" font-size="10" fill="#92400e" font-weight="600">tools.restrict({deny})(command.ts:130-136)</text>
+  <text x="320" y="301" font-size="10" fill="#92400e">可见面 = 自身 7 个 + str_replace_editor</text>
+
+  <rect x="308" y="316" width="268" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="320" y="333" font-size="11.5" font-weight="700" fill="#0f172a">执行面:spawn + 词法防护</text>
+  <text x="320" y="349" font-size="10" fill="#475569">query.ts:216-229 spawn · SQL 只走 stdin</text>
+  <text x="320" y="363" font-size="10" fill="#475569">sql.ts:139-151 词法分类(自认 not a parser)</text>
+  <text x="320" y="377" font-size="10" fill="#475569">sqlcmd 元命令 : / !! / GO 拦截(:250-264)</text>
+
+  <rect x="308" y="398" width="268" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="320" y="414" font-size="10" fill="#475569">connections.ts:351-366 每次操作重新 resolve()</text>
+  <text x="320" y="429" font-size="10" fill="#475569">落盘只存 passwordRef(:837-843),与 password 互斥</text>
+
+  <rect x="308" y="446" width="268" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="320" y="461" font-size="10" fill="#475569">catalog.ts:828-857 revision r000000N 不可变快照</text>
+  <text x="320" y="476" font-size="10" fill="#475569">sourceId = profileId(catalog-identity.ts:30-35)</text>
+
+  <!-- ③ 右列:九种数据源 -->
+  <rect x="640" y="88" width="292" height="398" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="640" y="88" width="292" height="26" rx="10" fill="#d97706"/>
+  <text x="786" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">九种数据源 · 能力 = 本机 CLI</text>
+
+  <rect x="656" y="122" width="260" height="92" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="668" y="140" font-size="11" font-weight="700" fill="#0f172a">DEFAULT_CLIENTS_COMMAND(:474-484)</text>
+  <text x="668" y="157" font-size="10" fill="#475569">mysql→mysql · postgres→psql</text>
+  <text x="668" y="172" font-size="10" fill="#475569">sqlite→sqlite3 · oracle→sqlplus</text>
+  <text x="668" y="187" font-size="10" fill="#475569">hive→beeline · impala→impala-shell</text>
+  <text x="668" y="202" font-size="10" fill="#475569">sqlserver→sqlcmd · doris→mysql 协议</text>
+
+  <rect x="656" y="222" width="260" height="64" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="668" y="240" font-size="11" font-weight="700" fill="#0f172a">clickhouse → @clickhouse/client(HTTP)</text>
+  <text x="668" y="256" font-size="10" fill="#475569">唯一 npm 依赖(package.json:90-97)</text>
+  <text x="668" y="271" font-size="10" fill="#475569">:650/:665/:684 拒绝构造 CLI 模板</text>
+
+  <rect x="656" y="294" width="260" height="64" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="668" y="312" font-size="11" font-weight="700" fill="#b91c1c">首要失败模式:二进制缺失</text>
+  <text x="668" y="328" font-size="9.5" fill="#b91c1c">报错列出已查目录(client-discovery.ts:365-380)</text>
+  <text x="668" y="342" font-size="10" fill="#b91c1c">PATH → 固定目录回退,最多 64 项(:230-300)</text>
+
+  <rect x="656" y="366" width="260" height="56" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="668" y="383" font-size="11" font-weight="700" fill="#0f172a">读路径:两道行数上界是刻意的</text>
+  <text x="668" y="398" font-size="10" fill="#475569">方言层补 LIMIT/TOP/ROWNUM(clients.ts:189-216)</text>
+  <text x="668" y="412" font-size="10" fill="#475569">解析再截 maxRows(structured.ts:88-117)</text>
+
+  <rect x="656" y="430" width="260" height="56" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="668" y="447" font-size="11" font-weight="700" fill="#0f172a">Catalog 扫描:一 schema 一查</text>
+  <text x="668" y="462" font-size="10" fill="#475569">7 方言一条 UNION ALL(catalog-adapters.ts:226-350)</text>
+  <text x="668" y="476" font-size="10" fill="#475569">hive/impala 退化逐表 DESCRIBE(:153-206)</text>
+
+  <!-- 凭据流 -->
+  <rect x="292" y="496" width="300" height="72" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="308" y="514" font-size="11.5" font-weight="700" fill="#dc2626">凭据流:显式 env / stdin 前缀</text>
+  <text x="308" y="530" font-size="10" fill="#b91c1c">父进程敏感 env 先被 subprocess 层剥离(:26-53)</text>
+  <text x="308" y="545" font-size="10" fill="#b91c1c">MYSQL_PWD / PGPASSWORD / SQLCMDPASSWORD(:531-548)</text>
+  <text x="308" y="559" font-size="10" fill="#b91c1c">Oracle/Hive:connect 行写 stdin 前缀(:557-600)</text>
+
+  <!-- 结构性代价 -->
+  <rect x="640" y="496" width="292" height="72" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="656" y="514" font-size="11.5" font-weight="700" fill="#dc2626">结构性代价</text>
+  <text x="656" y="530" font-size="10" fill="#b91c1c">密码活在子进程 env/stdin,同机同用户可见</text>
+  <text x="656" y="545" font-size="10" fill="#b91c1c">sql-write 不接审批栈(src/ 内 approval 0 命中)</text>
+  <text x="656" y="559" font-size="10" fill="#b91c1c">客户端缺失不降级:工具在,能力不在</text>
+
+  <!-- 箭头:宿主 → 本地 -->
+  <line x1="244" y1="146" x2="308" y2="150" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="250" y="136" font-size="10" fill="#2563eb">装 preset · 注册 7 工具</text>
+
+  <!-- 箭头:本地 → CLI -->
+  <line x1="592" y1="350" x2="656" y2="210" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="596" y="276" font-size="10" fill="#475569">spawn CLI 子进程</text>
+  <text x="596" y="290" font-size="10" fill="#475569">argv 无密码 · SQL 走 stdin</text>
+
+  <!-- 箭头:stdout 回来 -->
+  <line x1="656" y1="406" x2="592" y2="428" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="596" y="424" font-size="10" fill="#475569">stdout 表格 → {columns,rows}</text>
+
+  <!-- 凭据红线 -->
+  <line x1="442" y1="440" x2="442" y2="496" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrRed)"/>
+  <text x="450" y="474" font-size="10" fill="#dc2626">passwordRef → 每次操作 resolve()</text>
+  <line x1="592" y1="528" x2="656" y2="478" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">55★(08-19 ⚠)→ 226(11-18)</text>
+  <text x="290" y="598" font-size="11.5" fill="#94a3b8">npm @yejiming/dsh-data-agent@0.2.2</text>
+  <text x="560" y="598" font-size="11.5" fill="#94a3b8">1746↓(08-19 ⚠)· 扩散 0 · commit 6a649fe9</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

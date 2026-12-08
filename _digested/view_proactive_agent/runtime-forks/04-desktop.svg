@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="608" viewBox="0 0 960 608" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrAm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="608" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-superagent-desktop · 一图总览 —— 薄分叉只做分发:填一个包名装进正开着的 profile</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @e2cee41 · 2026-11-09</text>
+
+  <text x="28" y="76" font-size="10.5" fill="#64748b">左 = 上游六步部署(它没改) · 右 = 它换来的单步安装 · 中下 = 7 个文件的完整差分(D1 证据) · 红虚线 = 没写进随包说明书的代价</text>
+
+  <!-- 上游六步 -->
+  <rect x="28" y="88" width="300" height="224" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="28" y="88" width="300" height="24" rx="10" fill="#64748b"/>
+  <text x="178" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">上游原装部署(docs/ 一字未改)</text>
+  <text x="44" y="130" font-size="10" fill="#0f172a">1. 建专用 profile(docs/006:7)</text>
+  <text x="44" y="147" font-size="10" fill="#0f172a">2. dsh plugin --profile … add "link:$PWD"</text>
+  <text x="44" y="164" font-size="10" fill="#0f172a">3. 抄 examples patch,替换每个占位符</text>
+  <text x="44" y="181" font-size="10" fill="#0f172a">4. stateDir 绝对路径 .required():漏=整插件</text>
+  <text x="44" y="196" font-size="9.5" fill="#64748b">不响应(docs/006:95 仍写 yes)</text>
+  <text x="44" y="213" font-size="10" fill="#0f172a">5. tmux 起 scripts/dsh-superagent</text>
+  <text x="44" y="230" font-size="10" fill="#dc2626" font-weight="600">6. Windows:shim #!/bin/sh + 0o755 起不来</text>
+  <text x="44" y="254" font-size="10" fill="#475569">痛点:「装起来比用起来还麻烦」——</text>
+  <text x="44" y="270" font-size="10" fill="#475569">上游 24,589★(11-26)却 private、不发 npm</text>
+  <text x="44" y="286" font-size="10" fill="#64748b">(dsh-superagent 在 npm 是 404)</text>
+
+  <!-- 大箭头 -->
+  <line x1="336" y1="200" x2="440" y2="200" stroke="#d97706" stroke-width="3" marker-end="url(#arrAm)"/>
+  <text x="388" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">填一个包名</text>
+  <text x="388" y="216" text-anchor="middle" font-size="9.5" fill="#92400e">六步 → 一步 + 重启(README:17)</text>
+
+  <!-- 单步安装 -->
+  <rect x="452" y="88" width="480" height="224" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="452" y="88" width="480" height="24" rx="10" fill="#2563eb"/>
+  <text x="692" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">你正开着的 profile(npm:dsh-superagent-desktop)</text>
+  <text x="468" y="130" font-size="10" fill="#0f172a">Settings→Plugins→Add bundle 填包名→启用→重启(README:17)</text>
+  <text x="468" y="146" font-size="10" fill="#475569">或 CLI:dsh plugin add 后进 dsh.profile.bundles(README:21-25)</text>
+  <text x="468" y="164" font-size="10" fill="#0f172a">patch 三个 entry id 原样、只换 name:(cordis.patch.yml:5-13)</text>
+  <text x="468" y="180" font-size="10" fill="#475569">dsh-superagent / -github / -feishu;飞书 disabled 是上游原有行</text>
+  <text x="468" y="198" font-size="10" fill="#0f172a">stateDir .required() → .default():&lt;DSH_HOME&gt;/state/superagent</text>
+  <text x="468" y="213" font-size="9.5" fill="#64748b">(deployment.ts:14-19,23;README:35-41 可覆盖)</text>
+  <text x="468" y="231" font-size="10" fill="#0f172a">面板注册 = 官方插槽 sidebar.panellist(client/index.tsx:55,未改)</text>
+  <text x="468" y="249" font-size="10" fill="#0f172a">一个 state 目录一个宿主:proper-lockfile(runtime.ts:93)</text>
+  <text x="468" y="268" font-size="10" fill="#0f172a" font-weight="600">新面孔:概览「开始使用」三步卡(overview.tsx:61-83,104),</text>
+  <text x="468" y="283" font-size="10" fill="#475569">只在没有流量、没有待办、没有 setup 问题时出现</text>
+  <text x="468" y="302" font-size="10" fill="#dc2626" font-weight="600">同 id 互斥:与上游/local 不能共存于一个 profile</text>
+
+  <!-- 差分清单 -->
+  <rect x="28" y="328" width="560" height="176" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="328" width="560" height="24" rx="10" fill="#475569"/>
+  <text x="308" y="345" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">薄分叉差分(D1):src 110 文件 / 15,261 行里只动 7 个(+78/−19)+ patch 7 行</text>
+  <text x="44" y="368" font-size="9.8" fill="#0f172a"><tspan font-weight="700">deployment.ts</tspan> +16/−4 默认 stateDir;接受 C:/ 盘符(:14,16-19,23)</text>
+  <text x="44" y="386" font-size="9.8" fill="#0f172a"><tspan font-weight="700">infra/paths.ts</tspan> +8/−2 双包名上溯 packageRoot(:7,18,24)</text>
+  <text x="44" y="404" font-size="9.8" fill="#0f172a"><tspan font-weight="700">infra/environment.ts</tspan> +15/−7 .cmd shim 首行 @REM;路径折 / 防 gitTooOld 误报(:16,92-96,104-105,149)</text>
+  <text x="44" y="422" font-size="9.8" fill="#0f172a"><tspan font-weight="700">app/sessions.ts</tspan> +3/−2 noWait 加 pwsh;restrict 列 bash+pwsh 再按宿主实际注册过滤(:79,263-264)</text>
+  <text x="44" y="440" font-size="9.8" fill="#0f172a"><tspan font-weight="700">client/overview.tsx</tspan> +26/−1 三步卡(:61-83,104)· <tspan font-weight="700">locales.ts</tspan> +7/−3 · <tspan font-weight="700">client.css</tspan> +3/−0</text>
+  <text x="44" y="458" font-size="9.8" fill="#0f172a"><tspan font-weight="700">package.json</tspan> private:false · 0.1.3;<tspan font-weight="700">cordis.patch.yml</tspan> 只 7 行(注释 2+entry name 3+preset 显示名 2)</text>
+  <text x="44" y="480" font-size="9.8" fill="#059669" font-weight="600">docs · tests(65) · examples · locale · prompts:diff 为空,一字未改(upgrade 面小 = 薄分叉的定义)</text>
+
+  <!-- 未写明的代价 -->
+  <rect x="604" y="328" width="328" height="176" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <rect x="604" y="328" width="328" height="24" rx="10" fill="#dc2626"/>
+  <text x="768" y="345" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">没写进随包说明书的代价</text>
+  <text x="620" y="368" font-size="9.5" fill="#dc2626">进程级注入落日常 profile:PATH 前插 worker-bin;</text>
+  <text x="620" y="383" font-size="9.5" fill="#dc2626">GIT_CONFIG_GLOBAL / NOSYSTEM / ASKPASS;清空</text>
+  <text x="620" y="398" font-size="9.5" fill="#dc2626">GH_TOKEN/GITHUB_TOKEN 与提交者身份(:47-59;setup.ts:92)</text>
+  <text x="620" y="418" font-size="9" fill="#b91c1c">默认 stateDir 按 DSH_HOME 跨 profile 共享→抢锁(runtime.ts:93)</text>
+  <text x="620" y="438" font-size="9.5" fill="#b91c1c">worker-* 会话混进侧栏(client/index.tsx 未改)</text>
+  <text x="620" y="458" font-size="9.5" fill="#b91c1c">worker 仍 OS 用户 danger-full-access、无审批</text>
+  <text x="620" y="478" font-size="9.5" fill="#b91c1c">tests 仍假设 POSIX;README 只在 rc.1+Win11 测过</text>
+  <text x="620" y="496" font-size="9.5" fill="#64748b">5 个版本 11-09 一天发完,此后无更新、无 upstream remote</text>
+
+  <!-- 量纲对照 -->
+  <rect x="28" y="516" width="904" height="40" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+  <text x="44" y="533" font-size="10.5" fill="#92400e" font-weight="700">量纲对照(星标 ≠ 下载):</text>
+  <text x="204" y="533" font-size="10.5" fill="#0f172a">上游 24,589★(11-26)但 npm 404 / private · 本包 1★ / 0 fork 但 npm 月下载 1,753 · 周 380(10-26–11-24,含 CI/镜像)</text>
+  <text x="204" y="549" font-size="10" fill="#475569">下载不是用户数,但足以否定「1★ = 没人用」;同批的 dsh-superagent-local 在 npm 同样 404</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="568" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="588" font-size="12" fill="#f8fafc" font-weight="700">1★ / 0 fork / 0 issue(11-26 实测)</text>
+  <text x="290" y="588" font-size="11.5" fill="#94a3b8">npm 0.1.3 · 月下载 1,753(10-26–11-24)· MIT · private:false</text>
+  <text x="640" y="588" font-size="11.5" fill="#94a3b8">7 文件 +78/−19 · 23 peer(2 精确钉)</text>
+  <text x="916" y="588" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

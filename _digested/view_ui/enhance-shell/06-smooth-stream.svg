@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="618" viewBox="0 0 960 618" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="618" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">smooth-stream · 一图总览 —— 字符揭示时钟 × 跟随弹簧:两个节拍不同源的引擎互相咬合</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @b93579a0 · 2026-11-18</text>
+
+  <text x="28" y="80" font-size="10.5" fill="#64748b">它不是 scroll-behavior:smooth:上环放字、下环追底,中间一条反压闭环(滚动侧算安全余量 → 回喂揭示速率)。host 半只有配置通路,渲染 100% 在 client</text>
+
+  <!-- 左:接入 -->
+  <rect x="28" y="88" width="200" height="204" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="88" width="200" height="24" rx="8" fill="#475569"/>
+  <text x="128" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">接入(host 半很薄)</text>
+  <text x="40" y="130" font-size="10" fill="#0f172a" font-weight="600">conversation.chat.node 原地</text>
+  <text x="40" y="146" font-size="10" fill="#475569">替换 component(:568-582);</text>
+  <text x="40" y="162" font-size="10" fill="#475569">禁用/卸载还原有测试钉</text>
+  <text x="40" y="178" font-size="10" fill="#64748b">(renderer-lifecycle spec:55,62)</text>
+  <text x="40" y="198" font-size="10" fill="#0f172a" font-weight="600">host 只 3 事(plugin.ts):</text>
+  <text x="40" y="214" font-size="10" fill="#475569">tapIndex 注入 boot 全局(:85-90,</text>
+  <text x="40" y="230" font-size="10" fill="#64748b">boot-config.ts:11-25;读不到走默认,</text>
+  <text x="40" y="245" font-size="10" fill="#64748b">畸形抛错 client/index.ts:164-181)</text>
+  <text x="40" y="261" font-size="10" fill="#475569">双代设置投影(settings-bridge.ts:1-33)</text>
+  <text x="40" y="277" font-size="10" fill="#475569">+自建 loopback RPC /smooth-stream</text>
+  <text x="40" y="288" font-size="10" fill="#64748b">(settings-api.ts:4-14,回退只听 loopback)</text>
+
+  <rect x="28" y="330" width="200" height="120" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+  <text x="40" y="350" font-size="11" font-weight="700" fill="#1e40af">降级与偏好(全部有测试钉)</text>
+  <text x="40" y="368" font-size="10" fill="#475569">reduced-motion/force → 揭示整体关,</text>
+  <text x="40" y="383" font-size="10" fill="#64748b">直接显示原文(:38-67,308-310)</text>
+  <text x="40" y="399" font-size="10" fill="#475569">fps&lt;30 且回复离屏 → 跳过 DOM 提交,</text>
+  <text x="40" y="414" font-size="10" fill="#64748b">backlog 累积回屏再排(useFpsGuard:100-102)</text>
+  <text x="40" y="430" font-size="10" fill="#475569">宿主 markdown primitive 缺失 → 放弃接管</text>
+
+  <!-- 中:双引擎 -->
+  <rect x="260" y="88" width="400" height="170" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="260" y="88" width="400" height="24" rx="10" fill="#475569"/>
+  <text x="460" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">① 揭示引擎 · 字符时钟(useSmoothStreamContent.ts)</text>
+  <text x="274" y="131" font-size="10" fill="#0f172a" font-weight="600">target = 码点数组(:342,538);displayed 是 React state</text>
+  <text x="274" y="148" font-size="10" fill="#475569">实时段压力曲线:min(上限, 90 + backlog^1.25 × 压力)(:117-133)</text>
+  <text x="274" y="164" font-size="10" fill="#475569">稳态:跟踪到达率 + 硬追 32 字上限(:243-274;常量 :92)</text>
+  <text x="274" y="180" font-size="10" fill="#475569">收尾:有界恒速 + τ=0.09s 斜坡,400 字/帧硬限(:177-210)</text>
+  <text x="274" y="196" font-size="10" fill="#64748b">(注释:完成时一把同步 = 「快流结束整屏跳一下」的成因 :408-417)</text>
+  <text x="274" y="216" font-size="10" fill="#475569">preset 常量表(:38-84):realtime 120/640 · balanced 80/480 · silky 64/400 cps</text>
+  <text x="274" y="232" font-size="10" fill="#64748b">浮点欠账 queueDebtRef 保 120Hz 小数不丢;REVEAL_MAX_GROWTH_MS=32 防正反馈(:212-224)</text>
+
+  <rect x="260" y="330" width="400" height="170" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="260" y="330" width="400" height="24" rx="10" fill="#475569"/>
+  <text x="460" y="347" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">② 跟随引擎 · 位移弹簧(teleprompterGlide.ts,3,360 行)</text>
+  <text x="274" y="373" font-size="10" fill="#0f172a" font-weight="600">粘底:scrollport 停在 floor − min(lag, reserve)(:1557-1572)</text>
+  <text x="274" y="389" font-size="10" fill="#475569">弹簧 K=130 / D=24,4 子步(:41-45);滞后由 transform 位移表达,不硬滚</text>
+  <text x="274" y="405" font-size="10" fill="#475569">七类手势上滚 → 立即 unpin(:176-186;阈值 8px :80)</text>
+  <text x="274" y="421" font-size="10" fill="#475569">重新吸附更严:回到真 floor 才 repin(1px :82-86;spec:2040 钉行为)</text>
+  <text x="274" y="437" font-size="10" fill="#475569">ledger 发现别人写过 scrollTop → 记 external-scroll 让位(:1365-1373)</text>
+  <text x="274" y="453" font-size="10" fill="#64748b">预测 runway 72px 按揭示速度开合(:187-199);CJK 按近似宽度提前开(:94-101)</text>
+  <text x="274" y="469" font-size="10" fill="#64748b">大行超掩蔽空间 → 包裹层真实高度做 entrance clamp(:1861-1889)</text>
+
+  <!-- 耦合箭头 -->
+  <line x1="380" y1="260" x2="380" y2="328" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="392" y="282" font-size="9.5" fill="#475569">每帧 commit → notifyFollowCommit(:558-563)</text>
+  <line x1="610" y1="328" x2="610" y2="260" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arrGreen)"/>
+  <text x="392" y="304" font-size="9.5" fill="#15803d">反压 ×0.55 回喂(teleprompterGlide:345-361)</text>
+  <text x="392" y="318" font-size="9.5" fill="#15803d">阈值 10%/75%(teleprompterGlide:158-162)</text>
+
+  <!-- 右:共享帧 -->
+  <rect x="690" y="88" width="242" height="204" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="690" y="88" width="242" height="24" rx="8" fill="#475569"/>
+  <text x="811" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">共享帧与外围</text>
+  <text x="702" y="130" font-size="10" fill="#0f172a" font-weight="600">FrameCoordinator 单帧(:58-65)</text>
+  <text x="702" y="146" font-size="10" fill="#475569">服务弹簧/fps/淡出/DOM 文本;</text>
+  <text x="702" y="161" font-size="10" fill="#b91c1c">揭示自己另起一条 rAF(:550)</text>
+  <text x="702" y="176" font-size="10" fill="#b91c1c">——「统一时钟」只覆盖后三类</text>
+  <text x="702" y="196" font-size="10" fill="#475569">未闭合 fence:markdown 降 30Hz</text>
+  <text x="702" y="211" font-size="10" fill="#64748b">(useDecoupledMarkdown.ts:112-147,</text>
+  <text x="702" y="226" font-size="10" fill="#64748b">增量扫描只走新行;闭合即同步)</text>
+  <text x="702" y="242" font-size="10" fill="#475569">aria-live 独立播报 320 字/800ms</text>
+  <text x="702" y="257" font-size="10" fill="#64748b">(TypewriterAssistantNodeView.tsx:103-140)</text>
+  <text x="702" y="272" font-size="10" fill="#64748b">StreamBuffer(rope)在仓但零引用</text>
+  <text x="702" y="287" font-size="10" fill="#64748b">——保留未接入的优化件,不算生效机制</text>
+
+  <!-- 右:需注意 -->
+  <rect x="690" y="330" width="242" height="120" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="702" y="350" font-size="11" font-weight="700" fill="#92400e">⚠ 需注意(默认值三处不一致)</text>
+  <text x="702" y="368" font-size="10" fill="#92400e">3 个 *PxPerSec 字段运行时无人读</text>
+  <text x="702" y="383" font-size="10" fill="#92400e">(config.ts:19-30,改了不改变手感)</text>
+  <text x="702" y="399" font-size="10" fill="#92400e">controlScroll 两代默认相反</text>
+  <text x="702" y="414" font-size="10" fill="#92400e">(settings-bridge.ts:94 vs :139)</text>
+  <text x="702" y="430" font-size="10" fill="#92400e">后台标签无处理(grep 0);单独装</text>
+  <text x="702" y="445" font-size="10" fill="#92400e">client 默认 silky(config.ts:43)</text>
+
+  <!-- 红边界 -->
+  <rect x="28" y="478" width="904" height="64" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="498" font-size="11" font-weight="700" fill="#dc2626">结构性代价:它假设自己是 chat.node 的最终 owner</text>
+  <text x="40" y="516" font-size="10.5" fill="#b91c1c">原地替换 last-writer-wins:与另一接管插件同装,后挂载者赢且不报错(client/index.ts:579;只对 reasoning.body 做让位探测 :341-348);两插件同写 transform 无仲裁</text>
+  <text x="40" y="532" font-size="10.5" fill="#b91c1c">每帧 setState + markdown 重渲,长回复中段最重(useSmoothStreamContent.ts:543);码点数组 ≈ 文本长度 4–8 倍内存(:342,判断)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="556" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="576" font-size="12" fill="#f8fafc" font-weight="700">33★(08-19 ⚠)→ 98(11-18)· 下载 937(08-19 ⚠)</text>
+  <text x="300" y="576" font-size="11.5" fill="#94a3b8">dsh-smooth-stream@0.8.0 · src/ 11,482 行(client 10,238)+ 测试 8,338 行</text>
+  <text x="700" y="576" font-size="11.5" fill="#94a3b8">扩散 0(近义 4 家)</text>
+  <text x="916" y="576" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

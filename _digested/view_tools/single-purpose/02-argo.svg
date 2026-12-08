@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">argo-dsh · 一图总览 —— 五 seam 用满:默认只露 2 个原生工具</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @c7cd8599 · 2026-11-18</text>
+
+  <!-- ① DSH 宿主 -->
+  <rect x="28" y="88" width="204" height="228" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="204" height="26" rx="10" fill="#2563eb"/>
+  <text x="130" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · apply() 注册序</text>
+  <text x="44" y="134" font-size="10" fill="#0f172a" font-weight="600">inject=['tools','subagents',</text>
+  <text x="44" y="150" font-size="10" fill="#475569">'systemPrompt','web'](:87-88)</text>
+  <text x="44" y="170" font-size="10" fill="#475569">apply()(:224)顺序:校验 → 凭证 →</text>
+  <text x="44" y="185" font-size="10" fill="#475569">guard → provider → 原生工具</text>
+  <text x="44" y="200" font-size="10" fill="#475569">→ wide_research → prompt</text>
+  <text x="44" y="222" font-size="10" fill="#0f172a" font-weight="600">设置页:client.js:955-975</text>
+  <text x="44" y="237" font-size="10" fill="#475569">settings.section + plugins.item</text>
+  <text x="44" y="252" font-size="10" fill="#475569">两 slot;ns = wide-research(:26)</text>
+
+  <!-- ② 中列:四个面 -->
+  <rect x="256" y="88" width="316" height="316" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="256" y="88" width="316" height="26" rx="10" fill="#475569"/>
+  <text x="414" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">packages/dsh-plugin · 4,021 行</text>
+
+  <rect x="272" y="122" width="284" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="284" y="139" font-size="11" font-weight="700" fill="#0f172a">① 原生工具 · 默认 2 / 可注册 18</text>
+  <text x="284" y="155" font-size="10" fill="#475569">runner.js:50 默认表;schema 由 Python 生成</text>
+  <text x="284" y="169" font-size="10" fill="#475569">(native-tools.mjs:1-12,漂移测试对拍)</text>
+
+  <rect x="272" y="192" width="284" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="284" y="209" font-size="11" font-weight="700" fill="#0f172a">② web seam · 注册 ≠ 选中</text>
+  <text x="284" y="225" font-size="10" fill="#475569">provider id=argo(index.js:287-327)</text>
+  <text x="284" y="239" font-size="10" fill="#475569">dsh-base pin deepseek-official/http(:470-471)</text>
+
+  <rect x="272" y="262" width="284" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="284" y="279" font-size="11" font-weight="700" fill="#0f172a">③ MCP 完整面 · 默认只列 4 个 CORE</text>
+  <text x="284" y="295" font-size="10" fill="#475569">TOOLS 19(mcp_tools.py:111-385);CORE(:37-38)</text>
+  <text x="284" y="309" font-size="10" fill="#475569">patch 该段默认注释(cordis.patch.yml:33-41)</text>
+
+  <rect x="272" y="332" width="284" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="284" y="349" font-size="11" font-weight="700" fill="#0f172a">④ wide_research · DSH 子代理编排</text>
+  <text x="284" y="365" font-size="10" fill="#475569">planner → boundedMap workers → 账本 S1..Sn</text>
+  <text x="284" y="379" font-size="10" fill="#475569">→ synthesis → 门禁(wide-research.js:450-513)</text>
+
+  <!-- 执行链带 -->
+  <rect x="256" y="418" width="640" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="272" y="436" font-size="10" fill="#0f172a" font-weight="600">常驻 stdio MCP 池:上限 3 · 空闲 60s 回收(runner.js:63-64)</text>
+  <text x="272" y="452" font-size="10" fill="#475569">→ npx -y github:taxueseek/argo(未 pin main,:58-61)→ bin/argo.js → python3 mcp_server.py(:27-35)</text>
+
+  <!-- 凭据流 -->
+  <rect x="256" y="474" width="316" height="92" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="272" y="492" font-size="11.5" font-weight="700" fill="#dc2626">凭据流:宿主 credentials 服务</text>
+  <text x="272" y="508" font-size="10" fill="#b91c1c">keyRefs 33 个名字逐个 resolve(specs.js:115-135)</text>
+  <text x="272" y="522" font-size="10" fill="#b91c1c">合并 = {...process.env, ...overlay}(:134)</text>
+  <text x="272" y="536" font-size="10" fill="#b91c1c">宿主 env 全量随行 → 绕过敏感剥离(:32,50)</text>
+
+  <!-- ③ 右列:没有 Argo 云 -->
+  <rect x="604" y="88" width="328" height="316" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="604" y="88" width="328" height="26" rx="10" fill="#d97706"/>
+  <text x="768" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">没有 Argo 云 · 引擎各自直连</text>
+
+  <rect x="620" y="122" width="296" height="68" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="632" y="140" font-size="11.5" font-weight="700" fill="#0f172a">engines/specs/*.yaml · 311 个声明</text>
+  <text x="632" y="156" font-size="10" fill="#475569">enabled 304 · 自动可路由 264</text>
+  <text x="632" y="171" font-size="10" fill="#475569">brave.yaml:1-20 → api.search.brave.com</text>
+  <text x="632" y="185" font-size="10" fill="#475569">tavily_free → api.tavily.com · qps 1/s(:23-24)</text>
+
+  <rect x="620" y="198" width="296" height="56" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="632" y="215" font-size="11" font-weight="700" fill="#0f172a">路由是规则,不是模型(route.py:738-837)</text>
+  <text x="632" y="230" font-size="10" fill="#475569">engine= 指定 → 域规则(config 99 域)</text>
+  <text x="632" y="244" font-size="10" fill="#475569">→ TF-IDF 语义 → 通用保底(:846)</text>
+
+  <rect x="620" y="262" width="296" height="44" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="632" y="279" font-size="10" fill="#475569">usage_log 仅本机不外发(usage_log.py:1-10)</text>
+  <text x="632" y="293" font-size="10" fill="#475569">route_telemetry_export 同样只本地(:1-10)</text>
+
+  <rect x="620" y="314" width="296" height="82" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="632" y="331" font-size="11" font-weight="700" fill="#0f172a">失败隔离在引擎调度层(engine_dispatch)</text>
+  <text x="632" y="346" font-size="10" fill="#475569">缺 env/配额/熔断/预算逐层前置跳过(:388-465)</text>
+  <text x="632" y="360" font-size="10" fill="#475569">网络异常收成 {error} 条目,不抛出(:497-500)</text>
+  <text x="632" y="374" font-size="10" fill="#475569">wave-1 hedged race;wave-2 铺第 3 个起(:849-981)</text>
+
+  <!-- 结构性代价 -->
+  <rect x="604" y="474" width="328" height="92" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="620" y="492" font-size="11.5" font-weight="700" fill="#dc2626">结构性代价</text>
+  <text x="620" y="508" font-size="10" fill="#b91c1c">npx 拉 main 不 pin;缺 python3/PyYAML 全灭</text>
+  <text x="620" y="522" font-size="10" fill="#b91c1c">toolFilter 仅 legacy 分支,rc.2 不生效(:392-413)</text>
+  <text x="620" y="536" font-size="10" fill="#b91c1c">门禁只数条数与自填 confidence,不验内容(:510-512)</text>
+
+  <!-- 箭头 -->
+  <line x1="232" y1="150" x2="272" y2="150" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="234" y="138" font-size="9.5" fill="#2563eb">注入四服务</text>
+  <line x1="414" y1="398" x2="414" y2="418" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="768" y1="418" x2="768" y2="400" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="268" y1="404" x2="268" y2="474" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrRed)"/>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">101★(08-19 ⚠)→ 271(11-18,仓库级)</text>
+  <text x="290" y="598" font-size="11.5" fill="#94a3b8">npm @taxueseek/argo-dsh@2.15.0</text>
+  <text x="560" y="598" font-size="11.5" fill="#94a3b8">Node ≥18 · Python 3.9+PyYAML · 扩散 0</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

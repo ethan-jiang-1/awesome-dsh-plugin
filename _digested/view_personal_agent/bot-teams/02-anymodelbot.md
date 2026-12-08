@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级 ★★★(源码级;`modelflare-ai/AnyModelBot@06b05e26`)。未运行 Vitest、Electron 打包或 Docker 实机联调;`dsh-runtime` 打包、18 个内部 Cordis 插件、Linux `bwrap` 读围栏、应用 4 级分类门禁、Computer Use 默认配置与凭据存储均经源码逐文件核验。
 > **未收录于 `awesome-dsh-plugin` 注册表**(私有 Electron/Docker 独立产品,`package.json` 为 `private: true`,未发 npm,底层直接打包 `@deepseek-ai/dsh@0.2.1-rc.4`)。星标 5,006★ / 124 forks 为 2026-11-27 GitHub API 实时值。
 
+![AnyModelBot 一图总览](02-anymodelbot.svg)
+
 ## 它替谁解决什么问题
 
 **想在自己电脑或 NAS 上零门槛跑起对标 xAI Grok Bot / OpenAI Dots / Claude Duet 的多 Bot 个人助手——支持微信扫码/飞书/TG/Slack/Discord、直连飞书/腾讯文档/高德/语雀/Notion/GitHub、还能随意切换 70+ 模型(或自带官方 API Key)——但不愿手动配 DSH profile、不想让模型见到真实 API Key 的桌面与 NAS 个人用户。** 现有方案的痛点很具体:

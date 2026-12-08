@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级 ★★★(源码级;`Fei-Craft/DS-Bot@7963e66a`)。未运行 `npm test`、Electron 打包或 Docker 实机联调;宿主 72 模块管线、私密 Bot 围栏、Secrets 脱敏、8 渠道 IM、浏览器/CUA 门禁及 `data/plugins/` 内全部伴生插件均经源码与 YAML 逐文件核验。
 > **未收录于 `awesome-dsh-plugin` 注册表**(GitHub + npm `ds-bot@0.4.0` + 独立桌面端/Docker 独立分发),但注册表内已合并多条直接依附其接口的第三方伴生插件。星标 9,110★ / 917 forks 与 npm 月下载 **75,869**(`2026-10-28`~`2026-11-26`)均为 2026-11-27 实测值。
 
+![DS-Bot 一图总览](01-ds-bot.svg)
+
 ## 它替谁解决什么问题
 
 **想把 DeepSeek Harness 从“单会话编程工具”直接升级成对标 xAI Grok Bot 的“常驻多 Bot 个人团队”——每个 Bot 拥有长期身份、三层记忆、独立 Playwright 浏览器、桌面 CUA、8 渠道 IM 与 E2EE 手机配对,且支持用主 Bot 协调群聊与委派任务——但仍希望所有会话与工具原生留在 DSH 生态内的个人重度用户与插件开发者。** 常见笨办法有三个痛点:

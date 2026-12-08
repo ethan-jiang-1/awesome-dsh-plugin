@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-chat-import · 一图总览 —— 38 家格式 → IR → 合成宿主可续聊会话</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @ba599183 · 2026-11-18</text>
+
+  <!-- ① 入边:37 家本地存储(信任边界) -->
+  <rect x="28" y="88" width="264" height="336" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="44" y="112" font-size="12" font-weight="700" fill="#dc2626">入边 · 37 家 agent 本地存储(只读)</text>
+  <rect x="44" y="124" width="232" height="150" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="56" y="144" font-size="10" fill="#b91c1c">~/.claude/projects</text>
+  <text x="56" y="159" font-size="10" fill="#b91c1c">~/.codex · ~/.cursor · ~/.gemini</text>
+  <text x="56" y="174" font-size="10" fill="#b91c1c">~/.kimi(-code) · ~/.pi · ~/.omp</text>
+  <text x="56" y="189" font-size="10" fill="#b91c1c">VSCode/Cursor globalStorage · 豆包</text>
+  <text x="56" y="208" font-size="10" fill="#b91c1c" font-weight="600">SQLite 一律 readOnly(node:sqlite)</text>
+  <text x="56" y="226" font-size="10" fill="#b91c1c">env 可改根:CODEX_HOME 等</text>
+  <rect x="44" y="286" width="232" height="60" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="56" y="306" font-size="10.5" font-weight="700" fill="#dc2626">密钥只报告不脱敏(core.mjs:138-148)</text>
+  <text x="56" y="324" font-size="10.5" fill="#b91c1c">原文进会话日志与模型上下文</text>
+  <rect x="44" y="358" width="232" height="50" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="56" y="376" font-size="10.5" fill="#b91c1c">import_chat 可读任意 path 参数</text>
+  <text x="56" y="391" font-size="10.5" fill="#b91c1c">(防穿越仅 cwdRemap 拒 .. 段)</text>
+
+  <!-- ② 插件本地 -->
+  <rect x="312" y="88" width="316" height="336" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="312" y="88" width="316" height="26" rx="10" fill="#475569"/>
+  <text x="470" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">插件本地 · lib/ 36,286 行(零网络)</text>
+
+  <rect x="328" y="126" width="284" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="340" y="147" font-size="12" font-weight="700" fill="#0f172a">发现层 registry.mjs:36-44</text>
+  <text x="340" y="165" font-size="10.5" fill="#475569">37 个描述符 + defaultRoots :50-54</text>
+  <text x="340" y="180" font-size="10.5" fill="#475569">三级探测:显式 → 标记 → 候选试跑</text>
+
+  <rect x="328" y="202" width="284" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="340" y="223" font-size="12" font-weight="700" fill="#0f172a">转换层 lib/convert/ 12,795 行</text>
+  <text x="340" y="241" font-size="10.5" fill="#475569">42 个纯函数,零 DSH 依赖(index.mjs:7-8)</text>
+  <text x="340" y="256" font-size="10.5" fill="#475569">每文件头写该客户端存储契约</text>
+  <text x="340" y="271" font-size="10.5" fill="#475569">代次差异逐家处理(Claude/Codex/Kimi…)</text>
+
+  <rect x="328" y="290" width="284" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="340" y="310" font-size="12" font-weight="700" fill="#0f172a">turns IR(events.mjs:8-13)</text>
+  <text x="340" y="327" font-size="10.5" fill="#475569">prompt/steps/compaction/usage</text>
+  <text x="340" y="341" font-size="10.5" fill="#475569">IR 装不下 = 必丢:stream 恒 [](294-298)</text>
+
+  <rect x="328" y="358" width="284" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="340" y="378" font-size="12" font-weight="700" fill="#0f172a">合成 core.mjs:53-62 finishSession</text>
+  <text x="340" y="395" font-size="10.5" fill="#475569">预算裁剪(550k)→toolCallsLast→事件日志</text>
+
+  <!-- ③ DSH 宿主 -->
+  <rect x="648" y="88" width="284" height="218" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="648" y="88" width="284" height="26" rx="10" fill="#2563eb"/>
+  <text x="790" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · 落成 live 会话</text>
+  <text x="664" y="136" font-size="11.5" fill="#0f172a" font-weight="600">agents.create({seed}) 种新会话</text>
+  <text x="664" y="154" font-size="10.5" fill="#475569">(host-session.mjs:329-390)</text>
+  <text x="664" y="172" font-size="10.5" fill="#475569">挂默认 preset+模型:与原生会话同面</text>
+  <text x="664" y="187" font-size="10.5" fill="#475569">tool-call 同 step 闭合(ir.mjs:112-118)</text>
+  <text x="664" y="202" font-size="10.5" fill="#475569">0.26.7 修「续聊首条 400」</text>
+  <text x="664" y="220" font-size="10.5" fill="#475569">压缩→发射原生 compaction 事务</text>
+  <text x="664" y="235" font-size="10" fill="#64748b">(events.mjs:18-30:摘要+边界之后)</text>
+  <text x="664" y="253" font-size="10" fill="#64748b">回退路径:sessionPersistence 仅落盘,</text>
+  <text x="664" y="266" font-size="10" fill="#64748b">要刷新页面才可见(:490-518)</text>
+
+  <rect x="648" y="322" width="284" height="102" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="664" y="342" font-size="11.5" fill="#0f172a" font-weight="600">接入:patch 3 行 insert,id import-claude</text>
+  <text x="664" y="360" font-size="10.5" fill="#475569">inject=['sessionPersistence','fs','tools']</text>
+  <text x="664" y="375" font-size="10.5" fill="#475569">(index.mjs:51;headless 也可激活)</text>
+  <text x="664" y="392" font-size="10.5" fill="#475569">12 工具默认 minimal:只注入 import_chat</text>
+  <text x="664" y="407" font-size="10.5" fill="#475569">(import-prefs.mjs:96;可选 16 面板路由)</text>
+
+  <!-- ④ 出边 -->
+  <rect x="28" y="440" width="904" height="118" rx="10" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="44" y="462" font-size="12.5" font-weight="700" fill="#0f172a">出边 · export_chat / export_bundle(lib/export/ 1,244 行)</text>
+  <rect x="44" y="472" width="432" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="492" font-size="10.5" font-weight="700" fill="#0f172a">4 目标:claude(304 行)/codex/kimi/opencode</text>
+  <text x="56" y="508" font-size="10" fill="#475569">写 &lt;outputDir&gt;/&lt;slug&gt;/&lt;uuid&gt;.jsonl,铸新 uuid 绝不覆盖</text>
+  <text x="56" y="524" font-size="10" fill="#475569">(export-tool.mjs:1-6 createIfAbsent)</text>
+  <text x="56" y="539" font-size="10" fill="#475569">只读会话日志;bundle 用 SHA-256 双层指纹(:92-96)</text>
+  <rect x="492" y="472" width="424" height="74" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="504" y="492" font-size="10.5" font-weight="700" fill="#dc2626">往返不恒等(结构单测,无 import∘export 断言)</text>
+  <text x="504" y="508" font-size="10" fill="#b91c1c">usage 不导出 → token 统计消失</text>
+  <text x="504" y="524" font-size="10" fill="#b91c1c">压缩事务不导出 → 模型退回全量历史(:134)</text>
+  <text x="504" y="539" font-size="10" fill="#b91c1c">铸新 uuid → 源身份丢失;注入按设计跳过</text>
+
+  <!-- 箭头 -->
+  <line x1="292" y1="200" x2="328" y2="200" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrRed)"/>
+  <text x="294" y="192" font-size="9.5" fill="#dc2626">只读扫描</text>
+  <line x1="470" y1="190" x2="470" y2="202" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="470" y1="278" x2="470" y2="290" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="470" y1="346" x2="470" y2="358" stroke="#475569" stroke-width="1.2" marker-end="url(#arr)"/>
+  <line x1="612" y1="384" x2="648" y2="240" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="614" y="314" font-size="9.5" fill="#2563eb">SessionEvent[]→落盘</text>
+  <line x1="790" y1="424" x2="790" y2="440" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="150" y1="440" x2="150" y2="426" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+  <text x="160" y="437" font-size="9.5" fill="#dc2626">写回原生 JSONL</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">318★(11-18 实时;08-19 采样 71)</text>
+  <text x="300" y="598" font-size="11.5" fill="#94a3b8">下载 4,273(08-19)session 类第一 · 扩散 0</text>
+  <text x="620" y="598" font-size="11.5" fill="#94a3b8">npm 0.26.7 · lib 36,286 行 · 测试 161 文件</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

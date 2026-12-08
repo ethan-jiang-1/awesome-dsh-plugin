@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="644" viewBox="0 0 960 644" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="644" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">misakanet · 一图总览 —— 一行 MCP 行 + 网页半身,语料检索在托管端</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @fc7cd41 · 2026-11-18</text>
+
+  <!-- 宿主 -->
+  <rect x="28" y="94" width="204" height="208" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="94" width="204" height="26" rx="10" fill="#2563eb"/>
+  <text x="130" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主会话</text>
+  <text x="42" y="140" font-size="12" fill="#0f172a" font-weight="600">模型 + 用户对话</text>
+  <text x="42" y="158" font-size="11" font-weight="700" fill="#0f172a">无事件钩子</text>
+  <text x="42" y="173" font-size="10.5" fill="#475569">全文无 ctx.on('agent/*')——</text>
+  <text x="42" y="188" font-size="10.5" fill="#475569">不注入、不读事件、不写回</text>
+  <text x="42" y="208" font-size="11" font-weight="700" fill="#0f172a">工具面:8 个(托管)</text>
+  <text x="42" y="223" font-size="10.5" fill="#475569">mcp__misakanet__search 等;</text>
+  <text x="42" y="238" font-size="10.5" fill="#475569">memory_context 不在其中(:33-35)</text>
+  <text x="42" y="256" font-size="11" font-weight="700" fill="#0f172a">网页半身 client.js 3,005 行</text>
+  <text x="42" y="271" font-size="10.5" fill="#475569">6 slot + /misakanet(:2843-2900)</text>
+  <text x="42" y="286" font-size="10.5" fill="#475569">toolview 键兼容两种拼法(:97-99)</text>
+
+  <!-- 适配层 -->
+  <rect x="264" y="94" width="296" height="208" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="264" y="94" width="296" height="26" rx="10" fill="#475569"/>
+  <text x="412" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 侧适配 · 3,312 行</text>
+  <text x="278" y="140" font-size="11" font-weight="700" fill="#0f172a">cordis.patch.yml:52-62 一行 insert</text>
+  <text x="278" y="156" font-size="10.5" fill="#475569">streamable-http · url https://misakanet.org/mcp</text>
+  <text x="278" y="171" font-size="10.5" fill="#475569">failOnStartupError:false(:61-62)</text>
+  <text x="278" y="189" font-size="11" font-weight="700" fill="#0f172a">STORE 预检正则扫整份 patch</text>
+  <text x="278" y="204" font-size="10.5" fill="#475569">出现 @deepseek-ai/* 即 blocked(:9-23)</text>
+  <text x="278" y="222" font-size="11" font-weight="700" fill="#0f172a">index.js:75-135 apply()</text>
+  <text x="278" y="237" font-size="10.5" fill="#475569">动态 import 官方 dsh-mcp-client 挂载</text>
+  <text x="278" y="252" font-size="10.5" fill="#475569">三条失败路径只 warn 不抛(:78-92)</text>
+  <text x="278" y="270" font-size="11" font-weight="700" fill="#0f172a">规则半身 = 独立 npm 包</text>
+  <text x="278" y="285" font-size="10.5" fill="#475569">npx misakanet-setup --only dsh 写 AGENTS.md</text>
+  <text x="278" y="296" font-size="10.5" fill="#475569">(misakanet-setup.mjs:2429-2437)</text>
+
+  <!-- 服务端 -->
+  <rect x="592" y="94" width="340" height="338" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="592" y="94" width="340" height="26" rx="10" fill="#d97706"/>
+  <text x="762" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">misakanet.org 托管端(语料+检索都在这)</text>
+  <text x="608" y="140" font-size="11" font-weight="700" fill="#0f172a">BM25 = KV/D1 单行 JSON 索引</text>
+  <text x="608" y="155" font-size="10.5" fill="#475569">k1=1.5 b=0.5(:2212-2213)</text>
+  <text x="608" y="170" font-size="10.5" fill="#475569">重建 ≤20h · TTL 30 天(:1971-1972)</text>
+  <text x="608" y="185" font-size="10.5" fill="#475569">D1 单行 2MB 硬上限(:1901-1910)</text>
+  <text x="608" y="203" font-size="11" font-weight="700" fill="#0f172a">语义 = 级联,不是并行融合</text>
+  <text x="608" y="218" font-size="10.5" fill="#475569">空结果才 bge-m3+Vectorize floor 0.62</text>
+  <text x="608" y="233" font-size="10.5" fill="#475569">(:4718-4736)· CJK 才融合 floor 0.45</text>
+  <text x="608" y="248" font-size="10.5" fill="#475569">→ RRF k=60(:4737-4760)</text>
+  <text x="608" y="266" font-size="11" font-weight="700" fill="#0f172a">语料:lessons/ 1,057 md</text>
+  <text x="608" y="281" font-size="10.5" fill="#475569">公开索引 1,014 条 · 每日 workflow 重生成</text>
+  <text x="608" y="299" font-size="11" font-weight="700" fill="#0f172a">托管工具面只 8 个</text>
+  <text x="608" y="314" font-size="10.5" fill="#475569">search/get_lesson/submit_intake/me_inbox</text>
+  <text x="608" y="329" font-size="10.5" fill="#475569">write_lesson/preflight/register/me_events</text>
+  <text x="608" y="347" font-size="10.5" fill="#92400e" font-weight="600">memory_context 仅本地 stdio 有——</text>
+  <text x="608" y="362" font-size="10.5" fill="#92400e" font-weight="600">默认安装里"开工前主动注入"不存在</text>
+  <rect x="606" y="374" width="312" height="44" rx="6" fill="#fee2e2"/>
+  <text x="618" y="391" font-size="10" fill="#b91c1c" font-weight="600">⚠ search_signals:query 前 80 字符 + client_hint</text>
+  <text x="618" y="406" font-size="10" fill="#b91c1c" font-weight="600">写入 D1(:8253-8290)</text>
+
+  <line x1="232" y1="180" x2="264" y2="180" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="248" y="172" text-anchor="middle" font-size="9" fill="#2563eb">工具调用</text>
+  <line x1="560" y1="180" x2="592" y2="180" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="576" y="172" text-anchor="middle" font-size="9" fill="#475569">HTTP</text>
+  <line x1="592" y1="258" x2="560" y2="258" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="264" y1="258" x2="232" y2="258" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="130" y="322" font-size="10" fill="#475569">← 返回 lesson(superseded 在托管端是降级返回,不是过滤,:1169-1184)</text>
+  <line x1="762" y1="432" x2="762" y2="446" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrRed)"/>
+
+  <!-- 本地形态 -->
+  <rect x="28" y="336" width="532" height="134" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="44" y="360" font-size="12" font-weight="700" fill="#0f172a">本地形态:npm 安装 = 默认外发</text>
+  <text x="44" y="380" font-size="10.5" fill="#475569">files 白名单不含 scripts/(package.json:7-17)→ 包内没有本地 Python 服务;</text>
+  <text x="44" y="395" font-size="10.5" fill="#475569">"可覆盖成 stdio"只对 clone/git+ 安装成立(11 工具含 memory_context)</text>
+  <text x="44" y="414" font-size="10.5" fill="#475569">端点不可达:60s 工具超时 + 断连行,profile 照常启动(:61-62)——</text>
+  <text x="44" y="429" font-size="10.5" fill="#475569">工具列表消失前用户看不出问题;无事件钩子所以也没有降级注入</text>
+  <text x="44" y="448" font-size="10.5" fill="#0f172a" font-weight="600">安装两步缺一不可(docs/dsh-installation.md:8-12):dsh plugin add + npx misakanet-setup</text>
+  <text x="44" y="462" font-size="10.5" fill="#475569">clone/git+ 才有本地检索:BM25 核心在 PyPI 包 misakanet-core(仓内引用见 engine.py:15)</text>
+
+  <!-- 留痕 -->
+  <rect x="592" y="446" width="340" height="134" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="608" y="470" font-size="11.5" font-weight="700" fill="#dc2626">查询留痕:search_signals(:8253-8290)</text>
+  <text x="608" y="488" font-size="10.5" fill="#b91c1c">每次搜索写一行:query 前 80 字符</text>
+  <text x="608" y="503" font-size="10.5" fill="#b91c1c">+ client_hint / agent / version / os / 延迟</text>
+  <text x="608" y="521" font-size="10.5" fill="#b91c1c">设计上不留完整 prompt、不建账号(:8265-8272),</text>
+  <text x="608" y="536" font-size="10.5" fill="#b91c1c">但对使用者="你搜什么会被记下来"</text>
+  <text x="608" y="554" font-size="10.5" fill="#b91c1c">12 类脱敏正则只跑在 Claude/Codex hook,</text>
+  <text x="608" y="569" font-size="10.5" fill="#b91c1c">DSH 路径没有本地脱敏(:228-262)</text>
+
+  <!-- 失败模式 -->
+  <rect x="28" y="486" width="532" height="100" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="44" y="508" font-size="11.5" font-weight="700" fill="#0f172a">失败模式(按发生顺序)</text>
+  <text x="44" y="526" font-size="10" fill="#475569">① 官方客户端解析不到→只 warn,面板照常渲染:"侧栏是装饰品"(#2759)</text>
+  <text x="44" y="541" font-size="10" fill="#475569">② patch 写 protected 命名空间→STORE 预检 route: blocked,正则连注释都扫(:9-23)</text>
+  <text x="44" y="556" font-size="10" fill="#475569">③ repository 字段缺失→插件 hub 解析到错误的包(#1677)</text>
+  <text x="44" y="571" font-size="10" fill="#475569">④ 旧版 patch 同一 insert 生效两次→duplicate loader entry(:15-20)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="600" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="620" font-size="12" fill="#f8fafc" font-weight="700">407★ ⚠(08-19)→564(11-18)</text>
+  <text x="264" y="619" font-size="11.5" fill="#94a3b8">npm misakanet@3.19.0 · 近一月下载 10,349(10-18~11-16)</text>
+  <text x="600" y="619" font-size="11.5" fill="#94a3b8">13 宿主中第 12 · 扩散 0</text>
+  <text x="916" y="620" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="762" viewBox="0 0 960 762" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="762" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">odai · 五问治理写进 systemPrompt,职责路由与证据落在独立 JSONL</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @8bd1289 · 2026-11-18</text>
+
+  <!-- ① DSH 宿主注册面 -->
+  <rect x="28" y="88" width="220" height="512" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="220" height="26" rx="10" fill="#2563eb"/>
+  <text x="138" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · 整层接管 profile</text>
+  <text x="44" y="134" font-size="10.5" fill="#0f172a" font-weight="600">inject 5:systemPrompt/tools/subagents/</text>
+  <text x="44" y="150" font-size="10.5" fill="#0f172a" font-weight="600">sessions/llm(index.mts:51);bootstrap 刻意</text>
+  <text x="44" y="166" font-size="10" fill="#475569">不声明 inject,赶在压缩引擎激活前挂拦截(:9)</text>
+  <text x="44" y="186" font-size="10.5" fill="#0f172a" font-weight="600">13 个 odai_* 工具,第二参数 { when } 做</text>
+  <text x="44" y="202" font-size="10" fill="#475569">「每步只解析一次」的条件准入(:106-115)</text>
+  <text x="44" y="220" font-size="10.5" fill="#0f172a" font-weight="600">tools.guard 顺序(tool-runtime.mts:282-352):</text>
+  <text x="44" y="236" font-size="10" fill="#475569">命名请求 pending → managed reviewer 白名单</text>
+  <text x="44" y="251" font-size="10" fill="#475569">→ child guard → 路由保护 guard → 重复失败监控</text>
+  <text x="44" y="269" font-size="10.5" fill="#0f172a" font-weight="600">8 个 systemPrompt section(prompt-runtime.mts:154-189):</text>
+  <text x="44" y="285" font-size="10" fill="#475569">order -20 治理 · -19.75 编排 · -19 路由 · -18.875 安全</text>
+  <text x="44" y="300" font-size="10" fill="#475569">· -18 技能源 · -17 输出 · -16 压缩 · -15 记忆</text>
+  <text x="44" y="318" font-size="10.5" fill="#0f172a" font-weight="600">11 个事件挂点(lifecycle-runtime.mts:222…1613):</text>
+  <text x="44" y="334" font-size="10" fill="#475569">inbox/claimed · pre-step · request · request-error</text>
+  <text x="44" y="349" font-size="10" fill="#475569">· session/event · turn-stopping · tools/result · llm/stream</text>
+  <text x="44" y="367" font-size="10.5" fill="#0f172a" font-weight="600">Control Center:/odai-control-center loopback,</text>
+  <text x="44" y="383" font-size="10" fill="#475569">4 端点(routing/evidence/session/compaction-pressure);</text>
+  <text x="44" y="398" font-size="10" fill="#475569">有 connection.fetch 时改注册 /api POST(:18,70-83)</text>
+  <rect x="44" y="412" width="188" height="66" rx="6" fill="#fef3c7"/>
+  <text x="54" y="431" font-size="10.5" fill="#92400e" font-weight="800">部署配置里绝不出现模型映射</text>
+  <text x="54" y="447" font-size="10" fill="#92400e">package.test.mjs:18-21 用断言禁止 patch 出现</text>
+  <text x="54" y="462" font-size="10" fill="#92400e">roles:/planner:/model: —— 映射只能由用户当轮选</text>
+  <text x="44" y="500" font-size="10.5" fill="#475569">安装:plugin --profile web add odai-dsh-plugin,</text>
+  <text x="44" y="516" font-size="10" fill="#64748b">前置 PATH 有 pnpm;装完必须新起 DSH 进程(README:24-30)</text>
+  <text x="44" y="534" font-size="10.5" fill="#475569">patch 全文 7 行:一条 insert,config.routing.</text>
+  <text x="44" y="550" font-size="10.5" fill="#475569">mode: auto、provider: spawn(cordis.patch.yml:1-7)</text>
+  <text x="44" y="568" font-size="10" fill="#1d4ed8" font-weight="600">runtime 52 个 .mts 不静态 import 任何 @deepseek-ai/*</text>
+  <text x="44" y="583" font-size="10" fill="#1d4ed8" font-weight="600">宿主形状全手写在 runtime-types.mts(唯一例外:压缩适配器动态 loader.import)</text>
+
+  <!-- ② 五问治理 -->
+  <rect x="272" y="88" width="330" height="512" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="272" y="88" width="330" height="26" rx="10" fill="#475569"/>
+  <text x="437" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">五问治理:正文 skills/odai(SDK v5)→ 机制在 13,942 行运行时</text>
+
+  <rect x="288" y="124" width="298" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="143" font-size="11.5" font-weight="800" fill="#0f172a">事 · 目标(SKILL.md:12-18)</text>
+  <text x="300" y="161" font-size="10" fill="#475569">canonical 正文作为 odai:canonical-governance 注入,order -20</text>
+  <text x="300" y="176" font-size="10" fill="#475569">(prompt-runtime.mts:154-158);需求账本把每条 requirement</text>
+  <text x="300" y="190" font-size="10" fill="#dc2626">绑定到认证过的直连用户消息,≤12 条/4,000 字符、禁环状取代(:31-68)</text>
+
+  <rect x="288" y="204" width="298" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="223" font-size="11.5" font-weight="800" fill="#0f172a">实 · 事实(SKILL.md:20-26)</text>
+  <text x="300" y="241" font-size="10" fill="#475569">每条治理事件写 $DSH_HOME/odai/session-evidence/</text>
+  <text x="300" y="256" font-size="10" fill="#475569">&lt;sha256(sessionId)&gt;.jsonl;id=stable-JSON SHA-256 去重,</text>
+  <text x="300" y="270" font-size="10" fill="#dc2626">openSync 0o600 + writeSync + fsyncSync,短写 ftruncate 回滚(:249-279)</text>
+
+  <rect x="288" y="284" width="298" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="303" font-size="11.5" font-weight="800" fill="#0f172a">法 · 做法(SKILL.md:28-35)</text>
+  <text x="300" y="321" font-size="10" fill="#475569">词面信号只产生 considerations(带 unmet 缺口),不足以升级;</text>
+  <text x="300" y="336" font-size="10" fill="#dc2626">真触发 = 结构化 task-state gap 或高风险组合(router.mts:436-595:</text>
+  <text x="300" y="350" font-size="10" fill="#475569">风险 × 未验证因果 × 具体改动 × 紧急/不可逆 的决策表)</text>
+
+  <rect x="288" y="364" width="298" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="383" font-size="11.5" font-weight="800" fill="#0f172a">成 · 验收(SKILL.md:37-43)</text>
+  <text x="300" y="401" font-size="10" fill="#475569">reviewer 只拿本轮不可变证据快照:SHA-256 digest,200 万字符</text>
+  <text x="300" y="416" font-size="10" fill="#475569">/500 条/64 KB/40 次读取预算(review-evidence.mts:21-34);</text>
+  <text x="300" y="430" font-size="10" fill="#dc2626">diff/write/test/check 各自按「最后一次写之后」的序号判定(:590-609)</text>
+
+  <rect x="288" y="444" width="298" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="463" font-size="11.5" font-weight="800" fill="#0f172a">界 · 授权(SKILL.md:45-52)</text>
+  <text x="300" y="481" font-size="10" fill="#475569">child 只有 8 个工具(读/搜/odai_review_evidence/回交);</text>
+  <text x="300" y="496" font-size="10" fill="#dc2626">高风险未决时控制器降到 13 个只读工具;两条 guard 各自返回</text>
+  <text x="300" y="510" font-size="10" fill="#475569">ODAI_SUBAGENT_BOUNDARY: / ODAI_HIGH_IMPACT_ROUTE_BLOCKED:(governance.mts:4-29)</text>
+
+  <rect x="288" y="524" width="298" height="70" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="300" y="544" font-size="11" font-weight="800" fill="#1d4ed8">状态词 · 职责范围状态机(responsibility-scope.mts)</text>
+  <text x="300" y="561" font-size="10.5" fill="#1e40af">pending → active(claim 必须发生在 startStep,:104-122)</text>
+  <text x="300" y="576" font-size="10.5" fill="#1e40af">停止四类:直连插话 / 无工具终态回复 / turn/end / owner stop(:145-164)</text>
+  <text x="300" y="590" font-size="10" fill="#1d4ed8">停止先发 route-protection-released 再发 scope-stopped(:315-327)</text>
+
+  <!-- ③ 职责路由 + 存储 -->
+  <rect x="626" y="88" width="306" height="512" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="626" y="88" width="306" height="26" rx="10" fill="#475569"/>
+  <text x="779" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">职责路由 × 证据账本 × 存储文件族</text>
+
+  <rect x="642" y="124" width="274" height="140" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="654" y="144" font-size="11.5" font-weight="700" fill="#0f172a">6 职责 × 3 种 dispatch(lifecycle-runtime.mts:91-101)</text>
+  <text x="654" y="162" font-size="10.5" fill="#475569">researcher / planner / reviewer / frontend /</text>
+  <text x="654" y="178" font-size="10.5" fill="#475569">creative / writer;same-turn=原地换模型,</text>
+  <text x="654" y="194" font-size="10.5" fill="#475569">child=DSH subagent,inline=同映射不二次调用</text>
+  <text x="654" y="210" font-size="10" fill="#dc2626">默认写死:creative/writer/researcher/reviewer=child,</text>
+  <text x="654" y="225" font-size="10" fill="#dc2626">planner 在 auto 模式 same-turn;API 子代理走</text>
+  <text x="654" y="240" font-size="10" fill="#475569">startActivation(subagents.start 兜底);本地 CLI</text>
+  <text x="654" y="255" font-size="10" fill="#475569">claude/codex/antigravity/grok:只读、child-only、7200 s</text>
+
+  <rect x="642" y="276" width="274" height="128" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="654" y="297" font-size="11.5" font-weight="800" fill="#92400e">证据账本 = 最不像 prompt 工程的部分</text>
+  <text x="654" y="316" font-size="10.5" fill="#92400e">读用「size:mtimeMs」做 revision 缓存失效(:285-295);</text>
+  <text x="654" y="332" font-size="10.5" fill="#92400e">agent 无 session id 时事件只进内存并尝试</text>
+  <text x="654" y="348" font-size="10.5" fill="#92400e">session.append,有 session 才落盘(:330-352)</text>
+  <text x="654" y="364" font-size="10" fill="#a16207">→ 这是不写进 DSH 核心 session 事件、插件卸载后</text>
+  <text x="654" y="379" font-size="10" fill="#a16207">旧会话仍可读的实现根据(README:32;严格路径坏行直接抛,:193-196)</text>
+  <text x="654" y="396" font-size="10" fill="#a16207">Control Center 只读同一份 JSONL,按 revision 增量拉取(:242)</text>
+
+  <rect x="642" y="416" width="274" height="124" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="654" y="436" font-size="11.5" font-weight="700" fill="#0f172a">$DSH_HOME/odai/ 存储文件族(mode 0700/0600)</text>
+  <text x="654" y="454" font-size="10.5" fill="#475569">routing.json · source.json · output.json · compaction.json</text>
+  <text x="654" y="470" font-size="10.5" fill="#475569">memory/store.json(O_EXCL|O_NOFOLLOW 临时文件+rename,</text>
+  <text x="654" y="486" font-size="10.5" fill="#475569">拒符号链接;捕获默认 auto,不调任何模型,:192-235)</text>
+  <text x="654" y="502" font-size="10.5" fill="#475569">human-safety-continuity.json:只收 4 类用户自写条目,</text>
+  <text x="654" y="518" font-size="10.5" fill="#475569">永不进子提示、永不当当前风险证据(:410-423)</text>
+  <text x="654" y="533" font-size="10" fill="#dc2626">压缩:llm/stream 只拦 purpose=compaction,缓冲到合法终态(:117-140)</text>
+
+  <text x="642" y="552" font-size="10" fill="#dc2626">失败丢弃残片、用未改动原请求重试一次(:140-200);窗口比例压缩</text>
+  <text x="642" y="567" font-size="10" fill="#dc2626">依赖 internal/listener 形状完全匹配,不匹配静默 next()(:62-101)</text>
+  <text x="642" y="582" font-size="10" fill="#64748b">数据边界自述:「这不是 DLP,别把凭据放进聊天指望过滤」(README:44)</text>
+
+  <!-- 箭头 -->
+  <line x1="248" y1="220" x2="270" y2="220" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="259" y="210" text-anchor="middle" font-size="10" fill="#2563eb">注册</text>
+  <line x1="248" y1="380" x2="270" y2="380" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="259" y="370" text-anchor="middle" font-size="10" fill="#2563eb">注入</text>
+  <line x1="602" y1="300" x2="624" y2="300" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="613" y="290" text-anchor="middle" font-size="10" fill="#475569">派发</text>
+  <line x1="602" y1="330" x2="624" y2="330" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrRed)"/>
+  <text x="613" y="346" text-anchor="middle" font-size="10" fill="#dc2626">落盘</text>
+
+  <!-- 红虚线 -->
+  <rect x="28" y="616" width="292" height="88" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="44" y="637" font-size="12" font-weight="800" fill="#dc2626">宿主版本错配是默认结局</text>
+  <text x="44" y="656" font-size="10.5" fill="#b91c1c">peer 精确 0.2.2-rc.1 且 optional:装在别的版本</text>
+  <text x="44" y="672" font-size="10.5" fill="#b91c1c">不拒绝;本机 0.2.1-rc.5 的 register 只收单参,</text>
+  <text x="44" y="688" font-size="10.5" fill="#b91c1c">when() 被静默丢弃 → 退化「完整目录+restrict」,</text>
+  <text x="44" y="700" font-size="10" fill="#b91c1c">不崩溃只能力退化(dsh-tools/lib/index.js:2974,2991)</text>
+
+  <rect x="334" y="616" width="292" height="88" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="350" y="637" font-size="12" font-weight="800" fill="#dc2626">本地 CLI 子进程继承 DSH 进程环境</text>
+  <text x="350" y="656" font-size="10.5" fill="#b91c1c">含凭据与代理变量;权限由 CLI 自己执行,</text>
+  <text x="350" y="672" font-size="10.5" fill="#b91c1c">不继承 DSH 工具审批;Antigravity 的 prompt</text>
+  <text x="350" y="688" font-size="10.5" fill="#b91c1c">是 argv 值、本机进程可见;Grok 实现自述</text>
+  <text x="350" y="700" font-size="10" fill="#b91c1c">「按官方文档,未实测」· 超时 SIGTERM→SIGKILL</text>
+
+  <rect x="640" y="616" width="292" height="88" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="656" y="637" font-size="12" font-weight="800" fill="#dc2626">同步 I/O 在事件路径上</text>
+  <text x="656" y="656" font-size="10.5" fill="#b91c1c">每条治理事件一次 fsync(session-evidence.mts:266),</text>
+  <text x="656" y="672" font-size="10.5" fill="#b91c1c">长会话/多子代理时是真实延迟成本;装完不重启</text>
+  <text x="656" y="688" font-size="10.5" fill="#b91c1c">仍是启动时载入的旧字节;历史 v0 会话读不了,</text>
+  <text x="656" y="700" font-size="10" fill="#b91c1c">legacy-session-repair 已退休,--yes 也只报错(:52)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="720" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="740" font-size="12" fill="#f8fafc" font-weight="700">★ 89⚠(08-19,距首个 dsh 提交 5 天)→ 133(11-18)</text>
+  <text x="330" y="740" font-size="11.5" fill="#94a3b8">下载 ⚠1,951(08-19,npm 包级,无窗口字段)</text>
+  <text x="572" y="740" font-size="11.5" fill="#94a3b8">扩散 0(结构性:整层治理无原语可抄)</text>
+  <text x="752" y="740" font-size="11.5" fill="#94a3b8">plugin 2,042 + runtime 13,942 行</text>
+  <text x="916" y="740" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

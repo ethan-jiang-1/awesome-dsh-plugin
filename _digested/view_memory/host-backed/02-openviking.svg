@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">OpenViking · 一图总览 —— 官方示例接线样板(未读源码)</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★ @2e643943 · 2026-11-27</text>
+
+  <!-- 参考卡纪律提示 -->
+  <rect x="28" y="72" width="904" height="44" rx="8" fill="#fef3c7"/>
+  <text x="44" y="90" font-size="11.5" font-weight="700" fill="#92400e">参考卡(★★)纪律:本图不标任何源码行号 —— 未读源码;</text>
+  <text x="44" y="107" font-size="11" fill="#92400e">组件职责与数据流均来自 README/注册表自述,未经验证;29,567★ 属 OpenViking 主项目,非插件采用度。</text>
+
+  <!-- 宿主 -->
+  <rect x="28" y="140" width="230" height="200" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="140" width="230" height="26" rx="10" fill="#2563eb"/>
+  <text x="143" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主会话</text>
+  <text x="42" y="186" font-size="12" fill="#0f172a" font-weight="600">模型 + 用户对话</text>
+  <text x="42" y="206" font-size="11" fill="#475569">pre-step 注入点(自述)</text>
+  <text x="42" y="224" font-size="11" fill="#475569">recall / write 工具调用(自述)</text>
+  <text x="42" y="242" font-size="11" fill="#475569">会话内容被捕获上传(自述)</text>
+  <text x="42" y="266" font-size="10.5" fill="#92400e" font-weight="600">⚠ 以下链路均为 README 自述,</text>
+  <text x="42" y="282" font-size="10.5" fill="#92400e" font-weight="600">未读源码,防护与隐私落点未核验</text>
+  <text x="42" y="302" font-size="10.5" fill="#64748b">参考卡:仅补问题/适用面/价值三段</text>
+
+  <!-- 示例插件 -->
+  <rect x="298" y="140" width="300" height="200" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="298" y="140" width="300" height="26" rx="10" fill="#475569"/>
+  <text x="448" y="158" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">examples/dsh-memory-plugin(未读源码)</text>
+  <text x="312" y="186" font-size="11" font-weight="700" fill="#0f172a">pre-step 自动召回 + 用户画像注入</text>
+  <text x="312" y="202" font-size="10.5" fill="#b91c1c">(README 自述,未验证)</text>
+  <text x="312" y="222" font-size="11" font-weight="700" fill="#0f172a">会话捕获</text>
+  <text x="312" y="238" font-size="10.5" fill="#b91c1c">(README 自述,未验证)</text>
+  <text x="312" y="258" font-size="11" font-weight="700" fill="#0f172a">viking:// URI 防护</text>
+  <text x="312" y="274" font-size="10.5" fill="#b91c1c">(自述,未验证——防护逻辑未逐行核验)</text>
+  <text x="312" y="294" font-size="11" font-weight="700" fill="#0f172a">recall / write 工具</text>
+  <text x="312" y="310" font-size="10.5" fill="#b91c1c">(自述,未验证)</text>
+  <text x="312" y="330" font-size="10.5" fill="#64748b">官方提供的最小接线样板,非锚</text>
+
+  <!-- 服务端 -->
+  <rect x="638" y="140" width="294" height="200" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="638" y="140" width="294" height="26" rx="10" fill="#d97706"/>
+  <text x="785" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">OpenViking 服务端(viking://)</text>
+  <text x="654" y="186" font-size="11" font-weight="700" fill="#0f172a">统一记忆 / 知识库 / 用户画像</text>
+  <text x="654" y="202" font-size="10.5" fill="#92400e">(README 自述)</text>
+  <text x="654" y="222" font-size="11" font-weight="700" fill="#0f172a">需自行部署或接入可用服务端</text>
+  <text x="654" y="238" font-size="10.5" fill="#92400e">(前置条件;DSH 版本兼容范围未核验)</text>
+  <text x="654" y="258" font-size="11" font-weight="700" fill="#dc2626">隐私落点未核验</text>
+  <text x="654" y="274" font-size="10.5" fill="#b91c1c">会话内容存哪/怎么存——未读源码</text>
+  <text x="654" y="292" font-size="10.5" fill="#b91c1c">整个家族可能受同一后端可用性约束</text>
+  <text x="654" y="312" font-size="10.5" fill="#92400e">(待验证,卡内原话)</text>
+
+  <line x1="258" y1="200" x2="298" y2="200" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="278" y="192" text-anchor="middle" font-size="9.5" fill="#2563eb">召回请求</text>
+  <line x1="598" y1="200" x2="638" y2="200" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="618" y="192" text-anchor="middle" font-size="9" fill="#475569">viking://</text>
+  <line x1="638" y1="286" x2="598" y2="286" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="298" y1="286" x2="258" y2="286" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="448" y="362" text-anchor="middle" font-size="10" fill="#475569">← 召回结果与画像注入;会话捕获写回(方向为自述,未读源码无法核实注入点与写入粒度)</text>
+
+  <!-- 衍生 -->
+  <rect x="28" y="384" width="904" height="118" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="44" y="406" font-size="12" font-weight="700" fill="#0f172a">3 个第三方衍生:官方示例被当对接基线,未成可复用协议面</text>
+  <rect x="44" y="418" width="280" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="56" y="440" font-size="11" font-weight="700" fill="#0f172a">A2chitect/dsh-openviking-enhance</text>
+  <text x="56" y="457" font-size="10.5" fill="#475569">ui 类 · 增强层(带独立 tarball 发布)</text>
+  <text x="56" y="474" font-size="10.5" fill="#b91c1c">衍生方向偏离原类目:"适配层变产品"信号</text>
+  <rect x="340" y="418" width="280" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="352" y="440" font-size="11" font-weight="700" fill="#0f172a">Rxiain/dsh-openviking</text>
+  <text x="352" y="457" font-size="10.5" fill="#475569">memory 类 · 重新实现</text>
+  <rect x="636" y="418" width="280" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="648" y="440" font-size="11" font-weight="700" fill="#0f172a">xbzbing/dsh-openviking-manager</text>
+  <text x="648" y="457" font-size="10.5" fill="#475569">memory 类 · 管理工具</text>
+  <text x="44" y="546" font-size="11" fill="#475569">待验证:三个衍生是否都必须连 OpenViking 服务端——若是,整个家族受同一后端可用性约束。</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="556" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="576" font-size="12" fill="#f8fafc" font-weight="700">29,567★ 主项目(08-19 ⚠)</text>
+  <text x="264" y="575" font-size="11.5" fill="#94a3b8">examples/dsh-memory-plugin · 第三方衍生 3</text>
+  <text x="560" y="575" font-size="11.5" fill="#94a3b8">声量归主仓 · 未读源码,本图不标行号</text>
+  <text x="916" y="576" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★(参考卡)</text>
+</svg>

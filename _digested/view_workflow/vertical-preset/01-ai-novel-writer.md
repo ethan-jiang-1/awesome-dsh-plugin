@@ -15,6 +15,8 @@ asof: 2026-11-18
 > 仓库已改名:旧 `EthanYoQ/AI-Novel-Writer` 现 301 到 `EthanYoQ/Pagekin`,registry 里的 URL 已陈旧。
 > 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 393 为 2026-08-19 历史采样且属**主应用仓库**;⚠ 下载:边车无记录(2026-08-19 采样缺口)。2026-11-18 读数 2684(GitHub API)。
 
+![ai-novel-writer 一图总览:V1 审批直写 vs V2 提案箱,两代互不兼容的数据模型](01-ai-novel-writer.svg)
+
 ## 一屏事实
 
 | 项 | 值 |

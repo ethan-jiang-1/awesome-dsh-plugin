@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="660" viewBox="0 0 960 660" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="660" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-session-superagent · 一图总览 —— D3 只借模型:默认 inline,super-agent 缩成一次唤醒</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @fe1c356 · 2026-11-25</text>
+
+  <text x="28" y="76" font-size="10.5" fill="#64748b">上 = 上游五段的虚影(只借模型,四处✂=被换掉的语义) · 下 = 收缩后的记账单位「水位+唤醒」;组件框标卡内文件:行号</text>
+
+  <!-- 上游五段虚影 -->
+  <rect x="28" y="86" width="904" height="108" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="7 5"/>
+  <text x="44" y="106" font-size="11" fill="#64748b" font-weight="700">上游五段(deepseek-ai/dsh-superagent-prototype@8c32a9dc · 24,565★ · private 不发 npm·不在注册表——血缘是文档级的,零代码)</text>
+  <g font-size="10" fill="#94a3b8">
+    <rect x="44" y="116" width="140" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/><text x="114" y="133" text-anchor="middle">Source 外部源</text>
+    <line x1="184" y1="129" x2="202" y2="129" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr)"/>
+    <rect x="206" y="116" width="140" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/><text x="276" y="133" text-anchor="middle">Eval 准入</text>
+    <line x1="346" y1="129" x2="364" y2="129" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr)"/>
+    <rect x="368" y="116" width="140" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/><text x="438" y="133" text-anchor="middle">Ticket 工单</text>
+    <line x1="508" y1="129" x2="526" y2="129" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr)"/>
+    <rect x="530" y="116" width="140" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/><text x="600" y="133" text-anchor="middle">Executor 执行</text>
+    <line x1="670" y1="129" x2="688" y2="129" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arr)"/>
+    <rect x="692" y="116" width="140" height="26" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/><text x="762" y="133" text-anchor="middle">Report 回报</text>
+  </g>
+  <text x="44" y="162" font-size="9.8" fill="#dc2626" font-weight="600">✂ Ticket 可移交主体(inline 不换执行体)　✂ Mandate/Policy 版本(只剩 allowAuthors 过滤器,index.js:5310)</text>
+  <text x="44" y="180" font-size="9.8" fill="#dc2626" font-weight="600">✂ Subscription 扇出(只靠 onlyNewComments+seen)　✂ 结构化 Report 六态(只剩 ack 标签+可选 note :4483-4490;上游六态 001-domain.md:112)</text>
+
+  <line x1="480" y1="194" x2="480" y2="208" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="492" y="206" font-size="9.5" fill="#64748b">只借模型:official-decomp 1,933 行考古,基线 8c32a9d 一行,无 vendored 目录</text>
+
+  <!-- 收缩后的主链 -->
+  <rect x="28" y="214" width="290" height="62" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="44" y="236" font-size="10.5" font-weight="700" fill="#0f172a">轮询(守仓库)</text>
+  <text x="44" y="252" font-size="9.5" fill="#475569">GitHub 带 ETag / Gitee 每轮真读;</text>
+  <text x="44" y="267" font-size="9.5" fill="#64748b">data-provider / scheduler 房间</text>
+
+  <rect x="334" y="214" width="290" height="62" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="350" y="236" font-size="10.5" font-weight="700" fill="#0f172a">filters(过滤)</text>
+  <text x="350" y="252" font-size="9.5" fill="#475569">allowAuthors(:5310)· onlyNewComments</text>
+  <text x="350" y="267" font-size="9.5" fill="#64748b">活跃时段 · 批默认 5(不是权限系统)</text>
+
+  <rect x="640" y="214" width="292" height="62" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="656" y="236" font-size="10.5" font-weight="700" fill="#0f172a">水位 decideWatermark</text>
+  <text x="656" y="252" font-size="9.5" fill="#475569">seen / updated_at 只前进;未送达不推进,</text>
+  <text x="656" y="267" font-size="9.5" fill="#64748b">重启按原事件重建队列(:1474-1477)</text>
+
+  <line x1="318" y1="245" x2="334" y2="245" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="624" y1="245" x2="640" y2="245" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 四道闸 -->
+  <rect x="28" y="290" width="904" height="48" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.3"/>
+  <text x="44" y="310" font-size="10.5" fill="#92400e" font-weight="700">四道闸(显式常量,不会悄悄放大):</text>
+  <text x="44" y="328" font-size="10" fill="#0f172a">冷却 180s(index.js:324)　→　单守 6 次/时(:149)　→　会话 12 次/时(:140)　→　3s 合并窗(:1469;三个守同会话挤在 1s 的解法 :1463-1468)</text>
+
+  <!-- 唤醒 -->
+  <rect x="28" y="352" width="560" height="46" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.4"/>
+  <text x="44" y="372" font-size="10.5" fill="#065f46" font-weight="700">唤醒(默认 inline):会话空闲 → Agent.followup() 注入任务书式用户消息(index.js:1659-1661)</text>
+  <text x="44" y="390" font-size="9.5" fill="#047857">不建 Session / 不建目录 / 不装预设——「你当前会话多出来的一双眼睛和一只手」(README:29)</text>
+
+  <rect x="604" y="352" width="328" height="46" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+  <text x="620" y="372" font-size="10.5" fill="#0f172a" font-weight="700">会话正忙 → lastDeferred「下一轮重试」</text>
+  <text x="620" y="390" font-size="9.5" fill="#475569">(:2581-2583);inline 没有 slot 队列对象,忙=没有 slot</text>
+
+  <line x1="480" y1="338" x2="480" y2="352" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ack = 人工验收权 -->
+  <rect x="28" y="412" width="560" height="60" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="44" y="432" font-size="10.5" fill="#dc2626" font-weight="700">【人工验收权:ack,确认后移】人办完 → watch_ack 打标签+推进 seen(+可选 comment)</text>
+  <text x="44" y="449" font-size="9.5" fill="#b91c1c">comment:true 须同时给 note(:4958-4970);ack 标签+note 是唯一「办到哪」的表达(:4483-4490)</text>
+  <text x="44" y="465" font-size="9.5" fill="#475569">写操作一律显式 confirm:true(:4958-4970);watch_trace 只答「为什么没叫醒」,不答「办到哪」</text>
+
+  <!-- worktree -->
+  <rect x="604" y="412" width="328" height="60" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+  <text x="620" y="432" font-size="10.5" fill="#0f172a" font-weight="700">隔离 = 一次性 git worktree</text>
+  <text x="620" y="449" font-size="9.5" fill="#475569">每次唤醒开 worktree+分支;maxIsolated 5 ·</text>
+  <text x="620" y="465" font-size="9.5" fill="#475569">留 3 天;回收 remove --force+branch -D+prune(:1291-1341)</text>
+
+  <!-- worker 模式 -->
+  <rect x="28" y="486" width="430" height="82" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="486" width="430" height="24" rx="10" fill="#475569"/>
+  <text x="243" y="503" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">worker 模式(显式,半成品边界)</text>
+  <text x="44" y="524" font-size="9.5" fill="#0f172a">每票一持久 Session worker-&lt;ticketId&gt;(executor-host.js:6-11)</text>
+  <text x="44" y="538" font-size="9.5" fill="#475569">预设=内置 standard,非上游 worker preset(:43)</text>
+  <text x="44" y="552" font-size="9.5" fill="#475569">workspaceRegistry.create(workdir)(:29-43);缺宿主能力显式失败,不回退(:1,29-31)</text>
+  <text x="44" y="566" font-size="9.5" fill="#b91c1c">无 worker slot / 无 prepare / 无后台收敛;inline 的 Ticket 不可移交</text>
+
+  <!-- D3 反证 -->
+  <rect x="474" y="486" width="458" height="82" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="474" y="486" width="458" height="24" rx="10" fill="#475569"/>
+  <text x="703" y="503" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">D3 反证 + 被记录的设计漂移</text>
+  <text x="490" y="524" font-size="9.5" fill="#0f172a">grep orchestrator = 0:不读 sqlite / 不挂 bridge / 不共享 stateDir</text>
+  <text x="490" y="538" font-size="9.5" fill="#475569">自有 watchers.json:schemaVersion v0→v1 迁移,拒未来版本,.bak 回退(:316-321)</text>
+  <text x="490" y="552" font-size="9.5" fill="#475569">v0.9 明写不抄,v2.0 补回 5 房间;作者自注「最可能撞墙」(为什么做这个产品.md:103-104)</text>
+  <text x="490" y="566" font-size="9.5" fill="#64748b">Ticket 对象经 recordRuntimeDelivery 进模块化 runtime(index.js:47,649-676)——旁路投影</text>
+
+  <!-- UI 条 -->
+  <rect x="28" y="576" width="904" height="40" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="44" y="594" font-size="10" fill="#0f172a">四处 UI 全在 DSH slot:输入框左「卫星环」composer.dock order -10(client.js:5745-5749)· 右栏 tab(5636-5653)· 头部开关 -6(5658-5660)· 全局页 order 20(5595-5612)</text>
+  <text x="44" y="610" font-size="10" fill="#475569">UI 每 5s 轮询 /session-superagent/state(POLL_MS=5000,:711),无服务端推送——唤醒延迟下限 = 轮询间隔</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="626" width="904" height="26" rx="8" fill="#0f172a"/>
+  <text x="44" y="644" font-size="11.5" fill="#f8fafc" font-weight="700">52★ / 12 forks / 1 issue(11-26)· star:fork ≈ 4.3:1</text>
+  <text x="330" y="644" font-size="10.5" fill="#94a3b8">npm 2.0.2(11-26;11-25 时 latest=0.10.12)· 月下载 103,442(含镜像/CI)</text>
+  <text x="710" y="644" font-size="10.5" fill="#94a3b8">lib 12,282 行 · 20 房间</text>
+  <text x="916" y="644" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

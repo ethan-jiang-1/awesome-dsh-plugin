@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级 ★★★(源码级;`chenkezhen480/dsh-world@aab873ab`)。未在 Windows 实机跑测试、未验证 C++ 微信 DLL 注入与 SnowLuma 联调;生命线、无工具压缩、记忆存储、QQ/微信适配器与浏览器/桌面操控均经源码逐文件核验。
 > **未收录于 `awesome-dsh-plugin` 注册表**(GitHub + npm `dsh-world@0.8.5` 独立分发)。星标 454★ / 21 forks 为 2026-11-27 GitHub API 实时值。
 
+![dsh-world 一图总览](04-dsh-world.svg)
+
 ## 它替谁解决什么问题
 
 **想把一台常开 Windows 个人电脑里的 DSH 变成一个真正“24/7 活着、自己定闹钟、每天 23:00 写日记并复盘自我、能在微信/QQ 找你、又能用独立浏览器和后台桌面替你办事”的单一常驻伙伴,但不想部署 Docker/Postgres/向量库重型基础设施的个人用户。** 现有方案的痛点很具体:

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="700" viewBox="0 0 960 700" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="700" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-tongflow · 三层蛋糕:dsh 面 1,039 行,studio 9,804 行内联,引擎在 Python</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @f7aae77 · 2026-11-18</text>
+
+  <!-- 第一层:dsh 面 -->
+  <rect x="28" y="88" width="904" height="128" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="904" height="26" rx="10" fill="#2563eb"/>
+  <text x="480" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">第 1 层 · dsh 面 packages/dsh-tongflow(1,039 行 / 9 文件,src)</text>
+  <text x="44" y="134" font-size="10.5" fill="#0f172a" font-weight="600">19 个 tongflow_* 工具,每个包在 ctx.effect 里,卸载即摘</text>
+  <text x="44" y="150" font-size="10.5" fill="#475569">(tools.ts:194-202)· system prompt order 150(:activation.ts:72-82)</text>
+  <text x="44" y="166" font-size="10.5" fill="#475569">skill provider rank 620,刻意低于用户/项目 skill(provider.ts:89-108)</text>
+  <text x="496" y="134" font-size="10.5" fill="#0f172a" font-weight="600">webServer /tongflow/* 前缀路由(index.ts:60-75)</text>
+  <text x="496" y="150" font-size="10.5" fill="#475569">后台 run 扩 dsh-jobs 的 JobSpec,两代 API 兼容(tools.ts:70-112)</text>
+  <text x="496" y="166" font-size="10.5" fill="#475569">attachments.saveImage + llm.resolveModelInfo 决定看图能力(:45-152)</text>
+  <rect x="44" y="176" width="872" height="34" rx="6" fill="#fef3c7"/>
+  <text x="54" y="193" font-size="10.5" fill="#92400e" font-weight="800">激活 = 只看首条用户消息是否 ^@tongflow(activation.ts:16-23):命中才把工具/提示/技能注册进 agent scoped ctx(:99-120);未命中永久普通会话,没有 tongflow_* 工具</text>
+  <text x="54" y="206" font-size="10" fill="#a16207">普通会话里是「没有」而不是「不建议用」;注释承诺的 cwd 触发未实现(grep 无命中)</text>
+
+  <!-- ②④ 流 -->
+  <line x1="300" y1="218" x2="300" y2="244" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="312" y="234" font-size="10" fill="#475569">② 写文件:patch → apply_graph_patch → export → 原子写回(api.ts:240-253)</text>
+  <line x1="760" y1="244" x2="760" y2="218" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="700" y="230" text-anchor="end" font-size="10" fill="#2563eb">④ 看/改:画布 1 s debounce POST → 同一 saveWorkflowFile(CanvasPane.tsx:107-149)</text>
+
+  <!-- 第二层:studio -->
+  <rect x="28" y="248" width="904" height="150" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="248" width="904" height="26" rx="10" fill="#475569"/>
+  <text x="480" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">第 2 层 · 宿主无关 studio packages/tongflow-studio(9,804 行,构建期内联 tsdown.config.ts:66-70)</text>
+  <text x="44" y="294" font-size="10.5" fill="#0f172a" font-weight="600">工作流文件 *.tongflow.json = 唯一事实:hydrate headless</text>
+  <text x="44" y="310" font-size="10.5" fill="#475569">store → 改 → export → 写回(api.ts:240-245);文件形状</text>
+  <text x="44" y="326" font-size="10.5" fill="#475569">{name, flow:{nodes,edges}, executable, meta}(workflow-file.ts:1-8)</text>
+  <text x="44" y="342" font-size="10.5" fill="#475569">同一工具面也出货成 MCP server 与独立页面(mcp/server.ts:1-10)</text>
+  <text x="496" y="294" font-size="10.5" fill="#0f172a" font-weight="600">RunManager:maxConcurrentRuns=2;付费闸 paidPlugins</text>
+  <text x="496" y="310" font-size="10.5" fill="#475569">只在工具面,画布单节点运行不设闸(docs/design.md:39)</text>
+  <text x="496" y="326" font-size="10.5" fill="#475569">runner:spawn + NDJSON → RunEvent;取消 SIGTERM → 5 s SIGKILL</text>
+  <text x="496" y="342" font-size="10.5" fill="#64748b">(runner.ts:61-147;插件没给工具设 timeoutMs,前台跑视频会占满一轮)</text>
+  <rect x="44" y="352" width="872" height="36" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="54" y="370" font-size="10.5" fill="#0f172a" font-weight="700">studio 不是 webview:是 conversation.view 槽里的一个 tab;进入靠 DOM —— StudioModeWatcher 找 label 恰为 "Studio" 的 tab,click() 并隐藏整个 tab ring</text>
+  <text x="54" y="383" font-size="10" fill="#64748b">(StudioModeWatcher.tsx:37-53,78-109;依赖宿主 role=tablist 结构,宿主一改就静默失效,不报错)</text>
+
+  <!-- ③ 流 -->
+  <line x1="480" y1="400" x2="480" y2="426" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+  <text x="492" y="416" font-size="10" fill="#b45309">③ 跑:tongflow_workflow_run → 付费闸 → RunManager → spawn 引擎</text>
+
+  <!-- 第三层:Python 引擎 -->
+  <rect x="28" y="430" width="904" height="110" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="28" y="430" width="904" height="26" rx="10" fill="#d97706"/>
+  <text x="480" y="448" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">第 3 层 · Python 引擎 python -m tongflow engine(外部,信任边界)</text>
+  <text x="44" y="476" font-size="10.5" fill="#92400e" font-weight="700">PyPI 默认 pin ==0.3.0(bootstrap.ts:16),npm 核心已 1.0.0 → ABI 跨三个 minor 兼容性未验证</text>
+  <text x="44" y="492" font-size="10.5" fill="#92400e">bootstrap:python ≥3.10 探测 + venv + pip(:56-87);没 Python 时 studio.init 静默,第一次 registry/run 调用才抛(:60-73)</text>
+  <text x="496" y="476" font-size="10.5" fill="#92400e">46 个官方插件启动时 shallow-clone,并发 4,失败只记日志(registry.ts:192-229)</text>
+  <text x="496" y="492" font-size="10.5" fill="#92400e">输出编号落盘在 workflow 文件旁:&lt;stem&gt;.NN[.output].ext 永不覆盖,</text>
+  <text x="496" y="507" font-size="10.5" fill="#92400e">另写 &lt;stem&gt;.runs.json provenance(ingest.ts:1-5 · shared/types.ts:47-64)</text>
+  <text x="44" y="522" font-size="10" fill="#a16207">API key 明文 studioRoot/env.json,写后 chmod 0600(studio.ts:108-121)· 技能 594 行改编自 MIT Hell Grind AIGC,带 SOURCES.md</text>
+
+  <!-- 红虚线 -->
+  <rect x="28" y="556" width="292" height="84" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="44" y="577" font-size="12" font-weight="800" fill="#dc2626">画布 ↔ agent 互相覆盖</text>
+  <text x="44" y="596" font-size="10.5" fill="#b91c1c">两侧写同一个文件:无锁、无版本号、1 s</text>
+  <text x="44" y="612" font-size="10.5" fill="#b91c1c">debounce,后写者赢,先写者的编辑丢失;</text>
+  <text x="44" y="628" font-size="10.5" fill="#b91c1c">workflowHash 只进 provenance 不参与冲突检测</text>
+
+  <rect x="334" y="556" width="292" height="84" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="350" y="577" font-size="12" font-weight="800" fill="#dc2626">key 明文 + 46 条供应链</text>
+  <text x="350" y="596" font-size="10.5" fill="#b91c1c">env.json 继承全部 key 给每个插件进程;</text>
+  <text x="350" y="612" font-size="10.5" fill="#b91c1c">插件在本机跑自己的 requirements;硬依赖</text>
+  <text x="350" y="628" font-size="10.5" fill="#b91c1c">python/git/ffmpeg,首用建 venv + clone</text>
+
+  <rect x="640" y="556" width="292" height="84" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="656" y="577" font-size="12" font-weight="800" fill="#dc2626">自述与实现不符 / pin 不同步</text>
+  <text x="656" y="596" font-size="10.5" fill="#b91c1c">「漫剧模板」已在采样当日被删(6ba7fbc);</text>
+  <text x="656" y="612" font-size="10.5" fill="#b91c1c">cwd 触发未实现;SDK pin 0.3.0 vs npm 1.0.0;</text>
+  <text x="656" y="628" font-size="10.5" fill="#b91c1c">DOM label "Studio" 一改,studio 模式静默失效</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="656" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="676" font-size="12" fill="#f8fafc" font-weight="700">★ 860⚠(08-19,距子包首提交 ≤1 天)→ 1,047(11-18)</text>
+  <text x="344" y="676" font-size="11.5" fill="#94a3b8">扩散 0(三种 token 各命中 1,均自身)</text>
+  <text x="568" y="676" font-size="11.5" fill="#94a3b8">dsh 面 1,039 行 · studio 内联 9,804 行</text>
+  <text x="764" y="676" font-size="11.5" fill="#94a3b8">npm 1.0.0 · 引擎 pin 0.3.0 · 46 插件</text>
+  <text x="916" y="676" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

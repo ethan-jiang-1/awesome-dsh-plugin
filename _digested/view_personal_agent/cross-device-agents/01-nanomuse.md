@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级 ★★★(源码级;`nano-muse/nanoMuse@f7d77524`)。未跑 `node --test`/pytest 或跨设备真机联调;`harness/dsh-nanomuse` Bundle、HMAC Hands 审批票据、中继 Hub 与同步库、Python Sentinel/Vault 与 IM 渠道分布均经源码逐文件核验。
 > **未收录于 `awesome-dsh-plugin` 注册表**(npm `dsh-nanomuse` 404,仅发 GitHub Release tarball `dsh-nanomuse-1.0.10.tgz` 与桌面/安卓安装包)。星标 3,740★ / 468 forks 为 2026-11-27 GitHub API 实时值。
 
+![nanoMuse 一图总览](01-nanomuse.svg)
+
 ## 它替谁解决什么问题
 
 **想要 Meta Muse 那种“一个人、一个跨手机/电脑/网页统一身份与记忆的个人 Agent,在手机上 `@Mac` 就能指挥家里的电脑干活,高危操作就近在手头设备上审批”的跨设备体验,但不想受限于 Meta 地区封锁与闭源云 VM 的个人用户。** 现有方案的痛点有三处:

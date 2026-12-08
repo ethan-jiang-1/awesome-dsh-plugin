@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">treg · 一图总览 —— !!js 门 + 一行 MCP:门后 4,197 endpoint</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @8f9d28d9 · 2026-11-27</text>
+
+  <!-- ① DSH 启动装配 -->
+  <rect x="28" y="88" width="204" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="204" height="26" rx="10" fill="#2563eb"/>
+  <text x="130" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 启动装配(dsh-app-boot)</text>
+  <text x="44" y="134" font-size="10" fill="#0f172a" font-weight="600">组合树启动时逐行求值 disabled</text>
+  <text x="44" y="150" font-size="10" fill="#475569">enabledEntry():!!js 抛异常</text>
+  <text x="44" y="166" font-size="10" fill="#475569">也算 disabled(:3917-3921)</text>
+  <text x="44" y="188" font-size="10" fill="#0f172a" font-weight="600">改 TREG_TOKEN 后必须重启</text>
+  <text x="44" y="204" font-size="10" fill="#475569">才重新求值(docs:40-41)</text>
+
+  <!-- !!js 门 -->
+  <rect x="28" y="252" width="204" height="124" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="28" y="252" width="204" height="24" rx="10" fill="#d97706"/>
+  <text x="130" y="269" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">!!js 门 · cordis.patch.yml:28</text>
+  <text x="40" y="294" font-size="9.5" fill="#92400e" font-family="Menlo,monospace">disabled: !!js (process.env</text>
+  <text x="40" y="308" font-size="9.5" fill="#92400e" font-family="Menlo,monospace">.TREG_TOKEN ?? '') === ''</text>
+  <text x="40" y="330" font-size="10" fill="#92400e" font-weight="600">TREG_TOKEN 空 → 行禁用</text>
+  <text x="40" y="346" font-size="10" fill="#92400e" font-weight="600">已设 → 远程 MCP 行激活</text>
+  <text x="40" y="364" font-size="9.5" fill="#b45309">禁 !!js ! 开头:双 tag 坑(test:315-333)</text>
+
+  <!-- ② 中列:DSH 侧 150 行 -->
+  <rect x="260" y="88" width="296" height="282" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="260" y="88" width="296" height="26" rx="10" fill="#475569"/>
+  <text x="408" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 侧适配层 · 手写 150 行</text>
+
+  <rect x="276" y="122" width="264" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="288" y="140" font-size="11.5" font-weight="700" fill="#0f172a">treg-skill(:19-21)· rank 600</text>
+  <text x="288" y="156" font-size="10" fill="#475569">dsh/index.js 116 行纯 ESM:零依赖零构建</text>
+  <text x="288" y="170" font-size="10" fill="#475569">ctx.skills.registerProvider(:114-116)</text>
+
+  <rect x="276" y="194" width="264" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="288" y="212" font-size="11.5" font-weight="700" fill="#0f172a">treg-mcp(:26-34)· dsh-mcp-client</text>
+  <text x="288" y="228" font-size="10" fill="#475569">https://treg.to/mcp/ · streamable-http</text>
+  <text x="288" y="242" font-size="10" fill="#475569">Authorization: Bearer $TREG_TOKEN(静态头)</text>
+
+  <rect x="276" y="266" width="264" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="288" y="284" font-size="11.5" font-weight="700" fill="#0f172a">SKILL.md 481 行 · 生成物(build_plugin.py)</text>
+  <text x="288" y="300" font-size="10" fill="#475569">221 次再生成;不需要 token,永远可用</text>
+  <text x="288" y="314" font-size="10" fill="#475569">两态开头:有/无 token 各一条路(:8-21)</text>
+
+  <rect x="276" y="330" width="264" height="36" rx="6" fill="#fef3c7"/>
+  <text x="288" y="346" font-size="10" fill="#92400e" font-weight="600">~/.agents/skills/treg(rank 500)遮蔽 bundle</text>
+  <text x="288" y="359" font-size="10" fill="#92400e">(rank 600):install.sh 跑过即空转</text>
+
+  <!-- 凭据落点 -->
+  <rect x="260" y="384" width="296" height="84" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="276" y="402" font-size="11.5" font-weight="700" fill="#dc2626">凭据落点与方向</text>
+  <text x="276" y="418" font-size="10" fill="#b91c1c">TREG_TOKEN 只在你的环境变量与 profile 环境</text>
+  <text x="276" y="432" font-size="10" fill="#b91c1c">不落 treg 侧;但每次调用都在对方账上</text>
+  <text x="276" y="446" font-size="10" fill="#b91c1c">dsh-mcp-client 只发静态 Bearer,无 authProvider(:46)</text>
+
+  <!-- ③ 右列:treg.to 云(信任边界) -->
+  <rect x="584" y="88" width="348" height="282" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="584" y="88" width="348" height="26" rx="10" fill="#d97706"/>
+  <text x="758" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">treg.to 云 · 4,197 endpoint / 135 provider</text>
+  <text x="600" y="138" font-size="10.5" fill="#92400e" font-weight="600">信任边界:检索/参数/结果全在云侧,本地不可钉版</text>
+
+  <rect x="600" y="148" width="316" height="50" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="612" y="165" font-size="11.5" font-weight="700" fill="#0f172a">目录 = 仓库 167 个 YAML,非数据库黑盒</text>
+  <text x="612" y="181" font-size="10" fill="#475569">全量进程内缓存(store.py:299-306);headline '4,100+'</text>
+
+  <rect x="600" y="206" width="316" height="44" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="612" y="223" font-size="11.5" font-weight="700" fill="#0f172a">/mcp/ 14 个工具(静态数,未跑 tools/list)</text>
+  <text x="612" y="238" font-size="10" fill="#475569">catalog_search/get · call · balance · my_tools…</text>
+
+  <rect x="600" y="258" width="316" height="80" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="612" y="274" font-size="11" font-weight="700" fill="#0f172a">call 的一次生命(reserve→settle 恰好一次)</text>
+  <rect x="612" y="282" width="64" height="22" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="644" y="297" text-anchor="middle" font-size="10" fill="#92400e">reserve</text>
+  <line x1="676" y1="293" x2="688" y2="293" stroke="#d97706" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="688" y="282" width="64" height="22" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="720" y="297" text-anchor="middle" font-size="10" fill="#92400e">relay</text>
+  <line x1="752" y1="293" x2="764" y2="293" stroke="#d97706" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="764" y="282" width="64" height="22" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="796" y="297" text-anchor="middle" font-size="10" fill="#92400e">settle</text>
+  <line x1="828" y1="293" x2="840" y2="293" stroke="#d97706" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="840" y="282" width="64" height="22" rx="6" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="872" y="297" text-anchor="middle" font-size="10" fill="#92400e">archive</text>
+  <text x="612" y="319" font-size="10" fill="#475569">relay 按 binding 注入供应商凭据(injectors.py:1-14)</text>
+  <text x="612" y="333" font-size="10" fill="#475569">其余逐字节转发(relay.py:1-40);x-treg-* 之外不动</text>
+
+  <rect x="600" y="344" width="316" height="24" rx="6" fill="#fef3c7"/>
+  <text x="612" y="360" font-size="10" fill="#92400e" font-weight="600">promo $1 ≈ 1,600 次 · platform_margin = 0(config.py:306-310)</text>
+
+  <!-- 结构性代价 -->
+  <rect x="584" y="384" width="348" height="88" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="600" y="402" font-size="11.5" font-weight="700" fill="#dc2626">结构性代价</text>
+  <text x="600" y="418" font-size="10" fill="#b91c1c">检索词/参数/结果经 treg.to 中转并归档;</text>
+  <text x="600" y="432" font-size="10" fill="#b91c1c">平台自有 key 的响应默认 public,他人可命中(archive.py:11-16)</text>
+  <text x="600" y="447" font-size="10" fill="#b91c1c">60s(dsh-mcp-client:765,788)vs 180s(config.py:316)</text>
+  <text x="600" y="461" font-size="10" fill="#b91c1c">慢接口客户端先断,余额可能已 settle;npm 无锁版</text>
+
+  <!-- 箭头:启动 → 门 -->
+  <line x1="130" y1="238" x2="130" y2="252" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+  <!-- 门 → MCP 行 -->
+  <line x1="232" y1="310" x2="276" y2="236" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="234" y="274" font-size="9.5" fill="#92400e">已设 → 激活</text>
+  <!-- 门 → 仅 skill -->
+  <line x1="232" y1="290" x2="276" y2="172" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <!-- env → Bearer 红线 -->
+  <line x1="548" y1="384" x2="548" y2="262" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrRed)"/>
+  <text x="416" y="377" font-size="9.5" fill="#dc2626">env → Bearer 头</text>
+  <!-- MCP → 云 -->
+  <line x1="556" y1="226" x2="600" y2="226" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="560" y="216" font-size="9.5" fill="#475569">Bearer $TREG_TOKEN</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">477★(08-19 ⚠)→ 8326(11-18,主项目)</text>
+  <text x="290" y="598" font-size="11.5" fill="#94a3b8">treg-dsh@0.31.0 未发布 · Apache-2.0+Additional Terms</text>
+  <text x="640" y="598" font-size="11.5" fill="#94a3b8">150 行手写 · 扩散 0</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

@@ -14,6 +14,8 @@ asof: 2026-11-18
 > 证据等级:★★★(源码级;`omdsh-dev/dsh_workflow@44b83c182aa02d1be8a0803e8446cb495f93cd8f`,2026-11-18)。
 > 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 82 为 2026-08-19 历史采样;该 URL 在下载边车里无记录(采样缺口,不是零下载)。
 
+![dsh_workflow 一图总览:QuickJS capsule + 内容寻址 effect cache 回放](03-dsh-workflow.svg)
+
 ## 一屏事实
 
 | 项 | 值 |

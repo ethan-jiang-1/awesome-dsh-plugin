@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="730" viewBox="0 0 960 730" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="730" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">agent-teams · 事件驱动派活 + team.json 真源 + attemptId 防旧信 + 冷重启恢复</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @4354b0f · 2026-11-27</text>
+
+  <!-- ① DSH 宿主 · 队长 -->
+  <rect x="28" y="88" width="212" height="300" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="212" height="26" rx="10" fill="#2563eb"/>
+  <text x="134" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · 队长=当前会话</text>
+  <text x="44" y="136" font-size="11" fill="#0f172a" font-weight="600">captainSessionId 记在 team.json</text>
+  <text x="44" y="153" font-size="10.5" fill="#475569">(types.ts:366)</text>
+  <text x="44" y="171" font-size="10.5" fill="#475569">teamLeadMatch:顶层 fork 继承队长,</text>
+  <text x="44" y="187" font-size="10.5" fill="#475569">members 里的会话永不是队长</text>
+  <text x="44" y="203" font-size="10.5" fill="#475569">(lineage.ts:162-175)</text>
+  <text x="44" y="221" font-size="11" fill="#0f172a" font-weight="600">成员 = continuable subagent</text>
+  <text x="44" y="238" font-size="10.5" fill="#475569">child session id 写回 member.id</text>
+  <text x="44" y="254" font-size="10.5" fill="#475569">(members.ts:1032-1066)</text>
+  <text x="44" y="272" font-size="10.5" fill="#475569">inject 5 服务(index.ts:57)</text>
+  <text x="44" y="289" font-size="10.5" fill="#475569">14 个 agent_teams_* 工具</text>
+  <text x="44" y="305" font-size="10.5" fill="#475569">(tools.ts:944…2512)</text>
+  <text x="44" y="323" font-size="10.5" fill="#475569">提示词按身份二选一:队长 10 条</text>
+  <text x="44" y="339" font-size="10.5" fill="#475569">protocol / 成员 6 句(:101-106)</text>
+  <text x="44" y="363" font-size="10" fill="#1d4ed8" font-weight="600">没有第二套 agent 运行时(state.ts:1-14)</text>
+
+  <!-- ② 磁盘状态存储 -->
+  <rect x="264" y="88" width="296" height="300" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="264" y="88" width="296" height="26" rx="10" fill="#475569"/>
+  <text x="412" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">磁盘状态 .agent-teams/&lt;teamId&gt;/ · 唯一真源</text>
+
+  <rect x="280" y="124" width="264" height="100" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="292" y="144" font-size="12" font-weight="700" fill="#0f172a">team.json(整文件重写)</text>
+  <text x="292" y="162" font-size="10.5" fill="#475569">tasks[] t1/t2… · attempt 单调递增</text>
+  <text x="292" y="178" font-size="10.5" fill="#475569">attemptId 能力令牌(types.ts:163-256)</text>
+  <text x="292" y="194" font-size="10.5" fill="#475569">成员 id / attemptId / phase / halted 全在内</text>
+  <text x="292" y="210" font-size="10" fill="#64748b">无 DB、无常驻服务(state.ts:4-7)</text>
+
+  <rect x="280" y="232" width="264" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="292" y="250" font-size="10.5" fill="#0f172a" font-weight="600">inbox/&lt;agentKey&gt;.jsonl 追加(state.ts:437)</text>
+  <text x="292" y="264" font-size="10" fill="#64748b">投递租约 60 s,防两类投递并发重复(state.ts:54)</text>
+
+  <rect x="280" y="276" width="264" height="28" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="292" y="295" font-size="10.5" fill="#0f172a" font-weight="600">retired-members.json 退役黑名单(state.ts:55-56)</text>
+
+  <rect x="280" y="312" width="264" height="66" rx="8" fill="#fef3c7"/>
+  <text x="292" y="331" font-size="10.5" fill="#92400e" font-weight="700">写路径:update_task → writeTeam</text>
+  <text x="292" y="347" font-size="10.5" fill="#92400e">锁内重读 → 校验调用者与 attempt_id 当前代</text>
+  <text x="292" y="363" font-size="10.5" fill="#92400e">→ 校验转移合法 → 临时文件 + rename 原子</text>
+  <text x="292" y="375" font-size="10" fill="#a16207">(tools.ts:1871 · state.ts:300-302,669-703)</text>
+
+  <!-- ③ 事件驱动派活 -->
+  <rect x="584" y="88" width="348" height="300" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="584" y="88" width="348" height="26" rx="10" fill="#475569"/>
+  <text x="758" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">核心循环 · 事件驱动的推,没有轮询线程</text>
+
+  <circle cx="606" cy="140" r="9" fill="#2563eb"/>
+  <text x="606" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">1</text>
+  <text x="622" y="140" font-size="10.5" fill="#0f172a">agent/status 的 idle 边 → kickMember</text>
+  <text x="622" y="156" font-size="10" fill="#64748b">(scheduler.ts:547)· serializeMember 排队</text>
+
+  <circle cx="606" cy="176" r="9" fill="#2563eb"/>
+  <text x="606" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">2</text>
+  <text x="622" y="176" font-size="10.5" fill="#0f172a">锁内查 ownedOpenTask:冷启动 → 一次恢复</text>
+  <text x="622" y="192" font-size="10.5" fill="#0f172a">并标 parked;见过 idle → 停放不自动重试,</text>
+  <text x="622" y="208" font-size="10" fill="#64748b">等队长 reassign(scheduler.ts:364-398,279)</text>
+
+  <circle cx="606" cy="228" r="9" fill="#2563eb"/>
+  <text x="606" y="232" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">3</text>
+  <text x="622" y="228" font-size="10.5" fill="#0f172a">无票 → nextReadyTask → beginTaskAttempt</text>
+  <text x="622" y="244" font-size="10.5" fill="#0f172a">生成新 attemptId → 成员置 working → 写盘</text>
+  <text x="622" y="260" font-size="10" fill="#64748b">(scheduler.ts:353-438)</text>
+
+  <circle cx="606" cy="280" r="9" fill="#2563eb"/>
+  <text x="606" y="284" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">4</text>
+  <text x="622" y="280" font-size="10.5" fill="#0f172a">拼 assignment prompt → deliverToMember →</text>
+  <text x="622" y="296" font-size="10.5" fill="#0f172a">queueMemberPrompt 投进成员会话</text>
+  <text x="622" y="312" font-size="10" fill="#64748b">(members.ts:1093-1110;队长 steer / 成员 queue)</text>
+
+  <circle cx="606" cy="332" r="9" fill="#2563eb"/>
+  <text x="606" y="336" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">5</text>
+  <text x="622" y="332" font-size="10.5" fill="#0f172a">成员干完:update_task 校验 attempt_id 当前代</text>
+  <text x="622" y="348" font-size="10.5" fill="#0f172a">(tools.ts:1871)→ send_message 回报唤醒队长</text>
+  <text x="622" y="364" font-size="10" fill="#64748b">派活失败:锁内回滚仅自己那张票(:457-484)</text>
+
+  <!-- ④ attemptId 代次防旧信 -->
+  <rect x="584" y="404" width="348" height="96" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="600" y="426" font-size="12" font-weight="800" fill="#92400e">attemptId 代次防旧信(独有)</text>
+  <text x="600" y="446" font-size="10.5" fill="#92400e">注入消息带 receipt;agent/pre-step 在锁内核对</text>
+  <text x="600" y="462" font-size="10.5" fill="#92400e">attemptId 仍是当前代 → ack 后改写纯正文放行;</text>
+  <text x="600" y="478" font-size="10.5" fill="#92400e">过期邮件丢弃;整轮只由废邮件触发就 reject</text>
+  <text x="600" y="493" font-size="10" fill="#a16207">(mailbox.ts:74-182,:11-19 代次过滤)</text>
+
+  <!-- ⑤ 冷重启恢复 -->
+  <rect x="584" y="514" width="348" height="94" rx="8" fill="#ffffff" stroke="#64748b"/>
+  <text x="600" y="536" font-size="12" font-weight="700" fill="#0f172a">冷重启恢复(设计过的唯一自动重试)</text>
+  <text x="600" y="556" font-size="10.5" fill="#475569">进程重启后 parkedAttempts 为空 Map → 每个未</text>
+  <text x="600" y="572" font-size="10.5" fill="#475569">收尾 attempt 恰好一次恢复机会(scheduler.ts:364-398)</text>
+  <text x="600" y="588" font-size="10.5" fill="#475569">retired 黑名单成员不允许冷恢复(members.ts:1139-1144)</text>
+  <text x="600" y="602" font-size="10" fill="#64748b">恢复后 attempt +1,旧轮上下文只在子会话历史里</text>
+
+  <!-- ⑥ 任务状态机 -->
+  <rect x="264" y="404" width="296" height="204" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="264" y="404" width="296" height="26" rx="10" fill="#475569"/>
+  <text x="412" y="422" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">任务生命周期(types.ts:14-23 · 转移表 state.ts:148-162)</text>
+
+  <rect x="284" y="444" width="84" height="26" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="326" y="461" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">pending</text>
+  <line x1="326" y1="470" x2="326" y2="486" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="284" y="488" width="84" height="26" rx="13" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="326" y="505" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">claimed</text>
+  <line x1="326" y1="514" x2="326" y2="530" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="284" y="532" width="84" height="26" rx="13" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="326" y="549" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">in_progress</text>
+  <line x1="368" y1="545" x2="396" y2="545" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="398" y="532" width="150" height="26" rx="13" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+  <text x="473" y="549" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">completed|failed|cancelled</text>
+
+  <text x="392" y="461" font-size="10" fill="#475569">dependencies 全满足才 ready</text>
+  <text x="392" y="505" font-size="10" fill="#475569">领取即 beginTaskAttempt:新 attemptId,</text>
+  <text x="392" y="520" font-size="10" fill="#475569">attempt+1(scheduler.ts:353-438)</text>
+  <text x="284" y="580" font-size="10" fill="#64748b">终态不可改判,只可追加 acceptanceResults 等归因证据,</text>
+  <text x="284" y="595" font-size="10" fill="#64748b">append-only 不改 verdict(tools.ts:1871 写路径)</text>
+
+  <!-- 红虚线:队长丢失 / 权限放大 -->
+  <rect x="28" y="404" width="212" height="96" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="44" y="426" font-size="12" font-weight="800" fill="#dc2626">队长丢失 = 全队静默停摆</text>
+  <text x="44" y="446" font-size="10.5" fill="#b91c1c">派活必须有活 lead:liveCaptain 取</text>
+  <text x="44" y="462" font-size="10.5" fill="#b91c1c">不到直接 return,不写盘不告警</text>
+  <text x="44" y="478" font-size="10" fill="#b91c1c">(scheduler.ts:182-185,305-306)</text>
+  <text x="44" y="493" font-size="10" fill="#b91c1c">仅 nearestLiveLead 退到活 fork 后代</text>
+
+  <rect x="28" y="516" width="212" height="92" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="44" y="538" font-size="12" font-weight="800" fill="#dc2626">权限放大 · 非 OS 沙箱</text>
+  <text x="44" y="558" font-size="10.5" fill="#b91c1c">成员与队长共享 fs/bash,插件只裁</text>
+  <text x="44" y="574" font-size="10.5" fill="#b91c1c">工具可见性:"not an OS sandbox"</text>
+  <text x="44" y="590" font-size="10" fill="#b91c1c">(tool-policies.ts:14)· 8 成员独立</text>
+  <text x="44" y="604" font-size="10" fill="#b91c1c">provider 路由 = 独立计费</text>
+
+  <!-- 红虚线:跨进程覆盖 -->
+  <rect x="264" y="624" width="668" height="48" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="280" y="643" font-size="11.5" font-weight="800" fill="#dc2626">跨进程并发无裁决:withTeamLock 仅进程内(state.ts:58-84),team.json 无文件锁、无 revision</text>
+  <text x="280" y="661" font-size="10.5" fill="#b91c1c">同一工作区被 dsh web + headless 两进程驱动时,后写者静默覆盖先写者,无检测无告警(state.ts:300-302 整文件重写)</text>
+
+  <!-- 箭头:宿主 ↔ 存储 ↔ 派活 -->
+  <rect x="200" y="110" width="118" height="16" fill="#ffffff"/>
+  <line x1="240" y1="128" x2="278" y2="128" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="259" y="123" text-anchor="middle" font-size="10" fill="#2563eb">创建团队 · 审批 · 写盘</text>
+
+  <rect x="492" y="110" width="128" height="16" fill="#ffffff"/>
+  <line x1="560" y1="128" x2="582" y2="128" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="556" y="123" text-anchor="middle" font-size="10" fill="#475569">锁内重读 · 领取</text>
+
+  <rect x="500" y="240" width="120" height="16" fill="#ffffff"/>
+  <line x1="584" y1="252" x2="548" y2="252" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="560" y="251" text-anchor="middle" font-size="10" fill="#475569">回报写 inbox</text>
+
+  <rect x="196" y="256" width="112" height="16" fill="#ffffff"/>
+  <line x1="264" y1="268" x2="242" y2="268" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="252" y="267" text-anchor="middle" font-size="10" fill="#2563eb">唤醒队长</text>
+
+  <rect x="500" y="566" width="80" height="16" fill="#ffffff"/>
+  <line x1="556" y1="586" x2="590" y2="556" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="540" y="581" text-anchor="middle" font-size="10" fill="#64748b">进程重启</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="688" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="708" font-size="12" fill="#f8fafc" font-weight="700">★ 573⚠(08-19)→ 3,005(11-18 读数)</text>
+  <text x="300" y="708" font-size="11.5" fill="#94a3b8">下载 ⚠10,525(08-19,类内第一)</text>
+  <text x="480" y="708" font-size="11.5" fill="#94a3b8">扩散 6(全库唯一真衍生对象)</text>
+  <text x="664" y="708" font-size="11.5" fill="#94a3b8">npm 0.1.30 · src 17,387 行</text>
+  <text x="916" y="708" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="784" viewBox="0 0 960 784" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrAm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="784" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">dsh-open-a2a-net · 一图总览 —— vendor 2,088 行纯内核,A2A 签名与结算套在外</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @4151721 · 2026-11-25</text>
+
+  <text x="28" y="76" font-size="10.5" fill="#64748b">上 = 外部 A2A 网络(红虚线信任边界) · 中 = 本仓宿主进程的六端口适配层 · 下 = 逐字节锁定的 vendored 内核;组件框标卡内文件:行号</text>
+
+  <!-- A2A 网络侧 -->
+  <rect x="28" y="86" width="904" height="116" rx="10" fill="#fffbeb" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="28" y="86" width="904" height="24" rx="10" fill="#d97706"/>
+  <text x="480" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">A2A 网络侧(调用方是 agent,不是人 · 信任边界:授权与结算全在这层)</text>
+  <text x="44" y="128" font-size="10.5" fill="#0f172a">调用方 agent → 签名名片:Ed25519 签身份/团队/能力/过期,TTL 2 天(card.ts:1-16,:14)</text>
+  <text x="44" y="146" font-size="10.5" fill="#92400e" font-weight="600">「A CLI signature proves an agent key, not human consent」(cordis.patch.yml:56)——名片只证密钥持有</text>
+  <text x="44" y="164" font-size="10.5" fill="#0f172a">a2a-net 信箱:入站行带 proof / admission 字段,家宿主须 ≥ next/0.8;老宿主缺字段按 unverified 处理</text>
+  <text x="44" y="182" font-size="10.5" fill="#0f172a">接单名单:Source policy 的 bots 名单 + 宿主链接集两层都要满足;名单外一律 not_human</text>
+  <text x="44" y="198" font-size="10.5" fill="#dc2626" font-weight="600">结算教训 #61:flushFinals 错认别线 final → 发出内容无关的 completed(auto) 回执(114:106-122)→ 催生下层授权链</text>
+
+  <line x1="480" y1="202" x2="480" y2="220" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrAm)"/>
+
+  <!-- p2 / v4 两代 -->
+  <rect x="28" y="222" width="436" height="36" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="44" y="245" font-size="10" fill="#0f172a"><tspan font-weight="700">p2 外挂 Source</tspan>:a2a-watch.ts 707 行,插上游 patch 一行,不改上游</text>
+  <rect x="480" y="222" width="452" height="36" rx="8" fill="#f8fafc" stroke="#64748b"/>
+  <text x="496" y="245" font-size="10" fill="#0f172a"><tspan font-weight="700">v4 内嵌宿主</tspan>:host/ 46 TS 组装 vendored 内核;a2a-watch 复用(a2a-source.ts:1-16)</text>
+
+  <line x1="480" y1="258" x2="480" y2="272" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 六端口 -->
+  <rect x="28" y="274" width="904" height="172" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="274" width="904" height="24" rx="10" fill="#475569"/>
+  <text x="480" y="291" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">六端口把 vendored 内核接进自己的宿主(适配层 52 TS / 13,723 行 = 内核 6.57 倍)</text>
+
+  <rect x="40" y="306" width="288" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="324" font-size="10.5" font-weight="700" fill="#0f172a">Repositories</text>
+  <text x="52" y="340" font-size="9.5" fill="#475569">&lt;a2a home&gt;/superagent/ 的 JSON 仓储,</text>
+  <text x="52" y="354" font-size="9.5" fill="#64748b">135 行(host/store.ts)</text>
+
+  <rect x="336" y="306" width="288" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="348" y="324" font-size="10.5" font-weight="700" fill="#0f172a">Policy / SourceScope</text>
+  <text x="348" y="340" font-size="9.5" fill="#475569">属主团队 → teamPolicy / teamScope,</text>
+  <text x="348" y="354" font-size="9.5" fill="#64748b">665 行(host/policy.ts)</text>
+
+  <rect x="632" y="306" width="288" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="644" y="324" font-size="10.5" font-weight="700" fill="#0f172a">Assessor</text>
+  <text x="644" y="340" font-size="9.5" fill="#475569">候选以卡片送进 router 会话,只能经</text>
+  <text x="644" y="354" font-size="9.5" fill="#64748b">superagent_route 决策(cards.ts 217)</text>
+
+  <rect x="40" y="378" width="288" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="396" font-size="10.5" font-weight="700" fill="#0f172a">Executor</text>
+  <text x="52" y="412" font-size="9.5" fill="#475569">固定成员池一成员一槽,满则排队;</text>
+  <text x="52" y="426" font-size="9.5" fill="#64748b">parking / 交接后接下一单(executor.ts 859)</text>
+
+  <rect x="336" y="378" width="288" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="348" y="396" font-size="10.5" font-weight="700" fill="#0f172a">Outbox</text>
+  <text x="348" y="412" font-size="9.5" fill="#475569">workbench 回复挂该 Thread;</text>
+  <text x="348" y="426" font-size="9.5" fill="#64748b">其余 Channel 待后续 PR(host/index.ts:10-11)</text>
+
+  <rect x="632" y="378" width="288" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="644" y="396" font-size="10.5" font-weight="700" fill="#0f172a">SourceHost / SourceContext</text>
+  <text x="644" y="412" font-size="9.5" fill="#475569">p2 的 a2a-watch 原样跑,复用其</text>
+  <text x="644" y="426" font-size="9.5" fill="#64748b">JSON 契约(a2a-source.ts:1-16)</text>
+
+  <!-- 数据流条 -->
+  <rect x="28" y="458" width="904" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="44" y="478" font-size="10" fill="#1d4ed8" font-weight="700">一条入站任务的数据流</text>
+  <g font-size="9" fill="#0f172a">
+    <rect x="40" y="488" width="86" height="22" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="83" y="503" text-anchor="middle">a2a-net 信箱</text>
+    <line x1="126" y1="499" x2="138" y2="499" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr)"/>
+    <rect x="142" y="488" width="98" height="22" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="191" y="503" text-anchor="middle">a2a-watch 翻译</text>
+    <line x1="240" y1="499" x2="252" y2="499" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr)"/>
+    <rect x="256" y="488" width="106" height="22" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="309" y="503" text-anchor="middle">评估+卡片进 router</text>
+    <line x1="362" y1="499" x2="374" y2="499" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr)"/>
+    <rect x="378" y="488" width="114" height="22" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="435" y="503" text-anchor="middle">superagent_route</text>
+    <line x1="492" y1="499" x2="504" y2="499" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr)"/>
+    <rect x="508" y="488" width="100" height="22" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="558" y="503" text-anchor="middle">Ticket+Mandate</text>
+    <line x1="608" y1="499" x2="620" y2="499" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr)"/>
+    <rect x="624" y="488" width="100" height="22" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="674" y="503" text-anchor="middle">成员池取槽执行</text>
+    <line x1="724" y1="499" x2="736" y2="499" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr)"/>
+    <rect x="740" y="488" width="92" height="22" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="786" y="503" text-anchor="middle">ticket_report</text>
+    <line x1="832" y1="499" x2="844" y2="499" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arr)"/>
+    <rect x="848" y="488" width="76" height="22" rx="6" fill="#ffffff" stroke="#93c5fd"/><text x="886" y="503" text-anchor="middle">receipt 回执</text>
+  </g>
+
+  <!-- 两层正交授权 -->
+  <rect x="28" y="534" width="430" height="108" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="534" width="430" height="24" rx="10" fill="#475569"/>
+  <text x="243" y="551" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">上游层:Ticket / Mandate —— 谁可让 agent 干活</text>
+  <text x="44" y="578" font-size="9.8" fill="#0f172a">不可变 Mandate:policyVersion / scope /</text>
+  <text x="44" y="594" font-size="9.8" fill="#475569">strength / actor(upstream core/tickets.ts·model.ts)</text>
+  <text x="44" y="610" font-size="9.8" fill="#0f172a">语义由 vendored 内核逐字节保证</text>
+  <text x="44" y="626" font-size="9.8" fill="#475569">升级只能 --sync + 全量测试 + 重评审</text>
+
+  <rect x="474" y="534" width="458" height="108" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="474" y="534" width="458" height="24" rx="10" fill="#d97706"/>
+  <text x="703" y="551" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">本仓层:任务授权 auth —— 谁可以结算这条任务</text>
+  <text x="490" y="578" font-size="9.8" fill="#0f172a">入站行出生即冻结:caller/proof/ingress/basis/target/received_at</text>
+  <text x="490" y="594" font-size="9.8" fill="#475569">allowlist_version=al1:+sha256[:16](114:196-199,不含易抖动缓存)</text>
+  <text x="490" y="610" font-size="9.8" fill="#0f172a">封闭结算表:target/target-member/host-face/legacy,余 off-chain(:294-301)</text>
+  <text x="490" y="626" font-size="9.8" fill="#b45309" font-weight="600">settlementAuth 默认 observe(config.ts:303);enforce 挂 #125</text>
+
+  <!-- vendored 金库 -->
+  <rect x="28" y="654" width="500" height="76" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="28" y="654" width="500" height="24" rx="10" fill="#d97706"/>
+  <text x="278" y="671" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">vendored 内核 src/superagent/upstream/dsh-superagent/</text>
+  <text x="44" y="696" font-size="9.8" fill="#0f172a">上游 src/core/ 15 文件 2,088 行 + 上游自带 2 测试 1,682 行;cmp 17/17 逐字节相同</text>
+  <text x="44" y="712" font-size="9.8" fill="#475569">{"ok":true,"files":17};UPSTREAM.json 记 commit 8c32a9dc + 逐文件 sha256</text>
+
+  <rect x="544" y="654" width="388" height="76" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="544" y="654" width="388" height="24" rx="10" fill="#475569"/>
+  <text x="738" y="671" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">三把锁(scripts/superagent-upstream.mjs,88 行)</text>
+  <text x="560" y="694" font-size="9.5" fill="#0f172a">字节锁:多文件/sha 不符/import 出界即失败(:70-87)</text>
+  <text x="560" y="708" font-size="9.5" fill="#475569">白名单 crypto+vitest(:28-29);形状锁 snapshot:31-39+contract.ts</text>
+  <text x="560" y="722" font-size="9.5" fill="#475569">升级锁 --compare→--sync+全量测试(:7-16)</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="746" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="766" font-size="12" fill="#f8fafc" font-weight="700">10★ / 3 forks / 44 open issues(11-26 实测)</text>
+  <text x="310" y="766" font-size="11.5" fill="#94a3b8">npm 0.8.2(11-25;commit 树内 0.8.1)· 20 peer · 运行时依赖 0</text>
+  <text x="640" y="766" font-size="11.5" fill="#94a3b8">src 173 文件 / 43,960 行 · 424 spec · MIT</text>
+  <text x="916" y="766" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

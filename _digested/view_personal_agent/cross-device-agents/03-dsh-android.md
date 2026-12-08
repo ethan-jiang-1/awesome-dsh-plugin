@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级 ★★★(源码级;`jackwener/DSH-Android@283a6eaf`)。未在真机安卓设备实测安装或运行 `js/test`;双进程 JNI 嵌入、22 份上游补丁、无障碍+OCR 操控、后台 `VirtualDisplay`、10 类触发器与安全策略均经源码逐文件核验。
 > **未收录于 `awesome-dsh-plugin` 注册表**(独立 Android APK 分发,底层直接打包未分叉的上游 `@deepseek-ai/dsh@0.2.2-rc.5`)。星标 1,097★ / 130 forks 为 2026-11-27 GitHub API 实时值。
 
+![DSH-Android 一图总览](03-dsh-android.svg)
+
 ## 它替谁解决什么问题
 
 **想把个人 Agent 直接装在随身安卓手机里——不依赖家里的电脑开机、不折腾 Root/Termux/proot——就能替自己读屏操作微信、小红书、BOSS 直聘、抖音、飞书、改系统设置、按时间/地理围栏/通知自动触发办事的移动端个人用户。** 之前在手机上跑个人 Agent 有三种笨办法:

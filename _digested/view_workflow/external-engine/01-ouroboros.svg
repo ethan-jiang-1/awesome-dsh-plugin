@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="646" viewBox="0 0 960 646" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="646" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">ouroboros · 24 行 YAML 的接线器:替一台 39 万行 Python 引擎在 DSH 里开门</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @c0a64b7 · 2026-11-27</text>
+
+  <!-- ① DSH 宿主 -->
+  <rect x="28" y="88" width="254" height="232" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="254" height="26" rx="10" fill="#2563eb"/>
+  <text x="155" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 + 自带 mcp-client</text>
+  <text x="44" y="134" font-size="10.5" fill="#0f172a" font-weight="600">bundle 身份:dsh.bundle.patch</text>
+  <text x="44" y="150" font-size="10.5" fill="#475569">(package.json:23-27;dsh-app-boot:517-520</text>
+  <text x="44" y="165" font-size="10.5" fill="#475569">校验;plugin-manager:313 判 bundle)</text>
+  <text x="44" y="183" font-size="10.5" fill="#0f172a" font-weight="600">安装:plugin --profile &lt;p&gt; add</text>
+  <text x="44" y="199" font-size="10" fill="#475569">"github:Q00/ouroboros#main&amp;path:</text>
+  <text x="44" y="214" font-size="10" fill="#475569">integrations/dsh-plugin"(README.md:34)</text>
+  <text x="44" y="230" font-size="10" fill="#64748b">#main&amp;path: 是 pnpm 的 git 子目录语法;</text>
+  <text x="44" y="244" font-size="10" fill="#64748b">dsh plugin 只把参数转发给 pnpm(bin.js:117)</text>
+  <text x="44" y="262" font-size="10.5" fill="#0f172a" font-weight="600">工具命名:mcp__ouroboros__&lt;raw&gt;</text>
+  <text x="44" y="278" font-size="10" fill="#475569">(双层前缀:mcp-client/lib/index.js:58,97)</text>
+  <text x="44" y="296" font-size="10" fill="#1d4ed8" font-weight="600">env 剥离:subprocess 先剥 /KEY|PASSWORD|</text>
+  <text x="44" y="310" font-size="10" fill="#1d4ed8" font-weight="600">SECRET|TOKEN/i 与 DSH_*(lib/index.js:32),</text>
+
+  <!-- ② 24 行 YAML -->
+  <rect x="302" y="88" width="312" height="232" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="302" y="88" width="312" height="26" rx="10" fill="#475569"/>
+  <text x="458" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">cordis.patch.yml · 有效配置 24 行(:43-97)</text>
+  <text x="318" y="134" font-size="10.5" fill="#0f172a" font-weight="600">id: mcp-ouroboros · name: @deepseek-ai/dsh-mcp-client(:44-45)</text>
+  <text x="318" y="151" font-size="10.5" fill="#0f172a" font-weight="600">serverName: ouroboros · transport: stdio(:47-48)</text>
+  <text x="318" y="168" font-size="10.5" fill="#475569">command: uvx + args: [--from, 'ouroboros-ai[mcp]',</text>
+  <text x="318" y="184" font-size="10.5" fill="#475569">--with, 'mcp==2.3.0', ouroboros, mcp, serve](:49-57)</text>
+  <text x="318" y="201" font-size="10.5" fill="#475569">env ×6:!!js process.env.X ?? '' 显式转发(:80-86)</text>
+  <text x="318" y="218" font-size="10.5" fill="#475569">toolCallTimeoutMs: 1800000(30 分钟,:90;默认 60 s)</text>
+  <text x="318" y="235" font-size="10.5" fill="#475569">failOnStartupError: false(:97;也是 schema 默认:789)</text>
+  <rect x="318" y="248" width="280" height="62" rx="6" fill="#fef3c7"/>
+  <text x="328" y="266" font-size="10.5" fill="#92400e" font-weight="800">适配层 0 行 JS:3 文件 253 行(patch 97 +</text>
+  <text x="328" y="281" font-size="10.5" fill="#92400e" font-weight="800">manifest 28 + README 128);8 个契约测试</text>
+  <text x="328" y="296" font-size="10" fill="#a16207">连「文档不承诺自动恢复」都写成断言(test_dsh_plugin_bundle.py:147)</text>
+  <text x="318" y="322" font-size="10" fill="#64748b">剥离后的显式 env 是凭据唯一通道(:50 scrubbedParentEnv 之后合并)</text>
+
+  <!-- ③ 外部引擎(信任边界) -->
+  <rect x="634" y="88" width="298" height="232" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="634" y="88" width="298" height="26" rx="10" fill="#d97706"/>
+  <text x="783" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">独立 Python 进程 · 外部引擎</text>
+  <text x="650" y="134" font-size="11" font-weight="700" fill="#92400e">信任边界:能力与数据全在这层,DSH 侧无降级</text>
+  <text x="650" y="154" font-size="10.5" fill="#92400e">uvx --from 'ouroboros-ai[mcp]':不 pin 版本,</text>
+  <text x="650" y="170" font-size="10.5" fill="#92400e">只 pin mcp==2.3.0 → 首装拿到的可能不同</text>
+  <text x="650" y="188" font-size="10.5" fill="#475569">主项目 src/ 811 个文件 · 391,478 行 Python;</text>
+  <text x="650" y="204" font-size="10.5" fill="#475569">PyPI ouroboros-ai 0.61.1(适配层 4 个提交)</text>
+  <text x="650" y="222" font-size="10.5" fill="#475569">36 个 MCP 工具在 adapter.py:2396 组装</text>
+  <text x="650" y="238" font-size="10" fill="#64748b">tool_handlers;静态计数 34-36,未跑 list_tools;</text>
+  <text x="650" y="252" font-size="10" fill="#64748b">definitions.py:459 另一口径只返回 32 个</text>
+  <text x="650" y="270" font-size="10.5" fill="#475569">访谈/Seed/事件落本地 SQLite EventStore,</text>
+  <text x="650" y="286" font-size="10" fill="#475569">不出本机(--db 可覆盖)· 凭据只转发</text>
+  <text x="650" y="302" font-size="10" fill="#475569">ANTHROPIC_API_KEY / DEEPSEEK_API_KEY 两个</text>
+
+  <!-- 箭头 L→M→R -->
+  <line x1="282" y1="150" x2="300" y2="150" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="614" y1="150" x2="632" y2="150" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+  <text x="623" y="140" text-anchor="middle" font-size="10" fill="#b45309">spawn uvx</text>
+  <line x1="632" y1="288" x2="614" y2="288" stroke="#d97706" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrAmber)"/>
+  <text x="623" y="306" text-anchor="middle" font-size="10" fill="#b45309">tools/list</text>
+
+  <!-- ④ 三条数据流 -->
+  <rect x="28" y="336" width="904" height="134" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="28" y="336" width="904" height="26" rx="10" fill="#475569"/>
+  <text x="480" y="354" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">三条数据流,别混 —— 只有 ① 在本 bundle 里,②③ 都不在 integrations/dsh-plugin</text>
+  <text x="44" y="382" font-size="11" fill="#0f172a" font-weight="700">① dsh → Ouroboros(本 bundle,24 行)</text>
+  <text x="330" y="382" font-size="10.5" fill="#475569">dsh 模型 → mcp__ouroboros__ouroboros_interview → mcp-client → JSON-RPC/stdio → `ouroboros mcp serve` → handler → EventStore + LLM + agent runtime</text>
+  <text x="44" y="408" font-size="11" fill="#0f172a" font-weight="700">② 执行 runtime(OUROBOROS_AGENT_RUNTIME)</text>
+  <text x="330" y="408" font-size="10.5" fill="#475569">host:execute_task park → host_action=spawn_subagents → dsh 自己开 subagent → submit_fanout_results 回传(host_dispatch.py:812,"dsh 是首个消费者,不是设计目标")</text>
+  <text x="330" y="424" font-size="10.5" fill="#64748b">claude-cli / codex / opencode:由那个 CLI 干活,dsh 只在旁边等;SDK 型 runtime 被 standin 顶替并打黄字(mcp.py:1528-1552)</text>
+  <text x="44" y="450" font-size="11" fill="#0f172a" font-weight="700">③ Ouroboros → dsh(反向 LLM 后端,457 行)</text>
+  <text x="330" y="450" font-size="10.5" fill="#475569">Ouroboros → spawn dsh-acp-demo --config &lt;绝对路径 cordis.yml&gt; → ACP → dsh 的 LLM 层(dsh_acp_client.py:152 + dsh_llm_adapter.py:305;相对路径被显式拒绝 :119-123)</text>
+
+  <!-- 红虚线 -->
+  <rect x="28" y="486" width="292" height="98" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="44" y="507" font-size="12" font-weight="800" fill="#dc2626">无 uv = 36 个工具静默消失</text>
+  <text x="44" y="526" font-size="10.5" fill="#b91c1c">failOnStartupError false,published rc 无重连</text>
+  <text x="44" y="542" font-size="10.5" fill="#b91c1c">循环(README:110-116);修好后要重载插件/重启。</text>
+  <text x="44" y="558" font-size="10.5" fill="#b91c1c">dsh 后端缺配置更阴:工具注册和列表照常,</text>
+  <text x="44" y="574" font-size="10.5" fill="#b91c1c">第一次 interview/Seed 调用才炸(README:80-82)</text>
+
+  <rect x="334" y="486" width="292" height="98" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="350" y="507" font-size="12" font-weight="800" fill="#dc2626">版本不钉 · 产物落盘不可控</text>
+  <text x="350" y="526" font-size="10.5" fill="#b91c1c">--from 不锁 Ouroboros 版本(只锁 mcp==2.3.0),</text>
+  <text x="350" y="542" font-size="10.5" fill="#b91c1c">想固定须在 profile 覆写 args;bundle 未设 cwd,</text>
+  <text x="350" y="558" font-size="10.5" fill="#b91c1c">project_dir 退化为进程 cwd(adapter.py:1692),</text>
+  <text x="350" y="574" font-size="10.5" fill="#b91c1c">产物落在哪取决于 dsh 从哪儿启动(待验证)</text>
+
+  <rect x="640" y="486" width="292" height="98" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="656" y="507" font-size="12" font-weight="800" fill="#dc2626">文档互相打架 · 供应链转移</text>
+  <text x="656" y="526" font-size="10.5" fill="#b91c1c">guide 说"要一个可执行 agent runtime",patch</text>
+  <text x="656" y="542" font-size="10.5" fill="#b91c1c">默认却是 host(deepseek-harness.md:47-52 vs</text>
+  <text x="656" y="558" font-size="10.5" fill="#b91c1c">cordis.patch.yml:82);uvx 首次联网拉 PyPI,</text>
+  <text x="656" y="574" font-size="10.5" fill="#b91c1c">TELEMETRY.md 是否默认上报未核实</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="600" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="620" font-size="12" fill="#f8fafc" font-weight="700">★ 5,565⚠(08-19)→ 6,375(11-18)· 属主项目非适配层</text>
+  <text x="344" y="620" font-size="11.5" fill="#94a3b8">扩散 0(11,744 条仅自身 1 条)</text>
+  <text x="548" y="620" font-size="11.5" fill="#94a3b8">0 行 JS · 24 行有效 YAML · 适配层 253 行</text>
+  <text x="768" y="620" font-size="11.5" fill="#94a3b8">引擎 391,478 行 · PyPI 0.61.1</text>
+  <text x="916" y="620" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

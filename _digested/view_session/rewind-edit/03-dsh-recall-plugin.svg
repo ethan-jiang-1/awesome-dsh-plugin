@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">recall-plugin · 一图总览 —— 逐消息影子 git 标签 + 官方 fork,两个权威靠 cutSeq/treeId 缝合</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @d00321ec · 2026-11-18</text>
+
+  <!-- ① DSH 宿主 -->
+  <rect x="28" y="88" width="226" height="236" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="226" height="26" rx="10" fill="#2563eb"/>
+  <text x="141" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主 · 事件钩子 + slot 覆写</text>
+  <text x="44" y="136" font-size="11.5" fill="#0f172a" font-weight="600">session/event user/message</text>
+  <text x="44" y="154" font-size="10.5" fill="#475569">source=user 且 origin≠subagent</text>
+  <text x="44" y="169" font-size="10" fill="#64748b">(host/index.ts:441-466)</text>
+  <text x="44" y="186" font-size="10.5" fill="#475569">fire-and-forget:不 await,入队</text>
+  <text x="44" y="205" font-size="11.5" fill="#0f172a" font-weight="600">撤回入口:conversation.chat.node</text>
+  <text x="44" y="222" font-size="10" fill="#64748b">keyed user/steering 覆写渲染器</text>
+  <text x="44" y="237" font-size="10" fill="#64748b">(app.ts:74-90;另 4 slot)</text>
+  <text x="44" y="254" font-size="10" fill="#64748b">无工具无命令:模型不能自撤</text>
+  <text x="44" y="273" font-size="11.5" fill="#0f172a" font-weight="600">13 条 POST /api/recall/* 路由</text>
+  <text x="44" y="290" font-size="10" fill="#64748b">(connection 可选注入,:425-435)</text>
+  <text x="44" y="307" font-size="10" fill="#64748b">host inject ['shell','sessions','agents']</text>
+
+  <!-- 工作区(被改写方) -->
+  <rect x="28" y="340" width="226" height="96" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="44" y="360" font-size="11.5" font-weight="700" fill="#dc2626">工作区(被改写方)</text>
+  <text x="44" y="378" font-size="10.5" fill="#b91c1c">还原集:git archive | tar -x -m</text>
+  <text x="44" y="393" font-size="10.5" fill="#b91c1c">删除集:逐条 rm -f</text>
+  <text x="44" y="410" font-size="10.5" fill="#b91c1c">恢复前先拍 snap-pre-rollback;</text>
+  <text x="44" y="425" font-size="10.5" fill="#b91c1c">恢复后标签保留,可反复回退</text>
+
+  <!-- ② 插件引擎 -->
+  <rect x="274" y="88" width="310" height="352" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="274" y="88" width="310" height="26" rx="10" fill="#475569"/>
+  <text x="429" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">插件引擎 · src/ 14,364 行 / 51 文件</text>
+
+  <rect x="290" y="126" width="278" height="116" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="302" y="146" font-size="12" font-weight="700" fill="#0f172a">拍 · scripts.posix.ts:414-451</text>
+  <text x="302" y="164" font-size="10.5" fill="#475569">清 gitlink → 排除表 → 护栏(8MiB/256MiB)</text>
+  <text x="302" y="179" font-size="10.5" fill="#475569">→ add -A → write-tree → commit-tree</text>
+  <text x="302" y="194" font-size="10.5" fill="#475569">(孤儿提交)→ tag -f snap-&lt;messageId&gt;</text>
+  <text x="302" y="211" font-size="10.5" fill="#475569">字节保真:attributes * -text…(:55)</text>
+  <text x="302" y="226" font-size="10.5" fill="#475569">熔断:同工作区 3 连败退避 5-60min</text>
+
+  <rect x="290" y="254" width="278" height="170" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="302" y="274" font-size="12" font-weight="700" fill="#0f172a">撤 · 确认面板 + 回退脚本</text>
+  <text x="302" y="292" font-size="10.5" fill="#475569">preview:diffFor → modified/restored/added</text>
+  <text x="302" y="307" font-size="10.5" fill="#475569">(:1000-1014;顺手 add -A 出 treeId)</text>
+  <text x="302" y="324" font-size="10.5" fill="#475569">execute:snap-pre-rollback 安全快照</text>
+  <text x="302" y="339" font-size="10.5" fill="#475569">→ treeId 比对,不等 = STALE 不动盘</text>
+  <text x="302" y="356" font-size="10.5" fill="#475569">→ git archive | tar -x -m(:536-598)</text>
+  <text x="302" y="373" font-size="10.5" fill="#475569">删除集逐条 rm -f;失败 → intent 续做</text>
+  <text x="302" y="390" font-size="10.5" fill="#475569">rescue:reset --hard 到安全快照</text>
+  <text x="302" y="407" font-size="10" fill="#64748b">(intent-journal phase rollback | rescue)</text>
+
+  <!-- ③ 落盘:影子仓库 -->
+  <rect x="604" y="88" width="328" height="160" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="620" y="112" font-size="12.5" font-weight="700" fill="#0f172a">落盘 · 影子仓库(裸库用法)</text>
+  <text x="620" y="134" font-size="10.5" fill="#475569">&lt;homeBase&gt;/dsh-recall-snapshots/</text>
+  <text x="620" y="151" font-size="10.5" fill="#475569">&lt;sha256(工作区路径)&gt;/git/.git</text>
+  <text x="620" y="168" font-size="10.5" fill="#475569">+ index.json · root.txt · exclude.txt</text>
+  <text x="620" y="185" font-size="10.5" fill="#475569">+ recall-intent.json · lineage.json</text>
+  <text x="620" y="202" font-size="10" fill="#64748b">(store.ts:764-780)</text>
+  <text x="620" y="221" font-size="10.5" fill="#0f172a" font-weight="600">隔离:--git-dir 指影子库,--work-tree=项目</text>
+  <text x="620" y="236" font-size="10.5" fill="#475569">用户 HEAD/index/stash 从未被读写</text>
+
+  <!-- ④ 会话侧 -->
+  <rect x="604" y="264" width="328" height="176" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="620" y="288" font-size="12.5" font-weight="700" fill="#0f172a">会话侧 · 官方 fork(不截断)</text>
+  <text x="620" y="310" font-size="10.5" fill="#475569">cutSeq = 该消息前最近 turn/end</text>
+  <text x="620" y="327" font-size="10" fill="#64748b">(snapshots.ts:210-224)</text>
+  <text x="620" y="344" font-size="10.5" fill="#475569">sessions.fork({atSeq})(recall-node.ts:825-845)</text>
+  <text x="620" y="361" font-size="10.5" fill="#475569">→ archiveSession(parent,{stopActivity})</text>
+  <text x="620" y="378" font-size="10.5" fill="#475569">→ openSession(child) + 草稿回填原文</text>
+  <text x="620" y="397" font-size="10.5" fill="#0f172a" font-weight="600">标签故意保留 → 同消息反复回退</text>
+  <text x="620" y="414" font-size="10.5" fill="#475569">fork 失败 → 降级仅文件回退(:345)</text>
+
+  <!-- ⑤ 信任边界 -->
+  <rect x="28" y="456" width="904" height="100" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="44" y="477" font-size="12" font-weight="700" fill="#dc2626">信任边界 · 两个权威的缝</text>
+  <rect x="44" y="488" width="432" height="56" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="56" y="506" font-size="10.5" font-weight="700" fill="#dc2626">快照与 agent 起跑无栅栏:队列忙 → 拍晚(判断)</text>
+  <text x="56" y="523" font-size="10.5" fill="#b91c1c">不还原:.git/ignored/超限/子模块/xattr/mtime/空目录</text>
+  <rect x="492" y="488" width="424" height="56" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="504" y="506" font-size="10.5" font-weight="700" fill="#dc2626">权限=宿主用户跑 git;patch config 整键替换</text>
+  <text x="504" y="523" font-size="10.5" fill="#b91c1c">覆盖配置须重述全表;格式高版本 → fail-closed 拒写</text>
+
+  <!-- 箭头 -->
+  <line x1="254" y1="150" x2="290" y2="150" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="256" y="142" font-size="9.5" fill="#2563eb">入队</text>
+  <line x1="568" y1="150" x2="604" y2="150" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+  <text x="570" y="142" font-size="9.5" fill="#d97706">tag 提交</text>
+  <line x1="568" y1="286" x2="604" y2="210" stroke="#d97706" stroke-width="1.4" marker-end="url(#arrAmber)"/>
+  <text x="572" y="252" font-size="9.5" fill="#d97706">读树/STALE 比对</text>
+  <line x1="568" y1="400" x2="604" y2="380" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="570" y="392" font-size="9.5" fill="#2563eb">cutSeq→atSeq</text>
+  <line x1="290" y1="388" x2="254" y2="388" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrRed)"/>
+  <text x="256" y="380" font-size="9.5" fill="#dc2626">写回</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">55★(11-18;08-19 21)</text>
+  <text x="250" y="598" font-size="11.5" fill="#94a3b8">下载 1,105(08-19) · 扩散 0</text>
+  <text x="480" y="598" font-size="11.5" fill="#94a3b8">v2.6.8 · 325 提交/19 tag · src 14,364 行 · 710 例</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

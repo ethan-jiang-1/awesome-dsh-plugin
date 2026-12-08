@@ -14,6 +14,8 @@ asof: 2026-11-27
 > 证据等级 ★★★(源码级;`ccch1mneyyy/dsh-Go@3b9fbbbb`)。未在真机运行或编译 266 份补丁;本地 Ubuntu/PRoot/Node 打包流程、`dsh-go-bridge`、SSH/Noise_IK 双远控、Kotlin `SafetyGate` 硬拒表与默认遥测行为均经源码逐文件核验。
 > **未收录于 `awesome-dsh-plugin` 注册表**(独立移动 App 分发,同作者的 `dsh-TUI` 在 `view_ui`,本仓为移动端真 DSH 宿主)。星标 **33,066★ / 1,599 forks** 与单版 APK 下载近 10 万(`v1.3.0`:98,436)均为 2026-11-27 GitHub API 实测值。
 
+![dsh-Go 一图总览](02-dsh-go.svg)
+
 ## 它替谁解决什么问题
 
 **想在一部随身手机上同时拥有“免 Root 免 Termux 本地跑真 DSH(可真装 npm 插件、跑 Python/Node、控手机 App)+ 随时端到端加密遥控家里电脑/服务器 DSH”全套个人随身 Agent 的移动端用户。** 现有移动方案的痛点很明显:
