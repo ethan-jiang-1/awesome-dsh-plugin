@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="620" viewBox="0 0 960 620" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="620" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">AiToEarn · 一图总览 —— OAuth 自管理 MCP 桥 + 13 技能包</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @5c327587 · 2026-12-05</text>
+
+  <!-- ① DSH 宿主 -->
+  <rect x="28" y="88" width="216" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="216" height="26" rx="10" fill="#2563eb"/>
+  <text x="136" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主会话</text>
+  <text x="44" y="136" font-size="12" fill="#0f172a" font-weight="600">模型 + 用户对话</text>
+  <text x="44" y="156" font-size="11" fill="#475569">ctx.skills(技能面)</text>
+  <text x="44" y="174" font-size="11" fill="#475569">ctx.tools(工具面)</text>
+  <text x="44" y="192" font-size="11" fill="#475569">ctx.effect(生命周期)</text>
+  <text x="44" y="218" font-size="10.5" fill="#64748b">inject = ['skills','tools']</text>
+
+  <!-- ② 插件本地(中列) -->
+  <rect x="292" y="88" width="300" height="404" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="292" y="88" width="300" height="26" rx="10" fill="#475569"/>
+  <text x="442" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">插件本地 · 1,433 行 JS(不发 npm)</text>
+
+  <!-- 技能提供方 -->
+  <rect x="308" y="128" width="268" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="320" y="149" font-size="12" font-weight="700" fill="#0f172a">skill provider(rank 600)</text>
+  <text x="320" y="167" font-size="10.5" fill="#475569">13 个子技能 SKILL.md:文案/图片/视频</text>
+  <text x="320" y="182" font-size="10.5" fill="#475569">(Seedance·CloudEdit·ASR)/发布 channel-publish</text>
+
+  <!-- tool-bridge -->
+  <rect x="308" y="204" width="268" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="320" y="225" font-size="12" font-weight="700" fill="#0f172a">tool-bridge.js · 工具注册</text>
+  <text x="320" y="242" font-size="10.5" fill="#475569">命名镜像官方 mcp__svr__name(64 截断 + sha256×12)</text>
+
+  <!-- mcp.js -->
+  <rect x="308" y="266" width="268" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="320" y="287" font-size="12" font-weight="700" fill="#0f172a">mcp.js · Streamable HTTP 客户端</text>
+  <text x="320" y="304" font-size="10.5" fill="#475569">逐请求注入 Authorization;401/403 刷新后重试</text>
+
+  <!-- oauth.js -->
+  <rect x="308" y="328" width="268" height="66" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="320" y="349" font-size="12" font-weight="700" fill="#0f172a">oauth.js · OAuth 2.1 全套自实现(672 行)</text>
+  <text x="320" y="366" font-size="10.5" fill="#475569">发现 → DCR(RFC 7591)→ PKCE(S256)</text>
+  <text x="320" y="381" font-size="10.5" fill="#475569">设备码兜底;无 DCR 时回退 AITOEARN_OAUTH_CLIENT_ID</text>
+
+  <!-- CLI -->
+  <rect x="308" y="406" width="268" height="40" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="320" y="424" font-size="12" font-weight="700" fill="#0f172a">aitoearn.mjs · login / status / refresh / logout</text>
+  <text x="320" y="440" font-size="10.5" fill="#475569">装后必须手动 login 一次,否则只有空工具列表</text>
+
+  <!-- 15s 轮询标注 -->
+  <rect x="308" y="456" width="268" height="26" rx="6" fill="#fef3c7"/>
+  <text x="318" y="473" font-size="10.5" fill="#92400e" font-weight="600">独有:每 15s 看 oauth.json mtime → 变了就重握手(免重启)</text>
+
+  <!-- ③ 本地凭据 -->
+  <rect x="292" y="512" width="300" height="52" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="308" y="533" font-size="12" font-weight="700" fill="#dc2626">~/.aitoearn/oauth.json(明文 0600)</text>
+  <text x="308" y="551" font-size="10.5" fill="#b91c1c">按 server origin 分键;chmod 失败静默 → 本机进程可读</text>
+
+  <!-- ④ 云侧(信任边界内) -->
+  <rect x="640" y="88" width="292" height="476" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="640" y="88" width="292" height="26" rx="10" fill="#d97706"/>
+  <text x="786" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">AiToEarn 云(aitoearn.cn / .ai)</text>
+  <text x="656" y="136" font-size="11" fill="#92400e" font-weight="600">信任边界:工具行为与内容处理全在云侧,本地不可钉版</text>
+
+  <rect x="656" y="150" width="260" height="56" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="668" y="171" font-size="12" font-weight="700" fill="#0f172a">远程 MCP server(/api/ai/agent/mcp)</text>
+  <text x="668" y="188" font-size="10.5" fill="#475569">工具面动态返回;服务端改即变</text>
+
+  <rect x="656" y="218" width="260" height="118" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="668" y="239" font-size="12" font-weight="700" fill="#0f172a">13 类能力(字节 MediaKit)</text>
+  <text x="668" y="257" font-size="10.5" fill="#475569">Seedance 视频生成 · Seed Audio 配音</text>
+  <text x="668" y="272" font-size="10.5" fill="#475569">CloudEdit 云剪辑 · ASR 转写 · 媒体理解</text>
+  <text x="668" y="287" font-size="10.5" fill="#475569">图片创作/编辑 · 文案 · browser-operations</text>
+  <text x="668" y="302" font-size="10.5" fill="#475569">channel-publish 多平台发布</text>
+  <text x="668" y="322" font-size="10.5" fill="#64748b">双站不通用:cn / ai 授权互斥</text>
+
+  <rect x="656" y="348" width="260" height="70" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="668" y="369" font-size="12" font-weight="700" fill="#0f172a">渠道账号(云侧托管)</text>
+  <text x="668" y="387" font-size="10.5" fill="#475569">抖音 · 快手 · 小红书 · 公众号 · B站</text>
+  <text x="668" y="402" font-size="10.5" fill="#475569">TikTok · YouTube · FB · IG · X · Pinterest · LinkedIn</text>
+
+  <rect x="656" y="430" width="260" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="668" y="451" font-size="11.5" font-weight="700" fill="#dc2626">结构性代价</text>
+  <text x="668" y="469" font-size="10.5" fill="#b91c1c">云不可用 = 13 类业务工具全灭;</text>
+  <text x="668" y="483" font-size="10.5" fill="#b91c1c">本地无降级路径,只剩技能文档可读</text>
+
+  <!-- 箭头:宿主 ↔ 本地 -->
+  <line x1="244" y1="145" x2="308" y2="150" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="252" y="136" font-size="10" fill="#2563eb">注册技能</text>
+  <line x1="308" y1="229" x2="244" y2="168" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="252" y="212" font-size="10" fill="#475569">注册工具到 ctx.tools</text>
+
+  <!-- 箭头:本地 → 云 -->
+  <line x1="592" y1="291" x2="656" y2="175" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="598" y="228" font-size="10" fill="#475569">Streamable HTTP</text>
+  <text x="598" y="241" font-size="10" fill="#475569">工具发现/调用</text>
+
+  <!-- 箭头:oauth ↔ 凭据文件 -->
+  <line x1="442" y1="394" x2="442" y2="512" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arrRed)"/>
+  <text x="450" y="470" font-size="10" fill="#dc2626">读/写 · 15s mtime 轮询</text>
+  <line x1="560" y1="538" x2="700" y2="538" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+  <text x="596" y="530" font-size="10" fill="#dc2626">令牌换新 → 重握手换工具面</text>
+
+  <!-- 箭头:云 → 渠道 -->
+  <line x1="786" y1="276" x2="786" y2="348" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="794" y="318" font-size="10" fill="#d97706">内容/发布任务</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="578" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="598" font-size="12" fill="#f8fafc" font-weight="700">29,096★(主仓,12-05 实测)</text>
+  <text x="264" y="598" font-size="11.5" fill="#94a3b8">插件 v0.1.1 · 不发 npm(dsh-market/git 直装)</text>
+  <text x="560" y="598" font-size="11.5" fill="#94a3b8">Node ≥ 20 · 扩散 0 · 注册表 tools 类</text>
+  <text x="916" y="598" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

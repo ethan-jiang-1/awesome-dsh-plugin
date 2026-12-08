@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#ec4899"/>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">EduWork · 一图总览 —— 基于 DSH 的教育发行版</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★ README 级 · v0.4.15 · 2026-12-05</text>
+
+  <!-- ① 用户 -->
+  <rect x="28" y="86" width="180" height="96" rx="10" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
+  <rect x="28" y="86" width="180" height="26" rx="10" fill="#ec4899"/>
+  <text x="118" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">师生 / 科研辅助</text>
+  <text x="42" y="132" font-size="11" fill="#475569">查文献 → 读资料 → 写报告</text>
+  <text x="42" y="150" font-size="11" fill="#475569">发邮件 → 管日程,一次装齐</text>
+  <text x="42" y="170" font-size="10.5" fill="#92400e" font-weight="600">约束:模型走学校网关</text>
+
+  <!-- ② 桌面发行版壳 -->
+  <rect x="248" y="86" width="264" height="180" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="248" y="86" width="264" height="26" rx="10" fill="#2563eb"/>
+  <text x="380" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">桌面发行版壳(Win/macOS)</text>
+  <text x="264" y="132" font-size="12" font-weight="700" fill="#0f172a">钉 DSH 0.2.2-rc.3(整包版本)</text>
+  <text x="264" y="152" font-size="11" fill="#475569">公版隐私加固(README 自述,未审计):</text>
+  <text x="264" y="169" font-size="11" fill="#475569">关额外会话日志 / 设备埋点 /</text>
+  <text x="264" y="186" font-size="11" fill="#475569">插件清单上报 / 会话反馈上传</text>
+  <rect x="264" y="200" width="232" height="52" rx="8" fill="#fef3c7"/>
+  <text x="276" y="219" font-size="11" font-weight="700" fill="#92400e">换壳路线第三形态:发行版</text>
+  <text x="276" y="236" font-size="10.5" fill="#92400e">失效面 = 上游版本线(整包过期)</text>
+
+  <!-- ③ 12 子包(按场景四组) -->
+  <rect x="552" y="86" width="380" height="330" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="552" y="86" width="380" height="26" rx="10" fill="#475569"/>
+  <text x="742" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">12 子包随包插件(注册表分计,跨 9 类)</text>
+
+  <rect x="568" y="124" width="348" height="42" rx="8" fill="#dbeafe"/>
+  <text x="580" y="142" font-size="11.5" font-weight="700" fill="#1d4ed8">机构接入:dsh-oidc(LiteLLM OAuth / oidc-llm)</text>
+  <text x="580" y="158" font-size="10.5" fill="#475569">浏览器登录机构网关 → 发现模型 + 自动续期</text>
+
+  <rect x="568" y="174" width="348" height="66" rx="8" fill="#dcfce7"/>
+  <text x="580" y="192" font-size="11.5" font-weight="700" fill="#047857">资料创作:knowledge-studio · annotation · verymath · literature</text>
+  <text x="580" y="208" font-size="10.5" fill="#475569">报告/演示/导图/测验 · 选段批注留来源 · 数学科研技能</text>
+  <text x="580" y="223" font-size="10.5" fill="#475569">DBLP/arXiv 检索 + BibTeX + 全文</text>
+
+  <rect x="568" y="248" width="348" height="66" rx="8" fill="#fef9c3"/>
+  <text x="580" y="266" font-size="11.5" font-weight="700" fill="#a16207">会话与沟通:side-chat · message-edit · mail · memory</text>
+  <text x="580" y="282" font-size="10.5" fill="#475569">带历史快照的侧聊 · 原生分叉编辑已发消息</text>
+  <text x="580" y="297" font-size="10.5" fill="#475569">IMAP/SMTP(不动已读)· 本地记忆管理</text>
+
+  <rect x="568" y="322" width="348" height="80" rx="8" fill="#fee2e2"/>
+  <text x="580" y="340" font-size="11.5" font-weight="700" fill="#b91c1c">安全与基础设施:auto-approval · remote-access</text>
+  <text x="580" y="356" font-size="10.5" fill="#475569">SystemOne 规则审查越界申请,不确定留人工</text>
+  <text x="580" y="371" font-size="10.5" fill="#475569">自托管 HTTPS/WS 中继 · 端到端加密 · 配对撤销</text>
+  <text x="580" y="386" font-size="10.5" fill="#b91c1c">清单漂移:README 列日历/桌宠/外部智能体,注册表另收</text>
+
+  <!-- ④ 外部依赖 -->
+  <rect x="28" y="316" width="480" height="220" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="28" y="316" width="480" height="26" rx="10" fill="#d97706"/>
+  <text x="268" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">外部服务(全部 README 自述,未读源码)</text>
+  <text x="44" y="364" font-size="12" font-weight="700" fill="#0f172a">机构 OIDC 网关</text>
+  <text x="260" y="364" font-size="11" fill="#475569">模型接入 + 自动续期;学校统一账号</text>
+  <text x="44" y="392" font-size="12" font-weight="700" fill="#0f172a">SystemOne 决策服务</text>
+  <text x="260" y="392" font-size="11" fill="#475569">按标签分类 / 条件概率 / 量表评分</text>
+  <text x="44" y="420" font-size="12" font-weight="700" fill="#0f172a">DBLP · arXiv</text>
+  <text x="260" y="420" font-size="11" fill="#475569">文献检索与全文获取</text>
+  <text x="44" y="448" font-size="12" font-weight="700" fill="#0f172a">IMAP / SMTP</text>
+  <text x="260" y="448" font-size="11" fill="#475569">查信发信;新邮件提醒可选</text>
+  <text x="44" y="476" font-size="12" font-weight="700" fill="#0f172a">自托管中继</text>
+  <text x="260" y="476" font-size="11" fill="#475569">手机/第二台电脑浏览器续用会话与审批</text>
+  <text x="44" y="508" font-size="11" fill="#b91c1c" font-weight="600">边界:与上游 0008 新机制(targeted probes 等)的兼容窗口未验证</text>
+
+  <!-- 箭头 -->
+  <line x1="208" y1="134" x2="248" y2="134" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="512" y1="150" x2="552" y2="150" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="552" y1="180" x2="512" y2="420" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="508" y="286" font-size="10" fill="#d97706" transform="rotate(90 508 286)">子包按需连外部服务</text>
+
+  <!-- 底部数字条 -->
+  <rect x="28" y="556" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="576" font-size="12" fill="#f8fafc" font-weight="700">476★ / 60f(主仓,12-05 实测)</text>
+  <text x="264" y="576" font-size="11.5" fill="#94a3b8">v0.4.15(12-02)近按日发版 · MulanPSL-2.0 · 钉 DSH 0.2.2-rc.3</text>
+  <text x="700" y="576" font-size="11.5" fill="#94a3b8">12 子包跨 9 类 · 0007/0008 各入 6 包</text>
+  <text x="916" y="576" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★(未读源码)</text>
+</svg>
