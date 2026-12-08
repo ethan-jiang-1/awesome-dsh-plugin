@@ -252,6 +252,7 @@ def build(domain):
                  '<stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient>'
                  '<filter id="sh" x="-20%" y="-20%" width="140%" height="140%">'
                  '<feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity="0.12"/></filter></defs>')
+    parts.append(f'<rect x="0" y="0" width="{W}" height="{height}" fill="#ffffff"/>')
 
     # ① 头部
     top = heroes[0]
