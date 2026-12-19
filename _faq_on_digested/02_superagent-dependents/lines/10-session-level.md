@@ -1,5 +1,7 @@
 # 10 · MYCF711/dsh-session-superagent — 会话级唤醒:留住管线,牺牲 Ticket
 
+> **单源跳转（已升格为正式卡片）**：本页为 2026-11-25 调研快照归档；最新持续维护与结构化解读请直接读 [`_digested/view_proactive_agent/design-derivatives/01-mycf711.md`](../../../_digested/view_proactive_agent/design-derivatives/01-mycf711.md)（★★★ 正式卡）。
+>
 > `MYCF711/dsh-session-superagent@fe1c356`(v2.0.0,52★,2026-11-25 实时值)。上游 `deepseek-ai/dsh-superagent@8c32a9dc`(24,565★)。证据等级 ★★★:读了 README、`docs/` 的设计/对比/官方拆解三组文档、`lib/rooms/` 20 个房间、`package.json` 与 `cordis.patch.yml`;**没有**实装运行,也没有逐行 diff 上游(仓库里没有可 diff 的对象)。
 
 ## 一屏事实
@@ -10,7 +12,7 @@
 | 一句话 | 轮询 GitHub/Gitee,仓库有动静时**叫醒你已经开着的那个会话**;默认 `inline`,不另起执行体 |
 | 自述起点 | `README.md:20`「老板把老家的 dsh-superagent-prototype 丢给我……给 DSH 做个会话级 superagent」;`README.md:162`「本项目的起点」 |
 | 声量 / HEAD | **52★** / `fe1c356`(Merge PR #69,release 2.0.0) |
-| 包形态 | 包名 `dsh-session-superagent`(package.json 写 `2.0.0`,但 `README:191` 自述「未发布 tag / Release / npm」),MIT;`dsh.bundle.patch` + `dsh.client.platform=web`;plugin id **`session-superagent`**(`cordis.patch.yml:8-9`) |
+| 包形态 | npm 包 `dsh-session-superagent`(实查 npm 已发布:11-25 时 `latest=0.10.12`,11-26 已升至 `2.0.2`,详见下节「影响力」;`README:191`「未发布 tag / Release / npm」仅指当时 2.0.0 分支且已滞后),MIT;`dsh.bundle.patch` + `dsh.client.platform=web`;plugin id **`session-superagent`**(`cordis.patch.yml:8-9`) |
 | 宿主钉版 | `engines.dsh: >=0.2.2-rc.1 <0.3.0-0`、node `>=22.19`、peer `@deepseek-ai/cordis ^4.0.1` |
 | 运行时依赖 | 只有 `@mycf711/dsh-gate@0.1.5`(自研门禁)与 `@deepseek-ai/schemastery`;**没有**上游包 |
 | 代码规模 | `lib/` **12,282 行**(含 `lib/rooms/` 20 个房间);`client.js` 5,765 行;`test/` 94 个测试文件 32,417 行(README:175 自述 1420 项单测) |
@@ -40,7 +42,7 @@
 - **所以产品形态被收窄成一句**:「就在你正在用的会话,不新开窗口、不装额外服务」(`docs/为什么做这个产品.md:40-43`);
 - 对外也这么说:「official prototype … That is the right shape for a team. This one targets the opposite end: a single person who already has a session per repository」(`docs/awesome-submission.md:51-53`)。
 
-判据是清楚的:一个单人开发者,一个项目一个长期会话,不想为「看一眼」再配 bot、dashboard、webhook。**上游不是不够好,是部署形态与用户规模不匹配**——这是 D3 三页共同的起点。
+判据是清楚的:一个单人开发者,一个项目一个长期会话,不想为「看一眼」再配 bot、dashboard、webhook。**上游不是不够好,是部署形态与用户规模不匹配**——这是 D3 三条线共同的起点(本分线册仅单开此页,其余两条退册,见 [README.md](README.md))。
 
 ## 2. 它的路径:保留什么、丢什么
 

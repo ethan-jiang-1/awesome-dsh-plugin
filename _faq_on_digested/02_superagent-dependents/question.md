@@ -1,5 +1,7 @@
 # Q02 · 到底有多少 DSH 插件依赖 `dsh-superagent`?
 
+> **归档边界声明（单源维护）**：本目录是 `main@8f1a1800e`（2026-11-25，13,136 条注册表）的一次性深度调研快照归档（16 个命中：9 真依赖 + 3 同设计 + 4 无关）。**一切持续追踪、Sync 0008/0009 新成员（D1 `chenkai2/dsh-superagent-dingtalk`、D2 `ITC-cloud-soft/biz-ai#superagent-source`、D3 `BioAIEvolu/dsh-superagent-ptc` / `geyonder/dsh-superagent-fleet#package` / `Jon-Gaara/dsh-agent-orchestrator`，以及 D0 `LittleChenLiya/dsh-superagent` 移除）与实时星标/下载口径，统一由 [`_digested/view_proactive_agent/`](../../_digested/view_proactive_agent/README.md) 单源维护**，本目录不再同步追加新成员。
+
 ## 问题
 
 注册表里带 `superagent` 字样的条目有 16 个,但 `superagent` 是个被用滥的词:检索工具、子代理选档、会话唤醒都叫 superagent。真正的问题是:
@@ -37,7 +39,7 @@
 
 ## 方法(可复现)
 
-1. `grep -ril 'superagent\|super-agent\|super_agent' data/plugins` → 16 个候选(基线 `main@8f1a1800e`,13136 条;0008 后同款 grep 命中 20,+4 待验);
+1. `grep -ril 'superagent\|super-agent\|super_agent' data/plugins` → 16 个候选（本归档冻结基线 `main@8f1a1800e`，13,136 条；Sync 0008/0009 已增至 20 条并完成分层，最新名单与源码核验见 [`_digested/view_proactive_agent/README.md`](../../_digested/view_proactive_agent/README.md)）；
 2. 每个候选浅克隆到 `/tmp/sa-research/<slug>`,固定到当时 HEAD,读 `README`、`package.json`、`cordis.patch.yml`、`git log -5`,并 grep `dsh-superagent|orchestrator\.sqlite|bridge\.js|plugin id`;
 3. 与上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc` 比对包名、plugin id、源码结构与数据契约;
 4. 用 GitHub API 取实时 stars/forks/pushed_at(不复用冻结边车);
@@ -57,7 +59,7 @@
 | luckyxiang6688/dsh-superagent-trace | dev | 只读 `orchestrator.sqlite` 与会话日志 |
 | luckyxiang6688/dsh-superagent-wechat-source | remote | 把微信私聊做成 Super-agent 的 Source |
 | shilaoban666/dsh-imperial-court | workflow | 自述"实现 DSH 的 super-agent(Router–Worker)设计" |
-| NelsonLongXiang/dsh-open-a2a-net | remote | 0.8 预览含 "Superagent teams" |
+| NelsonLongXiang/dsh-open-a2a-net | remote | 冻结快照时含 "0.8 预览" 与 "Superagent teams"（注：Sync 0008 已移除 "0.8 预览" 措辞并追加 HTTP 路由无 DSH 访问检查披露） |
 | MYCF711/dsh-session-superagent | session | 会话级 superagent,盯 GitHub 唤醒会话 |
 | wychmod/dsh-mini-superagent | agi | 任务派发 + 工作台,名字带 mini-superagent |
 | Yukikaze-Ai/dsh-ladder-superagents | agi | "子代理选档阶梯",名字带 superagents |

@@ -1,5 +1,7 @@
 # jinghuaihuaxiang-star/dsh-superagent-desktop — 把 Super-agent 装进你现在开着的那个 profile
 
+> **单源跳转（已升格为正式卡片）**：本页为 2026-11-25 调研快照归档；最新持续维护与结构化解读请直接读 [`_digested/view_proactive_agent/runtime-forks/04-desktop.md`](../../../_digested/view_proactive_agent/runtime-forks/04-desktop.md)（★★★ 正式卡）。
+>
 > `repo@e2cee41`(2026-11-09 20:12 +0800,提交信息 `release 0.1.3`;1★ / 0 forks,pushed 2026-11-09T12:12Z)。上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`(24,570★ / 3,081 forks,API 2026-11-25)。注册表条目 [`jinghuaihuaxiang-star__dsh-superagent-desktop.yml`](../../../data/plugins/jinghuaihuaxiang-star__dsh-superagent-desktop.yml),类目 workflow。证据等级 ★★★(README、`package.json`、`cordis.patch.yml`、与上游的 7 个源文件逐行 diff、npm registry 元数据都读过;**没有**实装运行)。
 
 ## 一屏事实
@@ -22,8 +24,8 @@
 - 注册表收录:本仓 `data/plugins/jinghuaihuaxiang-star__dsh-superagent-desktop.yml`;条目**不带 tarball 字段**(装的是 npm 包),描述里也只讲功能与依赖(git 2.32+、gh)、**没写 npm 安装方式**——策展与分发是脱节的。
 - 被引用/被抄/被讨论:**未见**其它仓库引用、下游依赖或第三方 issue/PR。
 - 节奏:5 个版本集中在一天内发完,之后没有更新;0.1.3 之后没有 patch,仓库也没有 CHANGELOG。这是"一次性打包发布",不是持续维护。
-- 量纲对比:上游 24,570★ 却不在注册表、不发 npm;它 1★ 却是这批里唯一发了 npm 的。**同一个生态里,"影响力"有星标和下载两种量纲,这一页正好撞上。**
-- 判断:**星标几乎为零,安装量是这批里最高的**。1★ 说明它没有社区叙事;1,753 次下载说明确实有人在装——下载含 CI、镜像与重复安装,不能当用户数,但足以否定"1★ = 没人用"。这也是它值得保留的理由:它证明的是**分发路径**,不是设计。
+- 量纲对比:上游 24,570★ 却不在注册表、不发 npm;它仅 1★ 却直接发上了 npm(同组 02-local / 04-adapt 与 01-hiseax 均未发 npm,全册另有 05/06/07/08/10 也已发 npm)。**同一个生态里,"影响力"有星标和下载两种量纲,这一页正好撞上。**
+- 判断:**星标几乎为零,但证明了"改名发 npm 即可降门槛"的分发路径**。1★ 说明它没有社区叙事;2026-11-25 快照下 1,753 次月下载(对比同组未发 npm 的 02/04 为 0,但并非全册最高——见 [`_digested/view_proactive_agent/README.md`](../../../_digested/view_proactive_agent/README.md) 的实时下载排行)说明确实有人在装——下载含 CI、镜像与重复安装,不能当用户数,但足以否定"1★ = 没人用"。这也是它值得保留的理由:它证明的是**分发路径**,不是设计。
 
 ## 1. 它要解决什么问题
 
@@ -41,7 +43,7 @@
 
 四步,全部围绕"装进现有 profile":
 
-1. **改名以便分发**。包名 `dsh-superagent-desktop`,`private: false`,`version 0.1.3`(`package.json:2,9-10`)。这是三个分叉里唯一真的发上 npm 的(同批的 local 在 npm 是 404),也正因如此,安装才能写成"Settings → Plugins → Add bundle,输入 `dsh-superagent-desktop`,启用,重启"(`README.md:15-17`)或 `dsh plugin --profile desktop add dsh-superagent-desktop`(`:19-23`)。
+1. **改名以便分发**。包名 `dsh-superagent-desktop`,`private: false`,`version 0.1.3`(`package.json:2,9-10`)。在 02/03/04 这三个桌面/本机/适配分叉里它是唯一发上 npm 的(同批 02-local 与 04-adapt 在 npm 都是 404;全册 D1 另有 05 `@vfvrpq/dsh-superagent` 与 06 `@nelsonlongxiang/dsh-open-a2a-net` 发了 npm),也正因如此,安装才能写成"Settings → Plugins → Add bundle,输入 `dsh-superagent-desktop`,启用,重启"(`README.md:15-17`)或 `dsh plugin --profile desktop add dsh-superagent-desktop`(`:19-23`)。
 2. **保留 entry id,只换实现的包名**。`cordis.patch.yml:5-13` 仍然是 `id: dsh-superagent` / `-github` / `-feishu`,只是 `name:` 指向 `dsh-superagent-desktop`、`dsh-superagent-desktop/github-watch` 等。这个选择很关键:profile 里已有的 `- id: dsh-superagent` 配置块(`stateDir` 覆盖)继续有效,`docs/` 与 `examples/` 原样可用,面板自己的 `/orchestrator/*` 路由前缀也不用动。
 
    ```yaml

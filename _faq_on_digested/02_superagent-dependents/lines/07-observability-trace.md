@@ -1,5 +1,7 @@
 # dsh-superagent-trace — 只许读一张库:把黑箱摊成时序图,代价是钉死内部表结构
 
+> **单源跳转（已升格为正式卡片）**：本页为 2026-11-25 调研快照归档；最新持续维护与结构化解读请直接读 [`_digested/view_proactive_agent/contract-extensions/01-trace.md`](../../../_digested/view_proactive_agent/contract-extensions/01-trace.md)（★★★ 正式卡）。
+>
 > `luckyxiang6688/dsh-superagent-trace@5d6feab`(0★,MIT,已发 npm `0.1.1`)。上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`(24,565★)。注册表条目 [`luckyxiang6688__dsh-superagent-trace.yml`](../../../data/plugins/luckyxiang6688__dsh-superagent-trace.yml),类目 dev。证据等级 ★★★:读全 `src/`(41 个文件 / 8,978 行 TS/TSX)、26 个测试文件、`cordis.patch.yml` 与 README 全篇;**没有**拿一份真实 `orchestrator.sqlite` 装起来跑面板。
 
 ## 一屏事实
@@ -15,7 +17,7 @@
 | 上游私有契约 | 只有 `src/adapter/superagent/db.ts`(481 行)含 SQL;其余代码只见 domain 类型(`db.ts:1-4`) |
 | 读什么 | `orchestrator.sqlite`(**readOnly**)+ 会话日志 + `orchestrator` 服务的来源清单(`index.ts:30`) |
 | 写什么 | 什么都不写:不改上游数据、不写宿主配置、不发遥测(`README:170`) |
-| 对外接口 | `/agent-trace/*` 11 条路由,除 `translate` 外只允许 GET,同源校验(`routes.ts:57-92`) |
+| 对外接口 | `/agent-trace/*` **13 条路由（12 条 GET + 1 条可选 POST `/agent-trace/translate`）**,除 `translate` 外只允许 GET,同源校验(`routes.ts:57-92`) |
 | 复现 | `git clone … && git checkout 5d6feab`;`node --test tests/*.test.ts`(作者记 269/269,`README:206`) |
 
 ## 影响力

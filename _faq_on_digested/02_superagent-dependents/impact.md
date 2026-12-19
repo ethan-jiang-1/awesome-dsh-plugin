@@ -1,6 +1,6 @@
 # 影响面 · 一个大上游,一圈小分叉,四种杠杆
 
-> 这一页不重复 [answer.md](answer.md) 的计数,只回答"这套依赖结构里谁有杠杆、什么被复用、什么会坏、值得盯什么"。数据同 answer:注册表 `main@8f1a1800e`(2026-11-25 冻结,0008 起同名命中 16→20 待验),上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`,星标实时。
+> **归档边界声明（单源维护）**：本页是 `main@8f1a1800e`（2026-11-25，13,136 条）的一次性深读归档，不重复 [answer.md](answer.md) 的计数，只回答“当时这套依赖结构里谁有杠杆、什么被复用、什么会坏、值得盯什么”；上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`，星标为 2026-11-25 实时值。**Sync 0008/0009 新增成员（`dsh-superagent-dingtalk` D1、`biz-ai#superagent-source` D2、`ptc`/`fleet`/`dsh-agent-orchestrator` D3）、持续追踪与实时声量，统一由 [`_digested/view_proactive_agent/`](../../_digested/view_proactive_agent/README.md) 单源维护。**
 
 ## 先纠正一个直觉:影响力 ≠ 星标
 

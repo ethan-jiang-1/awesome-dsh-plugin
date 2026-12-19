@@ -4,13 +4,9 @@
 
 简单说:**一子目录 = 一个探究过的问题,答案是自己综合出来的,不是从某一份材料里直接抄的。**
 
-> **当前研究基线**:涉及行为的结论以 awesome-dsh-plugin `main@c18ba4a0d4f7bc8334a460b07c08e09a56f6868a`(2026-09-30)为准;各问题若初问于更早快照,会在文内显式标注多基线并重算(答案里保留 2286 / 3552 / 4392 三代基线值)。旧 checkout 只用于变更史,不能替代当前源码验证。**自采的下载数字仍是 `snap-2026-09-12` 口径**(0002 轮完整自采未完成,见 [`01_ecosystem-distribution/data-notes.md`](01_ecosystem-distribution/data-notes.md))。
+> **当前研究基线（Sync 0009）**：涉及生态分布与风险面的现行结论以 awesome-dsh-plugin **`main@edb224dca`（2026-12-19，16,390 条 / 15,788 唯一仓库）**与全量实采星标快照 [`stars-2026-12-19.json`](../_digested/ecosystem/_snapshots/stars-2026-12-19.json)（15,652 / 15,788 仓 = **99.1%**）为准，宿主行为核验至 **DSH `0.3.0-rc.4`**。**Q01 已于 0009 完成全量重算**（保留 `2,286 → 3,552 → 4,392 → 16,390` 四代基线并显式记录 6 项定性反转）；**npm 月下载仍沿用 `snap-2026-09-12` 历史结构参照**（详见 [`01_ecosystem-distribution/data-notes.md`](01_ecosystem-distribution/data-notes.md)）。
 >
-> **0008 时效提示(2026-12-05)**:上游已推进到 `main@9dd2d8e54`,注册表 **14730 条**(较 A01 的 4392 口径 +235%)。A01 的**分类构成与下载数字没有重算**,仍是 4392 基线;当前分类/标签计数请以 [`_digested/ecosystem/`](../_digested/ecosystem/00-map.md) 为准。0004 复核确认 11 个场景带的聚合方向未变(增强类合计仍过半、壳类仍居单一场景带首位);0005–0008 只做结构重算,没有新增定性反例(0008:ui 2917 仍最大、head5 占比 54.1% 微升、无大类漂移)。
->
-> **0007 时效提示(已被 0008 取代)**:0007 时注册表为 13136 条,较 A01 的 4392 口径 +199%。
->
-> **Q02 的基线另算**:它不依赖 A01 的 4392 口径,注册表冻结在 `main@8f1a1800e`(13136 条,2026-11-25),上游原型钉 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`,星标为 2026-11-25 实时 API 值。见 [`02_superagent-dependents/`](02_superagent-dependents/question.md)。**0008(2026-12-05)时效**:注册表已到 `main@9dd2d8e54`(14730 条),同款 grep 同名命中 16→**20**(+4:`superagents-lab/dsh-s1`、`HiSeax` 子包换名后仍在、`geyonder/dsh-superagent-fleet`、`wychmod/dsh-mini-superagent` 等,是否真依赖待克隆验证);已入册 16 家的分析在其冻结日期内仍有效。
+> **Q02 归档边界（单源维护）**：[`02_superagent-dependents/`](02_superagent-dependents/question.md) 已定型为 `main@8f1a1800e`（2026-11-25，13,136 条，16 命中：9 真依赖 + 3 同设计 + 4 无关）的一次性深读快照归档；截至 Sync 0009（16,390 条），同款 grep 命中 **20 条**（**11 真依赖 + 6 设计衍生 + 3 同名无关**——新增 `chenkai2/dsh-superagent-dingtalk` D1、`ITC-cloud-soft/biz-ai#superagent-source` D2、`BioAIEvolu/dsh-superagent-ptc` / `geyonder/dsh-superagent-fleet#package` / `Jon-Gaara/dsh-agent-orchestrator` D3，并移除原 D0 `LittleChenLiya/dsh-superagent`）。**所有持续追踪、7 张 ★★★ 正式单卡与 2026-12-19 实时声量，统一由 [`_digested/view_proactive_agent/README.md`](../_digested/view_proactive_agent/README.md) 单源维护。**
 
 ## 和 `_digested/` 内置问题的区别
 
@@ -38,16 +34,17 @@ _faq_on_digested/
 
 ## 已有的问题
 
-| # | 问题 | 一句话答案 |
-|---|------|-----------|
-| [01](01_ecosystem-distribution/question.md) | 当前收录的插件呈什么分布?(技术/业务/用户体验三视角) | 技术上造桥、业务上修渠、体验上装窗 |
-| [02](02_superagent-dependents/question.md) | 到底有多少 DSH 插件依赖 `dsh-superagent`?它们利用了什么、解决什么问题? | 16 个名字命中里 9 个真依赖(6 代码级 + 3 契约级),3 个同设计、4 个无关;上游不在注册表,唯一过百星的依赖者是 HiSeax 的 Windows 分叉 |
+| # | 问题 | 一句话答案 | 基线状态 |
+|---|---|---|---|
+| [01](01_ecosystem-distribution/question.md) | 当前收录的插件呈什么分布？（技术/业务/用户体验三视角） | 底层机制仍是「造桥→修渠→装窗」，但 4,392→16,390 出现 6 项定性反转：原生项目首进全局星标 Top 10、供给反弹至 119–201/天、长尾交付反超头部、`capabilities.json` 塌缩至 22.7%、渠道反超开发且壳件词汇升至 31.6%、实采星标中位跌至 1★（双语仍 100.0%） | **Sync 0009 已重算**（`16,390` 条） |
+| [02](02_superagent-dependents/question.md) | 到底有多少 DSH 插件依赖 `dsh-superagent`？它们利用了什么、解决什么问题？ | 11-25 冻结快照 16 个命中里 9 个真依赖（6 D1 + 3 D2）、3 个同设计、4 个无关；上游不在注册表、唯一过百星依赖者是 HiSeax。**0008/0009 增至 20 命中（11 真依赖 + 6 设计衍生 + 3 无关），后续追踪已全部收归 [`view_proactive_agent`](../_digested/view_proactive_agent/README.md)** | **定格快照归档**（`2026-11-25`，持续追踪见 `view_proactive_agent`） |
+| [03](03_unauthenticated-http-routes/question.md) | 无鉴权本地 HTTP 路由的风险面有多大？`capabilities.json` 22.7% 塌缩、1,179 条人工披露与 DSH `0.2.3/0.3.0` 路由准入如何拼出真实风险图？ | 人工披露已达 1,030 / 并集 1,179 条（7.19%，覆盖 3 个千星/万星插件），与冻结在 09-24 的 `capabilities.json`（22.7%）仅重叠 **21 条（1.78%）**——二者近乎正交；DSH `0.2.3+/0.3.0` 宿主默认 `auth: 'required'` 把失效方向翻转为 fail-closed，但 `0.2.2` 会静默忽略 `WebRoute.auth` 且审核只认 `npm > tarball > GitHub` 真实安装源 | **Sync 0009 新增**（`16,390` 条 + DSH `0.3.0-rc.4`） |
 
-后续候选方向:
+## 后续候选方向（16,390 条规模下的真实开放问题）
 
-- 为什么 3552 个插件用一 YAML 一文件而不是一个大 JSON?
-- README 与站点谁先谁后,合并一次 PR 触发几次重建?
-- fork 上没有 secrets 时,哪些门禁/探针能在本地复跑?
+- **批量/模板化投稿密度与“真实活跃生态”占比**：在 16,390 条中 41.7% 为 `0★`、85.0% `≤5★`、单日合并峰值高达 519–873 条的背景下，如何抽样区分 AI 批量生成的模板插件与持续维护的真实生态，并估算有效活跃池体量？
+- **多发布面分发断层（`docs/index.json` vs `tarball -w` vs GitHub-only）**：Market Index `format 1` 仅收录 npm 条目、预构建 `tarball`（17.3%）因 pnpm 11 原生构建脚本毒化 profile 而被官方推荐、纯 GitHub 尾部条目在 0009 被大量标为 `noindex`——三条安装与发现通道在可达性、24h 冷却期与更新滞后上如何分化？
+- **静态扫描失活与事后人工审核的扩展极限**：当目录增速维持 119–148 条/天，而 `capabilities.json` 停留在 22.7%、HTTP 路由披露全靠维护者人工复核真实安装产物时，哪些安全与质量信号能在不违背 `pr-check` fork-safe 边界的前提下重新自动化？
 
 ## 引用规范
 

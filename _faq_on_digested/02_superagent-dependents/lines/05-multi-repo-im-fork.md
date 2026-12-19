@@ -154,8 +154,7 @@ cat package.json | head -30; cat cordis.patch.yml | sed -n '1,35p'
 
 ## 待验证
 
-1. **`@vfvrpq/` 是否真的发到 npm**:`package.json` 没有 `private`,但 `README.md:15-21` 的安装路径是"读 SETUP.md 让智能体装",没说 `npm i`。
-2. **策略层的实例穿透**:`policyPart(instance.id)` 与 `kinds.get(id)` 的取值口径,两个 `im` 实例是否共享一份 allow list。
-3. **`session` 源的实际状态**:条目已插入、`inbound` 已改走 `receive`,但 `docs/012` 的步骤 2-4(面板准入表、`orchestrator_event` 工具)是否完成。
-4. **PR `follows` 跨仓撞号**:`README.md:80` 与 `013:237-255` 都承认未修;两个仓有同号 PR 时的实际表现。
-5. **与上游/其他契约插件的共存**:包名换了 scope 但 plugin id 未换,能否与 `trace`/`wechat-source` 这类按 `orchestrator` 服务与 `stateDir` 对接的插件同 profile 运行。
+1. **策略层的实例穿透**:`policyPart(instance.id)` 与 `kinds.get(id)` 的取值口径,两个 `im` 实例是否共享一份 allow list。
+2. **`session` 源的实际状态**:条目已插入、`inbound` 已改走 `receive`,但 `docs/012` 的步骤 2-4(面板准入表、`orchestrator_event` 工具)是否完成。
+3. **PR `follows` 跨仓撞号**:`README.md:80` 与 `013:237-255` 都承认未修;两个仓有同号 PR 时的实际表现。
+4. **与上游/其他契约插件的共存**:包名换了 scope(`@vfvrpq/dsh-superagent`,已在 npm 核实发布见「影响力」节)但 plugin id 未换,能否与 `trace`/`wechat-source` 这类按 `orchestrator` 服务与 `stateDir` 对接的插件同 profile 运行。

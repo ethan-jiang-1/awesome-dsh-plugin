@@ -1,5 +1,7 @@
 # HiSeax/dsh-windows-superagent — 16k 行的 Windows 分叉,给 Super-agent 补上微信与一块看板
 
+> **单源跳转（已升格为正式卡片）**：本页为 2026-11-25 调研快照归档；最新持续维护与结构化解读请直接读 [`_digested/view_proactive_agent/runtime-forks/01-hiseax.md`](../../../_digested/view_proactive_agent/runtime-forks/01-hiseax.md)（★★★ 正式卡）。
+>
 > `repo@2f3dd46`(2026-11-20;138★ / 1 fork)。上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`(24,565★ / 3,081 forks,2026-11-25)。注册表条目 [`HiSeax__dsh-windows-superagent--packages-dsh-windows-superagent.yml`](../../../data/plugins/HiSeax__dsh-windows-superagent--packages-dsh-windows-superagent.yml),类目 workflow。证据等级 ★★★(读了 README、两个 `package.json`、`cordis.patch.yml`、源码树并与上游逐文件比对;**没有**在 Windows 上实装运行)。
 
 ## 一屏事实
@@ -7,7 +9,7 @@
 | 项 | 值 |
 |----|-----|
 | 条目 / 类目 | HiSeax/dsh-windows-superagent#dsh-windows-superagent / workflow |
-| 自述 | "DeepSeek Harness team 的 dsh-superagent 研究原型的桌面 bundle 分支"——实际是 Windows 发布快照,不是 GitHub fork 关系 |
+| 自述 | GitHub 描述："Windows-friendly multi-agent orchestration for DSH: WeChat channel, ticket board, policy-driven accept, eval toolchain"——实际是 Windows 发布快照（`fork: false`），不是 GitHub fork 关系 |
 | 声量 | **138★ / 1 fork**,pushed 2026-11-20(实时值,非冻结边车) |
 | 包形态 | monorepo 两个 DSH 插件:`dsh-windows-superagent@0.2.6`(编排)+ `dsh-windows-superagent-board@0.2.6`(看板);均 `private: true`,MIT,不发 npm |
 | 代码规模 | 编排包 `src/` **114 个 TS 文件 / 16,078 行**(全部文件类型 133 个 / 19,286 行);看板包 **992 行 TS / 3,125 行**;测试 **78 个文件**(71 + 7) |
@@ -33,7 +35,7 @@
 
 ## 它到底是什么
 
-**不是薄封装,是深分叉。** 上游 `dsh-superagent` 的 **92 个 `.ts` 源文件 92/92 全在且全部被改**(全文件类型 111/111 也在);新增的 22 个文件集中在 `app/`(看板、团队、本地会话、心跳)与 `sources/weixin*`。包名与 plugin id 全部改成 `dsh-windows-superagent-*`(上游是 `dsh-superagent-*`),所以两者理论上可以在同一宿主的不同 profile 里并存。
+**不是薄封装,是深分叉。** 上游 `dsh-superagent` 的 **92 个 `.ts` 源文件 92/92 全在且全部被改**(全文件类型 111/111 也在);新增的 22 个文件集中在 `app/`(看板、团队、本地会话、心跳)与 `sources/weixin*`。包名与主 plugin id 改成 `dsh-windows-superagent-*`(上游是 `dsh-superagent-*`),但 `cordis.patch.yml:208-383` 末尾仍保留了两条 legacy 别名 preset(`dsh-superagent-worker` / `dsh-superagent-router`)以兼容改名前的会话,与上游 preset id 同名——因此与上游的并存只在不同 profile 里成立,同 profile 会在这两行撞 id。
 
 它继承的是上游的五段管线:
 
@@ -60,7 +62,7 @@ Source(GitHub / 飞书 / 本地会话 / 微信 iLink)
 
 1. **独立 profile**:建一个 `superagent` profile,在它的 `cordis.patch.yml` 里 `insert` 两个包的行;
 2. **junction**:`dsh plugin --profile superagent add "link:<本仓库路径>"` 在 profile 的 `node_modules` 下建目录联接(Windows 上是 junction);
-3. **配置**:profile 里给 `config.stateDir` 一个绝对路径(Windows 路径);worker preset 由包内 `cordis.patch.yml` 提供;看板作为第二个包单独 mount。
+3. **配置**:profile 里给 `config.stateDir` 一个绝对路径(Windows 路径);worker/router preset(及 `cordis.patch.yml:208-383` 的两条 legacy 别名 preset `dsh-superagent-worker` / `dsh-superagent-router`)由包内 `cordis.patch.yml` 提供;看板作为第二个包单独 mount。
 
 安装前置写在 `README.en.md:212-248`:clone → 构建 → 建 profile → mount orchestrator → 设 `stateDir` → mount board → 启动检查。`scripts/install-windows.ps1` 会拒绝低于 0.2 的 `dsh`(0.1.x 没有 `--profile`)。
 
@@ -111,7 +113,7 @@ Source(GitHub / 飞书 / 本地会话 / 微信 iLink)
 
 - **它是依赖者里唯一过百星的**(138★;第二名的真依赖是 local 的 11★)。在一圈个位数分叉里,这个量级说明它至少被一部分人当成"能跑起来的 Windows 版"。
 - **它补的是上游明确不覆盖的面**:上游 README 自己说 prototype 面向团队仓库、Unix 实践;HiSeax 把"Windows + 微信 + 看板"做成了发布快照。
-- **分叉密度高**:92/92 文件全改、+22 文件、16k 行、65 个测试文件——不是改两行路径就发版的玩票。
+- **分叉密度高**:92/92 文件全改、+22 文件、16k 行、78 个测试文件(71 + 7)——不是改两行路径就发版的玩票。
 - **它没有改设计**:五段管线、Mandate、Subscription 语义与上游一致;新增的是部署面(OS、渠道、面板)。这正是"依赖"与"复刻"的分界。
 
 ## 界面体验
@@ -141,7 +143,7 @@ Source(GitHub / 飞书 / 本地会话 / 微信 iLink)
 ## 可信度与复现
 
 - **读过**:`README.en.md` / `README.md`、两个 `package.json`、`packages/dsh-windows-superagent/cordis.patch.yml`、`src/` 目录与关键文件(`admission.ts`、`policy.ts`、`core/tickets.ts`、`executor/dsh.ts`、`sources/weixin*.ts`、`infra/environment.ts`)、看板 `src/` 清单、上游 `docs/001-003`。
-- **比过**:上游 `src/` 92 个文件与 HiSeax 同名文件逐个 `cmp`,全部不同;抽样 diff 行数;新增 22 个文件;测试文件 65 个;peer 23 条。
+- **比过**:上游 `src/` 92 个文件与 HiSeax 同名文件逐个 `cmp`,全部不同;抽样 diff 行数;新增 22 个文件;测试文件 78 个(71 + 7);peer 23 条。
 - **没做**:Windows 实机安装/运行、看板 smoke、微信扫码链路、与上游同 profile 共存、`vHao11` 中间层的许可证与改动范围。
 - **复现**:
   ```sh

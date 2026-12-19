@@ -1,5 +1,7 @@
 # 06 · NelsonLongXiang/dsh-open-a2a-net — 只 vendor 2,088 行内核,把 A2A 网络套在外面
 
+> **单源跳转（已升格为正式卡片）**：本页为 2026-11-25 调研快照归档；最新持续维护与结构化解读请直接读 [`_digested/view_proactive_agent/runtime-forks/03-nelson.md`](../../../_digested/view_proactive_agent/runtime-forks/03-nelson.md)（★★★ 正式卡）。
+>
 > `NelsonLongXiang/dsh-open-a2a-net@4151721`(2026-11-25 15:51 +0100;10★),包 `@nelsonlongxiang/dsh-open-a2a-net@0.8.1`。上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`。证据等级 ★★★:读了 `THIRD_PARTY_NOTICES.md`、`src/superagent/` 的完整目录与主要文件、`cordis.patch.yml`、`docs/design/{114-task-authorization,assignment-card-lifecycle,superagent-a2a-spec,superagent-a2a-watch}.md`,并把 vendored 目录与上游逐个 `cmp`;**没有**在真实 A2A 节点上跑,没有跑它的 366 个 spec。
 
 ## 一屏事实
@@ -21,7 +23,7 @@
 |----|-------------|
 | GitHub | **10★ / 3 forks / 10 watchers / 38 open issues**;created 2026-08-19,pushed_at **2026-11-25T16:58:52Z**;`fork: false`;topics `a2a, a2a-protocol, agent-network, deepseek-harness, dsh-plugin, p2p` |
 | npm | **已发布且持续发版**:`latest = 0.8.2`、`preview = 0.8.1-preview.29`,可见版本自 0.5.13 起;maintainer `yuanguang`,homepage 直接指向 npm 包页 |
-| 注册表 | `data/plugins/NelsonLongXiang__dsh-open-a2a-net.yml`,类目 **remote**(13,136 条里 365 条),条目描述自己写"0.8 预览版" |
+| 注册表 | `data/plugins/NelsonLongXiang__dsh-open-a2a-net.yml`,类目 **remote**(13,136 条快照时 365 条);冻结快照时条目描述写"0.8 预览版",Sync 0008 起已移除"0.8 预览"措辞并追加 HTTP 路由无 DSH 访问检查的风险披露 |
 
 10★/3 fork 是**小**;它也不是"机构背书"——上游 `deepseek-ai` 的 2.4 万★(实时 24,570)与它无关,它是一条独立开发的网络协议实现。38 个 open issue 至少说明它在被持续开发(是否全为作者自己的记录,未核)。
 被谁用:注册表里 `NelsonLongXiang` 只出现 2 次,都是同一作者的仓;`a2a-net` 这个 CLI 名没有被任何第三方条目引用。**未见**第三方依赖它的 vendor 目录或 superagent host;3 个 fork 的内容未核。

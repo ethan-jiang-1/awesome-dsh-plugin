@@ -1,6 +1,6 @@
 # A02 · 16 个名字,9 个真依赖:superagent 插件的四种接法
 
-> 数据基线:注册表 `main@8f1a1800e`(2026-11-25,13136 条,**冻结快照,0008 起同名命中 16→20 待验,见 [00-index](../00-index.md)**);上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`(实时 24,565★ / 3,081 forks,2026-11-25);16 个候选各自浅克隆到下表 HEAD。星标全部为 2026-11-25 实时 API 值,**不引用冻结边车**。方法见 [question.md](question.md)。
+> **归档边界声明（单源维护）**：本目录是 `main@8f1a1800e`（2026-11-25，13,136 条）的一次性深读快照归档；上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`（2026-11-25 实时 24,565★ / 3,081 forks），16 个候选浅克隆至下表 HEAD，星标为 2026-11-25 实时 API 值，**不引用冻结边车**。**所有后续追踪、Sync 0008/0009 新成员（`chenkai2/dsh-superagent-dingtalk` D1、`ITC-cloud-soft/biz-ai#superagent-source` D2、`BioAIEvolu/dsh-superagent-ptc` / `geyonder/dsh-superagent-fleet#package` / `Jon-Gaara/dsh-agent-orchestrator` D3）与最新实时数据，一律以 [`_digested/view_proactive_agent/`](../../_digested/view_proactive_agent/README.md) 为唯一权威源。** 方法见 [question.md](question.md)。
 
 ## 一句话答案
 

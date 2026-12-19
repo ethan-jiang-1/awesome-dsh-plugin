@@ -1,5 +1,7 @@
 # mengzhongjie/dsh-superagent-local — 把"一个 GitHub 仓库"换成"坐在这台机器前的人"
 
+> **单源跳转（已升格为正式卡片）**：本页为 2026-11-25 调研快照归档；最新持续维护与结构化解读请直接读 [`_digested/view_proactive_agent/runtime-forks/02-local.md`](../../../_digested/view_proactive_agent/runtime-forks/02-local.md)（★★★ 正式卡）。
+>
 > `repo@fe5929a`(2026-11-08 19:12 +0800;11★ / 1 fork,pushed 2026-11-08)。上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`(`dsh-superagent@0.1.0`,24,570★ / 3,081 forks,API 2026-11-25)。注册表条目 [`mengzhongjie__dsh-superagent-local.yml`](../../../data/plugins/mengzhongjie__dsh-superagent-local.yml),类目 workflow。证据等级 ★★★(README、CHANGELOG、SETUP、`docs/`、`package.json`、`cordis.patch.yml` 与 `src/` 关键模块都读过;**没有**实装运行)。
 
 ## 一屏事实

@@ -1,6 +1,8 @@
 # 分线册 · 每条"明显依赖或衍生"各一页
 
-> 入册标准:**必须能指出对 `dsh-superagent` 的明显依赖,或是它的一种衍生**。只靠名字里有 superagent、但代码/契约/设计上都对不上的,不入册(排除名单见文末)。数据基线:注册表 `main@8f1a1800e`(13136 条,2026-11-25 冻结;0008 起同名命中 16→20,+4 待验,见 [00-index](../../00-index.md)),候选各自 HEAD,星标 2026-11-25 实时值。
+> **归档边界声明（单源维护）**：本分线册是 `main@8f1a1800e`（2026-11-25，13,136 条）的一次性调研快照归档。其中 **6 条核心线已升格为 [`_digested/view_proactive_agent/`](../../../_digested/view_proactive_agent/README.md) 正式 ★★★ 单卡**（01→`runtime-forks/01-hiseax`、02→`runtime-forks/02-local`、03→`runtime-forks/04-desktop`、06→`runtime-forks/03-nelson`、07→`contract-extensions/01-trace`、10→`design-derivatives/01-mycf711`），各页顶部均已挂单源跳转提示；Sync 0008/0009 新成员（`biz-ai#superagent-source` D2、`dsh-superagent-dingtalk` D1、`ptc`/`fleet`/`dsh-agent-orchestrator` D3）与所有实时指标均仅在 [`_digested/view_proactive_agent/`](../../../_digested/view_proactive_agent/README.md) 持续维护。
+>
+> 入册标准：**必须能指出对 `dsh-superagent` 的明显依赖，或是它的一种衍生**。只靠名字里有 superagent、但代码/契约/设计上都对不上的，不入册（排除名单见文末）。数据基线：注册表 `main@8f1a1800e`（13,136 条，2026-11-25 冻结），候选各自 HEAD，星标 2026-11-25 实时值。
 
 ## 怎么读
 
