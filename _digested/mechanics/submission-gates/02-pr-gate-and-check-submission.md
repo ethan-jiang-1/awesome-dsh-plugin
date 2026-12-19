@@ -1,6 +1,6 @@
 # 02 · pr-gate 与 check-submission:判决机
 
-> 基线:`upstream@8f1a1800e`(2026-11-25 复核;`pr-gate.yml` **375 行零 diff**、`check-submission.mjs` **584 行零 diff**,held-rescan 258→**262 行**——涨的 4 行是 job 级 fork 门)。0001 最大变更:commit floor 删除(#4196)+ 已收录仓库豁免 + 非法扩展名的显式归因。**0002 最大变更:非法 YAML 的显式归因(#4680)+ held-rescan 收编"CI 从未运行"的 PR(#2202)。** 0003/0006 对本专题零 diff;**0004 对 pr-gate 的唯一改动是 `npm ci` 的 registry 环境变量(:96-102),其余全是行号 +6**。**0007 对判决机同样零改动**——判据、阈值、出口一字未动,唯一变化在"谁在跑"这一层,见文末 0007 一节。**0008 对判决机继续零 diff**(0005 起连续;pr-gate 375、check-submission 584、held-rescan 262 本轮均未动),变化仍在合同文本:contributing 新节第一次把「两张 check 合起来才是合同」写给投稿人,见文末 0008 一节。**最近核验:`9dd2d8e54`(2026-12-04)。**
+> 基线:`upstream@edb224dca`(2026-12-19 复核,merge commit `1afbefebd`;`pr-gate.yml` **375 行零 diff**、`check-submission.mjs` **584 行零 diff**、`held-rescan.yml` **262 行零 diff**)。0001 最大变更:commit floor 删除(#4196)+ 已收录仓库豁免 + 非法扩展名的显式归因。**0002 最大变更:非法 YAML 的显式归因(#4680)+ held-rescan 收编"CI 从未运行"的 PR(#2202)。** 0003/0006 对本专题零 diff;**0004 对 pr-gate 的唯一改动是 `npm ci` 的 registry 环境变量(:96-102),其余全是行号 +6**。0007 仅在 `held-rescan.yml` 加 4 行 job 级 fork 门(:44-47),判决机本身零 diff;**0005–0009 连续五轮判决机核心零 diff**(pr-gate 375、check-submission 584 未动),0008/0009 变化都在合同文本与人工评审闭环(`contributing.md` 300→**308** + 事后 HTTP 路由披露规模化与官方迁移指南),见文末 0008/0009 两节。**最近核验:`edb224dca`(2026-12-19)。**
 
 ## 分工
 
@@ -107,9 +107,9 @@
 
 0002 唯一改动(233→258 行):gate 过滤条件从 `gate !== 'SUCCESS'` 放宽为 `gate !== 'SUCCESS' && gate !== undefined`(:143),于是**根本没有 gate 判决**的 PR 也进队列。理由是:"A pull request whose branch conflicts with main has no merge ref, so GitHub never creates its `PR check` run"——**#2202 因此在作者四次追问下干等**。NEUTRAL 仍被排除(gate 跑过、只是配额耗尽 fail-open),两者不可混为一谈。
 
-配套:issue 表格新增 `gate` 列(✅/—,:194/:229),表头改为"green **or has never had the chance to run**",并明确补救手段是**维护者 rebase 到 main**,不是让作者 push。
+配套:issue 表格新增 `gate` 列(✅/—,:194/:229),导语改为"green **or has never had the chance to run**"(:207-208),并明确补救手段是**维护者 rebase 到 main**,不是让作者 push。
 
-**0007:258→262,只多了一道 job 门。** 新增的 4 行是 :44-47(三行注释 :44-46 + 一行 `if` :47,`if: github.repository_owner == 'awesome-dsh-plugin' || github.event_name == 'workflow_dispatch'`),上面那些判据与表格**一行没动**——过滤条件仍在 :143,gate 列仍在 :194,表头仍在 :229。对本仓的后果很具体:**每日 06:19 UTC 重生成那枚 tracking issue 的 job 在 fork 上不再自动跑**,所以本仓不会有自己的 held 队列;上游照常。
+**0007:258→262,只多了一道 job 门。** 新增的 4 行是 :44-47(三行注释 :44-46 + 一行 `if` :47,`if: github.repository_owner == 'awesome-dsh-plugin' || github.event_name == 'workflow_dispatch'`),上面那些判据与表格**一行没动**——过滤条件仍在 :143,gate 列仍在 :194/:229,导语仍在 :207-208。对本仓的后果很具体:**每日 06:19 UTC 重生成那枚 tracking issue 的 job 在 fork 上不再自动跑**,所以本仓不会有自己的 held 队列;上游照常。
 
 ## 0007:判决机零 diff,只换了"谁在跑"
 
@@ -125,6 +125,13 @@
 ## 0008:继续零 diff;「两张 check 合起来才是合同」第一次写进了合同
 
 `pr-gate.yml`(375)、`check-submission.mjs`(584)、`held-rescan.yml`(262)本轮零 diff——上文的常量表、两级准入日期、四种出口、`hasBundle()` 三层、403 三义、memo、已收录豁免、非法 YAML 归因、判决翻译表**全部继续有效**。变化在 `contributing.md`(+40/−10):新节「What is enforced, and what a maintainer reads」(:35-52)把 0004 这里补过的那条边界**以合同文本的形式写给投稿人**:CI 红叉清单五项(filename↔slug、url 形状、category 枚举、description.en 非空单行、icon/tarball 托管与类型)全部落在 pr-check 侧的 `validateEntries()`;清单里**没有一项**来自这个校验器——实质判据(dsh.bundle、年龄、条数)一项没写,与"两份 check 各管半边、单看一张都会高估"的分工完全一致。维护者清单(name 形状、`#sub` 标签、描述真实性、分类贴切)则是两台机器都刻意不判的部分。顺带:`npm ci && node scripts/generate-readme.mjs` 被写明是"最接近本地自查的东西"(:63)——投稿人从此有一个能在本机复现 pr-check 第 5 步的命令;实质层(pr-gate)依旧没有本地等价物(它需要 token 与 base 上下文),这一点合同没写,也不用写。
+
+## 0009:继续零 diff;发版后安装行为进合同,事后路由披露形成复核闭环
+
+`pr-gate.yml`(375)、`check-submission.mjs`(584)、`held-rescan.yml`(262)本轮仍零 diff——`pr-gate` 依旧只验 `dsh.bundle`/年龄/条数,不查 npm registry 也不检插件是否注册了未鉴权 HTTP 路由。本轮与投稿验收直接相关的变化全部发生在合同与人工审计层:
+
+- **`contributing.md` +8(300→308,PR #21964)**:新增 `### Installing what you just published / 装你刚发的那一版`(:108-114),把 DSH `0.2.2-rc.5`(pnpm `11.28.5`)实测的两条安装行为写进文档——(1) 24 小时冷却期(pnpm 静默跳过 <24h 新版,实装需显式 `@1.2.3`);(2) 原生构建脚本依赖(`node-pty` 触发 `ERR_PNPM_IGNORED_BUILDS` 并毒化同一 profile 后续 10/10 安装,须在 `pnpm-workspace.yaml` 配 `allowBuilds`,pnpm 11 已忽略 `onlyBuiltDependencies`),以此解释为何原生构建插件应使用 YAML `tarball:` 预构建字段。
+- **事后人工 HTTP 路由披露规模化与官方迁移指南(`site/guides-content.mjs:810-910`)**:维护者在合并后审计真实安装源(`npm > tarball > GitHub`)并往 YAML 描述追加无鉴权提示的条目已达 **1,030 / 16,390 (6.28%)**(`census.py` `HTTP_NO_CHECK_RE` 口径;另含 0009 新措辞 `without DSH route admission` 151 条去重共 1,179 / 7.19%)。0009 上线的官方指南 **`dsh-route-admission-and-023-migration`** 明确了通过人工复核移除披露的 4 种合规路径(`connection.requestRejection`、`connection.admit`、`ctx.connection.fetch.register`、或 `auth: "required"` + `engines.dsh >= 0.2.3`),并强调发过 npm 的插件必须先发布修复版到 npm `latest` 再提 PR 删披露(单修 GitHub `main` 会被维护者 hold,:1026)。
 
 ## 待复核
 

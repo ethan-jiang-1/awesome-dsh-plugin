@@ -20,7 +20,7 @@ _change_log/
 ├── 0006-efe602e7b-to-29b3ed46e.md       # 18 天 / 6494 commits / 7924→11744 条 (+3820)
 ├── 0007-29b3ed46e-to-8f1a1800e.md       # 8 天 / 2431 commits / 11744→13136 条 (+1392)
 ├── 0008-8f1a1800e-to-9dd2d8e54.md       # 9 天 / 2513 commits / 13136→14730 条 (+1594)
-
+└── 0009-9dd2d8e54-to-edb224dca.md       # 15 天 / 3020 commits / 14730→16390 条 (+1660)
 ```
 
 编号递增。`0000` 只记录开始消化时的 checkout；同步记录从 `0001` 起。本仓库没有版本号，所以文件名用短 hash 对：`0004-4693e5a83-to-<new>.md`。
@@ -33,7 +33,9 @@ _change_log/
 > ```
 > 该 fetch 用了约 5 分钟(经 tail 管道时不刷新进度,容易误判成卡死;用 `job_output` 等它结束)。macOS 没有 `timeout` 命令,别指望用它兜底。
 >
-> **0008 实测**(2026-12-05):同一通道(https `ls-remote` 秒回 + 调优参数 fetch)一次成功,merge 前二次探活确认 tip 未再移动;`git merge-tree --write-tree` 预检无冲突后 `--no-ff` 合入。9 天 2513 提交,源码侧 13 文件(+805/−49)但有**两个新机制族**:定向探针(`PROBE_TARGET_REPO` 精确刷单仓缓存,`probe-target.mjs` 三分选择 + `check-probe-target.mjs` CI 预检 90%/50% 覆盖率门,probe-npm/readmes 接入)与截图缓存击穿(`screenshot-bust.mjs` ETag→12字符 URL 版本号,治 weserv 一年缓存换图不生效);另 build-site.yml 加 Pages artifact 可见性等待(+69/−21)、pr-check +8 是两个测试步、contributing +40/−10 是门禁文档(判据连续第三轮零改动)。census 在 14730 条上一次通过、0 解析失败(连续第二轮);`stars.json` 全文件重排是序列化假象(值零改动),`screenshots.json` 首次增长(+1),CRLF 69→83。
+> **0009 实测**(2026-12-19):同一通道 https fetch 一次成功,`--no-ff` 合入 `1afbefebd`,无冲突。15 天 3020 提交 / 2417 文件(+19754/−3198),其中 `data/plugins/` 2395 文件(A=1779 / D=119 / M=487 / R=10),条目 14730→**16390(+1660 净增,+11.3%;15788 唯一仓)**。上游核心变更集中在五条线:(1) `probe-downloads.mjs` + `download-window.mjs` 合并 `npmjs.org` + `npmmirror` 双源 30 天下载量(`413e53fda`);(2) `build-site.mjs`(1325→1795 行)与 `site/`(顶层 7→11 文件)上线 10 篇双语原创指南、8 个旗舰分类导语、`isIndexablePlugin`(`stars>=15 || dl>=5000`)SEO 门控、AdSense 收窄至原创页与 `/p/` 零广告 + 第一方能力审计卡片、`?stack=` 装机单,同时 `check-site-health.mjs` 改读 `/catalog.json`;(3) `build-site.yml` 补 `screenshots-v1-` 独立缓存(`#22117`);(4) `contributing.md` 补 24h 冷却期与 `allowBuilds`(`#21964`),门禁判据连续第四轮零改动;(5) `#2976` decay 集中清退 −64 死链 / 5 改指(`260a6eefb`)。同轮完成研究工具链全面修复(`census.py` 撇号 bug 终结 0006–0008 "5% 缺中文" 误报、`delta.py` `most_common(40)` 截断修复、`live_probe`/`fresh_probe`/`cardmeta`/`svggen` 与 `check-alignment.mjs`)及三层实时探测全量落盘(`live-2026-12-19`、`radar-0008` 补采、`radar-0009`、`stars-2026-12-19` 99.1%)。
+>
+> **0008 实测**(2026-12-05):同一通道(https `ls-remote` 秒回 + 调优参数 fetch)一次成功,merge 前二次探活确认 tip 未再移动;`git merge-tree --write-tree` 预检无冲突后 `--no-ff` 合入。9 天 2513 提交,源码侧 13 文件(+805/−49)但有**两个新机制族**:定向探针(`PROBE_TARGET_REPO` 精确刷单仓缓存,`probe-target.mjs` 三分选择 + `check-probe-target.mjs` CI 预检 90%/50% 覆盖率门,probe-npm/readmes 接入)与截图缓存击穿(`screenshot-bust.mjs` ETag→12字符 URL 版本号,治 weserv 一年缓存换图不生效);另 build-site.yml 加 Pages artifact 可见性等待(+69/−21)、pr-check +8 是两个测试步、contributing +40/−10 是门禁文档(判据连续第三轮零改动)。2026-12-19 对 0008 记录做四项勘误(`data/plugins/` 实为 2031 文件 A1626/D32/M363/R10、CI 唯一测试 6→8、新 owner ≥2 条 126、中文描述实为 100.0%)并补采 0008 雷达(1567/1588 仓,28 个 ≥30★);`stars.json` 全文件重写查实为 `260ad6cda` 缩进重排,`screenshots.json` +1 为社区 PR `#18969`。
 >
 > **0005 实测**:同一套 https `ls-remote` + 调优参数 `fetch` 一次成功(7 天 2149 提交、1535 文件)。这一轮**源码零 diff**——`scripts/`、`site/`、`.github/workflows/`、`package.json` 全未动,变化只有名单(+1281/−61)与 `contributing.md` 一节文档;因此六个机制专题按「无对应 diff」处理,唯一例外是 submission-gates 的文档段。另:`census.py` 增加了 JSON-in-.yml 回退(本轮 2 条新条目实际是 JSON),否则分母会静默少 2。
 >

@@ -1,6 +1,6 @@
 # 03 · regate 与 check-bleed:判决保鲜与描述污染检测
 
-> 基线:`upstream@9dd2d8e54`(2026-12-04 复核;regate.yml **373 行零 diff**、check-bleed **94 行零 diff**——fork 门、七类理由与调度档全部原样)。0003/0004/0006/0007/0008 对这两份文件都是零 diff;0004 **动了 regate 的两个输入时钟**,0007/0008 各只动了其中一个——三轮对照见下节末那三段。**最近核验:`9dd2d8e54`(2026-12-04)。**
+> 基线:`upstream@edb224dca`(2026-12-19 复核,merge commit `1afbefebd`;regate.yml **373 行零 diff**、check-bleed **94 行零 diff**——fork 门、七类理由与调度档全部原样)。`check-bleed.mjs` 自 0003–0009 连续七轮零 diff,`regate.yml` 除 0007 加 4 行 fork 门外同样零 diff;0004 **动了 regate 的两个输入时钟**,0007/0008/0009 连续三轮都只动了 `checkChangedAt` 一侧——四轮对照见下节末那四段。**最近核验:`edb224dca`(2026-12-19)。**
 
 ## regate.yml(373 行):判决是快照
 
@@ -48,9 +48,11 @@ if (checkRedFresh && !aged && !unverified && !faulted) continue   // :302
 
 **唯一的空白仍是观测**:本仓既没有开放 PR 队列可看,regate 又被门挡住不跑,所以"上游要排几轮才清空"这里照旧不给数字——与 0004 同一条限制。
 
-**0008:时钟形状与 0007 完全相同——`checkChangedAt` 又动了,`gateChangedAt` 仍不动。** 本轮 `checkChangedAt` 的四个输入里三个有新 commit:`.github/workflows/pr-check.yml`(+8,两个测试步)、`scripts/build-site.mjs`(+12/−4,1325 行,截图 `v` 参数等)、`scripts/lib`(新增 `probe-target.mjs`、`screenshot-bust.mjs`);`scripts/generate-readme.mjs` 零 diff。`gateChangedAt` 的两个输入(`pr-gate.yml`、`check-submission.mjs`)连续第二轮零 diff。按代码可推:上游开放 PR 里**当前为红的 `check` 集体变 `checkStaleRed`** 进 blocking 档(:308),`Submission gate` 判决不会变 `stale`——每轮仍 20 名额(`MAX_RERUNS`);重问仍只针对"红 check 是不是旧代码造成的"。0007 待复核里那条"目录粒度是否过宽"的疑问,本轮又添一个数据点:两个纯探针辅助文件(与门禁无关)同样被算成"检查代码变了"。观测空白照旧。
+**0008:时钟形状与 0007 完全相同——`checkChangedAt` 又动了,`gateChangedAt` 仍不动。** 本轮 `checkChangedAt` 的四个输入里三个有新 commit:`.github/workflows/pr-check.yml`(+8,两个测试步)、`scripts/build-site.mjs`(+12/−4,1325 行,截图 `v` 参数等)、`scripts/lib`(新增 `probe-target.mjs`、`screenshot-bust.mjs`);`scripts/generate-readme.mjs` 零 diff。`gateChangedAt` 的两个输入(`pr-gate.yml`、`check-submission.mjs`)连续零 diff。按代码可推:上游开放 PR 里**当前为红的 `check` 集体变 `checkStaleRed`** 进 blocking 档(:308),`Submission gate` 判决不会变 `stale`——每轮仍 20 名额(`MAX_RERUNS`);重问仍只针对"红 check 是不是旧代码造成的"。0007 待复核里那条"目录粒度是否过宽"的疑问,本轮又添一个数据点:两个纯探针辅助文件(与门禁无关)同样被算成"检查代码变了"。观测空白照旧。
 
-## check-bleed.mjs(94 行,**未变**;0003/0004/0006/0007 均零 diff):跨条目文本污染指纹
+**0009:连续第三轮单侧推进——仅 `scripts/build-site.mjs` 改动就推前了 `checkChangedAt`,`gateChangedAt` 继续冻结。** 本轮 `checkChangedAt` 的四个输入里三个零 diff(`.github/workflows/pr-check.yml`、`scripts/generate-readme.mjs`、`scripts/lib`),唯独 `scripts/build-site.mjs` 大幅扩写(+538/−68,1,325→**1,795** 行:指南页/GEO/索引门槛 `dl >= 5000`/`downloadsNpm` 拆分字段);`gateChangedAt` 的两个输入(`pr-gate.yml`、`check-submission.mjs`)连续零 diff。按代码可推:上游开放 PR 里当前为红的 `check` 再次集体变 `checkStaleRed` 进 blocking 档(:308),而 `Submission gate` 判决不变 `stale`——因为 `pr-check.yml` 第 14 步跑 `build-site.mjs`,站点生成脚本的任何改动都会让红 `check` 获得一次重判机会。观测空白照旧。
+
+## check-bleed.mjs(94 行,**未变**;0003–0009 连续零 diff):跨条目文本污染指纹
 
 #1348 案的产物:一个声称刷新 dsh-notifier 条目的 PR,顺手把 dsh-notifier 的新句子追加到了无关插件 dsh-cyber-particle 的描述上。发生过两次,YAML 合法、README 能再生、lint 干净——没有检查看「PR 是否碰了它不该碰的条目」。检测机制:
 
