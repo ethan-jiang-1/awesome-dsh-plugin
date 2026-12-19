@@ -6,20 +6,20 @@ positioning: "`sidleo/dsh-plugins-plus`：一个 bundle 装两个「-plus」组�
 takeaway: "README 描述按 preset 接管 built-in rows；npm 0.2.0 源码 pin 尚未对齐，接管与回滚行为暂列概念参考。"
 read_when: "要替换宿主自带实现；或要设计「按 preset 生效」的默认值管线。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 接管套件 · dsh-plugins-plus:不叠加能力，换掉宿主自带的那一行
 
 > **研究范围**：npm `@sidleo3/dsh-plugins-plus@0.2.0` 的 registry tarball metadata、integrity 和版本化 README 已核；**尚未找到与该 tarball 对齐的目标仓库 commit/tag**。metadata `gitHead=b0f2337…` 实际 GitHub manifest 标 `0.1.8`，另一个 `0.2.0` 发布提交也不是 metadata `gitHead`，故本卡不引用目标 checkout 源码为 npm 0.2.0 的实现。DSH 通用接缝对照为 `@deepseek-ai/dsh@0.2.1-rc.3`。细节见[`06 源码复核`](./_证据/06_接管套件-dsh-plugins-plus-源码复核.md)。
 > **证据成熟度**：产品概念为 `概念参考`；目标接管 planner、回滚、迁移和 HMR 只能按 `[DOC]`，不是目标包的机制参考；无 `[RUN]`，不能称行为参考。
 > **类**:`1` 壳与工作台 · **层**:**4**（身份/preset）→ 5（默认值）→ 3（设置槽位）
-> **采用信号**：★ 0 / npm 月下载 6,094（2026-10-31；npm 下载≠用户数；无目录收录）
+> **采用信号**：★ 0 / npm 月下载 6,094（2026-10-31；npm 下载≠用户数） · **注册状态：`off-registry`**（未收录于 `data/plugins/` Sync 0009 16,390 条）
 > **一句话 [DOC]**：README 将其描述为一个 bundle，为两个 built-in discovery components 提供按 agent preset 的接管开关、preset 配置和 legacy import。
 > **借鉴价值（概念级）**：**① takeover 应明确替换目标和作用域；② 默认不开启破坏性替换；③“恢复默认”、旧配置导入、已有 session 的生效时点都必须在文档中说明。以上是设计问题清单，不代表目标包 0.2.0 的实现已核。**
 
 > **样本档案**
 > **repo**:[`sidleo/dsh-plugins-plus`](https://github.com/sidleo/dsh-plugins-plus) · **npm**:`@sidleo3/dsh-plugins-plus` · **版本**:`0.2.0`
-> **目录条目**:**无**（npm/repo 有发布声明，但本仓 `data/plugins/` 未收录）
+> **目录条目**:**`off-registry`（注册表外）**（npm/repo 有发布声明，但 Sync 0009 `edb224dca` `data/plugins/` 16,390 条中未收录）
 > **装法**:`dsh plugin --profile <profile> add @sidleo3/dsh-plugins-plus` → 重启（README；本次未实测）
 > **证据链**：README 摘录见[`02 产品形态`](./_证据/02_产品形态-原始挖掘.md) §一；npm tarball、`gitHead` 冲突、可确认的 DSH 通用契约及待补 provenance 见[`06 源码复核`](./_证据/06_接管套件-dsh-plugins-plus-源码复核.md)。
 
@@ -137,7 +137,7 @@ updated: 2026-10-31
 |---|---|
 | GitHub | ★ 0 / forks 0 / issues 0（API 快照 2026-10-31；repo 较新） |
 | npm | `@sidleo3/dsh-plugins-plus@0.2.0`；月下载 6,094（last-month，含 CI/镜像） |
-| 目录 | 未收录于 `data/plugins/`；来自直接 npm/repo 发现 |
+| 目录 | **`off-registry`**（Sync 0009 `edb224dca` `data/plugins/` 16,390 条中未收录；来自直接 npm/repo 发现） |
 | release source pin | registry `gitHead=b0f2337…` 对应仓库 manifest v0.1.8；GitHub `d85af4c` 提交写 v0.2.0，但不是 `gitHead`，且没有 tag 与 tarball provenance 证明二者内容相同 |
 
 **证据结论**：产品定位与交互为概念参考；npm `0.2.0` 的 takeover planner、migration、rollback 不能标机制参考，直到目标 tarball 源码与源码 pin 对齐。DSH rc.3 的 patch/config-editor/session 通用契约可独立引用，但不得代替目标实现证据。

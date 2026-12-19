@@ -6,8 +6,8 @@ positioning: "原生首启只有令牌门与一个单步账本；四家样本怎
 takeaway: "原生不提供“装完第一屏”：令牌门之后直接是空界面，首启必须由产品自己回答。"
 read_when: "要设计首次体验；或判断能不能复用 DSH 的原生首启账本。"
 status: living
-updated: 2026-11-01
-budget: 160
+updated: 2026-12-19
+budget: 185
 ---
 # 阶段④ · 首启
 
@@ -30,11 +30,11 @@ budget: 160
 
 **首启账本**（`settings.onboarding`）能力与边界 `[DSH]`：
 
-- 列表槽，按 `order` **升序**投影，**一次只挂一个 step**（`dsh-client-ui-settings-general/lib/client.js:1169-1183`、`:489-496`）；
-- **宿主自带两个**：`welcome-notice`（`order: -100`，**Desktop 里不注册**）与 `deepseek-official`（`order: 0`，模型登录）（`dsh-client-ui-settings-models/lib/client.js:4502-4515`）；
+- 列表槽，按 `order` **升序**投影，**一次只挂一个 step**（`0.3.0-rc.4` `dsh-client-ui-settings-general/lib/client.js:2,10`）；
+- **宿主自带两个**：`welcome-notice`（`order: -100`，`const nativeShell = 'dshDesktop' in globalThis`，**Desktop 里不注册**）与 `deepseek-official`（`order: 0`，模型登录）（`0.3.0-rc.4` `dsh-client-ui-settings-models/lib/client.js:20`）；
 - 它只是"设置面板里的一串步骤"，**不保证抢到首屏**；完成或跳过把所有权交给下一个 `[CARD]`。
 
-**另有 `OPTIONAL_BUNDLES`**：12 个出厂自带但默认关闭的实验 bundle，由插件管理器以"关着"的形式提供 `[DSH]`（`dsh-app-boot/lib/index.js:579-590`）。这是原生离"再装点什么"最近的东西，但它是开关，不是推荐。
+**另有出厂可选与按需 bundle**：`0.3.0-rc.4` 已将清单迁入 `@deepseek-ai/dsh-official-bundles`——含 **19 个**默认关闭的 `OPTIONAL_BUNDLES`（`:43-63`）、**2 个** `ON_DEMAND_BUNDLES`（`:65`）与 **7 个** `CONNECTOR_BUNDLES`（`:71-79`）`[DSH]`。它们是按需开关或连接器目录，仍不是首启向导。
 
 ## 2. 实测读到什么
 
@@ -70,6 +70,8 @@ budget: 160
 [`42`](./42_命令即验收面-dsh-tool-guardian.md) 会话内命令（`input` 决定路由）·
 [`43`](./43_预置工作区与自有会话-dsh-24pa.md) 直接摆好工作区与会话（冲突时换 id，不覆盖）。
 
+**外部凭据型插件的两种补法（Sync 0007–0009 样本）**：① 缺 token 时用 `disabled: !!js (process.env.TOKEN ?? '') === ''` 关掉 MCP 行，留一页常开的双态 `SKILL.md` 引导用户配密钥再重启，避免首启出现十几个永远 401 的工具（`superdesigndev/treg`）；② 需 OAuth 2.1 登录时提供独立 CLI 登录写 `0600` 令牌文件，再由插件 15s mtime 热重同步免重启切出授权工具（`yikart/AiToEarn`）。
+
 ## 4. 三条判据
 
 1. 你有没有回答"第一次打开看到什么"？没回答就是交给用户猜。
@@ -90,7 +92,7 @@ budget: 160
 | 想要的效果 | 原语（`ctx.*`，web profile 里都在） | 证据 |
 |---|---|---|
 | 首屏注入一段 | `webServer.tapIndex(html => …)` | `[RUN]` 探针注入的标记出现在真实首屏 |
-| 自定义页 / 路由 | `webServer.register(route)`、`registerFallback(handler)` | `[DSH]` 契约 |
+| 自定义页 / 路由 | `webServer.register(route)`、`registerFallback(handler)`（**必做宿主准入**） | `[DSH]` `dsh-host-webserver/lib/index.js:378,653-675` |
 | **另起一个会话** | `agents.create({ sessionId, meta: { cwd, agentPreset }, seed })` | `[RUN]` 会话真的落盘到 `sessions/<cwd 编码>/<id>/` |
 | 工作区 | `workspaceRegistry.create(path, title)`、`workspaceController.initializeDefault()` | `[RUN]` 目录不存在会 `ENOENT: realpath` |
 | 会话目录 | `workingDirectory.set(agent, path)` | `[DSH]` 契约 |
@@ -100,6 +102,8 @@ budget: 160
 **升级顺序**（越往后越强，也越容易让用户不安）：命令 → 一块界面 → 首屏注入 → 启动时自动建会话。**用户什么都没点，桌上就多出一个会话**，比"少一个功能"更难解释。
 
 **三条纪律**：一次（durable 完成标记）／可重入（留 `/setup` 或设置页入口）／可退出（不阻塞，Esc 或"稍后"）。
+
+**自定义首启页的安全红线（DSH `0.2.3+` / `0.3.0`）**：凡用 `webServer.register` 挂首启配置页或本地 API，必须落实四选一路由准入（跨版本用 fail-closed `connection.requestRejection` / `admit` 或 `ctx.connection.fetch.register`；仅 `>=0.2.3` 才可单用 `auth: "required"` + `engines.dsh >= 0.2.3`，见 [`BOOT`](../boot/README.md) §1.1、[`TRAPS`](../practice/TRAPS.md) §22），防止任意浏览器标签页静默调用首启接口。
 
 **一个实测出来的坑**：静态 `inject` **没有"可选依赖"写法**——数组或对象形式里的每个键都是**必需**服务。写成 `inject: { optional: ['webServer'] }`，宿主会去找一个叫 `optional` 的服务，行停在 `pending`，而启动摘要只说"did not activate"，很容易误判成代码坏了。要选择性依赖，用 `ctx.inject([...], callback)`，或者干脆不声明、运行时 `ctx.get()` 取。详见 [`TRAPS`](../practice/TRAPS.md) §11。
 

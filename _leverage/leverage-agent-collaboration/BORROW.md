@@ -1,16 +1,16 @@
 ---
-title: "怎么借：八条协作配方"
+title: "怎么借：九条协作配方"
 domain: agent-collab
 kind: guide
-positioning: "从 18 个样本里收出的八条可抄做法：触发问题、动作、抄错后果与回源；先过「单 vs 多」再进家族。"
+positioning: "从 18 个样本与 DSH 0.3.0-rc.4 原语收出的九条可抄做法：含单 vs 多、结构分裂、跨进程写锁与主动式工单。"
 read_when: "要做多 agent 方案、评审协作设计，或想知道某条做法抄错会怎样。"
 status: living
-updated: 2026-11-01
-budget: 95
+updated: 2026-12-19
+budget: 115
 ---
-# 怎么借：八条协作配方
+# 怎么借：九条协作配方
 
-> **先决定要不要做多 agent**：默认单 agent；三样买点（并行上下文 / 独立验证 / 异构角色）一样都不占，就停在这里，回 [`06`](./coordination/06-when-not-multi-agent.md)。
+> **先决定要不要做多 agent**：默认单 agent（单目标长任务先试原生 `dsh-goal` 256 轮续跑）；三样买点（并行上下文 / 独立验证 / 异构角色）一样都不占，就停在这里，回 [`06`](./coordination/06-when-not-multi-agent.md)。
 > 配方只给「条件 + 动作 + 抄错后果」；机制细节与代价在样本卡/章节，不自成一套。
 
 ## 0. 还没定位？先按问题分流
@@ -24,25 +24,25 @@ budget: 95
 | 跨会话/实例/机器怎么接 | [`crossing/README`](./crossing/README.md) |
 | 状态/冲突/收敛怎么比 | [`coordination/README`](./coordination/README.md) |
 
-## 1. 八条配方
+## 1. 九条配方
 
-### 1. 先判「单 vs 多」
+### 1. 先判「单 vs 多」与「聊天派生 vs 外部工单」
 
-- **触发**：有人提议「上多 agent」。
-- **动作**：按 [`06`](./coordination/06-when-not-multi-agent.md) 五步判定——写入是否单线程、任务能否切独立方向、是否需要独立验证、成本付不付得起、失败是否可观测。
-- **抄错后果**：跳过判定直接搭团队，最后买到的是 15× token 和更多失败面。
+- **触发**：有人提议「上多 agent」或「做主动式代理」。
+- **动作**：按 [`06`](./coordination/06-when-not-multi-agent.md) 五步判定；若只是单目标跨多轮，直接用原生 `dsh-goal`（256 轮续跑）+ `dsh-schedule`；若有外部事件源（GitHub/IM）且需准入审批与工单追踪，走 Proactive/Superagent 的 `SourceKind` + Policy/Mandate + Ticket 模型，或 `Jon-Gaara/dsh-agent-orchestrator` 式 Router 零执行工具 / Worker 屏蔽路由工具的**结构性分裂**，而非聊天内随手派子代理。
+- **抄错后果**：跳过判定直接搭团队买到 15× token；用聊天提示词约束「主会话别动手」会在模型漂移时立刻破防。
 
 ### 2. 委派：先定可续性
 
 - **触发**：一个 agent 要叫另一个干一件事。
-- **动作**：要追问/冷恢复 → 本地可续；只要一次结果 → 外部执行；路由钉在 `startActivation`（[`delegation/01`](./delegation/01-host-contract.md)）。
-- **抄错后果**：把 `provider.start` 当委派入口，路由静默失效（样本 16）。
+- **动作**：要追问/冷恢复 → 本地可续（`0.3.0-rc.4` 以 `provider.continuable === true` 判定）；只要一次结果 → 外部执行；路由钉在 `startActivation`（[`delegation/01`](./delegation/01-host-contract.md)）；需要独立只读验收可借鉴 `odai`（不可变 SHA-256 证据快照 + 仅 8 只读工具）。
+- **抄错后果**：把 `provider.start` 当委派入口，路由静默失效（样本 16）；手抄 0.1.x 的 `toolFilter`/`persona` 在 `0.2.x`/`0.3.0-rc.4` 直接拒载或 fail-closed（样本 02/03/17）。
 
-### 3. 团队状态：日志还是文件
+### 3. 团队状态：日志权威 + 验收权边界
 
-- **触发**：要 roster + 任务板。
-- **动作**：优先放会话日志（原生 `team/member` / `team/task` + CAS）；要跨进程才用自有文件，并自己解决并发（[`teams/README`](./teams/README.md)）。
-- **抄错后果**：磁盘 + 进程内锁，两进程丢更新（R4a/R4b）。
+- **触发**：要共享任务板与成员协同。
+- **动作**：优先用 `0.3.0-rc.4` 已毕业的原生 `@deepseek-ai/dsh-agent-team`（`team/task` 会话日志 + `expectedRevision` CAS，成员/消息复用 `dsh-tool-subagent-control`）；若需把验收权锁在人手里，参考 `DSH-taskboard`（工具面刻意不暴露 `accept`，`requireHuman` 强制）；若必须用磁盘文件，单机读改写至少套 `@deepseek-ai/dsh-atomic-write` 的 `withFileLock`（并认领其无 `fsync`、限单机单 PID 命名空间）；若走 SQLite 跨进程，必须配 `PRAGMA busy_timeout`。
+- **抄错后果**：磁盘 + 进程内锁在双进程下静默丢更新（R4a/R4b）；SQLite 缺 `busy_timeout` 跨进程 0 ms 报 `database is locked`（`DSH-taskboard`）。
 
 ### 4. 写冲突：只有 `pre-execute` deny 真拦
 
@@ -68,7 +68,13 @@ budget: 95
 - **动作**：只要投消息 → 直连 WS（[`08`](./crossing/samples/08-Chinesezjc-dsh-interconnect.md)）；要离线队列/幂等/唤醒 → broker（[`13`](./crossing/samples/13-Noelune-dsh-agent-relay.md)）。
 - **抄错后果**：用直连却承诺「消息不丢」——它没有离线队列与幂等键。
 
-### 8. 成本与验收：三层额度 + 五问
+### 8. 外部事件与主动唤醒：先分「触发」还是「工单」
+
+- **触发**：定时巡检、Webhook/IM 来消息后要 agent 自己干活。
+- **动作**：只做定时或本地推送 → 用 `0.3.0-rc.4` 原生 `dsh-schedule`（`ctx.schedule.submit`，注意忙即拒 `SOURCE_TASK_BUSY` 且不排队）；要多源准入、Mandate 授权、审批回传、崩溃恢复 → 叠加 Superagent 工单契约或 `dsh-superagent-ptc` 式 preset-first 监督层（不另造 Agent loop）。
+- **抄错后果**：把无队列的 `schedule.submit` 当可靠事件总线，高峰期请求被拒且静默丢失；或整树分叉上游运行时，独自背负宿主跟版税。
+
+### 9. 成本与验收：三层额度 + 五问
 
 - **触发**：方案要上线。
 - **动作**：写清宿主池 / 编排上限 / 预算；按 [`07`](./coordination/07-cost-and-observability.md) 的验收五问答一遍；用 [`CHECKLIST`](./practice/CHECKLIST.md) 过一遍。
@@ -90,6 +96,6 @@ budget: 95
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 八条配方各自可回源到样本或 R 记录 | `[SRC-TARGET]`/`[RUN]` | 各条内联链接 | 配方是下限，不是全部做法 |
+| 九条配方各自可回源到样本、宿主源码或 R 记录 | `[SRC-TARGET]`/`[SRC-DSH]`/`[RUN]` | 各条内联链接与 `0.3.0-rc.4` 包 README | 配方是下限，不是全部做法 |
 | 「三样买点」是决策框架 | `[OBS]` | [`06`](./coordination/06-when-not-multi-agent.md) | 非实验结论 |
 | 「抄错后果」取自样本的失效面 | `[OBS]` | 各样本卡「别照抄」段 | 描述性，不是概率 |

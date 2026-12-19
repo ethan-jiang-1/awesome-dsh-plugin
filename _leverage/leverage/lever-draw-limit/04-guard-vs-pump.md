@@ -6,12 +6,12 @@ positioning: "守卫与泵：同步谓词只能回答一次，复杂策略必须
 takeaway: "同步守卫四铁律 + 沙箱让位五道闸 + 边界表模板。"
 read_when: "要挂 ctx.tools.guard；或发现守卫里塞了重活。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 04 · 守卫与泵:同步谓词只能回答一次,复杂策略必须搬去别处
 
-> **状态**:`observed` · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b` · **样本**:`JayYuen666/dsh-danger-guard`(回读 254 行 README)+ 官方 `dsh-tools` 流水线语义
-> **坐标**:`JayYuen666/dsh-danger-guard`(GitHub:`JayYuen666/dsh-danger-guard` · npm `@jayyuen66/dsh-danger-guard` **0.1.10**)+ 官方 `@deepseek-ai/dsh-tools` 流水线语义
+> **状态**:`observed`(源码已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca` · **样本**:`JayYuen666/dsh-danger-guard@6ab4ddeeaebbb70d19cdd5aee3ea1a1103a68cfb`(源码 `host.ts` / `lib/*` 已核)+ 官方 `dsh-tools@0.3.0-rc.4`
+> **坐标**:`JayYuen666/dsh-danger-guard@6ab4ddeeaebbb70d19cdd5aee3ea1a1103a68cfb`(npm `@jayyuen66/dsh-danger-guard` **0.1.10**)+ 官方 `@deepseek-ai/dsh-tools@0.3.0-rc.4`
 > **一句话**:`ctx.tools.guard` 是**同步、单调、不可推翻**的一票否决——正因为不可推翻,它只能装价值高却极便宜的那种、立刻答得上来的判断;需要看文件内容、需要询问、需要跨调用记忆的守卫,必须换成 `tools/pre-execute` 的 deny/ask 分支。**这一条把「防灾难」与「控复杂度」的边界画得很清楚:复杂度不在策略里,而在接缝选择上。**
 
 ## 1. 命题
@@ -35,7 +35,7 @@ updated: 2026-10-31
 
 ### 3.1 为什么是同步谓词:官方语义 `[DSH]`
 
-`@deepseek-ai/dsh-tools@0.2.1-rc.3` 把每次调用固定成一条流水线:
+`@deepseek-ai/dsh-tools@0.3.0-rc.4` 把每次调用固定成一条流水线:
 
 > `tools/pre-execute`(可扩展的允许／拒绝／询问)→ 已注册**单调守卫** → `tools/execute`(环绕分发包装层)→ `tools/post-execute`(检查／替换、附加上下文)→ `finalizeContent` → 仅观测的 `tools/result`
 
@@ -103,7 +103,7 @@ updated: 2026-10-31
 | **影响力多大** | npm 包名 `@jayyuen66/dsh-danger-guard`,注册表 `latest 0.1.10`,发布记录起自 2026-09-30、至 2026-10-29 共 16 个版本——**迭代密度**本身是采用信号;`api.npmjs.org` 对该 scoped 包未返回月下载数(**不可得,不估**)。本域按名引用几乎为零 |
 | **主要特点** | ①**全文没有一处允许清单**——每个 `extra*` 配置只能收紧,误报只有三条出路:临时关闸、额度释放(`maxDenies` 默认 2)、按拒绝文本改写命令 ②按**参数键形状**识别凭据,不按工具名(工具名随 provider 漂移) ③按权限档位给不同规则表,类型层把「同一个键同时属于写入档与询问档」做成**编译错误** |
 | **代价与失效条件** | ①规则是启发式,新写法可漏 ②事实闸门会在「没读过就改」时拒绝,提高往返次数 ③`preflightEnabled` 无界面控件,只能改 settings 行 ④`extraSecretPatterns` 里的病态正则由配置者自负 ⑤机制移植自 ECC(MIT),不是为 DSH 原生设计 |
-| **证据级别** | `[CAT]` + `[DSH]`(流水线与 guard 语义);状态 `observed` |
+| **证据级别** | `[SRC-TARGET]`(`JayYuen666/dsh-danger-guard@6ab4ddee` `host.ts`、`lib/*.ts`)+ `[SRC-DSH]`(`0.3.0-rc.4`);状态 `observed` |
 
 ## 6. 体验
 
@@ -224,14 +224,13 @@ updated: 2026-10-31
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。样本 `JayYuen666/dsh-danger-guard` 只回读 README，未做固定版本源码复核。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；样本固定 `JayYuen666/dsh-danger-guard@6ab4ddeeaebbb70d19cdd5aee3ea1a1103a68cfb`（v0.1.10，注：`engines.dsh` 声明 `^0.2.1-rc.3`）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| `ctx.tools.guard` 是 `tools/pre-execute` 之后、工具体之前的**单调**谓词；返回 reason 即拒绝，返回 `undefined` 不改变结果；没有 allow 结果，监听器顺序无法翻案 | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:512-524`（`ToolGuard` 注释原文） | 只证明接缝语义；不证明 guard 内做重活的实际后果 |
-| pre-execute 与 guard 是两道不同接缝：前者可 allow/deny/ask 且可 `next()` 委托，后者只能否决 | `[SRC-DSH]` | 同文件 `:47`（pre-execute waterfall）与 `:512-524` | 审批是否在 guard 前重跑，需看审批服务与调度器组合，未逐行核 |
-| “用户点了 Allow 仍可能被 guard 拒” | `[OPEN]` | 本章推论；未在宿主调度器路径上验证审批与 guard 的先后 | 若审批在 guard 之后，该表述不成立 |
-| 样本 `rmrf` 让位条件读四条来源（工作区根/additionalWritableRoots/tmp/平台临时目录），任一缺失即不让位 | `[DOC]` | 样本 README 254 行 | 未核实现；属于产品声明 |
-| 把“需读文件/询问/跨调用记忆”的判断放进 guard 是结构性陷阱 | `[OBS]` | 本章论证 + guard 同步语义 | 经验判断；可证伪条件是找到反例实现 |
+| `ctx.tools.guard` 是 `tools/pre-execute` **与审批决议之后**、工具体之前的单调同步谓词；返回理由即拒绝，后续无法翻案 | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:254-260`（明确写“after pre-execute policy and approval resolve”）；`events.d.ts:17` | 正式关闭前版 `[OPEN]`：用户点了 Allow 仍可能被 guard 拒绝已成为确认的宿主契约 |
+| 样本通过 `svc.tools?.guard` 挂同步防线，同时在 `tools/pre-execute`（B 面带证据拒）与 `tools/post-execute`（A 面附引用面）挂异步预检 | `[SRC-TARGET]` | `host.ts:418-424,632-636,3011-3015,3436`、`lib/settings-schema.ts:79-80` | 依赖同步 `syncStat`（`host.ts:685-692`），超限与不可判场景退回保守档 |
+| 样本 `rmrf` 沙箱让位读取四类根（`workspaceRoot`、`additionalWritableRoots`、`/tmp`、平台临时目录）；`opaqueTarget`/`nestedShellUnconfirmed` 不静默放行；`maxDenies` 默认 2 | `[SRC-TARGET]` | `lib/sandbox-scope.ts:131,164-211`、`lib/danger-rules.ts:50-59,95-97,180,3403`、`lib/fact-gate.ts:258,300,338,499` | 注意 `fact-gate.ts:300` 自注：模型熬满 `maxDenies` 会拿到该文件免检；`0.3.0-rc.4` 已原生提供 `additionalWritableRoots` |
+| 把“需读盘/询问/跨调用记忆”的重活放进同步 guard 是结构性陷阱 | `[OBS]` | 本章论证 + guard 同步语义 | 经验判断；可证伪条件是找到反例实现 |
 
-**未验证**：`ctx.tools.guard` 在真实审批流中的执行次数与顺序、样本规则的实际覆盖与误杀率，均 `[OPEN]`。
+**未验证**：样本在 `0.3.0-rc.4` 多可写根与 Windows ACL 子进程忽略 `additionalWritableRoots` 场景下的实机联动表现，均 `[OPEN]`。

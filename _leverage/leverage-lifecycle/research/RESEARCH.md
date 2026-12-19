@@ -5,8 +5,8 @@ kind: guide
 positioning: "本册唯一研究规程：影响力漏斗、三轴分类、S1–S5 流水线、七列质量门与结论归属。"
 read_when: "要新增一张样本卡；或复核别人的挖掘是否达标。"
 status: living
-updated: 2026-11-01
-budget: 160
+updated: 2026-12-19
+budget: 170
 ---
 # 研究规程
 
@@ -22,6 +22,11 @@ budget: 160
 | L4 取证 | 抽 tarball，grep 符号表 | 15 | `[SRC-TARGET]` 文件:行号 | **没有这一层，不许成卡** |
 
 **为什么不用"关键词召回"当分母**：`onboarding_census` 撞过这个坑——671 个命中，大半是"零配置""开箱即用"这类营销词。关键词只配做召回，不配做分类。
+
+**Sync 0009 漏斗修正（2026-12-19，`edb224dca`，16,390 条目 / 15,788 仓）**：
+
+- **仅扫 npm 会漏掉两类高信号载体**：① `data/plugins/` 已有 **2,840 条（17.3%）** 走预构建 `tarball`，不少零依赖 git 直装桥（`treg` / `ouroboros` / `AiToEarn`）未发 npm；② 载体 8/9（桌面垂直发行版 `ECNU/EduWork`、`omnimux-ai/omnimux-client` 与手机打包运行时 `ccch1mneyyy/dsh-Go`）走 **GitHub Releases** 分发而不进 `bundle_sweep`。下一轮载体 8/9 召回必须直接从 Releases 与 `tarball` 切入。
+- **双源下载口径**：Sync 0009 `scripts/probe-downloads.mjs` 已合并 `npmjs.org` + `registry.npmmirror.com` 近 30 天下载量，但仍与 `githubReleaseDownloads`（仓库 Release 附件累计）严格隔离，不可相加混排。
 
 ## 2. 分类：三轴，只有 A 进文件名
 
@@ -90,4 +95,4 @@ budget: 160
 | 4 | `tinyfish` · `dfy-bundle` | 已成卡 |
 | 补 | `context-guardian` | 已成卡 |
 
-**批 1 先跑通流水线**（当时的纪律）：如果 4 张里有一张挖不出 `[SRC-TARGET]`，先改流水线，不要硬写。`sage-mem` 仍在 `BACKLOG` 待办，状态以该文件为准。
+**批 1 先跑通流水线**（当时的纪律）：如果 4 张里有一张挖不出 `[SRC-TARGET]`，先改流水线，不要硬写。原批 4 的 `sage-mem` 已在 2026-12-19 于 [`BACKLOG`](./BACKLOG.md) 正式结案暂缓（不单独占卡位），本轮 16 项原排期全部闭环（15 已成卡 + 1 关单暂缓）。

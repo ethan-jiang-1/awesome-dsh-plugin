@@ -5,14 +5,14 @@ kind: index
 positioning: "本层唯一入口：说明这套研究回答什么、文件怎么分工、按目的怎么读。"
 read_when: "第一次进这个目录；或不确定该读哪一篇时。"
 status: living
-updated: 2026-10-31
+updated: 2026-12-19
 budget: 260
 ---
 # `leverage/` · 影响面与杠杆(第二轴)
 
 > **一句话**:[`ecosystem/`](../../_digested/ecosystem/00-map.md) 回答「有什么」;这一层回答「**它占了哪条缝、改到多深、代价是什么、什么时候会坏、别人能抄哪一行**」。
 > **不是**:插件推荐榜、功能分类、安装教程。它是**深读层**——**不是每一条都值得研究**:先过门,再立卡。
-> **状态**:两域成稿；协作另册（[`../leverage-agent-collaboration/`](../leverage-agent-collaboration/README.md)）；产品线另册（[`../leverage-reshape-product/`](../leverage-reshape-product/README.md)） ｜ 篇数以 [catalog](./catalog.md) 为准 ｜ 基线:名单 `efe602e7b`(2026-10-31) · DSH `0.2.1-rc.3`
+> **状态**:两域成稿（2026-12-19 升版复核）；协作另册（[`../leverage-agent-collaboration/`](../leverage-agent-collaboration/README.md)）；产品线另册（[`../leverage-reshape-product/`](../leverage-reshape-product/README.md)） ｜ 篇数以 [catalog](./catalog.md) 为准 ｜ 基线:名单 `edb224dca`(Sync 0009, 16,390 条, 2026-12-19) · DSH **`0.3.0-rc.4`**(388 个 `@deepseek-ai/*` 包)
 
 ## 0. 三个入口
 
@@ -36,7 +36,7 @@ DSH 的扩展面是有限、可枚举的:seam(fs/shell/sandbox/llm/subagent/work
 
 1. **域不是分类树。** 一个样本可以同时出现在多个域(重叠 41–44%);「属于哪个域」取决于你问哪个问题。
 2. **计数不是证据。** 名单一直在涨,任何 `N / 总数` 明天就变;所以本层不写命中数,只写「谁被谁提到」「替代了哪个官方对象」「哪条缝」这类可回读的事实。**「稀缺 / 唯一」是人工判断,标 `[OBS]`。**
-3. **能力披露缺失 ≠ 安全,空披露 ≠ 无能力。** `capabilities.json` 是 2026-09-24 的静态扫描;披露 / 策略 / 强制 / 判决是四件事。
+3. **能力披露缺失 ≠ 安全,空披露 ≠ 无能力。** `capabilities.json` 仍冻结于 2026-09-24 静态扫描（覆盖 **3,724 / 16,390 = 22.7%**）；目录另含 **1,030 / 16,390（6.28%）** 条人工核验的 HTTP 无鉴权路由风险披露。披露 / 策略 / 强制 / 判决是四件事。
 4. **星标、下载、实时 API 是三套数。** 引用必须带日期;星标 ≠ 使用量;npm 包名 ≠ 仓库名。
 5. **BORROW 的 `[OBS]` 法则是综合判断。** 引用请引一手卡片;`inferred` 的断言不要写成 `observed`。
 
@@ -125,20 +125,20 @@ node _leverage/verify.mjs # frontmatter / 链接 / 锚点
 
 | 口径 | 值 | 谁维护 |
 |---|---|---|
-| 名单 | `efe602e7b`(2026-10-31 快照) | [`ecosystem/`](../../_digested/ecosystem/00-map.md) |
-| 能力披露 | `data/capabilities.json`,2026-09-24 静态扫描 | 旧扫描,非判决 |
-| 星标/下载 | 星标 2026-09-30、下载 2026-09-12 | `data/*.json`(历史锚点) |
-| 实时 GitHub / npm | CROSS / LIMIT 采样 2026-10-31 | 各域 README |
-| commit | PROVE 2026-10-31 14:00 CST | [PROVE-00](./lever-prove-output/00-sample-lineage.md) |
+| 名单 | `edb224dca`(Sync 0009, 16,390 条 / 15,788 仓, 2026-12-19) | [`ecosystem/`](../../_digested/ecosystem/00-map.md) |
+| DSH 运行时 | `@deepseek-ai/dsh@0.3.0-rc.4`(388 个 `@deepseek-ai/*` 包) | 本机安装目录 |
+| 能力披露 | `data/capabilities.json`,冻结于 2026-09-24（**22.7%**）+ HTTP 无鉴权披露 **1,030 条（6.28%）** | 旧静态扫描 + 目录人工核验 |
+| 星标/下载 | 历史边车（2026-09-30 / 09-12）+ 实时采样（2026-12-19） | 不可互证 |
+| commit | PROVE 20 仓已锁（含 `odai`/主动式 Agent）；LIMIT 11 仓 40 位 SHA 已锁 | [PROVE-00](./lever-prove-output/00-sample-lineage.md) · [LIMIT README](./lever-draw-limit/README.md) |
 
 **证据强度分域,不能互推**:
 
 | 域 | 源码 | 坐标强度 | 影响力口径 |
 |---|---|---|---|
-| 产品线 | 插件 README + 官方包 README | 无 commit | 另册 catalog + ★/下载快照 |
-| CROSS | 14 样本逐文件读过 | 版本 + 实时数据,无 commit | 2026-10-31 实时 |
-| PROVE | 读过(含打包产物) | **repo@commit** | 2026-10-31 抓取 |
-| LIMIT | 多卡读过 src | 版本(dist-tags),无 commit | npm 近 30 天 |
+| 产品线 | 逐卡标注源码级 + 固定版本 memo | `repo@commit`（另册） | 另册 catalog + 实时采样 |
+| CROSS（另册） | 18 样本逐文件读过 + 同号 memo | **`repo@commit`** | 实时采样 |
+| PROVE | 核心样本读过实现 + 3 份 ★★★ 源码卡对照 | **`repo@commit`**（20 仓） | 锁定抓取 + 2026-12-19 实时 |
+| LIMIT | **11 仓源码逐项核验（`[SRC-TARGET]`）+ 个人 Agent ★★★ 源码卡** | **`repo@commit`（40 位 SHA）** | npm 锚点 + 2026-12-19 实时 |
 
 **深度阶梯**(每级一跳,回源路径不会断):
 

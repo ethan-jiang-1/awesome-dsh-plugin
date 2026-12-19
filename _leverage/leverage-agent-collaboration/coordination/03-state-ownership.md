@@ -6,7 +6,7 @@ positioning: "横向比较协作状态放在哪：会话日志、磁盘、storag
 takeaway: "先指定唯一权威，再谈并发；出现第二份可写状态时，必须有明确的合并/审计规则。"
 read_when: "要给协作状态定权威，或排查“面板和 agent 记忆不一致”时。"
 status: observed
-updated: 2026-11-01
+updated: 2026-12-19
 ---
 # 03 · 状态归属
 
@@ -17,8 +17,8 @@ updated: 2026-11-01
 | 位置 | 样本 | 优点 | 代价 |
 |---|---|---|---|
 | 会话日志（event-sourced） | DSH 原生；`team-rooms` 的成员日志 | 可重放、宿主持久化 | 投影/重建依赖宿主事件；事实可能不在日志里 |
-| 磁盘文件 | `agent-teams`（team.json）、`teams-x`（.teams-x） | 简单、可读 | 跨进程覆盖；写坏/半写 |
-| `storageDomain` | `agent-team`（5 表）、`team-gui`（8 表） | 宿主持久化/事务边界 | 只能读自己域；表结构也是契约 |
+| 磁盘文件 / 独立账本 | `agent-teams`（`team.json`）、`teams-x`（`.teams-x`）、参照 `odai`（`fsyncSync` JSONL） | 简单、可读、卸载插件后仍可读 | 跨进程覆盖（`0.3.0-rc.4` 需套 `withFileLock`，仍无 `fsync`）；写坏/半写 |
+| `storageDomain` / 本地 SQLite | `agent-team`（5 表）、`team-gui`（8 表）、参照 `DSH-taskboard`（11 表） | 宿主持久化/事务边界、可做人验收闸 | 只能读自己域；SQLite 缺 `busy_timeout` 跨进程 0 ms 报错 |
 | broker DB | `agent-relay`（SQLite） | 跨运行时、离线队列 | 多一套部署/备份；会话层仍可能丢 |
 | 同步盘 | `takeover`（~/.handoff） | 零协议、跨机 | 冲突语义由同步盘决定；无回执 |
 
@@ -41,7 +41,7 @@ updated: 2026-11-01
 |---|---|---|---|
 | 01 磁盘 team.json 是权威、日志是审计 | `[SRC-TARGET]`/`[DOC]` | [`01 memo`](../teams/_证据/01-agent-teams-源码复核.md) | 进程内锁；跨进程覆盖 |
 | 02 面板/任务在 storageDomain 8 表 | `[SRC-TARGET]` | [`02 memo`](../teams/_证据/02-team-gui-源码复核.md) | 轮询更新，不是推送 |
-| 14 房间存储权威、日志重建依赖 fact | `[SRC-TARGET]` | [`14 memo`](../crossing/_证据/14-team-rooms-源码复核.md) | rc.3 禁 fact，投影为空 |
+| 14 房间存储权威、日志重建依赖 fact | `[SRC-TARGET]` | [`14 memo`](../crossing/_证据/14-team-rooms-源码复核.md) | `0.2.x`/`0.3.0-rc.4` 禁 fact，投影为空 |
 | 13 消息真相在 broker SQLite，presence 在内存 | `[SRC-TARGET]` | [`13 memo`](../crossing/_证据/13-agent-relay-源码复核.md) | 重启后 presence 归零 |
 | “权威只能有一个” | `[OBS]` | 本章归纳 | 经验原则；允许只读副本 |
 

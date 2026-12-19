@@ -6,8 +6,8 @@ positioning: "一条能同时写进 web 与 Desktop 文档的装法：发 bundle
 takeaway: "应用内安装是当前 profile 相对的，所以两面同一句话；--profile 是面绑定的，所以必然要写两条、必然错一条。"
 read_when: "要定一个产品的分发方式；或解释为什么只写 --profile web 会让 Desktop 用户装不上。"
 status: living
-updated: 2026-11-01
-budget: 190
+updated: 2026-12-19
+budget: 215
 ---
 # 被认可的那一条路
 
@@ -48,7 +48,9 @@ budget: 190
 
 **`dsh.client` 只有你带浏览器部分时才写**；`inject` 写你实际用到的客户端包，不要多写。
 
-可选但建议的版本声明：`engines.dsh`——宿主真读的门，缺省时回落到 `@deepseek-ai/dsh*` peer 范围 `[DSH]`（`dsh-app-boot/lib/index.js:252-304`）。`dsh.compatibility.*`（如 `dshReleases` / `minimum` / `tested`）是给市场、CI 与安装证据看的元数据，`0.2.1-rc.3` 的宿主**不读**它，**不能当第二道门**（产品册 `plugin/_证据/09_驾驶舱-dsh-context-源码复核` 已同向复核）。
+可选但建议的版本声明：`engines.dsh`——宿主真读的门，缺省时回落到 `@deepseek-ai/dsh*` peer 范围 `[DSH]`（`dsh-app-boot/lib/index.js:1426-1482`）。`dsh.compatibility.*`（如 `dshReleases` / `minimum` / `tested`）是给市场、CI 与安装证据看的元数据，`0.3.0-rc.4` 的宿主仍**不读**它，**不能当第二道门**。
+
+**若插件通过 `ctx.webServer.register(...)` 暴露本地 HTTP 路由（DSH `0.2.3+` / `0.3.0` 路由准入）**：`0.3.0-rc.4` 的 `dsh-host-webserver` 默认 `auth ?? "required"` `[DSH]`（`dsh-host-webserver/lib/index.js:653-675`），但 **`<=0.2.2` 直接忽略 `WebRoute.auth`**。因此二选一：① 仅面向新版时，声明 `auth: "required"` **并把 `engines.dsh` 收窄到 `>=0.2.3`**（缺版本门仍会暴露给旧版宿主）；② 需兼容 `<=0.2.2` 时，在路由入口 fail-closed 调用 `connection.requestRejection(req)` / `connection.admit(req)`，或只给自有前端用时改走 `ctx.connection.fetch.register(...)`（`site/guides-content.mjs:866-908`）。
 
 ## 2. 用户怎么装
 
@@ -60,9 +62,10 @@ budget: 190
 
 > 社区壳证据钉在 `dataelement/dsh-desktop@1a6212e`；profile/home 细节见 [`SURFACES`](./SURFACES.md) §1。
 
-- 两面的 Plugins 页来自同一个客户端包 `@deepseek-ai/dsh-client-ui-plugin-manager`，它挂在 `dsh-web-app` 层，而 web 与 Desktop 共用这一层 `[DSH]`（`dsh-web-app/cordis.patch.yml:315-319`）。
-- 它背后是同一个宿主服务 `plugin-manager`，在 `dsh-base` 层、**有 profile 上下文就启用** `[DSH]`（`dsh-base/cordis.patch.yml:20-22`）。
-- 这套服务自述为 *Current-profile plugin and bundle management shared by dsh CLI, Web and agent tools* `[DSH]`；`installBundle(spec, options)` 无 profile 参数 `[DSH]`（`dsh-plugin-manager/lib/types/index.js:540`）。**但“当前 profile/home”是壳决定的**：应用内装对两种 Desktop 都成立，CLI 对两种都不成立（见 [`SURFACES`](./SURFACES.md) §1）。
+- 两面的 Plugins 页来自同一个客户端包 `@deepseek-ai/dsh-client-ui-plugin-manager`，它挂在 `dsh-web-app` 层，而 web 与 Desktop 共用这一层 `[DSH]`（`dsh-web-app/cordis.patch.yml:402-405`）。
+- 它背后是同一个宿主服务 `plugin-manager`，在 `dsh-base` 层、**有 profile 上下文就启用** `[DSH]`（`dsh-base/cordis.patch.yml:16-21`）。
+- 这套服务自述为 *Current-profile plugin and bundle management shared by dsh CLI, Web and agent tools* `[DSH]`；`installBundle(spec, options)` 无 profile 参数 `[DSH]`（`dsh-plugin-manager/lib/types/index.js:1064`），且所有写操作经 `dsh-atomic-write` 的 `withFileLock` 串行化（`:1508`）。**但“当前 profile/home”是壳决定的**：应用内装对两种 Desktop 都成立，CLI 对两种都不成立（见 [`SURFACES`](./SURFACES.md) §1）。
+- 若需用 CLI 装预构建 Release tarball，因为 profile 本身是 pnpm workspace 根，命令必须带 `-w`：`dsh plugin --profile web add -w "<tarball>"`；刚发 npm 未满 24h 要立即验证时，必须钉版本号 `add <pkg>@1.2.3`（详见 [`INSTALL`](../install/README.md) §1.1）。
 
 **给产品的 README 只需要一句**：
 
@@ -84,7 +87,8 @@ budget: 190
 | 只发 CLI 一条命令 | 明确只面向 `dsh web` | 保留名 carrier 装进当前 home 的 `profiles/web`；社区壳装进当前 home 的 `profiles/web` 而它用 `userData/harness`。两种都看不到；必须写“仅 web + home 不同” | 提供应用内装 | [`INSTALL`](../install/README.md) §2 |
 | 配置放自己的文件 | 与宿主无关 / 需跨 profile | 用户记第二个位置；不跟随 profile 备份 | settings 能表达 | [`CONFIG`](../config/README.md) §1 |
 | 自带更新器 | **不推荐**；仅应用/shell | 与宿主升级竞态；自己定义降级 | 宿主升级路径覆盖 | [`boot/22`](../boot/22_重启取证-dsh-update-checker.md)（有条件） |
-| `.tgz` / 本地路径 | 内网/离线/审计 | 来源签名自负；`file:` 相对路径按 profile 目录解析 | 有 registry | [`INSTALL`](../install/README.md) §2 |
+| `.tgz` / Release tarball / 本地路径 | 内网/离线/审计；或含 `node-pty` 等原生构建脚本避免污染 profile（Sync 0009 已有 2,840/16,390 = 17.3% 用 `tarball`） | 来源签名自负；CLI 安装必加 `-w`；禁 `/releases/latest/download/<带版本号>.tgz`（发新版即 404）；`file:` 相对路径按 profile 目录解析 | 有预构建无 native-build npm 包 | [`INSTALL`](../install/README.md) §1.1、§2 |
+| 自管 OAuth MCP 客户端（绕过 `dsh-mcp-client`） | 远端 MCP 要求会过期刷新的 OAuth 2.1 令牌（静态 config 无法动态注入头） | 令牌文件 `0600` 明文落盘不随 `DSH_HOME`；需自维护连接、命名对齐与 15s mtime 热重同步 | 官方 `dsh-mcp-client` 支持 `authProvider` | [`CONFIG`](../config/README.md) §1.1（`AiToEarn`） |
 | 运行时 reclaim 宿主行 | 必须与宿主设置开关共存 | 所有权竞态；宿主改语义就失效 | 宿主提供正式设置项 | [`config/32`](../config/32_三档接管-dsh-free-search.md)（有条件） |
 | 外部工具直接改 profile | 宿主起不来 / 救援 | 绕过 `pluginManager` 与版本门；必须显式告知 | 宿主救援（`--from-default-profile`）可用 | [`boot/24`](../boot/24_事务式修复-dsh-doctor.md)（有条件） |
 | npm scripts 做自检/生效 | 只在仓库/包目录内自证；安装/卸载不要用脚本 | 用户找不到入口；不是原子安装；脚本漏发就 404 | 有 `dsh plugin` / settings 入口 | [`install/11`](../install/11_装后自证-cfbridge.md)、[`boot/25`](../boot/25_装完还要一步-dsh-context-guardian.md)（有条件） |
@@ -106,7 +110,7 @@ budget: 190
 
 1. **禁止把 `dsh plugin --profile desktop add ...` 当安装说明。** 普通 CLI 直接被拒（见 [`SURFACES`](./SURFACES.md) §2）。
 2. **禁止在文档里只写 `--profile web` 且不提 Desktop。** 这正是本册存在的理由；社区桌面壳还要写清 `DSH_HOME` 不同，否则“只写 web”也会对两者说谎。
-3. **禁止用 `$DSH_HOME/cordis.patch.yml` 给所有 profile 供货。** 它能覆盖行，不能提供包；插入未安装的包会 `ERR_MODULE_NOT_FOUND` + `warning: 1 entry did not activate`，表现为"功能静默缺失"。只有宿主自己的启动关键行会升级为启动失败——`requiredStartupEntryIds` 固定 8 个（`agent-loop` / `webserver` / `web-runtime` / `modules` / `connection` / `headless-runner` / `acp` / `sdk-jsonrpc-server`），**第三方插入的行不在这个名单里，永远是告警** `[RUN]` `[DSH]`（`dsh-app-boot/lib/index.js:4270-4279`、`:4466`）。
+3. **禁止用 `$DSH_HOME/cordis.patch.yml` 给所有 profile 供货。** 它能覆盖行，不能提供包；插入未安装的包会 `ERR_MODULE_NOT_FOUND` + `warning: 1 entry did not activate`，表现为"功能静默缺失"。只有宿主自己的启动关键行会升级为启动失败——`0.3.0-rc.4` 的 `requiredStartupEntryIds` 固定 **10** 个（`agent-loop` / `tool-registry-native` / `tool-registry-ptc` / `webserver` / `web-runtime` / `modules` / `connection` / `headless-runner` / `acp` / `sdk-jsonrpc-server`），**第三方插入的行不在这个名单里，永远是告警** `[RUN]` `[DSH]`（`dsh-app-boot/lib/index.js:5584-5595`、`:5773`、`:5829`）。
 4. **禁止把“装完 exit 0”当安装成功。** 三态见 [`INSTALL`](../install/README.md) §2。
 5. **禁止在插件里重启/替换宿主进程。** 原生是应用内装返回 `restart-required` + `restartReason`，由用户重启；自己拉起新宿主 = 接管生命周期（见 [`boot/22`](../boot/22_重启取证-dsh-update-checker.md)）。
 6. **禁止把第三方市场判定当作 DSH 语义。** host 的 `pluginManager`/loader 是事实源，市场只是消费者（见 [`install/12`](../install/12_让安装器认你-dsh-origin-plugin.md)）。
@@ -122,7 +126,7 @@ budget: 190
 4. CLI 侧相反：`--profile` 必填，且 `desktop` 被专门拒 `[DSH]` `[RUN]`；
 5. 所以"CLI 一条通吃"在机制上不存在，文档里写它就必然对一面说谎。
 
-> `[OBS]` **反例校验**：如果将来 DSH 支持"一次装到所有 profile"或 `--all-profiles`，这条结论就退化为"推荐"而不是"唯一"。目前 `dsh plugin --profile` 是单选（`selectProfile` 拒绝重复指定，`lib/bin.js:31-34`）。
+> `[OBS]` **反例校验**：如果将来 DSH 支持"一次装到所有 profile"或 `--all-profiles`，这条结论就退化为"推荐"而不是"唯一"。目前 `dsh plugin --profile` 仍是单选（`selectProfile` 拒绝重复指定，`lib/bin-W6I3O0EG.js:30-33`）。
 
 ## 7. 三条判据（可进 checklist）
 

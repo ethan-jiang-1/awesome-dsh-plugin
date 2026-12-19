@@ -6,7 +6,7 @@ positioning: "跨域借用总入口：按需求路由到具体章节，并给出
 takeaway: "8 条任务路由 + 6 条跨域法则 + 7 个必答问题 + 19 个陷阱 + 回源五步。"
 read_when: "要写插件/做产品/做协作/做质量/做安全；或要评审、选型、回源、给官方提缺口。"
 status: living
-updated: 2026-10-31
+updated: 2026-12-19
 budget: 420
 ---
 # 怎么借：从这套研究里拿走东西
@@ -54,7 +54,7 @@ budget: 420
 
 - **先读**：[协作册 00-map](../leverage-agent-collaboration/00-map.md) §3–§4 → [CROSS-01](../leverage-agent-collaboration/coordination/01-taxonomy.md) 的四道边界。
 - **再读**：[CROSS-02](../leverage-agent-collaboration/coordination/02-mechanisms.md) §5.5 的三张配方；[CROSS-07](../leverage-agent-collaboration/coordination/samples/07-Nwflower-dsh-file-claim.md) 的写冲突样本。
-- **拿到**：三笔税（状态 / 冲突 / 收敛）、配方 A/B/C、选型决策树、17 个样本坐标。
+- **拿到**：三笔税（状态 / 冲突 / 收敛）、配方 A/B/C、选型决策树、**18** 个样本坐标。
 - **必问**：你的租约有没有 epoch / fencing token？被接管时原主怎么知道自己已经输了？
 - **反例**：先写崩溃恢复，再发现状态存在两处 → 恢复逻辑重写一遍（CROSS-02 §5.5 的依赖顺序）。
 - **额外**：跨机把「谁在执行」与「谁持有连接」解耦（CROSS-06）；跨实例投递没有幂等键就是重复执行（CROSS-08）。
@@ -71,10 +71,10 @@ budget: 420
 
 ### 1.5 我要做安全 / 权限 / 审批 / 供应链
 
-**答案**：最小充分集是三件事——一个不可绕过的沙箱、一处针对不可逆动作的确定性否决、一个失败即拒绝的默认方向。沙箱只覆盖文件，网络与进程不在它的策略词汇里。
+**答案**：最小充分集是三件事——一个不可绕过的沙箱、一处针对不可逆动作的确定性否决、一个失败即拒绝的默认方向。`0.3.0-rc.4` 已补多可写根与 HTTP 路由默认 `auth: "required"`，但沙箱仍**只拦写不拦读**、且网络与进程不在其策略词汇里。
 
-- **先读**：[LIMIT README](./lever-draw-limit/README.md) 的「借法一览」→ [LIMIT-01](./lever-draw-limit/01-trust-layers.md) 的三层监管链。
-- **再读**：[LIMIT-09](./lever-draw-limit/09-control-budget.md) §9 的八个决定；按场景读 02（审批）/ 03（第二模型）/ 05（网络）/ 08（安装面）。
+- **先读**：[LIMIT README](./lever-draw-limit/README.md) 的「借法一览」→ [LIMIT-01](./lever-draw-limit/01-trust-layers.md) 的三层监管链（含 0.3.0 路由准入与个人 Agent 出站四件套）。
+- **再读**：[LIMIT-09](./lever-draw-limit/09-control-budget.md) §9 的八个决定；按场景读 02（审批）/ 03（第二模型）/ 05（网络与 HTTP 路由准入）/ 07（读围栏与多根）/ 08（安装面与自救工具红线）。
 - **拿到**：20 行「问题 → 抄哪条」、三层坐标、八个决定的施工图。
 - **必问**：强制点在哪条缝上？失效时是 fail-closed、fail-open 还是转人工？这三者写清楚了吗？
 - **反例**：把模型判定当授权（LIMIT-03）；判定器不可用就自动放行还不写出来（LIMIT-02）。
@@ -146,21 +146,21 @@ budget: 420
 2. **否决权按确定性分配**：可机械判的 deny，语义判断只 steer（PROVE-10 Q3）。
 3. **默认值决定门是否存在**；装上 ≠ 生效（PROVE-10 E1）。
 4. **必须有「等人」状态**，且不可自动消解（PROVE-07 / F5）。
-5. **模型侧不能有 `decide`**（PROVE-08 Q7）。
-6. **门禁自己重跑判据**，不采信自报的执行记录（PROVE-02 C3）。
-7. **默认软 + 一行严格模式**，把选择权交给用户（PROVE-09 E2）。
+5. **模型侧不能有 `decide`**；主动式 Agent 同样收敛到 **`observe`→`auto` 灰度 + 人做 grill / `watch_ack` 验收**（PROVE-08 Q7 / PROVE-09）。
+6. **门禁自己重跑判据**，或给 reviewer 冻结带 SHA-256 的不可变证据快照（PROVE-02 C3 / `odai@8bd12891`）。
+7. **默认软 + 一行严格模式**（或默认 `observe` 灰度），把选择权交给用户（PROVE-09 E2）。
 
 ### 2.4 [LIMIT](./lever-draw-limit/README.md) · 安全监管链
 
 **只做一件事**：填「撤掉它会发生什么」。
 
-1. **沙箱只覆盖文件**；网络与进程没有策略词汇（LIMIT-01）。
-2. **最小充分集**：沙箱 + 一处不可推翻的否决 + fail-closed（LIMIT-09）。
+1. **沙箱只覆盖文件写**；`0.3.0-rc.4` 补多可写根，但仍**不拦读**（仅原生 Linux `bwrap --tmpfs` 补读围栏），网络与进程仍无策略词汇（LIMIT-01 / LIMIT-07）。
+2. **最小充分集**：沙箱 + 一处不可推翻的否决（含 `0.2.3+` HTTP 路由 `auth: "required"` + `engines.dsh >= 0.2.3`）+ fail-closed（LIMIT-05 / LIMIT-09）。
 3. **八层审批管道，顺序即策略**；额度不得越过硬拒层（LIMIT-02）。
-4. **同步守卫只做纯函数判断**，复杂策略搬去异步流水线（LIMIT-04）。
-5. **装前看「组合形状」，装后只做可回滚的隔离**（LIMIT-08）。
+4. **同步守卫只做纯函数判断**（跑在审批之后），复杂策略搬去异步流水线（LIMIT-04）。
+5. **装前看「组合形状」，装后审清自救工具权限面**（绝不原地改 `dsh-app-boot` 或他仓源码，区分证据禁用与 `safeMode` 停全行，LIMIT-08）。
 6. **范围 × 默认值 × 装得上**：用户要的是「不必再想这件事」（LIMIT-06）。
-7. **不自破边界**：声称保护边界的插件，自己不能用它要防的能力（LIMIT README 一票否决）。
+7. **不自破边界 + 个人 Agent 出站四件套**：声称保护边界的插件不得自破边界；个人常驻场景另需 OS `SafetyGate` / 盲填 Vault / IFC+`OnceGrant` / HMAC 参数票据与说话人剪枝（LIMIT-01 / LIMIT-07）。
 
 ## 3. 跨域收敛：六条法则
 
@@ -255,7 +255,9 @@ budget: 420
 | 「AI 审批 = 安全边界」 | 第二模型只替代人工点击，不替代强制点；没有应答者时是 `unavailable`，而 `unavailable` 是拒绝 | LIMIT-03 |
 | 「装前扫描 = 安全」 | 真实行为安装前不可判定；正确判据是「组合形状」+ 可回滚 | LIMIT-08 |
 | 「能力披露缺失 = 安全」 | 空披露可能是零依赖，也可能是扫描器没覆盖；披露 / 策略 / 强制 / 判决是四件事 | LIMIT-01 |
-| 「沙箱 = 全覆盖」 | 沙箱只覆盖文件；网络与进程没有策略词汇，生态只能在沙箱外再造门 | LIMIT-01 · LIMIT-05 |
+| 「沙箱 = 全覆盖」 | `0.3.0-rc.4` 补多可写根，但 `workspace-write` 仍只拦写不拦读，网络与进程仍无策略词汇 | LIMIT-01 · LIMIT-05 · LIMIT-07 |
+| 「只加 `auth: "required"` 就安全」 | `engines.dsh` 允许 `<0.2.3` 时旧宿主静默忽略 `WebRoute.auth`；手写 Host/Origin 也不豁免目录披露（1,030/16,390 = 6.28%） | LIMIT-01 · LIMIT-05 |
+| 「装后自救 = 零风险回滚」 | `gating-hub@23167976` 源码原地补丁 `dsh-app-boot` 与他仓源码、自动回滚仅限 7 条树损字符串、无肇事者 `safeMode` 停全部第三方行 | LIMIT-08 |
 
 ### 5.3 假恢复
 
@@ -289,11 +291,11 @@ budget: 420
 
 ### 6.1 官方缺口
 
-- **⑥ 验收环没有原生机制**；`dsh-plan-mode` 只做引导（[PROVE-01](./lever-prove-output/01-quality-chain.md)）。
-- **`present` 的交付版本持久化、写时复制存储延期实现；`atomic-write` 不 `fsync`**（[PROVE-01](./lever-prove-output/01-quality-chain.md) §3.4 / [PROVE-08](./lever-prove-output/08-delivery-receipt.md)）。
-- **`agent/turn-stopping` 不携带本轮草稿**，所以判官永远只能拿到上一轮的成品（[PROVE-06](./lever-prove-output/06-judge-placement.md)）。
-- **`dsh-tool-goal` 的硬约束全朝向「不许放弃」，没有一条朝向「不许自宣成功」**（[PROVE-02](./lever-prove-output/02-goal-gate-hard-floor.md)）。
-- **沙箱没有网络 / 进程策略词汇**；官方 Team 的 `writeScopes` 不拦任何写入（[LIMIT-01](./lever-draw-limit/01-trust-layers.md) / [CROSS-01](../leverage-agent-collaboration/coordination/01-taxonomy.md)）。
+- **⑥ 验收环没有原生机制**；`dsh-plan-mode` 仍只做引导（[PROVE-01](./lever-prove-output/01-quality-chain.md)）。
+- **`present` 的交付版本持久化与写时复制仍延期；`atomic-write@0.3.0-rc.4` 补了 `withFileLock` 跨进程锁但仍不 `fsync`**（[PROVE-01](./lever-prove-output/01-quality-chain.md) §3.4 / [PROVE-08](./lever-prove-output/08-delivery-receipt.md)）。
+- **`agent/turn-stopping` 仍不携带本轮草稿**（[PROVE-06](./lever-prove-output/06-judge-placement.md)）。
+- **`dsh-goal@0.3.0-rc.4` 补齐 256 轮持久化目标，但 `dsh-tool-goal` 硬约束仍全朝向「不许放弃」，无「不许自宣成功」**（[PROVE-02](./lever-prove-output/02-goal-gate-hard-floor.md)）。
+- **沙箱跨平台缺读围栏且无网络/进程词汇**；官方 Team 的 `writeScopes` 仍仅作 advisory 警告（[LIMIT-01](./lever-draw-limit/01-trust-layers.md) / [LIMIT-07](./lever-draw-limit/07-beyond-sandbox.md) / [CROSS-01](../leverage-agent-collaboration/coordination/01-taxonomy.md)）。
 
 ### 6.2 生态缺口
 
@@ -308,7 +310,7 @@ budget: 420
 - **RESHAPE 没有 commit 锚点**：证据深度逐卡标注（源码级 / README 级），多数只锁版本、少数实测，未锁 `repo@commit`；要逐字复核得按版本找 tag（[RESHAPE README](../leverage-reshape-product/plugin/README.md) §4.1）。
 - **A 门撞词噪声未清**：层级前 5 名至少 4 个是通用词（[horizon](./horizon.md) §4）。
 - **「少见 / 唯一」没有可重跑的计数**——这是刻意的；引用时带日期、标 `[OBS]`，接受它会过时（[horizon](./horizon.md) §7）。
-- **证据强度分域，不能互推**：PROVE 锁 commit；CROSS / LIMIT 读源码但只锁版本；RESHAPE 分卡标注、未锁 commit（[README](./README.md) §7 / [horizon](./horizon.md) §7）。
+- **证据强度与兼容性分域**：PROVE（20 仓）与 LIMIT（11 仓）现均已锁 `repo@commit` 并消歧；但多数早期样本的 `engines.dsh` 停在 `<0.3.0`，升级到 `0.3.0-rc.4` 需逐项复测（[README](./README.md) §7 / [horizon](./horizon.md) §7）。
 
 ### 6.4 回源五步
 

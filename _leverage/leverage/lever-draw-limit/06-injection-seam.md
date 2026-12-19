@@ -6,12 +6,12 @@ positioning: "缝的位置：挂 pre-step 才能看见「模型已经被说服�
 takeaway: "接缝选型表；能拦≠能解释≠能协商；范围×默认值×装得上。"
 read_when: "要做注入防护/提示词防线；或要在两条缝之间选一条。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 06 · 缝的位置:挂 `pre-step` 才能看见「模型已经被说服」
 
-> **状态**:`observed` · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b` · **样本**:`PerryLink/dsh-defend`(回读 README 全文,含「已知限制」)+ 其自我替代记录
-> **坐标**:`PerryLink/dsh-defend`(GitHub:`PerryLink/dsh-defend` · npm `dsh-defend` **0.3.25**)
+> **状态**:`observed`(源码已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca` · **样本**:`PerryLink/dsh-defend@73ed524a9c6c7cadd2fad77ecb7a5d44a1a442bd`(源码 `src/index.ts` / `src/events.ts` / `src/detect/*` 已核)
+> **坐标**:`PerryLink/dsh-defend@73ed524a9c6c7cadd2fad77ecb7a5d44a1a442bd`(npm `dsh-defend` **0.3.25**,已冻结)
 > **一句话**:同样的规则库,挂在 `tools/pre-execute` 只能看见「调用」,挂在 `agent/pre-step` 才能看见「进入模型的文本」。但**看见之后能不能拦**,取决于那条缝给不给理由字段——`pre-step` 的 reject **没有理由字段**,于是它只能静默拒绝。**这是接缝形状决定策略表达力的典型:不是作者不想解释,是缝没有那个口。**
 
 ## 1. 命题
@@ -101,7 +101,7 @@ updated: 2026-10-31
 | **影响力多大** | npm 月下载 **4,511**(2026-09-30→10-29);星标 20(2026-09-30);快照下载 2,702(2026-09-12);**已冻结**。本域按名引用几乎为零（命中的是 `drscrewdriver/dsh-perm-gate`,即**竞品被引用、本包没有**) |
 | **主要特点** | ①三个拦截点共用一套 allow/ask/block ②`critical` 级密钥**无视配置一律 block**(上游「见即中断」语义)③每次放行都 `next()`,下游策略插件永不被短路 ④不落盘、无网络、无子进程 ⑤报告从不含匹配文本 |
 | **代价与失效条件** | ①**无模型级判定**,无法理解全新意图 ②新式措辞 / 形近 Unicode / 多步攻击可绕(基准把实测下限 27/28 钉进测试)③`pre-step` 的 reject **静默**,模型不知道为什么 ④规则库来自上游资产,不是为 DSH 定制 ⑤**已冻结**,规则不再增长 |
-| **证据级别** | `[CAT]`(全自述 + 下载数)+ `[DSH]`(接缝语义);状态 `observed` |
+| **证据级别** | `[SRC-TARGET]`(`PerryLink/dsh-defend@73ed524a` `src/index.ts`、`src/events.ts`、`src/detect/ac.ts`)+ `[SRC-DSH]`(`0.3.0-rc.4`);状态 `observed` |
 
 ## 6. 体验
 
@@ -214,15 +214,13 @@ updated: 2026-10-31
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。样本 `dsh-defend` 只回读 README/源码自述，未做固定版本复核。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；样本固定 `PerryLink/dsh-defend@73ed524a9c6c7cadd2fad77ecb7a5d44a1a442bd`（v0.3.25，已冻结，`engines.dsh` 上限 `<0.3.0`）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| `agent/pre-step` 是 waterfall，可 `reject` 或替换进入该 step 的消息；`reject` 的 decision **只有 kind，没有理由字段** | `[SRC-DSH]` | `dsh-agent/lib/types/runtime-types.d.ts:92-97`（`PreStepDecision = {kind:'reject'} | {kind:'enter',messages}`）与 `:304-310` | 只证明接缝表达力；不证明样本用它拦住了什么 |
-| `agent/request` 在 system prompt 与用户批次提交前运行，**不能修改消息**；模型可见内容必须走 logged channel | `[SRC-DSH]` | 同文件 `:317-330` | 想“解释拒绝原因”不能靠这条缝直接写 |
-| `tools/pre-execute` 可返回 deny/ask/allow 与理由 | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:47` | 只能看见调用，看不见“模型已被说服” |
-| `tools/post-execute` 可检查/替换结果并附加上下文 | `[SRC-DSH]` | 同文件工具流水线声明（`post-result`/`post-execute`） | 属事后纠偏，不是阻止意图 |
-| 样本的 25 条注入规则 / 25 条越狱 / Aho-Corasick / 27-of-28 基准 | `[DOC]` | 样本 README/测试自述 | 未核实现与基准口径；“已冻结”是作者声明 |
-| “pre-step 只能静默拒绝” | `[SRC-DSH]`+`[OBS]` | 由 PreStepDecision 形状推出 | 若样本把理由写进日志/下一轮提示，对模型仍是静默 |
+| `agent/pre-step` 是 waterfall，可 `reject` 或替换消息；`PreStepDecision` 的 `reject` 分支**仍只有 `kind`，无理由字段** | `[SRC-DSH]` | `dsh-agent/lib/types/runtime-types.d.ts:117-124,333-340` | 只证明接缝表达力；`0.3.0-rc.4` 未改变该形状 |
+| `agent/request`（0.3.0 已 `@deprecated`）不可修改消息；`tools/pre-execute` 可返回 deny/ask，`tools/post-execute` 可检查/替换结果 | `[SRC-DSH]` | `dsh-agent/lib/types/runtime-types.d.ts:363-375`；`dsh-tools/lib/types/events.d.ts:17,40` | 事后纠偏不能阻止已发生的副作用 |
+| `dsh-defend@73ed524a` 挂载 `agent/pre-step`、`tools/pre-execute`（删除门禁 + 参数扫描）与 `tools/post-execute` 三条缝，默认 `maxScanChars: 10_000`、`secretMinEntropy: 3.0`、`allowUnmarkedAudit: false` 并在宿主丢弃 `ignorable` 标记时主动关闭会话日志审计 | `[SRC-TARGET]` | `src/index.ts:98-118,459-523,604,661,685,709`、`src/events.ts:33`、`src/detect/ac.ts` | 确定性子串/自动机匹配不具对抗完备性；包已冻结 |
+| “pre-step 只能静默拒绝，因此能拦≠能解释≠能协商” | `[SRC-DSH]`+`[OBS]` | 由 `PreStepDecision` 形状与三条缝对照推出 | 若旁路把理由写进日志/下轮注入，对当前 step 仍是静默 |
 
-**未验证**：样本 reject 后是否另写审计事件、`defend/*` 事件是否被宿主接受、真实绕过来（Unicode/多步）在 rc.3 的表现，均 `[OPEN]`。
+**未验证**：Unicode 形近字符与多步注入在真实模型上的绕过率、以及竞品 `cc-safety-net` 的内部源码细节，均 `[OPEN]`。

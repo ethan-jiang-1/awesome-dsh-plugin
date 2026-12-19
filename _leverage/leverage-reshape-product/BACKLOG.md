@@ -5,8 +5,8 @@ kind: index
 positioning: "候选池：快筛过了门槛但还没深挖的，和没过门槛的，都记在这里，不占卡位。"
 read_when: "要补新样本、或想知道某个产品为什么还没成卡。"
 status: living
-updated: 2026-10-31
-budget: 70
+updated: 2026-12-19
+budget: 80
 ---
 # BACKLOG · 候选池
 
@@ -18,9 +18,11 @@ budget: 70
 
 > **近门槛**：硬指标至少一条差一点，留档复核；不进卡，也不写进 catalog。
 
-| 候选 | URL | 类型 | 硬指标（2026-10-31） | 待办 / 风险 |
+| 候选 | URL | 类型 | 硬指标（注明日期） | 待办 / 风险 |
 |---|---|---|---|---|
-| `hust-open-atom-club/oh-dsh` | <https://github.com/hust-open-atom-club/oh-dsh> | shell | ★ 323 · forks 34 · issues 40 | 自带 Node + 安装包的三端发行版；要挖"分层安装"与 DSH Desktop 的差异，再判是否成卡 |
+| `omnimux-ai/omnimux-client` | <https://github.com/omnimux-ai/omnimux-client> | shell | ★ 183（2026-12-19 实时，pushed `2026-12-19`，`9de8544`） | **商业垂直桌面发行版**（本地 AI 视频工作室，WebCodecs/WebGPU 本地导出 MP4 + DAG 画布，AGPL-3.0/Commercial 双许可）；3 个子包入注册表，与 `16_垂直发行版-eduwork` 同构，过 shell 门槛待深度源码复核 |
+| `omnimux-ai/omnimux-client#omnimux-market` | <https://github.com/omnimux-ai/omnimux-client/tree/main/plugins/plugins/omnimux-market> | plugin | 归属主仓 ★ 183（2026-12-19，`v0.2.13-omni.6`，MIT） | **打破 `dsh-market` 单一市场垄断**：fork `@cocofhu/skillhub`，四标签面板（技能/插件/专家/连接器）+ profile `cordis.patch.yml` 托管段写 MCP 连接器；待单独评估是否升 5 类第二张市场卡 |
+| `hust-open-atom-club/oh-dsh` | <https://github.com/hust-open-atom-club/oh-dsh> | shell | ★ 323 · forks 34 · issues 40（2026-10-31） | 自带 Node + 安装包的三端发行版；要挖"分层安装"与 DSH Desktop 的差异，再判是否成卡 |
 | `shaobeichen/dsh-pocket` | <https://github.com/shaobeichen/dsh-pocket> | plugin | ★ 2,601 · npm 月 18,308 | 远程/扫码同屏，与 `dsh-mobile` 同类；先判"是否需要第二张多端卡" |
 | `sjh9714/dsh-win32` | <https://github.com/sjh9714/dsh-win32> | plugin | ★ 151 · npm 月 4,721 | 安装 + 实机验收 + 修 koffi，Windows-only；**5 类下一张**，先判"实机验收"是否算产品化 |
 | `vshulcz/deja-vu` | <https://github.com/vshulcz/deja-vu> | plugin | ★ 1,342 · DSH 包 `dsh-deja` 月 6,089 | 跨 43 个 agent 就地索引、装完即"满"；先判归 4 类（首启）还是 7 类（记忆） |
@@ -29,13 +31,13 @@ budget: 70
 | `yu-wenchao/dsh-free-models-hub` | <https://github.com/yu-wenchao/dsh-free-models-hub> | plugin | ★ 32 · npm 月 2,420 | 过 npm 门槛；"一键写入免费模型 provider"属首启配置，但机制偏薄 |
 | `xiaoyuyu6420/dsh-backup` | <https://github.com/xiaoyuyu6420/dsh-backup> | plugin | ★ 36 · npm 月 3,841 | 备份/还原/迁移；与 `42_环境搬家` 同类，判是否值得第二张 |
 | `xiaoxiao44443/dfy-dsh-plugins` | <https://github.com/xiaoxiao44443/dfy-dsh-plugins> | profile | ★ 3 · npm 月 4,766 | 原生组合包（8 个自研插件 + 2 个公共库，`Symbol.for` ABI 共享 provider）；过 npm 门槛，先判与 `13_组合包` 是否同形态 |
-| `RevolutionLA/dsh-dream-skin` | <https://github.com/RevolutionLA/dsh-dream-skin> | plugin | ★ 297 · npm 月 41,441 | 皮肤资产包（8 套预设 + 主题包导入导出）；只换皮肤，暂按插件侧 1 类 |
+| `RevolutionLA/dsh-dream-skin`（**仓库 HTTP 404**） | <https://github.com/RevolutionLA/dsh-dream-skin> | plugin | 2026-10-31 曾采 ★ 297 / npm 41,441；**2026-12 复核 GitHub HTTP 404** | **失效/不可回源**：仓库已 404（删除/私有化），不再作为立卡候选；注册表旧条目与改名/镜像关系待清理 |
 | `benz-ai-x/dsh-24pa` | <https://www.npmjs.com/package/@benz-ai-x/dsh-24pa> | profile | ★ 未采 · npm 月 5,111 | 飞书个人助理套件（垂直产品包）；仓库 404（改名/私有），先找新地址再判 |
 | `amplifthq/oh-my-dsh`（近门槛） | <https://github.com/amplifthq/oh-my-dsh> | shell/profile | ★ 16 · npm 月 481 | "overlay, not a fork" 发行版，装两个独立 profile；两条门槛都差一点，先判它算 profile 还是 shell |
 | `@huaweidevtools/aishell-dsh-base`（近门槛） | <https://github.com/yusheng-g/aishell-dsh-plugins> | profile | ★ 未采 · npm 月 1,386 | 企业 profile base layer（Huawei scope，叠在 dsh-base 上）；README 缺失，待采语义 |
 | `yhny1001/dsh-rp-distribution`（近门槛） | <https://github.com/yhny1001/dsh-rp-distribution> | profile | ★ 8 · 包未发布 | 垂直 RP 发行版（公共契约 + 包信任 + 组合发行）；npm 未发布，等可安装再判 |
 | `WYH66666666/DSH-Transparent-UI-Plugin` | <https://github.com/WYH66666666/DSH-Transparent-UI-Plugin> | profile | ★ 428 · npm 月 451 | 液态玻璃主题层（顶栏/侧栏/输入框/轨迹全玻璃）；与 `18_视觉资产` 同形态，先判是否需要第二张或作“外观类”对照 |
-| `anywhere-labs/dsh-desktop` | <https://github.com/anywhere-labs/dsh-desktop> | shell | ★ 34,231 | DSH 桌面端，全生态星标最高；归属 **shell** lever，建议在 `shell/README` §5 评估，不进本桶 |
+| `anywhere-labs/dsh-desktop`（**`off-registry`**） | <https://github.com/anywhere-labs/dsh-desktop> | shell | ★ 34,231（2026-10-31） | **注册表外（`off-registry`）**独立 DSH 桌面端，不在 Sync 0009 `data/plugins/` 16,390 条内；归属 **shell** lever，待与 `11_桌面应用-dsh-desktop` 及 `17_口袋真宿主-dsh-go` 并列评估 |
 | `magian1127/deepseek-harness-zh_pro` | <https://github.com/magian1127/deepseek-harness-zh_pro> | plugin | ★ 36 · npm 月 5,580 | "综合增强"是否算产品化有争议（改默认语言/提示词，但仍是单插件）；先看它有没有自己的分发/首启 |
 
 ## 2. 观察样本（未过门槛，机制独特）

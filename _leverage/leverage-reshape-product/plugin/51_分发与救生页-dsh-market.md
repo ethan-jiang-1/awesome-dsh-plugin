@@ -6,12 +6,12 @@ positioning: "`dshmarket@1.73.6`：救生页由独立 recovery 进程在回环�
 takeaway: "恢复面是一个独立 recovery 进程（非 helper 本身）；supervisor 检测只认 systemd，显式 allowRestart 可覆盖；外部目录“无快照”是产品选择。"
 read_when: "要做分发/市场/安装器；或要设计「装坏了怎么回」。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 分发与救生页 · dsh-market:分发本身就是一个产品
 
-> **研究范围**：`dshmarket@1.73.6`，npm `gitHead` = 轻量 tag `v1.73.6` → commit [`81d03b6`](https://github.com/dsh-market/dsh-market/commit/81d03b611d1a61cae5865c442e3e7d9cf7f6ae05)；DSH 对照 `0.2.1-rc.3`。源码/测试/workflow 已读，未安装/构建/运行；tarball 未做字节比对。详见[`13 源码复核`](./_证据/13_分发与救生页-dsh-market-源码复核.md)。
-> **类**:`5` 分发 · **层**: 7 → 3 + 2 · **★ 9,902 / npm 813,066**（2026-10-31 实时；本线第 1）
+> **研究范围**：`dshmarket@1.73.6`，npm `gitHead` = 轻量 tag `v1.73.6` → commit [`81d03b6`](https://github.com/dsh-market/dsh-market/commit/81d03b611d1a61cae5865c442e3e7d9cf7f6ae05)；源码复核对照 `0.2.1-rc.3`，启动分级语义已对齐 `0.3.0-rc.4` 与第四册 `[RUN]` E8。源码/测试/workflow 已读，未安装/构建/运行；tarball 未做字节比对。详见[`13 源码复核`](./_证据/13_分发与救生页-dsh-market-源码复核.md)。
+> **类**:`5` 分发 · **层**: 7 → 3 + 2 · **★ 15,091**（2026-12-19 实时；2026-10-31 快照 `9,902★ / npm 813,066`）
 > **一句话**：它把发现/安装与“起不来”的恢复面一起做：恢复页由单独 recovery 进程在回环原端口服务，用户只面对“下次启动启用哪些”这一组决策。
 > **借鉴价值**:**① 恢复面要由宿主进程外的独立进程在“用户正在轮询的地址”接管；② supervisor 检测只认能证明的 systemd，其它情形让用户用显式配置关闭重启（顶层配置会被忽略）；③ 外部索引“不做快照”是产品判断：宁可报错也不给过期答案；④ 写回要复用宿主的 patch/bundles 持久层，且写入不完整时不重启。**
 
@@ -29,7 +29,7 @@ updated: 2026-10-31
 
 **意图。** 把发现与安装搬进产品：浏览、安装、更新、备份，再给"装完起不来"留一条自救路径。它交付的单位不是"商店页"，而是**商店 + 消防通道**——一半的机制量花在救生页、回滚和说清失败原因上。它明确不做三件事：只认精选 registry，目录拉不到时**不做快照**，救生页只覆盖“市场自己触发的那次重启失败”，而不是所有 `dsh web` 起不来。
 
-**意义。** DSH 启动是全有或全无——一个插件加载不了，整个进程停下，而市场自己的 UI 就死在这个 host 里；做商店的人多，愿意为"最坏时刻"设计的人少，它补的就是这块空缺。它改的边界很硬：救生页必须由**宿主进程外**的 detached restart helper 服务，而且必须待在**用户已经在轮询的那个地址**上。另需区分两层：卡片旧文里的“每次使用前严格校验 format-1 索引”是 **DSH 上游 `dsh-plugin-market` 的行为**；目标 `dshmarket` 只抓 `plugins.json` 形状目录，校验弱得多（非空 plugins + category，URL 只 trim）。
+**意义。** DSH 启动是**分级的**（第四册 `[RUN]` E8、`dsh-app-boot@0.3.0-rc.4` `lib/index.js:5584,5773,5785,5829`）：单个第三方 row 导入或激活失败会被隔离为 `warning: N entry did not activate` 而进程照常启动；**只有 8 个 `requiredStartupEntryIds`（`agent-loop`/`webserver`/`web-runtime`/`modules`/`connection`/`headless-runner`/`acp`/`sdk-jsonrpc-server`）未激活，或畸形 `cordis.patch.yml` / bundle 级致命错误**才会中止整个宿主进程，届时市场自己的 UI 也会随宿主一起不可达。做商店的人多，愿意为"宿主致命起不来"设计的极少，它补的就是这块空缺。它改的边界很硬：救生页必须由**宿主进程外**的 detached restart helper 拉起的独立 `recovery.js` 进程服务，而且必须待在**用户已经在轮询的那个地址**上。另需区分两层：卡片旧文里的“每次使用前严格校验 format-1 索引”是 **DSH 上游 `dsh-plugin-market` 的行为**；目标 `dshmarket` 只抓 `plugins.json` 形状目录，校验弱得多（非空 plugins + category，URL 只 trim）。同时，生态格局已在 2026-12 改变：`omnimux-market`（`omnimux-ai/omnimux-client#omnimux-market`，v0.2.13-omni.6，四标签「技能 / 插件 / 专家 / 连接器」面板）打破了 `dsh-market` 在应用内插件市场上的单一入口垄断。
 
 **用户价值。** 装之前，用户对"装坏一个插件"没有答案，最坏情况是删掉整个配置目录。装之后，启动失败提示里多一个 Adjust plugins：被 DSH 归咎的插件**标红且不勾选**，选完写回同一批 `cordis.patch.yml` 行（外加 `dsh.profile.bundles`），再重试启动。最觉得值的是装了几十个插件的人和服务化部署的人——后者在 systemd 服务主进程上**按钮会自动隐藏**，不会一点重启把整个 cgroup 连同服务一起杀掉。代价是中心化：自建源进不了白名单；目录拿不到时不兜底，断网连已装插件的说明都看不到。
 
@@ -75,7 +75,7 @@ updated: 2026-10-31
 
 | 要素 | 事实 | 为什么必须这样 |
 |---|---|---|
-| **根因** | DSH 启动**全有或全无**:一个插件加载不了,整个进程停下,而市场自己的 UI 就死在这个 host 里 | 所以救生页**不能**寄生在宿主里 |
+| **根因** | DSH 启动为**分级失败**（`[RUN]` E8）：单条第三方 row 失败仅告警，但 **8 个 `requiredStartupEntryIds` 未激活或畸形 patch/bundle 级致命失败**会让整个宿主进程中止，市场自己的 UI 也随宿主一起不可达 | 面对致命启动失败，救生页**不能**寄生在宿主里 |
 | **页面** | 启动失败提示里多一个 **Adjust plugins**:被 DSH 归咎的插件**标红且不勾选**,用户选"下次启动启用哪些" | 页面只提供**一个决定** |
 | **写入** | 通过**与热开关同一批** `cordis.patch.yml` 行(外加 `dsh.profile.bundles` 作为 disable-carrier),然后**重试启动** | 复用同一套持久层 → 用户在别处也能看到/改 |
 | **谁在服务** | **detached restart helper**,在**页面本来就在轮询的那个地址**上 | 换地址 = 用户对着一个打不开的页签 |
@@ -193,8 +193,8 @@ updated: 2026-10-31
 
 | 口径 | 值 |
 |---|---|
-| ★ / npm | **9,902 / 813,066**（2026-10-31 实时；本线第 1） |
-| 名单内被引 | **12** |
+| ★ / npm | **15,091★**（2026-12-19 实时；2026-10-31 快照 `9,902★ / npm 813,066`） |
+| 名单内被引 / 竞品 | Sync 0009 扩散候选 **32**（23 同名 + 9 描述，`delta.py` ③b）；应用内市场已被 **`omnimux-market`**（`omnimux-ai/omnimux-client`）打破单一垄断 |
 | 硬依赖 | `dsh web 0.1.0-rc.6` 起 |
 | **已知偏差** | ① 只认精选 registry = **中心化**,新源需进白名单;② 桌面壳自带 dsh 可能比 npm 版旧(#139);③ **`config:` 是整块替换,不是深合并**——写 `config:` 会覆盖该行原有 config;④ 坏 patch 文件**启动即失败**,不静默跳过(这是对的,但用户会看到"起不来") |
 
@@ -205,7 +205,7 @@ updated: 2026-10-31
 
 | 触发问题 | 可迁移洞察 | 机制依据 | 为什么有效 / 代价 | 移植时改什么 | 成立边界 | 抄错后果 |
 |---|---|---|---|---|---|---|
-| 宿主“全有或全无”，插件坏了整个页面打不开 | 让恢复面由独立进程在用户已轮询的原端口/回环地址接管，且正常启动时完全不出面。 | `[SRC-TARGET]` `scheduleRestart` spawn helper→recovery.js，bind 127.0.0.1，peer 必须回环；recovery 答 status/logs/recovery 与 409 restart。 | 用户无需找备用入口；代价是多一个进程、端口接管与会话空闲释放逻辑。 | 定义同端口接管、健康等待（连续应答）、失败兜底与 idle 释放。 | helper 依赖构建产物 recovery.js；缺失时退回“只记日志不提供恢复面”。 | 恢复页与宿主不同端口 → 用户根本打不开；或恢复进程被 supervisor 一并杀死。 |
+| 必需启动行或畸形 patch/bundle 致命失败导致宿主中止、整个页面打不开 | 让恢复面由独立进程在用户已轮询的原端口/回环地址接管，且正常启动时完全不出面（单条非必需第三方 row 失败被宿主隔离告警，不会触发此面）。 | `[SRC-TARGET]` `scheduleRestart` spawn helper→recovery.js，bind 127.0.0.1，peer 必须回环；recovery 答 status/logs/recovery 与 409 restart；`[RUN]` E8 确认仅必需行/bundle 级致命失败中止进程。 | 用户无需找备用入口；代价是多一个进程、端口接管与会话空闲释放逻辑。 | 定义同端口接管、健康等待（连续应答）、失败兜底与 idle 释放；分清“单 row 静默降级”与“宿主致命起不来”。 | helper 依赖构建产物 recovery.js；缺失时退回“只记日志不提供恢复面”；且仅覆盖市场触发的那次重启失败。 | 恢复页与宿主不同端口 → 用户根本打不开；或误以为单 row 坏了也会弹救生页。 |
 | 自动重启可能杀死 supervisor 或自己 | 重启前做 supervisor 检测与显式配置闸门：只对能证明的 systemd 生效，其它平台默认不猜。 | `[SRC-TARGET]` `detectedSupervisor` 要求 INVOCATION_ID/JOURNAL_STREAM + ppid=1 或 comm=systemd；`restartAllowed` 显式值优先。 | 避免“一键重启把服务整组杀掉”；代价是 pm2/launchd 用户需手动关。 | 把判定依据、覆盖开关所在层级（必须 config: 下）与 status 自证写成契约。 | 显式 `allowRestart:true` 会覆盖 systemd 检测；顶层配置会被静默忽略（#227）。 | 认为“检测到 systemd 就绝不重启” → 显式 true 时仍会重启，误判风险。 |
 | 外部索引/目录可能过期或不可信 | 每次使用前重新拉取并校验；失败如实报错而不是回退旧快照。 | `[DOC][SRC-TARGET]` 实时拉 plugins.json、无 bundled snapshot、报原因+耗时+Retry；镜像走 DSHM_REGISTRY_URL。 | 避免“过期答案被当正确”；代价是断网时连已装说明都不可用。 | 明确校验项（形状/字段/来源）与失败 UI，不静默降级。 | 本卡复核实现指向精选 registry；第三方源白名单外仍不可用。 | 带回退缓存 → 用户按旧索引装了不存在的版本。 |
 | 救生页写回配置可能写坏 | 复用宿主同一 patch/bundles 持久层；按差异写、逐条收集错误，写不完整就不重启。 | `[SRC-TARGET]` applyRecovery 写 disable/enable row + add/removeProfileBundle；lastErrors 回恢复页。 | 减少半写状态进入下一次启动；代价是失败时用户要重复选择。 | 给“写入完整”定义成功判据与日志，失败时不触发重启。 | 恢复清单可切换市场自身行；与活页面保护基础设施的策略不同。 | 写入失败仍重启 → 下一轮仍起不来，用户以为救生页无效。 |

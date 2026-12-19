@@ -2,17 +2,17 @@
 title: "信任三层：只有文件那一环是硬的"
 domain: draw-limit
 kind: playbook
-positioning: "安装面/运行面/数据面三层监管链，逐层指出原生强制点在哪、缺在哪。"
-takeaway: "披露≠策略≠强制≠判决；沙箱只覆盖文件，网络与进程无策略词汇。"
+positioning: "安装面/运行面/数据面三层监管链，覆盖 0.3.0-rc.4 多根沙箱、读围栏缺口、HTTP 路由准入与个人 Agent 出站四件套。"
+takeaway: "披露≠策略≠强制≠判决；0.3.0 补多可写根与路由默认鉴权，但读围栏与网络/进程仍无原生策略。"
 read_when: "要判断一个安全插件属于哪一层；或要说明原生到底保证了什么。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 01 · 信任三层：只有文件那一环是硬的
 
-> **状态**:`observed` · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b` · **样本**:8 组,回读 catalog 原文
-> **坐标**:官方 `@deepseek-ai/dsh-sandbox-policy` / `dsh-tools` / `dsh-user-approval` / `dsh-permission-presets`(DSH `0.2.1-rc.3` 本地安装包 README)+ 生态样本仓库与版本见域 README「样本坐标」表
-> **一句话**:DSH 的安全边界是**一条链，不是一道墙**。链上最硬的一环是文件沙箱，最软的两环是安装面（靠自觉）与网络/进程面（根本没有策略词汇）。
+> **状态**:`observed` · **基线**:DSH `0.3.0-rc.4`(388 个 `@deepseek-ai/*` 包) · 名单 @ `edb224dca`(Sync 0009, 16,390 条, 2026-12-19)
+> **坐标**:官方 `@deepseek-ai/dsh-sandbox-policy` / `dsh-sandbox-policy-git` / `dsh-sandbox-windows-acl` / `dsh-sandbox-local` / `dsh-host-webserver` / `dsh-client-connection` / `dsh-tools` / `dsh-user-approval` / `dsh-permission-presets`(`0.3.0-rc.4`)+ 11 仓固定 commit 见域 README「样本坐标」表
+> **一句话**:DSH 的安全边界是**一条链，不是一道墙**。`0.3.0-rc.4` 已补齐**多可写根**与 **HTTP 路由默认鉴权**，但文件沙箱仍**只拦写不拦读**（跨平台读围栏断层）、**网络与进程依旧无策略词汇**，安装面仍靠自觉。
 
 ## 1. 命题
 
@@ -32,24 +32,24 @@ updated: 2026-10-31
 
 ## 3. 机制：官方到底强制了什么
 
-### 3.1 文件沙箱：唯一有策略词汇的维度 `[DSH]`
+### 3.1 文件沙箱：0.3.0-rc.4 补齐多可写根，但仍只拦写、不管网络与进程 `[DSH]`
 
-`dsh-sandbox-policy` 的解析优先级写得很清楚:
+`dsh-sandbox-policy@0.3.0-rc.4` 的解析优先级保持清晰:
 
-> 已批准的显式模式 **>** 会话最后一条 `sandbox/mode` 事件 **>** 部署默认值
+> 已批准的显式模式 **>** 会话最后一条 `sandbox/mode` 事件 **>** 部署默认值（fail-safe 默认 `read-only`）
 
-切换本身是**写进会话日志的一条事件**（`sandbox/mode`），因此覆盖通过回放跨重启保留，两个会话也永不共享状态。工作区根来自会话创建时记录的不可变 `SessionHeader.cwd`——**工作区标识不需要事件，因为它不会变**。
+切换本身是**写进会话日志的一条事件**（`sandbox/mode`），跨重启通过回放保留，两个会话永不共享状态。**权限状态是日志事实，不是实时开关**。
 
-这是本域最值得学的设计:**权限状态是日志事实，不是实时开关**。任何“改权限”的动作都留下可回放的记录。
+**`0.3.0-rc.4` 触发了本域复核条件（多可写根已原生化）**：
 
-**但它的两条限制是这个域的“地基裂缝”**:
+- 配置项 `additionalWritableRoots`（`dsh-sandbox-policy/README.md:49`）与运行时会话级 `ctx.sandboxPolicy.registerWritableRoot(session, directory)`（`README.md:57`、`lib/types/index.d.ts:125`）允许在 `workspace-write` 下授予额外物理绝对目录（插件卸载或显式 dispose 自动撤销，不跨会话/子代理继承，不落盘）；
+- 配套推出 `@deepseek-ai/dsh-sandbox-policy-git`（为 linked Git worktree 动态注册共享 `.git` 目录）与 `@deepseek-ai/dsh-sandbox-windows-acl`（Windows 低完整性受限令牌 + 能力 SID ACE 写隔离，**但 Windows 子进程忽略 `additionalWritableRoots`**，仅文件工具遵守）。
 
-1. **每会话只有一个主要工作区根**——额外可写根不属于 `SandboxExecutionPolicy`
-2. **仅限文件操作模式**——官方原话:
+**但三条“地基裂缝”依然决定整个生态的安全形状**：
 
-> `SandboxMode` 管控文件操作；**网络和进程策略不在其词汇中**，因此这里没有限制它们的旋钮。
-
-**这一句是整个杠杆层安全主张的支点。** agent 可以在 `read-only` 模式下照样 `curl` 出去、照样起子进程——沙箱只拦文件写。
+1. **仅限文件效果模式（网络与进程仍无词汇）**——`dsh-sandbox-policy/README.md:162` 原文：`SandboxMode governs file effects; network and process policy are outside its vocabulary, so no knob here restricts them.` agent 在 `read-only` 下仍可 `curl` 外连或起子进程。
+2. **`workspace-write` 读围栏断层（只拦写、不拦读）**——实核 `dsh-sandbox-local@0.3.0-rc.4` 与 `dsh-sandbox-windows-acl@0.3.0-rc.4` README：macOS Seatbelt 采用 allow-default + `(deny file-write*)`、Windows ACL 明言 `reads stay unconfined`、Docker 下退化为 Landlock 亦不隔离读；**只有原生 Linux `bwrap` 能配合 `--tmpfs` 隐藏宿主密钥与数据目录**。
+3. **运行时多根不持久化**——`registerWritableRoot` 随活会话结束消失，恢复或 fork 后必须重新注册；且若把整个 `.git` 目录授予可写，任务可改写 hooks 供后续宿主 Git 在沙箱外执行（官方 README 显式警示）。
 
 ### 3.2 权限预设：两个旋钮，不是一套策略 `[DSH]`
 
@@ -99,10 +99,13 @@ updated: 2026-10-31
 
 - `dsh-credentials`:**让配置引用密钥名称**（如 `DEEPSEEK_API_KEY`）而把值留在配置之外;存按插件组织的凭据记录;界面可报“是否设置/来自哪里/能否写入”而**不暴露值**;空值视为不存在。
 - `dsh-authorization`:**通过人引导的登录、输入码或问答获取凭据**;每次尝试只把 notice 与 prompt 发到发起它的界面;**只有新凭据已存储时才报 `authorized`**。它自己**不提供任何提供方的授权方法**。
-- 浏览器边界:`dsh-client-connection` 每个进程生成一个**随机启动令牌**，只在 `GET /` 接受 `?token=`，写入绑定 authority 的**签名 cookie** 后重定向清掉令牌;**缺失、过期、畸形或 authority 不匹配的 cookie 会在 RPC 分发前得到 401**;静态资源保持公开;cookie 签名密钥本身是 `ctx.credentials` 里的一条 grant 记录。
+- **浏览器与 HTTP 路由准入（DSH `0.2.3+` / `0.3.0` 新层）**：`dsh-client-connection@0.3.0-rc.4` 每个进程生成随机启动令牌并签发绑定 authority 的签名 cookie；`dsh-host-webserver@0.3.0-rc.4`（`lib/types/index.d.ts:48,80,111-112,268`）为所有 `webServer.register(...)` 路由与 fallback 引入原生 `auth?: 'anonymous' | 'required' | 'deny'`，**缺省即 `'required'`**，经 `webserver/authorize` 交由连接层核验 Peer，不再允许未声明路由裸奔于本机回环。
+  - **跨版本陷阱**：仅在路由上写 `auth: "required"` 而 `package.json` 的 `engines.dsh` 仍允许 `<0.2.3`（或未声明），`0.2.2` 宿主会静默忽略 `auth` 字段导致依然暴露。
+  - **四种合规迁移写法**（对齐注册表审核口径）：① `connection.requestRejection(req)`（缺失时 fail-closed 403，兼容 ≤0.2.2 与 0.2.3+/0.3.0）；② `connection.admit(req)`（`dsh-client-connection/lib/types/rpc.d.ts:186`，同时取 `PeerScope`）；③ `ctx.connection.fetch.register(...)`（仅插件前端 UI 内部接口）；④ `auth: "required"` + `engines.dsh: ">=0.2.3"`。手写 `Host`/`Origin` 或自建 token **不足以豁免**风险披露。
+  - **生态暴露实测（`edb224dca`, 2026-12-19）**：`data/plugins/` 中仍有 **1,030 / 16,390（6.28%）** 条目携带目录人工核验的“HTTP 路由无 DSH 权限校验、浏览器任意网页可调用”风险披露。
 - 远端边界:`dsh-api-gateway` 每次调用**必填 Peer**，从不提供默认 Peer;`dsh-api-remote-access` 在**参数解码与 lookup 解析之前**就询问策略;列表方法经 `allows()` **逐项过滤**。
 
-数据面是三层里设计最完整的:**凭据不外泄、授权要人参与、远端每次调用都带身份**。
+数据面是三层里设计最完整的，且 `0.2.3+` / `0.3.0` 把「插件自定义 HTTP 路由」也纳入了宿主默认拒绝体系。
 
 ## 4. 生态在做什么
 
@@ -145,13 +148,24 @@ updated: 2026-10-31
 
 它覆盖的四类，正好对应 3.4 里官方**没有自动检查**的那些:安装脚本、动态执行、凭据+网络组合、patch 越权。**安装前扫描器本质是在替官方补第 3.4 节那张表。**
 
-### 4.6 网络面:只能造网关 `[CAT]`
+### 4.6 网络面:网关 + 0.2.3+/0.3.0 路由准入 `[SRC-TARGET]`
 
-`0QwQ0/dsh-ui-auth` 的做法很典型:**登录门覆盖 pages、`/api`、`/plugins` 与 WebSocket upgrade**，PBKDF2 + 每用户盐、HttpOnly SameSite cookie、按 `DSH_HOME` 命名的会话cookie、基于 IP 的登录锁定、邀请码注册、TOTP/WebAuthn 双因子。
+`0QwQ0/dsh-ui-auth@6c5e87b4`（`src/index.ts:417,513-590`、`src/modern-gateway.ts:277,299,460-664`、`src/user-routes.ts:9,29`）将登录门覆盖 pages、`/api`、`/plugins` 与 WebSocket upgrade，PBKDF2-SHA256 + 每用户盐 + 按用户会话 KEK 加密私有 API Key，缺现代传输能力或未知流一律 fail-closed（503 / `socket.destroy()`）。
 
-`GDWhisper/dsh-web-startup-auth` 更彻底:**替换 `dsh web` 启动器**以允许绑定 `0.0.0.0`。
+`GDWhisper/dsh-web-startup-auth` 更彻底:**替换 `dsh web` 启动器**以允许绑定 `0.0.0.0`。而在 `0.2.3+` / `0.3.0` 之后，入站自定义路由的基线防线已收归宿主 `webServer.register` 默认 `auth: 'required'`（见 §3.5），出站侧仍只能靠进程出口代理（[05](./05-network-gate.md)）。
 
-它们的共同点:**都需要在 DSH 的 HTTP/启动层之外动刀**。原因就是 3.1 的限制 ②——网络不在沙箱词汇里，所以网络防护只能做成“整个 HTTP 面的网关”，粒度必然粗。
+### 4.7 个人常驻 Agent 催生的「读围栏 + 出站安全四件套」`[CARD]`
+
+当 DSH 进入 24/7 个人数字代理人场景（[`view_personal_agent`](../../../_digested/view_personal_agent/README.md) ★★★ 源码审计），`workspace-write` **只拦写不拦读** 的跨平台断层直接暴露：`Fei-Craft/DS-Bot@7963e66a`、`MJ-CJM/DSH-Bot@4f08cf12`、`BotHarness/DeepSeekBot@b296cac7` 与 `modelflare-ai/AnyModelBot@06b05e26` 在 Windows / macOS / Docker Landlock 下均无法在 OS 层阻止 shell 读取宿主密钥或他 Bot 记忆，只有原生 Linux `bwrap --tmpfs <dataDir>` 补上了读围栏（`AnyModelBot` `src/agent/host.ts:1022-1121`，并用 `/proc` 进程树阻断子进程自批）。
+
+围绕出站防越权，生态独立长出了超越传统“文件沙箱 + 命令正则”的**出站安全四件套**：
+
+| 机制 | 代表样本（固定 commit） | 强制点与防线 |
+|---|---|---|
+| **原生 OS/宿主层 `SafetyGate`** | `ccch1mneyyy/dsh-Go@3b9fbbbb`（`SafetyGate.kt:8-350`） | 跑在 LLM/PRoot 之外；硬拒自身 App + 29 款金融 App + 密码/OTP 框；任务运行中禁止放宽规则 |
+| **盲填凭据 Vault** | `BotHarness/DeepSeekBot@b296cac7`（`ask_secret` + `secret_http`/`secret_cli`）；外部纯开源蓝本 `n8n-io/nod@591788f6` | 凭据绝不进入 LLM 与沙箱，模型只持不透明句柄，代理注入并做响应掩码（nod 另加六元组支付绑定） |
+| **信息流控制（IFC）+ 内存 `OnceGrant`** | `MJ-CJM/DSH-Bot@4f08cf12` | 会话污点追踪 + 精确内容一次性不可序列化 `OnceGrant`（5m TTL）+ 群外发人工审查 + TLA+ 规约 |
+| **参数绑定 HMAC 审批票据 + 多说话人动态工具剪枝** | `nano-muse/nanoMuse@f7d77524`（`mcp_server.py:167-183`）· `roost-qq/dsh-roost@04af0822`（`src/host.js:9264-9274,9838-9843`） | `HMAC-SHA256(secret, canonical_json(args))[:32]` 杜绝 LLM 伪造 `confirmed: true`；每回合入站按 6 级说话人 `tools.restrict` 动态收缩并于 `finally` 恢复 |
 
 ## 5. 自指问题：安全插件自身的能力披露
 
@@ -183,11 +197,11 @@ updated: 2026-10-31
 | 必答项 | 内容 |
 |---|---|
 | **代表什么典型** | DSH 里**唯一有策略词汇**的强制维度;它的边界就是整个生态安全投入的边界 |
-| **为什么选它** | 过 **G 已核**:优先级链(显式授权 > 会话 `sandbox/mode` 事件 > 部署默认)、单一工作区根、只覆盖文件操作,三条都写自官方 README |
+| **为什么选它** | 过 **G 已核**:优先级链(显式授权 > 会话 `sandbox/mode` 事件 > 部署默认)、`0.3.0-rc.4` 新增 `additionalWritableRoots`/`registerWritableRoot`、仍只覆盖文件写操作,全部核自 `0.3.0-rc.4` README 与类型 |
 | **影响力多大** | 不靠被引,靠**覆盖**:所有文件工具、所有插件、所有子代理都在这条策略下 |
-| **主要特点** | 权限状态是**日志事实**——切换是一条 append-only 事件,回放跨重启保留,两个会话永不共享 |
-| **代价 / 失效** | **网络与进程不在其词汇中**;每会话只有一个主要工作区根,额外可写根无策略表达 |
-| **证据级别** | `[DSH]` · 状态 `observed` |
+| **主要特点** | 权限状态是**日志事实**——切换是一条 append-only 事件,回放跨重启保留,两个会话永不共享;多可写根按活会话 effect 生命周期自动回收 |
+| **代价 / 失效** | **网络与进程不在其词汇中**(`README.md:162`);**`workspace-write` 只拦写不拦读**(Windows ACL / macOS Seatbelt / Landlock 读未隔离,且 Windows 子进程忽略 `additionalWritableRoots`) |
+| **证据级别** | `[SRC-DSH]`(`0.3.0-rc.4`)· 状态 `observed` |
 
 ### 对照 · `PerryLink/dsh-defend`(A 级,运行·注入)
 
@@ -271,7 +285,7 @@ updated: 2026-10-31
 
 ### 9.3 「披露率」这个数怎么用(而不是怎么引用)
 
-本域全库披露率 47.5%(很多,`capabilities.json` 2026-09-24)。这个数的正确用法不是「生态不透明」这种感慨,而是:
+`capabilities.json` 仍冻结在 2026-09-24 静态扫描；随目录扩至 16,390 条（`edb224dca`），其覆盖率已从 47.5% 稀释至 **22.7%（3,724 / 16,390）**，同时注册表另行沉淀了 **1,030 条（6.28%）** 人工核验的 HTTP 无鉴权路由风险披露。这些数字的正确用法不是感慨“生态不透明”，而是:
 
 - **当你要选一个依赖时**:披露为空 ≠ 零能力。它可能是没扫描到,也可能是真没有。**空披露只能当「未知」处理**——这条是本域准入门里「D 零披露也算」的来源。
 - **当你要发布时**:披露是你的**自证材料**。一个声称保护边界、却读凭据/联网/动态执行而不自陈的插件,在本域是**一票否决**。反过来说,**主动披露是加分项**,因为它让别人能复核你。
@@ -297,23 +311,26 @@ updated: 2026-10-31
 
 ## 10. 开放问题
 
-- [ ] `[OPEN]` 沙箱只覆盖文件，是分阶段实现还是设计立场?若长期如此,网络与进程的安全**只能**由生态在 HTTP/进程层实现,粒度必然粗。
-- [ ] `[OPEN]` 每会话单工作区根是简化还是原则?若支持多根，需要一整套新的策略词汇(可写根 + 分级)吗?
+- [ ] `[OPEN]` 沙箱只覆盖文件写、不覆盖读与网络/进程，是分阶段实现还是设计立场?跨平台读围栏（Windows/macOS/Docker Landlock）能否在 `dsh-sandbox-local` 补齐?
+- [x] ~~`[OPEN]` 每会话单工作区根是简化还是原则?~~ → **`0.3.0-rc.4` 已新增 `additionalWritableRoots` / `registerWritableRoot` / `dsh-sandbox-policy-git`**（但 Windows 子进程忽略额外根、运行时授权不持久化）。
 - [ ] `[OPEN]` 安装面“不核实对话中的批准”是刻意的边界(服务不做意图验证)还是缺口?谁能补这一环?
-- [ ] `[OPEN]` 安全插件自身的能力披露能不能降到“零能力”?例如纯静态扫描器是否可以完全无需 shell 与网络?
-- [ ] `[OPEN]` 官方“让模型先撞墙再学规矩”的策略,与门禁插件的“预先拒绝”直接冲突。哪一方更有效,有可测量的对照吗?
+- [ ] `[OPEN]` 1,030 条（6.28%）HTTP 无鉴权披露插件中，有多少会迁移到 `0.2.3+` `auth: "required"` + `engines.dsh >= 0.2.3` 或 `requestRejection`?
+- [ ] `[OPEN]` 个人 Agent 出站四件套（盲填 Vault / IFC+`OnceGrant` / HMAC 参数票据 / OS `SafetyGate`）哪些会沉淀为 DSH 官方原语?
 
 ---
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`（388 个 `@deepseek-ai/*` 包）；名单固定 `edb224dca`（16,390 条）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
 | 审批是 `approval/request` waterfall，可 allow/ask/deny 或 `next()` | `[SRC-DSH]` | `dsh-user-approval/lib/types/types.d.ts:81` | 只证明接缝与返回类型 |
-| 工具前有 `tools/pre-execute`，之后还有单调 `guard` | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:47,512-524` | 两条接缝表达力不同 |
-| 沙箱策略有 `sandbox/mode` 事件与 session 投影 | `[SRC-DSH]` | `dsh-sandbox-policy/lib/types/index.d.ts:2-6` | 只证明策略面；不证明样本正确使用 |
-| “信任分层 = 审批/工具/沙箱/凭据” | `[OBS]` | 本章归纳 | 经验框架；层间顺序需按部署定 |
+| 工具前有 `tools/pre-execute`，之后还有在审批后执行的单调 `guard` | `[SRC-DSH]` | `dsh-tools/lib/types/events.d.ts:17`、`index.d.ts:257-260` | 两条接缝表达力不同 |
+| 沙箱策略在 `0.3.0-rc.4` 新增 `additionalWritableRoots` 与 `registerWritableRoot`，但仍仅限文件效果、无网络/进程词汇，且 Windows/macOS/Landlock 不拦读 | `[SRC-DSH]` | `dsh-sandbox-policy/README.md:49,57,162`、`lib/types/index.d.ts:58,81,125`；`dsh-sandbox-local/README.md`；`dsh-sandbox-windows-acl/README.md` | Windows 子进程忽略额外可写根；运行时注册不持久化 |
+| `0.2.3+`/`0.3.0` `webServer.register` 默认 `auth: 'required'`，另提供 `connection.admit(req)` 与 `connection.fetch.register`；目录 1,030/16,390（6.28%）带无鉴权披露，`capabilities.json` 覆盖 22.7% | `[SRC-DSH]`+`[CAT]` | `dsh-host-webserver/lib/types/index.d.ts:48,80,111-112,268`；`dsh-client-connection/lib/types/rpc.d.ts:186`；`site/guides-content.mjs:870-908`；`edb224dca` 实测 | 仅写 `auth:"required"` 但 `engines.dsh` 允许 `<0.2.3` 在旧宿主无效 |
+| `0QwQ0/dsh-ui-auth@6c5e87b4` 实现 PBKDF2 加密私有 Key 与现代网关 503/`socket.destroy()` fail-closed | `[SRC-TARGET]` | `src/index.ts:417,513-590`、`src/modern-gateway.ts:277,299,460-664`、`src/user-routes.ts:9,29` | 仅限该 commit 实现，未跑全量端到端压测 |
+| 读围栏断层与个人 Agent 出站四件套（`SafetyGate`/盲填 Vault/IFC+`OnceGrant`/HMAC 票据+说话人剪枝） | `[CARD]` | `_digested/view_personal_agent/` ★★★ 源码卡（`AnyModelBot@06b05e26`、`dsh-Go@3b9fbbbb`、`DeepSeekBot@b296cac7`、`DSH-Bot@4f08cf12`、`nanoMuse@f7d77524`、`dsh-roost@04af0822`、`n8n-io/nod@591788f6`） | 多数高星个人 Agent 独立分发未入注册表，跨宿主移植成本高 |
+| “信任分层 = 安装面/运行面/数据面监管链” | `[OBS]` | 本章归纳 | 经验框架；层间顺序需按部署威胁模型定 |
 
-**未验证**：样本的硬拒是否真不可推翻、沙箱与审批组合的真实优先级，均 `[OPEN]`。
+**未验证**：`0.3.0-rc.4` 下 `dsh-sandbox-windows-acl` 的真实 Win32 实机抗绕过表现、以及 1,030 条未鉴权插件的迁移收敛速率，均 `[OPEN]`。

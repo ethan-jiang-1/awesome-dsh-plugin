@@ -6,8 +6,8 @@ positioning: "DSH settings、自己的文件、localStorage、profile 补丁层�
 takeaway: "home 层是唯一跨 profile 的配置层，但它只能覆盖行、不能提供包；选错家就等于选错覆盖面。"
 read_when: "要决定某个偏好放哪；或排查“配置在这儿改了、另一个面没变”。"
 status: living
-updated: 2026-11-01
-budget: 150
+updated: 2026-12-19
+budget: 185
 ---
 # 阶段③ · 配
 
@@ -24,13 +24,20 @@ budget: 150
 
 另有**设置域**（settings）：按命名空间读写、每次写带 `revision`、并发写被拒为 `settings/conflict` `[CARD]`（产品线接缝表口径，本册未复核）。
 
-**读配置的三种视图** `[DSH]`（`lib/bin.js` 的 launcher 选项）：
+**读配置的三种视图** `[DSH]`（`lib/bin-W6I3O0EG.js:104`、`@deepseek-ai/dsh/README.md:39`）：
 
 | 命令 | 给出什么 |
 |---|---|
-| `--dump-config` | 合成后的完整树（含 home 层与 `--patch`） |
-| `--dump-default-config` | 去掉用户层与 `--patch` 的树 |
-| `--dump-config-schema` | 不挂载，只给条目与补丁的 JSON Schema |
+| `--dump-config` | 合成后的完整树（含 home 层与 `--patch`，不 import 插件代码） |
+| `--dump-default-config` | 去掉用户层与 `--patch` 的树（不 import 插件代码） |
+| `--dump-config-schema` | import 合成树声明的插件 schema，输出条目与补丁 JSON Schema（审陌生插件前注意会加载 schema 模块） |
+
+### 1.1 零代码 / MCP / OAuth 配置与原子写（0007–0009 新实务）
+
+1. **`cordis.patch.yml` 的 `!!js` 条件门与 YAML 双 tag 坑** `[DSH]` `[SRC-TARGET]`：`disabled` 字段支持 `!!js` 表达式且启动期求值异常视作禁用（`dsh-app-boot/lib/index.js:4352,5154`）。**严禁写 `disabled: !!js !process.env.TOKEN`**——YAML 解析器把第二个 `!` 误读成重复 tag 属性，导致整个 profile 报 `duplication of a tag property` 崩溃；必须改写为 `disabled: !!js (process.env.TOKEN ?? '') === ''`（`superdesigndev/treg@8f9d28d` `dsh/cordis.patch.yml:23-28`、`tests/test_plugin.py:315-333`）。注意门只在**启动时求值**，设完环境变量需重启才生效（见 [`TRAPS`](../practice/TRAPS.md) §20）。
+2. **`dsh-subprocess` 敏感环境变量剥离** `[DSH]` `[SRC-TARGET]`：DSH 子进程层默认剥离匹配 `/KEY|PASSWORD|SECRET|TOKEN/i` 与全部 `DSH_*` 的父环境变量（`dsh-subprocess/lib/index.js:102,120`）。挂 stdio MCP 或外部引擎的纯配置 bundle，必须在 `cordis.patch.yml` 的 `env:` 中用 `!!js process.env.X ?? ''` 逐项显式转发所需密钥（如 `Q00/ouroboros@c0a64b7` `integrations/dsh-plugin/cordis.patch.yml:80-86`；见 [`TRAPS`](../practice/TRAPS.md) §21）。
+3. **动态过期凭据（OAuth 2.1）与 15s mtime 热重同步** `[SRC-TARGET]`：官方 `@deepseek-ai/dsh-mcp-client` 仅发静态头、无 `authProvider`，无法承载会过期刷新的 OAuth 令牌。`yikart/AiToEarn@5c327587`（`lib/oauth.js:66,100`、`lib/mcp.js:4,116-122`、`lib/index.js:19,148-172`）的做法是自维护 Streamable HTTP MCP 客户端，将令牌以 `0600` 写入 `~/.aitoearn/oauth.json`（按 server origin 分键），宿主插件每 **15 秒轮询文件 mtime**，外部 CLI 重登录后自动重连并热替换工具列表而免重启宿主（代价：明文落盘、不随 `DSH_HOME` 迁移）。
+4. **并发写配置文件的原子写边界** `[DSH]`：`0.3.0-rc.4` 的 `@deepseek-ai/dsh-atomic-write`（`lib/index.js:63,207`、`README.md:83-85,124-127`）将 `withFileLock`（`<file>.lock` 排他创建）与 `writeFileAtomic`（`wx` 同目录替身 + rename）分离，读者无锁；但**不做 `fsync`** 且 PID 探活仅限单机单 PID 命名空间，跨 NFS/多容器共享 home 不可依赖它。
 
 ## 2. 实测读到什么
 

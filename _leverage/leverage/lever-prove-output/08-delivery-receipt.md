@@ -6,12 +6,12 @@ positioning: "交付回执：把「谁验收的」与「文件是什么」分开
 takeaway: "回执=(文件版本,谁看见,谁说的)；模型侧无 decide；重检不替换基线。"
 read_when: "要做交付确认/用户验收；或要防止「重检顺手改基线」。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 08 · 交付回执：把「谁验收的」与「文件是什么」分开记
 
-> **状态**:`observed`(包级 README 已读) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
-> **样本**:1 个主标杆 + 1 组官方原生对照(`oxmumu3/dsh-workproof` vs `dsh-tool-present` / `dsh-workspace-changes`)
+> **状态**:`observed`(包级 README + 主动式 Agent 源码卡已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca`
+> **样本**:1 个主标杆 + 1 组主动式 Agent 验收对照 + 1 组官方原生对照(`oxmumu3/dsh-workproof@7096ead` vs `HiSeax@2f3dd46e`/`MYCF711@fe1c356e` vs `dsh-tool-present`/`dsh-atomic-write@0.3.0-rc.4`)
 
 本卡补 ⑤ 产物环。它比前几张卡「小」,但解决了一个所有门禁都绕不过的问题:**判定发生在「产物已经被写出来之后」,那么判定到底该绑在哪个版本上?** 答案在原生里是缺席的(见 [`01`](./01-quality-chain.md) §3.4),在生态里只有一条样本给出了完整解。
 
@@ -156,17 +156,25 @@ record ──► inspect ──► review_required ──► accepted / changes_
 
 ## 6. 对照与反例
 
-### 对照 · 官方 `atomic-write`(借用一句,主读在本域 [`01`](./01-quality-chain.md) §3.4)
+### 对照 · 官方 `dsh-atomic-write@0.3.0-rc.4`（借用一句，主读在本域 [`01`](./01-quality-chain.md) §3.4）
 
-`dsh-atomic-write` 保证替换文件时**不暴露部分内容**、跨进程串行化读-改-写,但**不调用 `fsync`,因此不保证崩溃持久性**。把它和「交付回执」放一起看,能得到 ⑤ 环的完整风险谱:
+`dsh-atomic-write@0.3.0-rc.4` 保证替换文件时**不暴露部分内容**并新增 `withFileLock` 跨进程锁（`<filename>.lock` + PID 存活接管，`README.md:43-85`），但**仍明确不调用 `fsync`，不保证崩溃持久性**（`README.md:124,135`）。把它和「交付回执」放一起看，能得到 ⑤ 环的完整风险谱：
 
 | 风险 | 谁管 |
 |---|---|
-| 读者看到半个文件 | `atomic-write`(硬) |
-| 崩溃后文件内容没落盘 | **没人**(无 `fsync`) |
-| 文件被改后交付声明仍有效 | `present` **不管**;workproof 判 `stale` |
-| 文件被删 | `present` 只能说打不开;workproof 显示 `missing` |
-| 「谁接受了这个版本」 | **只有 workproof** |
+| 读者看到半个文件 / 多进程写竞态 | `dsh-atomic-write@0.3.0-rc.4`（`writeFileAtomic` + `withFileLock`，硬） |
+| 崩溃后文件内容没落盘 | **原生没人**（无 `fsync`；生态仅见 `orziz/odai@8bd12891` 在独立证据账本走 `fsyncSync`） |
+| 文件被改后交付声明仍有效 | `present` **不管**；workproof 判 `stale` |
+| 文件被删 | `present` 只能说打不开；workproof 显示 `missing` |
+| 「谁接受了这个版本」 | **workproof（无 `decide` 动作）**；主动式 Agent 的 **grill / `watch_ack`** |
+
+### 新对照 · 主动式 Agent 的人类验收门（`HiSeax@2f3dd46e` · `MYCF711@fe1c356e`）`[CARD]`
+
+[`view_proactive_agent`](../../../_digested/view_proactive_agent/README.md) 审阅 6 个主动派活实现后只找到一条跨架构收敛信号：**人保留验收权**。
+- `HiSeax/dsh-windows-superagent@2f3dd46e` 在主会话嵌入 **grill 卡**、并在入站授权侧默认 **`observe`→`auto`** 灰度切换（`src/admission.ts:9`、`src/policy.ts:84`）；
+- `MYCF711/dsh-session-superagent@fe1c356e` 即便把工单缩成会话唤醒，仍强制外部写操作显式 `confirm: true`（`lib/index.js:4958-4970`），并用人类 **`watch_ack`** 推进已处理水位。
+
+这与本卡「模型侧无 `decide`」在完全不同的产品形态上**独立收敛**：自动化越往前伸（主动接工单、后台写文件），越必须把“签收/确认”硬留在人类交互面。
 
 ### 反例格 · 「接受」被写成密码学证明
 
@@ -334,13 +342,13 @@ record ──► inspect ──► review_required ──► accepted / changes_
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；生态样本锁定 commit 见 [`00-sample-lineage.md`](./00-sample-lineage.md)（`workproof@7096ead` 锁定子包 README；`HiSeax@2f3dd46e` 与 `MYCF711@fe1c356e` 有 ★★★ 源码卡）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 会话日志可按 seq 持久化并重放 | `[SRC-DSH]` | `dsh-session-persistence` 的 append/flush 契约 | 可重放 ≠ 已交付；flush 前的 append 不保证崩溃存活 |
-| 宿主没有内建“交付回执”或签收原语 | `[OBS]` | 本机安装树未见 receipt/delivery 服务 | 回执需样本自建并定义幂等 |
-| 产物校验需自行做 hash/长度/原子改名 | `[OBS]` | 本章归纳 | 宿主不替调用方校验产物 |
-| 样本的回执字段与重试 | `[DOC]` | 样本 README/自述 | 未核实现 |
+| 会话日志可按 seq 持久化并重放，但仅 `flush` 承诺崩溃后存活；`0.3.0-rc.4` `dsh-atomic-write` 新增 `withFileLock` 但仍不 `fsync`；`dsh-tool-present` 仍延迟交付版本持久化与 CoW | `[SRC-DSH]` | `dsh-session-persistence/lib/types/handle.d.ts:81-88`；`dsh-atomic-write/README.md:43-85,124,135`；`dsh-tool-present/README.md:99-101` | 可重放 ≠ 已交付；指针不等于内容快照 |
+| 主动式 Agent 均收敛到“人保留验收权”：`HiSeax@2f3dd46e` 的 `observe`→`auto` + grill 卡，`MYCF711@fe1c356e` 的 `watch_ack` + `confirm: true` | `[CARD]` | `_digested/view_proactive_agent/{runtime-forks/01-hiseax,design-derivatives/01-mycf711}.md` | 产品交互边界，并非进程内安全隔离 |
+| `workproof@7096ead` 的三层分离、无 `decide` 动作、重检不改基线与 64 MiB/64 KiB 上限 | `[DOC]` | `oxmumu3/dsh-workproof@7096ead` `packages/dsh-delivery-receipts/README.md`（见 [`00`](./00-sample-lineage.md) §1.11） | 实测仅覆盖 macOS 本地文件；peer 钉在 `0.2.0-rc.2 \|\| 0.2.1-rc.3` |
+| 宿主没有内建“交付回执”或签收原语 | `[OBS]` | `0.3.0-rc.4` 388 包清单未见 receipt/delivery 签收服务 | 回执需样本自建并定义版本绑定 |
 
-**未验证**：回执与真实副作用的一致性、崩溃窗口下的重复交付，均 `[OPEN]`。
+**未验证**：`workproof` 在 Linux/Windows/远程工作区及 `0.3.0-rc.4` 上的实机表现、崩溃窗口下的重复交付，均 `[OPEN]`。

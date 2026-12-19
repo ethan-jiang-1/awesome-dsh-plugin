@@ -6,13 +6,13 @@ positioning: "轮末对账：把「我说我读了」与「本轮真读过什么
 takeaway: "本轮工具输出做证据池；对账永不拦、动作可拦；否决权按确定性分配。"
 read_when: "要防止模型声称读过/做过但实际没有；或要设计 turn-stopping 钩子。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 03 · 轮末对账：把「我说我读了」与「本轮真读过什么」摆在一起
 
-> **状态**:`observed`(机制已核 + 作者公开评测数据) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
-> **样本**:3 组(`rootsbymenda/dsh-second-angle` 主标杆 · `AaronandWork/dsh-evidence-gate` 对照 ·
-> `XiaoOu2024/dsh-self-review` 反例格,它证明了这条路的天花板在哪)
+> **状态**:`observed`(机制已核 + 作者公开评测数据) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca`
+> **样本**:3 组(`rootsbymenda/dsh-second-angle@9ac01ed` 主标杆 · `AaronandWork/dsh-evidence-gate@845ddf4` 对照 ·
+> `XiaoOu2024/dsh-self-review@a903dff` 反例格,它证明了这条路的天花板在哪)
 
 本卡讲**同一轮内**的对账:答案里写「我检查过了、文件里是 v2」,而这一轮的工具输出里根本没有那句话。这类失败不需要外部世界参与,只需要一个愿意相信自己记忆的模型——所以它是**唯一能在轮内闭合**的质量问题。
 
@@ -36,7 +36,7 @@ P1 不成立(见 §3.2 的机械规则)。P2 **成立**——`agent/turn-stoppin
 | 对象 | 门禁位置 | 阶梯级 | 改了什么 |
 |---|---|---|---|
 | `rootsbymenda/dsh-second-angle` | `agent/turn-stopping`(同步等判定)+ `agent/assistant-stream`(收证据)+ 可选 `ctx.tools.guard()` | **5** | 把「本轮工具输出」变成答案的**证据池**,答案里的具体断言必须能在池里找到出处,否则 steer 修正 |
-| `AaronandWork/dsh-evidence-gate` | 系统提示装配（宿主 seam 为 `system-prompt/assemble`；样本若用 `systemPrompt.section` 属自有封装）+ `tools/result` 监听 + `evidence_gate` 工具 | 4–5 | 把工具结果编成**索引**,断言按关键词回查索引;四级判定 + 反误杀阶梯 |
+| `AaronandWork/dsh-evidence-gate` | `ctx.systemPrompt.section`（`dsh-system-prompt` 原生接口，order 550）+ `tools/result` 监听 + `evidence_gate` 工具 | 4–5 | 把工具结果编成**索引**,断言按关键词回查索引;四级判定 + 反误杀阶梯 |
 | `XiaoOu2024/dsh-self-review` | `llm/stream`(扣住文本块) | 5 | 不进证据池:直接把草稿扣在流里,复核后才放行——**同一条命题的另一条实现路径** |
 
 ---
@@ -331,16 +331,13 @@ P1 不成立(见 §3.2 的机械规则)。P2 **成立**——`agent/turn-stoppin
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。样本机制按其 README/自述，未逐样本做固定版本源码复核。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；生态样本锁定 commit 见 [`00-sample-lineage.md`](./00-sample-lineage.md)（`second-angle@9ac01ed`、`evidence-gate@845ddf4`、`self-review@a903dff` 均已锁定 README；其中 `second-angle` 另抓源码文件未绑 commit，已按 `00` §1.2 显式标 `[OPEN]`）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| `agent/turn-stopping` 在边界提交前被 await，监听者可 `steer` 让机器再跑一步 | `[SRC-DSH]` | `dsh-agent/lib/types/runtime-types.d.ts:387-405` | 是 turn 级、不是 token 级；已流出的文本不能撤回 |
-| `agent/assistant-stream` 按有序帧（start/chunk/end）发布 | `[SRC-DSH]` | 同文件 `:366-372` | 只证明帧事件；不证明能改写已提交文本 |
-| `tools/result` 可监听工具结果 | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:92` | 监听 ≠ 保存为可检索证据池 |
-| 工具结果可用 `concludesTurn` 提前结束 turn | `[SRC-DSH]` | 同 turn-stopping 文档段 | 是数据控制，不是监听器顺序控制 |
-| “系统提示 section（order 550）” | `[OPEN]` | 宿主未见 `systemPrompt.section` seam；只有 `system-prompt/assemble` waterfall（`dsh-system-prompt/lib/types/index.d.ts:27`） | 该表述可能是样本自有封装；引用前需核样本 |
-| 本轮工具输出可作“证据池”，断言可回查 | `[OBS]` | 本章机制推论 + 样本 README | 关键词回查的误杀/漏杀率未测 |
-| P2：“文本已流出，只能 steer 修正” | `[SRC-DSH]`/`[OBS]` | turn-stopping 时序 + 本章推理 | 对非流式通道（如 API 一次性返回）可能不成立 |
+| `agent/turn-stopping` 在边界提交前被 await，载荷仅 `{agent, turn, signal}`（无草稿），监听者可 `steer` 但已流出文本不能撤回 | `[SRC-DSH]` | `dsh-agent/lib/types/runtime-types.d.ts:423`；`agent/assistant-stream` 在 `:402` | 是 turn 级、不是 token 级；对非流式一次性 API 通道另计 |
+| `tools/result` 可只读监听工具结果；`ctx.systemPrompt.section(section)` 与 `system-prompt/assemble` 均为原生接口 | `[SRC-DSH]` | `dsh-tools/lib/types/events.d.ts:48`；`dsh-system-prompt/lib/types/index.d.ts:32,315` | **修正前版误判**：`systemPrompt.section` 在宿主原生存在（`README.md:67`）；监听 ≠ 自动建立可检索证据池 |
+| `second-angle@9ac01ed` 的 SAID-VS-DID/ACTIONS 双通道、`requireQuoteForSteer` 默认 true 与 24 例评测表；`self-review@a903dff` 的 `llm/stream` 扣留与 `engines.dsh: =0.2.1-rc.2` | `[DOC]` | 各自锁定 commit 的 README（见 [`00`](./00-sample-lineage.md) §1.2, §1.8） | `second-angle` 的源码文件未绑 commit 标 `[OPEN]`；24 例为作者自测，未独立复现 |
+| 否决权按结论确定性分配（对账 fail-open、动作 fail-closed） | `[OBS]` | 本章机制对比归纳 | 经验裁决原则；覆盖边界取决于静态扫描支持范围 |
 
-**未验证**：样本的判定规则与四级反误杀阶梯、`systemPrompt.section` 的真实来源、真实误杀率，均 `[OPEN]`。
+**未验证**：`second-angle` 绑定 commit 后的完整源码、24 例评测在真实多轮会话中的误报率、以及 `self-review` 在 `0.3.0-rc.4` `llm/stream` 上的兼容性，均 `[OPEN]`。

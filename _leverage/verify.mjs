@@ -385,7 +385,15 @@ for (const lever of ['plugin', 'profile', 'shell']) {
         }
       }
     }
-    const memo = memoFor[card];
+    let memo = memoFor[card];
+    if (!memo) {
+      const [leverDir, fileName] = card.split('/');
+      const slug = fileName.replace(/^\d{2}_/, '').replace(/\.md$/, '');
+      const autoMemos = mdFiles
+        .filter((p) => p.startsWith(`${PRODUCT_ROOT}${leverDir}/_证据/`) && p.endsWith(`${slug}-源码复核.md`))
+        .map((p) => p.slice(PRODUCT_ROOT.length));
+      if (autoMemos.length > 0) memo = autoMemos[0];
+    }
     if (!memo) fail(rel, null, '正式样本卡缺少源码复核 memo 映射');
     else if (!mdFiles.includes(PRODUCT_ROOT + memo)) fail(rel, null, `缺少固定版本证据 memo：${memo}`);
     else if (!text.includes(memo.split('/').pop())) {

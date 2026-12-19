@@ -2,17 +2,17 @@
 title: "lever-draw-limit：安全监管链"
 domain: draw-limit
 kind: charter
-positioning: "本域宪章：信任三层、强制点与失效方向、10 个样本坐标与 20 行借法一览。"
-takeaway: "20 行借法一览（问题→抄哪条）+ 三层监管链 + 名字会骗人的三个坑。"
+positioning: "本域宪章：信任三层、强制点与失效方向、11 仓固定 commit 坐标与借法一览。"
+takeaway: "借法一览（问题→抄哪条）+ 三层监管链 + 0.3.0 路由准入/读围栏缺口 + 名字坑。"
 read_when: "要做安全/权限/审批/供应链；或评审一个安全插件。"
 status: observed
-updated: 2026-10-31
-budget: 320
+updated: 2026-12-19
+budget: 350
 ---
 # lever-draw-limit · 谁能碰什么，由谁强制，留下什么证据
 
 > **标语**:*Who can touch what, who enforces it, what evidence remains?* —— 安全是从安装到动作的监管链，最弱的一环决定整体。
-> **状态**:`observed`(机制已核) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
+> **状态**:`observed`(机制与 11 仓源码已核) · **基线**:DSH `0.3.0-rc.4`(388 个 `@deepseek-ai/*` 包)· 名单 @ `edb224dca`(Sync 0009, 16,390 条, 2026-12-19)
 > **作业区**:**本目录自足、可独立开工**。只读共享件,不写共享件;不引用其他域的结论,不等待其他域的进度。两域并行作业契约见 [`../README.md`](../README.md#两域并行作业契约)。
 > **借阅入口**:想抄 → [借法一览](#借法一览八张卡各能抄走什么) · 想选型 → [样本坐标](#样本坐标要精确挖掘时去哪里) · 想评审 → [选择要求](#选择要求) · 想回源 → [名字坑](#三个名字会骗人的坑重挖前必读) · 跨域 → [BORROW](../BORROW.md)
 > **规则源**:准入/分级以 [`horizon`](../horizon.md) 为准;本域的准入副本是摘要。
@@ -24,9 +24,9 @@ budget: 320
 
 | 问题 | 归属 | 谁能回答 |
 |---|---|---|
-| 这个插件**会碰什么** | 披露 | `capabilities.json` 静态扫描 |
-| 这个插件**被允许碰什么** | 策略 | 沙箱模式、审批策略、Remote access |
-| 这个插件**真的碰不到什么** | 强制 | 执行环境 |
+| 这个插件**会碰什么** | 披露 | `capabilities.json` 静态扫描（2026-09-24 冻结，覆盖 **3,724 / 16,390 = 22.7%**）+ 目录手工 HTTP 无鉴权披露（**1,030 / 16,390 = 6.28%**） |
+| 这个插件**被允许碰什么** | 策略 | 沙箱模式（0.3.0 新增多可写根，仍仅文件写）、审批策略、HTTP 路由准入（0.2.3+ `auth: "required"`）、Remote access |
+| 这个插件**真的碰不到什么** | 强制 | 执行环境（⚠️ `workspace-write` 只拦写不拦读，仅原生 Linux `bwrap --tmpfs` 补上读围栏） |
 | 它**是否安全** | 判决 | **没有人能自动回答** |
 
 **判断标准**：任何安全结论，先问它在哪一层、有没有强制点、留下的证据能否被别人复核。
@@ -112,7 +112,9 @@ budget: 320
 | 我要自动批准某类操作 | 放绿灯五匹配(调用 + agent + 工具 + 原因前缀 + 目标与模式),且**只放行能看清的那一种** | [07 §9.2](./07-beyond-sandbox.md) |
 | 状态该存哪?坏了怎么办? | 三处存储决策表;**损坏时拒绝加载,绝不清空** | [07 §9.4](./07-beyond-sandbox.md) |
 | 我怎么做装前审计? | 组合形状四规则(凭据+外发 / 解码+执行 / 子进程+外发 / 安装即执行)+ 绝对阈值 | [08 §9.1–9.2](./08-install-face.md) |
-| 升级把环境搞坏了怎么办? | 五步顺序:预检 → **建退路** → 装 → 版本校验 → 自动回滚;自动禁用只认可核证据 | [08 §9.4–9.5](./08-install-face.md) |
+| 升级把环境搞坏了怎么办? | 源码复核教训：建退路前先看谁在**原地改宿主与第三方源码**；自动回滚只看树损坏标记，无肇事者 `safeMode` 会停掉全部第三方行 | [08 §3.4/§9.4](./08-install-face.md) |
+| HTTP 本地路由如何防止任意网页跨站调用? | DSH 0.2.3+/0.3.0 四种合规准入（`requestRejection`/`admit`/`fetch.register`/`auth:"required"+engines.dsh>=0.2.3`） | [01 §3.5](./01-trust-layers.md) · [05 §9.4](./05-network-gate.md) |
+| 个人常驻 Agent 如何防读围栏穿透与出站越权? | 原生 Linux `bwrap --tmpfs` + 个人 Agent 出站四件套（OS `SafetyGate`/盲填 Vault/IFC+`OnceGrant`/HMAC 票据+说话人剪枝） | [01 §4.7](./01-trust-layers.md) · [07 §3.4](./07-beyond-sandbox.md) |
 | 我的「检测坏了」的工具误报太多 | 判据选择法:问「它对哪种失效形态免疫」(目录空 → 237 误报;闭包可解析 → 0) | [08 §9.6](./08-install-face.md) |
 | 我要从零做一个安全控制点 | 八个决定(理由 → 缝 → 默认值 → 枚举表示 → 动作表 → 状态 → 文本 → 基准与边界表) | [09 §9](./09-control-budget.md) |
 
@@ -120,21 +122,23 @@ budget: 320
 
 ## 样本坐标:要精确挖掘时去哪里
 
-**每一行都可以直接 `git clone` 后回读。** 版本是 2026-10-31 实测的 `package.json` / npm `dist-tags.latest`,不是写作时的印象值;重挖时若版本已前进,以卡片里引用的机制描述为准,必要时用 git 历史落到对应 tag。
+**每一行均已按 40 位 `repo@commit` 锁定本地源码复核（2026-12-19）。** 版本与关键源码入口经 `.work/repos/*` 实核；重挖时用锁定 SHA 检出，不依赖浮动的 `main`。
 
-| 卡片 | 仓库(GitHub) | npm 包名 | 版本(2026-10-31) | 克隆命令 |
-|---|---|---|---|---|
-| [02](./02-approval-budget.md) | `IamNewHands/dsh-approval-gate` | `dsh-approval-gate` | **0.9.14**(仓库)/ npm 上 `latest` 为 **0.5.0**(另有人持有该名,见下) | `git clone https://github.com/IamNewHands/dsh-approval-gate` |
-| [03](./03-second-model.md) | `PerryLink/dsh-auto-review` | `dsh-auto-review` | **0.15.0** | `git clone https://github.com/PerryLink/dsh-auto-review` |
-| [04](./04-guard-vs-pump.md) | `JayYuen666/dsh-danger-guard` | `@jayyuen66/dsh-danger-guard` | **0.1.10** | `git clone https://github.com/JayYuen666/dsh-danger-guard` |
-| [05](./05-network-gate.md) | `PerryLink/dsh-permission-rules` | `dsh-permission-rules` | **0.7.20** | `git clone https://github.com/PerryLink/dsh-permission-rules` |
-| [06](./06-injection-seam.md) | `PerryLink/dsh-defend` | `dsh-defend` | **0.3.25** | `git clone https://github.com/PerryLink/dsh-defend` |
-| [07](./07-beyond-sandbox.md) | `DevilSpiderX/dsh-workspace-only-plugin` | **未发布**(仓库 `0.2.6`) | 0.2.6 | `git clone https://github.com/DevilSpiderX/dsh-workspace-only-plugin` |
-| [07](./07-beyond-sandbox.md) | `Fleey/dsh-workspace-folders` | **未发布**(仓库 `0.1.0`) | 0.1.0 | `git clone https://github.com/Fleey/dsh-workspace-folders` |
-| [08](./08-install-face.md) | `Noob-stupid/dsh-plugin-gating-hub` | `@noob-stupid/dsh-plugin-console` | **0.5.98** | `git clone https://github.com/Noob-stupid/dsh-plugin-gating-hub` |
-| [08](./08-install-face.md) | `BotonJ/dsh-plugin-sentinel` | ⚠️ **同名不同人**(见下) | 仓库 `0.1.0` | `git clone https://github.com/BotonJ/dsh-plugin-sentinel` |
-| [03](./03-second-model.md) | `PerryLink/dsh-auto-mode` 之外:`NanmiCoder/dsh-auto-mode`(已归档) | `@nanmicoder/dsh-auto-mode` | **0.2.0** | `git clone https://github.com/NanmiCoder/dsh-auto-mode` |
-| [01](./01-trust-layers.md) / [05](./05-network-gate.md) | `0QwQ0/dsh-ui-auth` | `dsh-ui-auth` | **0.7.1** | `git clone https://github.com/0QwQ0/dsh-ui-auth` |
+| 卡片 | 仓库@锁定 commit（40 位 SHA） | npm 包名 | 版本 |
+|---|---|---|---|
+| [02](./02-approval-budget.md) | `IamNewHands/dsh-approval-gate@a661be9334050b07b72041bb9c4ba4ee056c5c66` | ⚠️ 同名属 `moon09300731`(0.5.0) | 仓库 **0.9.14** |
+| [03](./03-second-model.md) | `PerryLink/dsh-auto-review@81b3655f25b75ca4eb2890cb5ff3f80c571a8ef5` | `dsh-auto-review` | **0.15.0** |
+| [03](./03-second-model.md) | `NanmiCoder/dsh-auto-mode@907d663b7d65e3fcd9f328c598dee03772cac18b`(归档) | `@nanmicoder/dsh-auto-mode` | **0.2.0** |
+| [04](./04-guard-vs-pump.md) | `JayYuen666/dsh-danger-guard@6ab4ddeeaebbb70d19cdd5aee3ea1a1103a68cfb` | `@jayyuen66/dsh-danger-guard` | **0.1.10** |
+| [05](./05-network-gate.md) | `PerryLink/dsh-permission-rules@1371cd547f7c30cce0ec44b7f0e400e1b63dbd0d` | `dsh-permission-rules` | **0.7.20** |
+| [01](./01-trust-layers.md) / [05](./05-network-gate.md) | `0QwQ0/dsh-ui-auth@6c5e87b44be4e973b092910968001916bb97d22e` | `dsh-ui-auth` | **0.7.1** |
+| [06](./06-injection-seam.md) | `PerryLink/dsh-defend@73ed524a9c6c7cadd2fad77ecb7a5d44a1a442bd`(冻结) | `dsh-defend` | **0.3.25** |
+| [07](./07-beyond-sandbox.md) | `DevilSpiderX/dsh-workspace-only-plugin@5a41d251a5d3bbf829da052e9c0f200abcccbbc7` | **未发布** | **0.2.6** |
+| [07](./07-beyond-sandbox.md) | `Fleey/dsh-workspace-folders@e628a67b208dd3a9efe94897b0bbb2f88bfe6bb2` | **未发布** | **0.1.0** |
+| [08](./08-install-face.md) | `Noob-stupid/dsh-plugin-gating-hub@23167976a4f806ffc74dfbe2a1784365eb1880b3` | `@noob-stupid/dsh-plugin-console` | **0.5.98**(另核 `3d257995` 0.5.110) |
+| [08](./08-install-face.md) | `BotonJ/dsh-plugin-sentinel@3dcff7a125d7151f2b75a8962c65425d0d9aa0b8` | ⚠️ 同名属 `dushaobindoudou` | **0.1.0** |
+
+> 个人 Agent 出站安全横切对照坐标（源自 [`view_personal_agent`](../../../_digested/view_personal_agent/README.md) ★★★ 源码卡）：`modelflare-ai/AnyModelBot@06b05e2627675c2347735f4d477583301787ae08` · `ccch1mneyyy/dsh-Go@3b9fbbbb5953ad1afc383ddec16bd63bc02c3442` · `BotHarness/DeepSeekBot@b296cac78848cc9473317f7e34ba6fb8c3a4f3c6` · `MJ-CJM/DSH-Bot@4f08cf12d2fb7d046b7637ba8e848643eba1104e` · `nano-muse/nanoMuse@f7d775243e04024a3f40231207bcb37845368143` · `roost-qq/dsh-roost@04af08228d1cfdfde2af094221ec7d8972cfff5c` · `n8n-io/nod@591788f66c9b088a19b373b574c3f918d8733a71`。
 
 ### 三个「名字会骗人」的坑(重挖前必读)
 
@@ -149,7 +153,7 @@ budget: 320
 1. **版本会漂移,机制不会**。卡片里的数字(阈值 0.45、`maxDenies` 2、120 s 超时、15,638 下载)都是 2026-10-31 的快照;若 HEAD 已前进,用 `git log` 找卡片引用时的 tag/commit 再读。**引用结论时带日期,不带日期就别引用。**
 2. **两个已停更的样本不要当现行最佳实践**:`NanmiCoder/dsh-auto-mode`(README 首行:「Maintenance ended on 2026-09-29…正在归档」,因为官方已内置 Auto review)、`PerryLink/dsh-defend`(2026-10-05 冻结,自述推荐 `cc-safety-net`)。**它们是历史形态,不是当前优解。**
 3. **npm 包名 ≠ 仓库名**,本域有两处踩坑(见上表),还有一处 scoped 包下载数不可查。**装之前先核对 `package.json` 的 `repository` 字段。**
-4. **卡片引用的官方包在本机**:`/Users/bowhead/.nvm/versions/node/v22.23.1/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-<包名>/README.zh.md`(DSH `0.2.1-rc.3`)。官方语义(`tools/pre-execute` 流水线、`dsh-user-approval` 的 `next()` 契约、沙箱词汇边界)以**本地安装包**为准,不以网页文档为准——网页版可能对应别的版本。
+4. **卡片引用的官方包在本机**:`/Users/bowhead/.nvm/versions/node/v24.23.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-<包名>/README.md`(DSH `0.3.0-rc.4`, 388 个 `@deepseek-ai/*` 包)。官方语义(`tools/pre-execute`、`dsh-sandbox-policy` 多根、`dsh-host-webserver` 路由准入、`dsh-user-approval`)以**本地安装包**为准。
 
 ### 影响力数字的取法(可复现)
 
@@ -177,14 +181,14 @@ curl -s "https://api.npmjs.org/downloads/point/last-month/@jayyuen66%2Fdsh-dange
 
 | 级 | 样本 | 过了哪些门 | 影响力证据(可复核) | 一句话特点 | 卡片 |
 |---|---|---|---|---|---|
-| **S** | 官方 `dsh-sandbox-policy` | G | 唯一有策略词汇的维度;原文「网络和进程策略不在其词汇中」 | 权限状态是**日志事实**,不是实时开关 | [01](./01-trust-layers.md) |
+| **S** | 官方 `dsh-sandbox-policy` | G | 唯一有策略词汇的维度；**0.3.0-rc.4 新增多可写根**(`additionalWritableRoots`/`registerWritableRoot`)，仍明言「网络和进程不在词汇中」且**只拦写不拦读** | 权限状态是**日志事实**；多根补上但读围栏/网络仍缺 | [01](./01-trust-layers.md) |
 | **S** | 官方 `dsh-experimental-auto-review` | G | 唯一的「模型判模型」;默认关闭、明说会误放行、留有 `run_code` 绕过通道 | 智能审批是**体验优化**,不是安全边界 | [01](./01-trust-layers.md) / [03](./03-second-model.md) |
 | **A** | `PerryLink/dsh-defend` | C + D(零披露) | 月下载 4,511;已冻结,自述被 `cc-safety-net`(周 13,087)替代 | 想防注入必须挂 `agent/pre-step`,挂 tools 层永远防不了「模型已被说服」 | [06](./06-injection-seam.md) |
 | **A** | `IamNewHands/dsh-approval-gate` | D + **E** | ⚠️ npm 同名包属 `moon09300731`(月下载 3,709 是它的);IamNewHands 版未发布,无下载数。E:阈值已满 + 判定器不可用 → **fail-open** | 显式 fail-open 的诚实样本;核心是「审批预算」 | [02](./02-approval-budget.md) |
 | **A** | `PerryLink/dsh-auto-review` | C + D + E(与官方版同缝) | 月下载 7,216;星标 218 | 第二模型只是**可缺席的应答者**,不是授权来源 | [03](./03-second-model.md) |
 | **A** | `JayYuen666/dsh-danger-guard` | C + E(同步守卫) | 注册表 16 个版本 / 1 个月;月下载不可得(**不估**) | 同步谓词只能回答一次,复杂策略必须搬到别的缝 | [04](./04-guard-vs-pump.md) |
 | **A** | `PerryLink/dsh-permission-rules` | C + D + E | 月下载 6,420;本族最高 | 网络不在沙箱词汇里,只能在沙箱外再造一道进程出口门 | [05](./05-network-gate.md) |
-| **A** | `Noob-stupid/dsh-plugin-gating-hub` | B + C + D | 月下载 **15,638**;本域最高 | 安装面的防灾难 = 可逆性,不是预测 | [08](./08-install-face.md) |
+| **A** | `Noob-stupid/dsh-plugin-gating-hub` | B + C + D + **E** | 月下载 15,638(2026-10 锚点)/ 21,968(2026-12-19)；源码实核(**高权限自改反照**) | 源码实核：**原地补丁 `dsh-app-boot`、改写他人插件源码**、窄树损回滚、无肇事者 `safeMode` 停全量第三方行 | [08](./08-install-face.md) |
 | **B** | `DevilSpiderX/dsh-workspace-only-plugin` + `Fleey/dsh-workspace-folders` | **E**(同缝反向)+ C + G | 星标/下载快照与 npm 均无记录(新入库);按名引用几乎为零 | 同一缺口的两种利用:收紧 vs 放松 | [07](./07-beyond-sandbox.md) |
 | **B** | `BotonJ/dsh-plugin-sentinel` | C + G | ⚠️ npm 同名包属 `dushaobindoudou`(月下载 423 是它的);`BotonJ` 版仓库 0.1.0,**未发布** | 安装前看**组合形状**,不看单个危险 API | [08](./08-install-face.md) |
 
@@ -214,14 +218,14 @@ curl -s "https://api.npmjs.org/downloads/point/last-month/@jayyuen66%2Fdsh-dange
 
 | 编号 | 标题 | 状态 | 一句话结论 | 能搬走什么 |
 |---|---|---|---|---|
-| [01](./01-trust-layers.md) | 信任三层：只有文件那一环是硬的 | `observed` | 安装面靠自觉，运行面只管文件，数据面靠生态自建；披露率 47.5% | 三层监管链的判定顺序 |
+| [01](./01-trust-layers.md) | 信任三层：文件写硬、读与网络软 | `observed` | 0.3.0-rc.4 补多可写根与 HTTP 路由默认鉴权，但 `workspace-write` 不拦读、网络/进程无词汇；`capabilities.json` 降至 22.7%、1,030 条带无鉴权披露 | 三层监管链判定顺序 + 路由准入 + 出站四件套 |
 | [02](./02-approval-budget.md) | 审批预算：把「问几次」当成可耗尽的资源 | `observed` | 硬拒免费、围栏一次、确认有额度、判定器只是兜底；收紧匹配有价（提示 +21%） | **八层管道模板 + 额度折算四前提 + 三条验收测试** |
 | [03](./03-second-model.md) | 第二模型：权威放在哪一侧 | `observed` | 模型只决定「要不要打扰人」，不决定「能不能执行」 | **五条硬约束 + 3×2 决策矩阵 + 六个真实漏洞与修法** |
 | [04](./04-guard-vs-pump.md) | 守卫与泵：同步谓词只能回答一次 | `observed` | 不可推翻的位置只装得下最便宜的判断；判不了要换档，不许借档 | **同步守卫四铁律 + 沙箱让位五道闸 + 边界表模板** |
 | [05](./05-network-gate.md) | 网络门：进程级出口闸门 | `observed` | 沙箱词汇里没有网络，只能在沙箱外再造一道门 | **四步定位法 + 出口门三规则 + 一键放行四件套** |
 | [06](./06-injection-seam.md) | 缝的位置：挂在文本进模型之前 | `observed` | 能拦 ≠ 能解释 ≠ 能协商；被更窄但采用度高一个数量级的实现替代 | **接缝选型表 + 检测层怎么证明有效 + 为什么不选「更宽」** |
 | [07](./07-beyond-sandbox.md) | 沙箱之外：同一个缺口的收紧与放松 | `observed` | 缺一块策略词汇，既让收紧变贵，也让放松极便宜 | **重新围栏四规则 + 放绿灯五匹配 + 状态存放决策表** |
-| [08](./08-install-face.md) | 安装面：装前看形状，装后可回滚 | `observed` | 可逆性优于预测；只禁有确证证据的行，框架行永不禁用 | **组合形状四规则 + 五步自救顺序 + 判据选择法** |
+| [08](./08-install-face.md) | 安装面：装前看形状，装后审权限面与真回滚 | `observed` | 装前靠组合形状；`gating-hub` 源码揭露无宿主 API 下“自救工具”原地改宿主/他仓源码、窄回滚与 `safeMode` 停全行的代价 | **组合形状四规则 + 判据选择法 + 自救工具边界审计** |
 | [09](./09-control-budget.md) | 控制预算：七个样本为什么收敛到三个动词 | `observed` | 防灾难的最小充分集是三件事；其余都是在某一项预算上做优化 | **从零搭控制点的八个决定（全域施工图）** |
 
 ## 边界契约(声明式,不依赖他域进度)
@@ -240,7 +244,7 @@ curl -s "https://api.npmjs.org/downloads/point/last-month/@jayyuen66%2Fdsh-dange
 
 ## 本域基线(冻结)
 
-> 快照 **2026-10-31** · 名单 @ `efe602e7b` · DSH `0.2.1-rc.3`。**本域只引用这份快照读到的事实,不维护统计口径。**
+> 快照 **2026-12-19** · 名单 @ `edb224dca`(Sync 0009, 16,390 条 / 15,788 仓) · DSH **`0.3.0-rc.4`**(388 个 `@deepseek-ai/*` 包)。**11 个主/对照仓库已锁定 40 位 `repo@commit` 并核对源码；历史 npm 锚点见下。**
 
 **本域另用一份「安装量」口径**(catalog 不含此数据,故单列):npm 月下载数,**区间 2026-09-30 → 2026-10-29**,取法 `curl -s api.npmjs.org/downloads/point/last-month/<包名>`,包名以各仓 `package.json` 的 `name` 为准。已入卡样本:`@noob-stupid/dsh-plugin-console` 15,638 · `dsh-auto-review` 7,216 · `dsh-permission-rules` 6,420 · `dsh-defend` 4,511 · `dsh-approval-gate` 3,709 · `dsh-plugin-sentinel` 423(**同名不同人**,见样本坐标表) · `@jayyuen66/dsh-danger-guard`(API 不返回,**不估**)。此口径只作历史锚点,与冻结的名单不是同一时间点,引用时必须带日期。
 
@@ -252,10 +256,11 @@ curl -s "https://api.npmjs.org/downloads/point/last-month/@jayyuen66%2Fdsh-dange
 
 ## 复核触发条件
 
-- 沙箱模式扩展出网络/进程策略（这会直接改写本域主结论）
-- 支持多工作区根（现为“每会话只有一个主要工作区根”）
+- 沙箱模式扩展出网络/进程策略（这会直接改写本域主结论；`0.3.0-rc.4` `dsh-sandbox-policy/README.md:162` 仍确认未扩展）
+- ~~支持多工作区根（现为“每会话只有一个主要工作区根”）~~ → **✅ 已于 `0.3.0-rc.4` 触发并完成复核**：`additionalWritableRoots` / `registerWritableRoot` / `dsh-sandbox-policy-git` / `dsh-sandbox-windows-acl` 已落地（详见 [01](./01-trust-layers.md) §3.1 与 [07](./07-beyond-sandbox.md) §3.4）
+- 沙箱跨平台补齐**读围栏**（当前 Windows ACL / macOS Seatbelt / Docker Landlock 均只拦写不拦读，仅原生 Linux `bwrap --tmpfs` 覆盖读隔离）
 - `plugin_manager` 的构建脚本批准从“不核实对话”变成有可验证授权
-- Remote access 的 principal 种类或 `decide()` 时机变化
+- Remote access 的 principal 种类或 `decide()` 时机变化；以及 `webServer.register` 强制 `auth: "required"` 在旧插件迁移后的残余暴露（当前 1,030/16,390 = 6.28% 仍带无鉴权披露）
 
 ## 待答问题
 

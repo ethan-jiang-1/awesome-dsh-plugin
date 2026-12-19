@@ -5,7 +5,7 @@ kind: evidence
 positioning: "对 dshmarket 的进程外救生页、重启自检、外部目录信任、安装/更新回滚与状态归属作固定提交的一手源码复核；本文件为证据，不替代样本卡。"
 read_when: "核对救生页由哪个进程在哪个地址服务、重启按钮的自我杀伤判定、外部目录的校验边界、更新回滚与状态 owner。"
 status: observed
-updated: 2026-11-01
+updated: 2026-12-19
 ---
 # 源码复核：分发与救生页 dsh-market
 
@@ -84,7 +84,7 @@ updated: 2026-11-01
 
 - `@deepseek-ai/dsh@0.2.1-rc.3` 的 `dsh-plugin-market` 才是卡片 §2.3/§2.4 的来源：配置默认 `fetchTimeoutMs = 15000`、`maxBytes = 128 MiB`、`cacheTtlMs = 600000`（`node_modules/@deepseek-ai/dsh-plugin-market/lib/index.js:364-367`）；`sources()` 每次使用前用 `normalizeIndexUrl` 复验、重复 URL 只算一次、不合规只列错误不抓取（同文件 `502-521`）；抓取用 `AbortSignal.any([lifetime, timeout])`、`redirect:"error"`（同文件 `551-560`）；同 URL 并发共享 `pending` promise（同文件 `523-548`）。`normalizeIndexUrl` 拒绝对 URL、非 http(s)、带 username/password 或 fragment（`lib/types/index-url.js:10-24`）。
 - `dsh-plugin-market-index` 定义 format 1：`format` 必须为 1（`lib/index.js:284`）、commit 必须 40 位小写 hex（`30`、`187-188`）、`publishTimestamp` 为 `[0,10^11)` 的整数秒（`231`）、版本数组（`239`）、安装 spec `git+<url>#<commit>[&path:/<dir>]`（`311-317`）。
-- 全有或全无的启动前提来自 `dsh-app-boot`：`auditStartupEntries` 在必需条目未激活时抛 `StartupError`，消息由 `startupDiagnostic` 生成，首行为 `… startup failed: N required plugin(s) did not activate`（`node_modules/@deepseek-ai/dsh-app-boot/lib/index.js:4421-4450`、`4464-4478`）。**这一文本形状是下一节“救生页标红能力”争议的关键**；`plugin(s) failed to load:` 与 `failed to apply loader entry …` 在本次安装的 DSH 包中检索不到（可能来自旧版或未安装的 loader 层）→ `[OPEN]`，但目标解析器的 fixture 里有第二种（`tests/boot-recovery.spec.ts:112-120`）。
+- 启动分级语义（2026-12-19 对齐第四册 `[RUN]` E8 与 `@deepseek-ai/dsh@0.3.0-rc.4` `dsh-app-boot/lib/index.js:5584,5773,5785,5829`）：旧稿称“全有或全无”不准确——单个非必需第三方 row 导入失败会被隔离为 `warning: N entry did not activate` 且宿主照常启动；只有 `auditStartupEntries` 发现固定 8 个 `requiredStartupEntryIds` 未激活（或 bundle/patch 解析级致命失败）才会抛 `StartupError`，消息由 `startupDiagnostic` 生成，首行为 `… startup failed: N required plugin(s) did not activate`（`0.2.1-rc.3` 对应 `lib/index.js:4421-4450`、`4464-4478`）。**这一文本形状是下一节“救生页标红能力”争议的关键**；`plugin(s) failed to load:` 与 `failed to apply loader entry …` 在本次安装的 DSH 包中检索不到（可能来自旧版或未安装的 loader 层）→ `[OPEN]`，但目标解析器的 fixture 里有第二种（`tests/boot-recovery.spec.ts:112-120`）。
 - `sanitizeProfile` 确实把 `cordis.patch.yml` 改名为 `…bak-<epoch ms>` 并写一个空 stub（`dsh-app-boot/lib/index.js:1242-1245`），目标仓的 `host-recovery.ts` 就是针对这个破坏性恢复做的检测/还原（见目标源码）。
 
 ## TEST

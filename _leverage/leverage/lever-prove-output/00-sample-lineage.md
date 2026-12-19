@@ -2,15 +2,15 @@
 title: "样本溯源卡：repo@commit 入口"
 domain: prove-output
 kind: index
-positioning: "每个样本的 repo@commit、锚点文件、重抓命令与陷阱，是全部断言的回源入口。"
-takeaway: "17 个仓库的 HEAD 已锁；没绑 commit 的抓取等于没抓。"
+positioning: "每个样本的 repo@commit、锚点文件、重抓命令与陷阱，含 odai 与主动式 Agent 源码对照。"
+takeaway: "20 个仓库的 HEAD 已锁（含 odai 与主动式 Agent）+ 0.3.0-rc.4 官方包坐标；没绑 commit 等于没抓。"
 read_when: "要复核某条断言；或三个月后重挖一个样本。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 样本溯源卡：精确到 repo@commit 的重新挖掘入口
 
-> **状态**:`observed` · **抓取时间**:2026-10-31 14:00 CST · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
+> **状态**:`observed` · **初抓时间**:2026-10-31 14:00 CST · **复核更新**:2026-12-19 · **基线**:DSH `0.3.0-rc.4`(388 包) · 名单 @ `edb224dca`(Sync 0009, 16,390 条)
 > **用途**:本域所有卡片的断言都指向具体代码或 README。这张卡回答一个问题——**「三个月后我想再核一次,去哪儿挖?」**
 > **纪律**:断言不附出处等于传闻。凡本卡标 `observed` 的机制,下面都给了 **repo + commit + 文件路径**;凡是**没有** commit 的,是当时没记、不可追回的(`[OPEN]`)。
 > **一句话**:**没绑 commit 的抓取等于没抓。** 本域已经付出过两次代价(§2 的两条自曝)。
@@ -213,35 +213,39 @@ updated: 2026-10-31
 | `JayYuen666/dsh-quality-gate` | `abb6266df1876d8f8fea4752bd0404e53a1e4c42`(10-29) | `JayYuen666/dsh-quality-gate` · `dev` | [01](./01-quality-chain.md)/[02](./02-goal-gate-hard-floor.md) 的异常路径对照 | `curl -sS https://raw.githubusercontent.com/JayYuen666/dsh-quality-gate/abb6266/README.md` |
 | `1687210989/agent-clinic` | `e88d6ec63d7a67277bf3c6c86f38a43ee97527c4`(10-15) | `1687210989/agent-clinic` · `usage` · ★1 | [01](./01-quality-chain.md) 做法 B(22 项诊断 + `#L<a>-L<b>` 定位符 + 处方) | `curl -sS https://raw.githubusercontent.com/1687210989/agent-clinic/e88d6ec/README.md` |
 | `863683348/dsh-plugin-gate` | `b75c3a1b768448ee84a6fa07735206e6f8945411`(09-11) | `863683348/dsh-plugin-gate` · `security` · ★1 f2 · MIT · npm `dsh-plugin-gate` | 未进卡;[`draw-limit`](../lever-draw-limit/README.md) 边界参考 | `curl -sS https://raw.githubusercontent.com/863683348/dsh-plugin-gate/b75c3a1/README.md` |
+| `orziz/odai` | `8bd1289197b4b3c01a50c9e80d2fd355214abf7c`(11-11) | `orziz/odai#dsh/plugin` · `workflow` · npm `odai-dsh-plugin@0.3.7` · ★★★ 源码卡([`_digested/view_workflow/governance/01-odai.md`](../../../_digested/view_workflow/governance/01-odai.md)) | [01](./01-quality-chain.md)/[04](./04-evidence-index.md)/[05](./05-custody-chain.md)/[06](./06-judge-placement.md)/[10](./10-quality-control-playbook.md)（`0o600`+`fsyncSync` JSONL 账本、SHA-256 不可变评审快照、0.2.2+ `tools.register(def,{when})`） | `curl -sS https://raw.githubusercontent.com/orziz/odai/8bd1289/dsh/runtime/src/session-evidence.mts` |
+| `HiSeax/dsh-windows-superagent` | `2f3dd46ee30ff7994f36c7c46410b29d453d5bae`(11-25) | `HiSeax/dsh-windows-superagent#dsh-windows-superagent` · `workflow` · ★143 · ★★★ 源码卡([`01-hiseax.md`](../../../_digested/view_proactive_agent/runtime-forks/01-hiseax.md)) | [08](./08-delivery-receipt.md)/[09](./09-discipline-loop.md)/[10](./10-quality-control-playbook.md)（默认 `observe`→`auto` 灰度准入 + 主会话 `grill` 卡） | `curl -sS https://raw.githubusercontent.com/HiSeax/dsh-windows-superagent/2f3dd46/packages/dsh-windows-superagent/src/admission.ts` |
+| `MYCF711/dsh-session-superagent` | `fe1c356efa66fb52e87403ffeb1660cdf97c876d`(11-25) | `MYCF711/dsh-session-superagent` · `workflow` · ★60 / npm 36,514/月 · ★★★ 源码卡([`01-mycf711.md`](../../../_digested/view_proactive_agent/design-derivatives/01-mycf711.md)) | [08](./08-delivery-receipt.md)/[10](./10-quality-control-playbook.md)（人类 `watch_ack` 验收门 + 写操作 `confirm: true`） | `curl -sS https://raw.githubusercontent.com/MYCF711/dsh-session-superagent/fe1c356/README.md` |
 | `guo6x/dsh-shipcheck` | 未绑定 `[OPEN]`(仅 README 抓存) | 目录内 | 未进卡(交付前检查,与 [09](./09-discipline-loop.md) 重叠) | 无 commit,不可追溯 |
 
 > **两条自曝**:`guo6x/dsh-shipcheck` 当时抓了 README 但没记 commit,现在**追不回来**;`second-angle` 的 `second-angle-src.mjs` 同理。**这就是为什么这张卡存在**——没绑 commit 的抓取,等于没抓。
 
 ---
 
-## 3. 官方包(原生侧,来源是本机安装目录)
+## 3. 官方包(原生侧,来源是本机 `@deepseek-ai/dsh@0.3.0-rc.4` 安装目录)
 
-原生侧断言全部来自本机安装的 DSH 包 README,不是 GitHub:
+原生侧断言全部来自本机安装的 `@deepseek-ai/dsh@0.3.0-rc.4`（388 个 `@deepseek-ai/*` 包）README 与 `lib/types/*.d.ts`:
 
-| 包 | 路径(相对 `$DSH_NODE_MODULES/@deepseek-ai/`) | 已引用的行 |
+| 包 | 路径(相对 `$DSH_NODE_MODULES/@deepseek-ai/`) | `0.3.0-rc.4` 已核关键位置 |
 |---|---|---|
-| `dsh-agent` | `dsh-agent/README.md` | `:47` `:67` |
-| `dsh-llm` | `dsh-llm/README.md` | `:127` |
-| `dsh-tool-goal` | `dsh-tool-goal/README.md` | `:55` `:57` `:116` `:151` |
-| `dsh-workspace-changes` | `dsh-workspace-changes/README.md` | `:58` |
-| `dsh-agent-loop` | `dsh-agent-loop/README.md` | `:220` |
-| `dsh-fs-observation-policy` | `dsh-fs-observation-policy/README.md` | `:105-113` |
-| `dsh-tool-present` | `dsh-tool-present/README.md` | `:90-92` |
-| `dsh-plan-mode` | `dsh-plan-mode/README.md` | `:32` `:167` |
-| `dsh-session-checkpoint-policy` | `dsh-session-checkpoint-policy/README.md` | `:114` |
-| `dsh-tool-call-timeout-policy` | `dsh-tool-call-timeout-policy/README.md` | `:121-122` |
-| `dsh-experimental-agent-team` | `dsh-experimental-agent-team/README.md` | `:76` `:136` `:203-204` |
-| `dsh-experimental-auto-review` | `dsh-experimental-auto-review/README.md` | 整份 |
+| `dsh-agent` | `dsh-agent/lib/types/runtime-types.d.ts` | `:117-124` (`PreStepDecision`) · `:333-340` (`agent/pre-step`) · `:363-375` (`agent/request` `@deprecated`) · `:402` (`assistant-stream`) · `:423` (`turn-stopping`) |
+| `dsh-tools` | `dsh-tools/lib/types/{index,events}.d.ts` | `index.d.ts:77` (`register(tool)` 单参 + `guidance`) · `:123` (`restrict`) · `:257-260` (`guard` 在审批后跑) · `events.d.ts:17,40,48` |
+| `dsh-system-prompt` | `dsh-system-prompt/lib/types/index.d.ts` | `:32` (`system-prompt/assemble`) · `:315` (`section(section)` 原生存在，修正前版误判) |
+| `dsh-llm` | `dsh-llm/lib/types/index.d.ts` | `:46` (`llm/stream`) |
+| `dsh-goal` | `dsh-goal/README.md` | 全文：持久化单会话目标服务、`defaultMaxGoalRounds: 256`、四持久态、CAS 修订、`ctx.goals` |
+| `dsh-tool-goal` | `dsh-tool-goal/README.md` | `:1-35,135-163`（连续 3 轮阻塞下限；同条件判定仍靠模型；`complete` 无原生验收门） |
+| `dsh-atomic-write` | `dsh-atomic-write/README.md` | `:43-85`（`withFileLock` + PID 存活接管）· `:124,135`（仍无 `fsync`，`settings-atomic-durability` 未关） |
+| `dsh-fs-observation-policy` | `dsh-fs-observation-policy/README.md` | `:12,28,44-48,84,128`（新增 `fs/delete-intent`；观察状态仍不跨 resume 持久化） |
+| `dsh-tool-present` | `dsh-tool-present/README.md` | `:99-101`（交付版本持久化与 CoW 存储仍 deferred） |
+| `dsh-plan-mode` | `dsh-plan-mode/README.md` | `:97` 与引导而非强制语义 |
+| `dsh-session-checkpoint-policy` | `dsh-session-checkpoint-policy/lib/types/index.d.ts` | `:12-17`（模型与工具副作用边界 fail-closed） |
+| `dsh-session-persistence` | `dsh-session-persistence/lib/types/{index,handle}.d.ts` | `index.d.ts:3,105-121` · `handle.d.ts:81-88`（仅 `flush` 承诺崩溃存活） |
+| `dsh-experimental-auto-review` | `dsh-experimental-auto-review/README.md` | 整份（仍属体验优化，外层 `run_code` 与直接 Node 副作用不审） |
 
 `$DSH_NODE_MODULES` 本次实测为:
 
 ```
-/Users/bowhead/.nvm/versions/node/v22.23.1/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/
+/Users/bowhead/.nvm/versions/node/v24.23.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/
 ```
 
 **重抓一行**:
@@ -250,7 +254,7 @@ updated: 2026-10-31
 ls "$(npm root -g)/@deepseek-ai/dsh/node_modules/@deepseek-ai/" | grep dsh-
 ```
 
-**注意**:官方包**不在这份社区名单里**——按名检索搜不到它们。想核原生行为只能读本机安装目录或官方仓库。DSH 升级后行号会漂移,所以要带上版本(`0.2.1-rc.3`)。
+**注意**:官方包**不在这份社区名单里**——按名检索搜不到它们。想核原生行为只能读本机安装目录或官方仓库。DSH 升级后行号会漂移，引用必须带版本（当前 `0.3.0-rc.4`）。
 
 ---
 
@@ -330,7 +334,7 @@ sed -n '185,200p' /tmp/x.ts
 
 **这张表里最重要的两行**:
 
-- **`dsh-self-review` 写 `engines.dsh: =0.2.1-rc.2`(精确等号)** —— 本域基线是 `0.2.1-rc.3`。按字面**它不该装在 rc.3 上**。这是一个真实的兼容性风险,而不是文档瑕疵:精确等号的 engines 会被宿主或包管理器用来拒绝安装。
+- **`dsh-self-review` 写 `engines.dsh: =0.2.1-rc.2`(精确等号)** —— 本域已升至 `0.3.0-rc.4`（初抓基线为 `0.2.1-rc.3`），按字面**它连 rc.3 与 `0.3.0-rc.4` 都不允许装**。这是一个真实的兼容性风险，而不是文档瑕疵：精确等号的 engines 会被宿主或包管理器用来拒绝安装。
 - **`dsh-plugin-veriscope` 的 peer 钉在 `0.2.1-alpha.2`** —— 比本域基线的 rc.3 更老。这与 [`08`](./08-delivery-receipt.md) B8 提倡的「显式并集 + 实测范围」形成对照:**三家写法各不相同,没有一个是「宽到能装、窄到可信」的标准答案。**
 
 > `package.json` 读的是 **`main` 分支**,而 §1 的 commit 是 10-31 的 HEAD ——对这几个仓库两者时间接近但**不保证同一提交**。要精确,用 `https://raw.githubusercontent.com/<repo>/<sha>/package.json`。
@@ -340,7 +344,7 @@ sed -n '185,200p' /tmp/x.ts
 ## 7. 本卡自身的缺口 `[OPEN]`
 
 - [x] ~~五个样本没有绑定实现文件~~ → **本轮已解决**:`bycall` / `CAI-MH` / `zhengqiuyang` / `AaronandWork` 的入口都是 `lib/index.js`(**发布产物,不是源码**),`4444wjt` / `XiaoOu2024` 是根 `index.js`。**注意:它们仓库里没有 `src/` 目录**,只有编译后的 `lib/` 或打包后的 `index.js`(debug 只能读产物)。`rootsbymenda` 仍只有 README 可读。
-- [ ] **`XiaoOu2024/dsh-self-review` 声明 `engines.dsh: =0.2.1-rc.2`(精确等号),而本域基线是 `0.2.1-rc.3`。两份版本的 seam 行为是否一致,本域未验证**——[`06`](./06-judge-placement.md) 关于「唯一能动已发送文本」的结论依赖这一点。
+- [ ] **`XiaoOu2024/dsh-self-review` 声明 `engines.dsh: =0.2.1-rc.2`(精确等号)，而本域基线已升至 `0.3.0-rc.4`（初抓为 `0.2.1-rc.3`）。跨版本 `llm/stream` seam 行为是否一致，本域未实机验证**——[`06`](./06-judge-placement.md) 关于「唯一能动已发送文本」的结论依赖这一点。
 - [x] ~~`dsh-verify` 与 `doublecheck` 的版本号未取~~ → 已补:`dsh-verify` **0.9.6**,入口 **`dsh/plugin.mjs`**;`doublecheck` **0.9.29**,入口 `lib/index.js`。
 - [ ] ⚠️ **`goalloop` 有一个版本落差**:目录 tarball 是 **v0.9.2**,而 `main` 的 `package.json` 已是 **0.10.0**。[`02`](./02-goal-gate-hard-floor.md) 的源码断言读的是 **`lib/index.js`(v0.9.2 产物)**——若 0.10.0 改了 deny code 或 `NO_PROGRESS_TURNS`,那张卡需要复核。
 - [ ] 本卡 §6 的 `package.json` 读的是 `main` 分支,与 §1 的 commit **不保证同一提交**。若要严格,应改用 `raw.githubusercontent.com/<repo>/<sha>/package.json`。

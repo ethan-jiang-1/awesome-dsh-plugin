@@ -6,12 +6,12 @@ positioning: "第二模型：权威放在哪一侧，决定它是优化还是边
 takeaway: "五条硬约束 + 3×2 决策矩阵 + 六个真实漏洞与修法；unavailable 即拒绝。"
 read_when: "要接一个模型做判定；或要判断「AI 审批」能不能当授权。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 03 · 第二模型:权威放在哪一侧,决定它是优化还是边界
 
-> **状态**:`observed` · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b` · **样本**:`PerryLink/dsh-auto-review`(回读 README/配置说明)+ 官方 `dsh-experimental-auto-review`(回读包 README)
-> **坐标**:`PerryLink/dsh-auto-review`(GitHub:`PerryLink/dsh-auto-review` · npm `dsh-auto-review` **0.15.0**)+ 官方 `@deepseek-ai/dsh-experimental-auto-review`
+> **状态**:`observed`(源码已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca` · **样本**:`PerryLink/dsh-auto-review@81b3655f25b75ca4eb2890cb5ff3f80c571a8ef5` + `NanmiCoder/dsh-auto-mode@907d663b7d65e3fcd9f328c598dee03772cac18b` + 官方 `dsh-experimental-auto-review@0.3.0-rc.4`
+> **坐标**:`PerryLink/dsh-auto-review@81b3655f25b75ca4eb2890cb5ff3f80c571a8ef5`(npm **0.15.0**)+ `NanmiCoder/dsh-auto-mode@907d663b7d65e3fcd9f328c598dee03772cac18b`(归档 **0.2.0**)+ 官方 `@deepseek-ai/dsh-experimental-auto-review@0.3.0-rc.4`
 > **一句话**:同一个「让模型来审模型」的动作,官方版本把它做成**体验优化**(默认关闭、误放行写在明面上、外层代码不受审),生态版本把它做成**带失效方向的应答者**(默认拒绝、只接管 `ai` 策略、熔断与缓存都有上限)。差别不在模型,在**谁持有权威**。
 
 ## 1. 命题
@@ -34,7 +34,7 @@ updated: 2026-10-31
 
 ### 3.1 官方版:五分区评审 + 严格 JSON + 不合法即失败 `[DSH]`
 
-`@deepseek-ai/dsh-experimental-auto-review@0.2.1-rc.3` 的可观察行为:
+`@deepseek-ai/dsh-experimental-auto-review@0.3.0-rc.4` 的可观察行为:
 
 | 维度 | 官方做法 |
 |---|---|
@@ -132,7 +132,7 @@ if (idx === 0) return 'allow'    // 0 恰好是 harmless
 | **影响力多大** | npm 月下载 **7,216**(2026-09-30→10-29);星标 218(2026-09-30 快照);快照下载 4,494(2026-09-12)。**本域按名引用几乎为零**(命中的多是同类竞品,唯一同族还是它自己)——再次说明这一族靠**安装**扩散,不靠互相引用 |
 | **主要特点** | ①把自己做成可缺席的一环,失败即退位 ②审查者只读、限深 ③拒绝理由注入工具结果 ④熔断 + TTL + 一次性放行三件套都有上限 ⑤本地小模型把「阈值」变成可复核的取舍 |
 | **代价与失效条件** | ①审查者仍是模型,被提示注入说服时会给 allow(它的缓解是只读工具集 + 限深,不是免疫)②每次调用多一次模型请求,成本线性增长 ③缓存命中在 60 s 内可能放行同一动作的不同实例 ④配置只认 profile patch,改 `settings.yaml` 会静默无效 |
-| **证据级别** | `[CAT]`(生态版)+ `[DSH]`(官方版);状态 `observed` |
+| **证据级别** | `[SRC-TARGET]`(`dsh-auto-review@81b3655f`、`dsh-auto-mode@907d663b`)+ `[SRC-DSH]`(`0.3.0-rc.4`);状态 `observed` |
 
 ## 6. 体验
 
@@ -233,13 +233,14 @@ deny   ──────────  ❌ 拒绝     ❌ 拒绝       ❌ 拒�
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；生态样本固定 `PerryLink/dsh-auto-review@81b3655f25b75ca4eb2890cb5ff3f80c571a8ef5`（v0.15.0，注：`engines.dsh` 为 `>=0.2.1-0 <0.3.0`）与 `NanmiCoder/dsh-auto-mode@907d663b7d65e3fcd9f328c598dee03772cac18b`（v0.2.0，已归档）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| `llm/stream` waterfall 可观察/替换模型流 | `[SRC-DSH]` | `dsh-llm/lib/types/index.d.ts:45` | 只证明接缝；不证明第二模型独立 |
-| 模型调用前有 `agent/request`，但**不能修改消息** | `[SRC-DSH]` | `dsh-agent/lib/types/runtime-types.d.ts:317-330` | 想改消息必须走 logged channel |
-| 第二模型可作为判官/审阅者 | `[OBS]` | 本章命题 | 同供应商/同权重模型可能同错 |
-| 样本的双模型配置 | `[DOC]` | 样本 README/自述 | 未核实现与成本 |
+| `llm/stream` waterfall 可观察/替换模型流，`agent/request`（0.3.0 已 `@deprecated`）不可修改消息 | `[SRC-DSH]` | `dsh-llm/lib/types/index.d.ts:46`、`dsh-agent/lib/types/runtime-types.d.ts:363-375` | 只证明接缝；不证明第二模型独立 |
+| `dsh-auto-review@81b3655f` 以 `{ prepend: true }` 挂在 `approval/request` 头部，按 `maxReviewsPerTurn`、`fallbackPolicy` 与 `autoReview/circuit` 熔断工作 | `[SRC-TARGET]` | `src/runtime.ts:544,633,952,1333`、`src/projection.ts:59,145-148`、`src/invariant.ts:194-213` | `engines.dsh` 尚未放宽到 `0.3.0` |
+| 本地非生成式后端 `phocinae.ts` 设 0.45 置信下限、拒绝 `Number(null/false/''/[])` 隐式转 0、强制 `redirect: 'error'` | `[SRC-TARGET]` | `src/phocinae.ts:32-38,54,327-334,527` | 91 条命令基准为作者测试集，未做第三方对抗复跑 |
+| `NanmiCoder/dsh-auto-mode@907d663b` 定义 `sandbox-auto` 预设并在 `tools/pre-execute` 与 `approval/request` 双挂 | `[SRC-TARGET]` | `src/index.ts:29,162,349,454`、`src/escalation.ts:17` | 仓库已于 2026-09-29 归档，仅作历史对照 |
+| 第二模型只能做“可缺席应答者”，不能替代确定性强制点 | `[OBS]` | 本章命题 | 同供应商/同权重模型可能同错；可证伪条件见 §1 |
 
-**未验证**：第二模型与主模型的相关性、切模型后的计量归属，均 `[OPEN]`。
+**未验证**：第二模型与主模型的相关性实测、以及 `dsh-auto-review` 在 `0.3.0-rc.4` 上升级 `engines.dsh` 后的实机兼容性，均 `[OPEN]`。

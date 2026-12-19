@@ -7,9 +7,9 @@ takeaway: "on-demand 靠 systemPrompt + pre-step 早退，但 shipped/legacy 默
 read_when: "想省掉「先起一个规划器」的调用成本，并逐成员配模型/工具。"
 status: observed
 also_in: "delegation"
-updated: 2026-11-01
+updated: 2026-12-19
 tier: 变体
-life: unpublished
+life: blocked
 evidence: L1
 answers: Q3
 primary: 01-agent-teams
@@ -18,11 +18,11 @@ primary: 01-agent-teams
 
 > **一句话**:小队是**用户预先存好的配置**,默认**由主 Agent 按需决定**用不用;派工跑一条有界 DAG,结果进 Run Center。
 > **边界**:1 同进程父子 + 2 同工作区多成员 · **过了哪些门**:C + G · **证据级别**:`observed`(源码逐文件读过)
-> **影响力**(2026-10-31 实时采样):**285★ / 5 fork**;catalog 84★ → ×3.4
+> **影响力**(2026-12-19 实时快照 [`health.md`](../../../../_digested/_data/health.md)):**265★**（2026-11-01 最后推送，6 fork）；catalog 84★ → ×3.2
 > **什么时候找它**:想省掉「先起一个规划器」的调用成本,并且要逐成员配模型/工具
 
 > 导航:[样本索引](../../encyclopedia.md) · [域章程](../../00-map.md) · [三笔税机制谱](../../coordination/02-mechanisms.md) · [四道边界](../../coordination/01-taxonomy.md)
-> **证据链**：固定 release `v1.3.0 → 14ea1196` 的实现、默认值、槽位与 CI 见[`02 源码复核`](../_证据/02-team-gui-源码复核.md)。
+> **证据链**：固定 release `v1.3.0 → 14ea1196`（`main` HEAD `9e952e0` 仅改 docs/CI）的实现、默认值、槽位与 CI 见[`02 源码复核`](../_证据/02-team-gui-源码复核.md) 与 [`_digested/04-agent-team-gui`](../../../../_digested/view_workflow/multi-agent/04-agent-team-gui.md)。
 
 > **定位（变体）**：相对 [`01`](./01-NanmiCoder-dsh-agent-teams.md)；差异在**产品化 runtime + pre-step 派工 + Run Center**。留它是因为「要不要派活前移到零成本位置」这一招只在这里。
 
@@ -61,7 +61,7 @@ primary: 01-agent-teams
 | **npm 状态** | **未发布到公共 registry**(`registry.npmjs.org/dsh-agent-team-gui` = 404)。只能走 Git/GitHub release 包 |
 | **安装** | 编译产物 release 包(推荐,免跑 `prepare` 构建、免配 `allowBuilds`);或直接 Git 安装 |
 | **接线方式** | `dsh.bundle.patch` → `cordis.patch.yml` + `dsh.client`(**`platform: web`**,是 Web 端插件) |
-| **复现要点** | 装完/升级完**必须重启已在跑的 DSH Web 进程**,再去 **Settings → Teams**；v1.3.0 的 peer range 只覆盖 0.1.5 线，`0.1.7-rc.2` 与本书基线 `0.2.1-rc.3` 都不在内——后者安装行为 `[OPEN]`（作者对 0.1.7 的拒绝说明仅在 main，不在 tag） |
+| **复现要点** | 装完/升级完**必须重启已在跑的 DSH Web 进程**,再去 **Settings → Teams**；**0.2.x / 0.3.0-rc.4 双重阻断**：21 个 peer 统一钉在 `>=0.1.5-rc.1 <0.1.6-0`（`package.json:102-123`），且成员启动使用的 `toolFilter`/`persona` 在 `0.2.x` 与 `0.3.0-rc.4` 均已替换为 `agentPreset`（`dsh-subagent/lib/types/types.d.ts:129-148`），绕过安装器也缺对应能力位——当前只作机制参考，需改造后使用 |
 
 ## 借用指南
 

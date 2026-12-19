@@ -6,23 +6,23 @@ positioning: "`ccch1mneyyy/dsh-TUI`：换表层并把首启、降级、更新一
 takeaway: "每档能力一条「退化为 Y」；hold 窗口不被延长；恢复不确定就报错退出。"
 read_when: "要换表层做独立应用；或要设计降级链与首启向导。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 终端即产品 · dsh-TUI:把 DSH 变成另一个应用
 
-> **状态**:`observed`(机制已核) · **基线**:DSH `0.2.1-rc.3`(本卡引用其自称主兼容目标 `0.2.1-rc.5`)· **读于**:2026-10-31
-> **类**:`1` 壳与工作台 · **层**:2 + 3 + 5 + 6 · **★ 6,381 / npm 56,569**
+> **状态**:`observed`(机制已核) · **源码同步**:`@deepseek-harness-tui/dsh-tui@0.20.1`（commit `2d6c9a1`，2026-11-17；原复核锚点 `0.17.0` / `83fcf89`） · **读于**:2026-12-19
+> **类**:`1` 壳与工作台 · **层**:2 + 3 + 5 + 6 · **★ 9,213 / npm 72,412**（2026-12-19 实时；2026-10-31 快照 `6,381★ / npm 56,569`）
 > **一句话**:生态里**唯一一个把"产品"做全了**的插件——同时改 2 层(全新表层)、6 层(自己的首启向导)、5 层(自己的设置文件与默认值)、3 层(启动台/侧栏/时间线),并且已经在把自己**从"插件"改成"应用"**。
 > **借鉴价值**:**① "零核心改动 + 卸=无残留"作为可验收承诺;② 能力缺失时"每档一条 `退化为 Y`",最差档也绝不静默;③ 输入解析的 hold 窗口必须是"从首捕获起算、不被后续输入延长",超界**原样重放**;④ 恢复目标不确定时**宁可报错退出**,也不猜一个冷启动;⑤ 更新成功的唯一判据是**进程退出码**。**
 
 > **证据深度**:源码级（README + 上游/仓库接缝）（2026-10-31）
 > **样本档案**
-> **repo**:[`ccch1mneyyy/dsh-TUI`](https://github.com/ccch1mneyyy/dsh-TUI) · **npm**:`@deepseek-harness-tui/dsh-tui`(全局 CLI 安装);`dsh` 侧走 profile bundle · **版本**:主兼容目标 DSH `0.2.1-rc.5`
+> **repo**:[`ccch1mneyyy/dsh-TUI`](https://github.com/ccch1mneyyy/dsh-TUI) · **npm**:`@deepseek-harness-tui/dsh-tui@0.20.1`(全局 CLI 安装);`dsh` 侧走 profile bundle · **peer 面**:40 条 `@deepseek-ai/*` 逐版本枚举（最长列 21 个宿主版本）
 > **目录条目**:`data/plugins/ccch1mneyyy__dsh-TUI.yml`(`ui`)
 > **装法**:Windows 一键安装器;**或** `npm i -g @deepseek-ai/dsh @deepseek-harness-tui/dsh-tui` 后 `dsh-tui`;**不要用 git URL 装**
-> **已在本地挖掘**:`../plugin/_证据/01_壳与工作台-原始挖掘.md` §三(TUI 的 8 小节,含 52 条降级原文)
-> **再深挖去哪**:README 的 §Known Limitations / §Bounded update installation / §Keybindings & Mouse 三节;`compatibility.json` 与 `dsh-plugin.json` 在仓库根
-> **证据链**：固定 main HEAD 的表层归属、更新器、兼容闸门与测试边界见[`02 源码复核`](./_证据/02_dsh-TUI-源码复核.md)。
+> **已在本地挖掘**:`../plugin/_证据/01_壳与工作台-原始挖掘.md` §三（早期 README 摘录）· 源码级核验同步至 `2d6c9a1`（另见 `_digested/view_ui/replace-shell/01-dsh-tui.md`）
+> **再深挖去哪**:仓库根**零 `dsh.plugin.json` / `dsh-plugin.json`**（旧稿误记）；唯一 DSH 入口是 `package.json` 的 `dsh.bundle.patch: "./cordis.patch.yml"`（48 行条目 / 499 行）；第三方扩展协议在 `tui-profile/protocols/tui-contributions.js`（`tui.dsh/v1alpha1`）与 `tui-profile/registry/permissions-0.1.json`（8 权限 `GrantStore`）
+> **证据链**：固定版本复核见[`02 源码复核`](./_证据/02_dsh-TUI-源码复核.md)（`83fcf89`）及 `2d6c9a1`（`0.20.1`）源码复核同步。
 
 ---
 
@@ -64,11 +64,11 @@ updated: 2026-10-31
 ### 1.1 装配链(一句话给全)
 
 ```
-dsh profile → dsh-base → dsh-TUI Cordis patch → agent preset + DSH services
-   → session/event → Channel projection → React components → Ink/Yoga → terminal
+dsh profile（独立 dsh-tui profile，与 web-app 零共享 insert 行）→ dsh-base → dsh-TUI cordis.patch.yml（48 行）→ agent preset + DSH services
+   → session/event → Channel projection → React components → 自建 react-reconciler + 纯 TS Yoga flexbox 移植 → terminal
 ```
 
-它**不往 `ctx.slots` 注册**(那是 web Renderer 的槽),但它挂在**同一个 Cordis 装载器与 fiber 生命周期**上。上游"声明即独占渲染权"(single 槽不许并存)在 TUI 里对应"**整棵树由 Ink 渲染**"。
+它**不往 `ctx.slots` 注册**（那是 web Renderer 的槽），而是挂在**同一个 Cordis 装载器与 fiber 生命周期**上（且全仓无 `dsh.plugin.json`，以 `package.json` `dsh.bundle.patch` 为唯一宿主接口）。渲染层**并不依赖 npm `ink` 或 `yoga-layout`**（仅 `keywords` 提及）：源码直接由 `src/ink/reconciler.ts:4-5` 引入 `react-reconciler` + 本地 `dom.ts`（36,721 行）并配 `src/native-ts/yoga-layout/index.ts` 的纯 TS Yoga flexbox 移植（3,303 行 / 100 KB）驱动整棵 UI 树。同时 `resolveTuiHostMode()` 在非 TTY 下分三态：显式 `dsh-tui` 启动则抛错退出，GUI/headless 宿主加载到本行则静默跳过，从而允许与 Web 混装共存。
 
 ### 1.2 为什么它是本 lever 最重要的一张反证
 
@@ -92,10 +92,10 @@ dsh profile → dsh-base → dsh-TUI Cordis patch → agent preset + DSH service
 
 ### 2.2 可插拔后端:声明与实现分离 + 懒 import + 授权前置
 
-`tui.dsh/v1alpha1` 的 `Backend` contribution,五条约束:
+`tui.dsh/v1alpha1`（`tui-profile/protocols/tui-contributions.js:3`）与 `ctx.tuiPluginHost`（`src/dsh-adapter/plugin-host.ts:1-40`）将 dsh-TUI 自身做成二级插件宿主，包含 8 权限 `GrantStore`（`tui-profile/registry/permissions-0.1.json`：`storage.local.read/write`、`messages.observe.read`、`commands.invoke` 及 4 条默认 deny 的 `session.*.intercept`）与准入册 `tui-profile/registry/registry-0.15.json`。其可插拔 `Backend` contribution 遵循五条约束：
 
-1. 启动时**扫描 profile 声明的 bundle**;
-2. 准入并注册每个包**根部的 `dsh-plugin.json` 声明**;
+1. 启动时**扫描 profile 声明的 bundle**（不依赖 `dsh.plugin.json`——本仓自身零 `dsh.plugin.json`）；
+2. 按包清单与 `tui.dsh/v1alpha1` contribution 协议完成准入注册（conformance 由 `tui-profile/scripts/conformance.mjs` 校验）；
 3. 实现从包的 **`backend` export** 读,且**只在真的选中该 backend 时才 import 那个模块**;
 4. 每个 bundle **最多一个** backend,handler id 必须与声明一致;
 5. **等待授权的条目不探测也不加载**,即使启动时被点名请求。
@@ -193,7 +193,7 @@ dsh profile → dsh-base → dsh-TUI Cordis patch → agent preset + DSH service
 |---|---|
 | `dsh-tui doctor` | 起飞前环境检查;**报告"兼容性无法判定"这类不确定项** |
 | `dsh-tui safe` | 只读诊断 + 插件清单 + 修复指引 |
-| `dsh-tui safe --rescue` | **构建干净救援 profile** |
+| `dsh-tui safe --rescue` | **构建零 lib 依赖的干净救援 profile `dsh-tui-safe`**（`bin/dsh-tui.js:108`，profile 损坏时仍可运行） |
 | `dsh-tui version` / `help` | "**即使没装 `dsh` 也能用**" |
 
 ### 3.3 权限与边界:把"我不是安全边界"写出来
@@ -220,8 +220,9 @@ dsh profile → dsh-base → dsh-TUI Cordis patch → agent preset + DSH service
 
 | 口径 | 值 |
 |---|---|
-| ★ / npm | **6,381 / 56,569**（2026-10-31 实时） |
-| 主兼容目标 | DSH `0.2.1-rc.5`;白名单 7 条宿主线 |
+| ★ / npm | **9,213★ / npm 72,412**（2026-12-19 实时；2026-10-31 快照 `6,381★ / npm 56,569`） |
+| 源码锚点与回归门 | `2d6c9a1`（`@deepseek-harness-tui/dsh-tui@0.20.1`，251,109 行 TS/TSX）；40 条 `@deepseek-ai/*` peer 逐版本枚举（最长 21 版）、137 个 `verify:*` 关卡、`host-replica.snapshot.json` + `patch-surface.snapshot.json`（与 web-app 零共享 insert 行 `insertsSharedWithWebApp: []`） |
+| 渲染与协议事实 | 无 npm `ink`/`yoga-layout` 依赖，用自建 `react-reconciler` + 纯 TS Yoga 移植；全仓无 `dsh.plugin.json`；自有 `tui.dsh/v1alpha1` + 8 权限 `GrantStore`；Sync 0009 扩散候选 9 条（仅 2 条真对接，且 `dsh-speed` 仍需 patched dsh-TUI） |
 | 构建/运行 | CI 用 Node 24 + pnpm 11;包支持 Node `^22.19 || >=24` |
 | **已知偏差** | ① "SSH 永不写远端原生剪贴板";② SIGKILL / native abort / 事件循环完全阻塞**无法保证**进程内清理,恢复交给终端或外部监管;③ `/thinking` **不持久化**;④ "只有初始化的会话不落盘,重启即全新";⑤ **git URL 安装不支持** |
 

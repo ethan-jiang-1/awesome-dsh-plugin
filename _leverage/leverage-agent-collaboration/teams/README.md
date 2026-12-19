@@ -5,35 +5,35 @@ kind: index
 positioning: "家族篇：原生 Team 的会话日志权威/CAS/writeScopes 真相、六个样本的偏离、三条判据与失效。"
 read_when: "要建多 agent 团队，或判断一个团队插件的状态与冲突模型。"
 status: living
-updated: 2026-11-01
+updated: 2026-12-19
 budget: 130
 ---
 # 团队：多成员如何编队、调度、共享任务板
 
 > 本家族篇固定四段：**原生怎么做 → 样本怎么偏离 → 三条判据 → 失效与开放问题**。样本细节在卡，证据在 memo。
 
-## 1. 原生怎么做（`@deepseek-ai/dsh@0.2.1-rc.3`）
+## 1. 原生怎么做（`@deepseek-ai/dsh@0.3.0-rc.4`）
 
-**权威状态在 Lead 的会话日志里，不在磁盘文件里。** Team 的 roster 与任务都是 Lead 会话的持久事件：`team/member`、`team/task`，写入走 `appendAndFlush(root, type, data)` → `root.session.append(...)` 后强制 flush `[SRC-DSH]` `dsh-experimental-agent-team/lib/index.js:156-157`；事件判别式见 `:534`，成员与任务的追加见 `:1025`、`:1234`。
+**`@deepseek-ai/dsh-experimental-agent-team` 已毕业为 `@deepseek-ai/dsh-agent-team`**（配 `dsh-tool-agent-team`、`dsh-client-ui-agent-team`，随 `dsh-base` / `dsh-web-app` 默认加载，新会话默认 `defaultEnabled: false`，在模型菜单开关并持久化 `team/mode`）。权威状态仍在 Lead 的会话日志里，但**不再维护独立 roster 与邮箱投影**：投影直接忽略历史 `team/member`、`team/message/queued`、`team/message/delivered` 记录且不保留负载，只存任务板、模式与恢复元数据 `[SRC-DSH]` `dsh-agent-team/README.md:28-30,142,150`。成员发现、按名通信、等待与中断全部合流到 `dsh-subagent` + `dsh-tool-subagent-control`（`send_message` / `list_agents` / `wait_agent` / `interrupt_agent`，内置配置 `interrupt: false`，`dsh-base/cordis.patch.yml:407-410`）。
 
-**任务板是乐观并发，不是锁**：每次变更带 `expectedRevision`，不匹配直接抛 `TEAM_TASK_STALE_REVISION` `[SRC-DSH]` `dsh-experimental-agent-team/lib/index.js:1278`；revision 必须从 1 开始且连续（`:612-613`）。
+**任务板是乐观并发，不是锁**：每次变更带 `expectedRevision`，不匹配抛 `TEAM_TASK_STALE_REVISION` `[SRC-DSH]` `dsh-agent-team/README.md:134`、`lib/index.js:478`；写入走 `appendAndFlush(root, task)` 追加 `team/task` v2 并等待 flush，flush 失败抛 `TEAM_TASK_PERSISTENCE_UNCONFIRMED`（`README.md:140`、`lib/index.js:66-75`）。
 
-**`writeScopes` 只是提示，不拦任何写入**：重叠只在投影里 `warnings.add("write scopes overlap with …")` `[SRC-DSH]` `dsh-experimental-agent-team/lib/index.js:371`。这是全册最容易误读的一条——**它不提供互斥**。
+**`writeScopes` 仍是建议性提示，不拦任何写入**：重叠只在投影里 `warnings.add("write scopes overlap with …")`，「Warnings never block operations」`[SRC-DSH]` `dsh-agent-team/README.md:77,196`、`lib/index.js:163`。这是全册最容易误读的一条——**毕业后它依然不提供互斥**。
 
-**消息走目标 agent 的 inbox，不额外保证顺序**：`sendMessage()` 校验调用方成员身份并投递（`:1516`），读取侧折叠 `agent/inbox/spliced` 的 `next-turn` / `next-step`（`:772-775`）；Team 不额外保证同目标发送顺序，投递顺序由目标 inbox 管理 `[SRC-DSH]` `dsh-experimental-agent-team/README.md:130`。
-
-**原生自己写死的三条限制**：共享工作区（不支持独立工作目录）、单进程（不支持跨进程协调）、**不自动释放任务 owner** `[SRC-DSH]` `dsh-experimental-agent-team/README.md:32`；另有扁平不可变 roster（只有 Lead 可建直接 teammate、不支持嵌套/改名/复用）与「无发送重试保证」`:205-207`。
+**毕业后原样保留的三条核心限制**：单进程共享工作区（无 worktree、远端成员、合并或文件锁）、建议性 `writeScopes`、**不自动释放任务 owner**（不活跃/中断/退出/失败均不释放），且通知仅达本机活成员、任务更新不会唤醒 `wait_agent` `[SRC-DSH]` `dsh-agent-team/README.md:81,195-202`。
 
 ## 2. 样本怎么偏离
 
 | 样本 | 分级 | 偏离点 | 代价 |
 |---|---|---|---|
-| [`01-agent-teams`](./samples/01-NanmiCoder-dsh-agent-teams.md) | **典型** | 把权威搬回磁盘 `<workspace>/.agent-teams/team.json`；idle 边沿调度；ack 在准入时 | 进程内锁，跨进程即覆盖写 |
-| [`04-agent-team`](./samples/04-limuyang2-agent-team.md) | **典型** | 成员＝独立根 Agent（禁 `parentSession`），roster 落 `storageDomain` 5 表 | 无父子上下文；peer 不含 rc.3（blocked） |
-| [`10-expert-mode`](./samples/10-Asher-2000-dsh-expert-mode.md) | **典型** | 不写插件：团队结构全在静态 composition 的 17 条工具行里 | rc.3 无 preset 声明 → 静默不挂载（blocked） |
-| [`02-team-gui`](./samples/02-toolclub-dsh-agent-team-gui.md) | 变体 | 产品化 runtime：pre-step 派工 + Run Center | 无检查点，重启即 interrupted |
-| [`05-teams-x`](./samples/05-Mlte0907-dsh-teams-x.md) | 变体 | 质量门自动派生返工；跨进程锁在未发布源码 | 发布物 0.2.0 只有进程内队列（R4b/R5）；0.11.5 从未发布 |
+| [`01-agent-teams`](./samples/01-NanmiCoder-dsh-agent-teams.md) | **典型** | 把权威搬回磁盘 `<workspace>/.agent-teams/team.json`；idle 边沿调度；ack 在准入时；Web 路由 503 fail-closed（`0.1.30`） | 进程内锁，跨进程即覆盖写（R4a）；`0.3.0-rc.4` 去 `prepareContinuable` 待实装核 |
+| [`04-agent-team`](./samples/04-limuyang2-agent-team.md) | **典型** | 成员＝独立根 Agent（禁 `parentSession`），roster 落 `storageDomain` 5 表 | 无父子上下文；peer 钉 `^0.1.1-rc.2`（blocked） |
+| [`10-expert-mode`](./samples/10-Asher-2000-dsh-expert-mode.md) | **典型** | 不写插件：团队结构全在静态 composition 的 17 条工具行里 | `0.2.x`/`0.3.0-rc.4` 无 preset 声明 → 静默不挂载（blocked） |
+| [`02-team-gui`](./samples/02-toolclub-dsh-agent-team-gui.md) | 变体 | 产品化 runtime：pre-step 派工 + Run Center | 无检查点，重启即 interrupted；21 peer 钉 0.1.5 + `toolFilter/persona` 已移除（blocked） |
+| [`05-teams-x`](./samples/05-Mlte0907-dsh-teams-x.md) | 变体 | 质量门自动派生返工；跨进程锁在未发布源码 | 发布物 0.2.0 只有进程内队列（R4b/R5）；0.11.5 从未发布（blocked） |
 | [`12-eteams`](./samples/12-2507483326-dsh-eteams.md) | 变体 | SQLite + 领队拆任务；persona 走请求参数 | 该参数仅 0.1.x 成立（blocked） |
+
+> **延伸参照**：[`DSH-taskboard`](../../../_digested/view_workflow/multi-agent/02-dsh-taskboard.md)（SQLite 唯一索引 + `requireHuman` 锁 `done` + `dsh-goal` 认领，但缺 `busy_timeout` 跨进程 0 ms 报错）、`Jon-Gaara/dsh-agent-orchestrator`（Router 零执行工具 / Worker 屏蔽路由工具硬分裂 `[DOC]`）与 `BioAIEvolu/dsh-superagent-ptc`（preset-first 叠加原生 PTC/Goal/Teams `[DOC]`）见 [`encyclopedia` §2.1](../encyclopedia.md#21-延伸参照系主动式代理与治理型协作)。
 
 ## 3. 三条判据
 
@@ -56,7 +56,7 @@ budget: 130
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| roster/任务权威是 Lead 会话日志事件 | `[SRC-DSH]` | `dsh-experimental-agent-team/lib/index.js:156-157,534` | 只覆盖该包实现的 Team |
-| 任务 CAS 用 `expectedRevision` | `[SRC-DSH]` | `dsh-experimental-agent-team/lib/index.js:1278` | 只保证单进程内 CAS |
-| `writeScopes` 只告警不拦写 | `[SRC-DSH]` | `dsh-experimental-agent-team/lib/index.js:371` | 投影告警，不是强制执行 |
-| 原生不自动释放 owner、不支持跨进程 | `[SRC-DSH]` | `dsh-experimental-agent-team/README.md:32,205-207` | 包自述限制，随版本可能变 |
+| `dsh-agent-team` 毕业后弃历史 roster/mailbox 投影，任务权威仍在 Lead 会话日志 | `[SRC-DSH]` | `dsh-agent-team/README.md:142,150`、`lib/index.js:66-75` | 只覆盖 `0.3.0-rc.4` 原生 Team |
+| 任务 CAS 用 `expectedRevision`，冲突抛 `TEAM_TASK_STALE_REVISION` | `[SRC-DSH]` | `dsh-agent-team/README.md:134`、`lib/index.js:478` | 只保证单进程内 CAS |
+| `writeScopes` 仍只告警不拦写 | `[SRC-DSH]` | `dsh-agent-team/README.md:77,196`、`lib/index.js:163` | 投影告警，不是强制执行 |
+| 原生仍不自动释放 owner、不支持跨进程、与 `dsh-tool-subagent-control` 合流 | `[SRC-DSH]` | `dsh-agent-team/README.md:81-83,195-202`、`dsh-base/cordis.patch.yml:387-410` | 随版本可能演进 |

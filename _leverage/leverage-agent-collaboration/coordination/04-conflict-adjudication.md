@@ -6,11 +6,11 @@ positioning: "横向比较写冲突的拦截点：提示词、建议性写范围
 takeaway: "能声明写范围不等于能阻止；真裁决必须落在执行路径上，且要说明覆盖哪些工具、失败是否 fail-open。"
 read_when: "要设计多 agent 写冲突方案，或评估“文件锁/写范围”宣传时。"
 status: observed
-updated: 2026-11-01
+updated: 2026-12-19
 ---
 # 04 · 冲突裁决
 
-> 协作里最常见的过度承诺：“我们有 writeScopes”。官方 Team 自己写的是 “never block anything”——声明不是裁决。
+> 协作里最常见的过度承诺：“我们有 writeScopes”。已毕业的官方 `@deepseek-ai/dsh-agent-team`（`0.3.0-rc.4`）自己写的仍是 “Warnings never block operations”（`README.md:77`）——声明不是裁决。
 
 ## 1. 拦截点阶梯
 
@@ -18,8 +18,8 @@ updated: 2026-11-01
 |---|---|---|
 | 提示词约定 | 否 | 多数团队的“写范围”说明 |
 | 任务板字段 | 否（只记录） | `agent-team` 的 `fileScopes` 只是文案 |
-| 任务归属锁 | 只防任务重复，不防文件 | `agent-team` 的 revision CAS/`MEMBER_BUSY` |
-| `tools/pre-execute` deny | **是**（覆盖范围内） | `file-claim`：只 write/edit/bash/pwsh |
+| 任务归属锁 / 文件读改写锁 | 只防任务重复或单机文件覆盖写，不防工具写冲突 | `dsh-agent-team` CAS、`dsh-atomic-write` `withFileLock`（无 `fsync`，非写路径 fencing） |
+| `tools/pre-execute` deny / `tools.guard` / 结构工具分裂 | **是**（覆盖范围内） | `file-claim`（四写工具）；参照 `dsh-agent-orchestrator`（Router 零执行工具 `[DOC]`）、`odai`（child 8 只读工具） |
 | worktree 隔离 | 物理隔离，合并时冲突 | `taskswarm`：每 lane 一个 worktree |
 
 ## 2. 真裁决的代价
@@ -46,6 +46,6 @@ updated: 2026-11-01
 | 07 无 epoch、pid 进程粒度、NFS 误杀 | `[SRC-TARGET]` | 同上 | 后续写会被 deny，不是静默覆盖 |
 | 04 的 `fileScopes` 只是文案、`leases` 空壳 | `[SRC-TARGET]` | [`04 memo`](../teams/_证据/04-agent-team-源码复核.md) | revision CAS 是单进程窄控制 |
 | 11 用 worktree 物理隔离、合并串行 | `[SRC-TARGET]` | [`11 memo`](../pipelines/_证据/11-taskswarm-源码复核.md) | 共享 .git/任务目录；跨进程无锁 |
-| “声明≠裁决” | `[OBS]` | 本章归纳 + 官方 writeScopes 自述 | 经验判断 |
+| “声明≠裁决”；`0.3.0-rc.4` `writeScopes` 仍仅告警、`withFileLock` 无 `fsync` | `[SRC-DSH]`/`[OBS]` | `dsh-agent-team/README.md:77,196`、`dsh-atomic-write/README.md:124-127` | Q6 写路径 epoch/fencing 在 `edb224dca` 仍空缺 |
 
 **未验证**：真实并发写下的漏拦率、TOCTOU 触发条件、worktree 合并冲突处理，均 `[OPEN]`。

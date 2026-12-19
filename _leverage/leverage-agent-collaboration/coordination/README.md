@@ -5,26 +5,26 @@ kind: index
 positioning: "横向篇：原生唯一真拦截点、approval 与 inbox 语义、四个样本的拦截阶梯、三条判据与失效。"
 read_when: "要判断一个协作方案的状态归属、写冲突与失败收敛，或评审它的拦截点。"
 status: living
-updated: 2026-11-01
+updated: 2026-12-19
 budget: 130
 ---
 # 横向协调：状态、冲突、失败收敛
 
 > 本家族篇固定四段：**原生怎么做 → 样本怎么偏离 → 三条判据 → 失效与开放问题**。样本细节在卡，证据在 memo。
 
-## 1. 原生怎么做（`@deepseek-ai/dsh@0.2.1-rc.3`）
+## 1. 原生怎么做（`@deepseek-ai/dsh@0.3.0-rc.4`）
 
-**唯一能在写路径上「真拦住」的接缝是 `tools/pre-execute`**：它是 waterfall，默认返回 `{ kind: 'allow' }`，插件可返回 deny 或 ask；ask 会转成审批请求，deny 直接阻止分发 `[SRC-DSH]` `dsh-tools/lib/index.js:3321`。其后还有一层 monotonic guard（只收紧、不放宽）`:3008`。
+**唯一能在写路径上「真拦住」的接缝是 `tools/pre-execute`**：它是 waterfall，默认返回 `{ kind: 'allow' }`，插件可返回 deny 或 ask；ask 会转成审批请求，deny 直接阻止分发 `[SRC-DSH]` `dsh-tools/src/pipeline.ts:315`、`README.zh.md:96,120`。其后还有一层单调同步守卫 `ctx.tools.guard()`（只收紧、不放宽，`lib/index.js:846-856`）。
 
-**审批是 fail-closed 的**：服务 key 为 `approval` `[SRC-DSH]` `dsh-user-approval/lib/index.js:76`；`request()` 必须在 open turn 内调用，否则拒绝（`:128-130`）；没有可用 answerer 时**直接拒绝而不是放行**（`:26`）；每次询问落 `approval/asked` 与 `approval/decided` 审计对（`:139`）。
+**审批是 fail-closed 的**：服务 key 为 `approval` `[SRC-DSH]` `dsh-user-approval/lib/index.js:98`；`request()` 必须在 open turn 内调用，否则拒绝（`:156`）；没有可用 answerer 时**直接拒绝而不是放行**（`:27,42`）；每次询问落 `approval/asked` 与 `approval/decided` 审计对（`:158-165`）。
 
-**状态面只有三个原语，没有锁**：
+**状态与单机写锁原语**：
 
-- `agent/status`：`idle` / `running`，由 agent loop 在相位切换时发出 `[SRC-DSH]` `dsh-agent-loop/lib/index.js:791,798`；
-- inbox：`next-turn` / `next-step` 两个目标，读取侧折叠 `agent/inbox/spliced` `[SRC-DSH]` `dsh-experimental-agent-team/lib/index.js:772-775`；
-- 会话日志：已知事件表之外的记录必须带 `ignorable` 与 `plugin:` 前缀 `[SRC-DSH]` `dsh-session/lib/index.js:1250-1268`、`:1517-1538`。
+- `agent/status`：`idle` / `running`，由 agent loop 在相位切换时发出 `[SRC-DSH]` `dsh-agent-loop/lib/index.js:597`；
+- **`dsh-atomic-write` `withFileLock`**：`0.3.0-rc.4` 新增单机跨进程文件写锁（`<file>.lock` `wx` + PID 判活 `ESRCH` 接管，`lib/index.js:126,207`），解决单机文件读改写覆盖，但**无 `fsync`**（`README.md:124`）、限单机单 PID 命名空间（`:127`）；
+- 会话日志：已知事件表之外的记录必须带 `ignorable` 标记 `[SRC-DSH]` `dsh-session/lib/types/known-event-types.js:10-20`。
 
-**原生没有：跨进程锁、租约/fencing、多文件事务、写冲突裁决。** 团队包只做 CAS（`expectedRevision`）与告警（`writeScopes`），不做互斥——见 [teams 家族篇](../teams/README.md)。
+**原生仍没有：跨机/跨容器锁、工具写路径租约/fencing/epoch、多文件事务、写冲突裁决。** 已毕业的 `dsh-agent-team` 仍只做任务板 CAS（`expectedRevision`）与建议性告警（`writeScopes`），不做写互斥——见 [teams 家族篇](../teams/README.md)。
 
 ## 2. 样本怎么偏离
 
@@ -59,8 +59,8 @@ budget: 130
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| `pre-execute` 是 waterfall，默认 allow，可 deny/ask | `[SRC-DSH]` | `dsh-tools/lib/index.js:3321` | 只覆盖工具调用路径，shell 内部不经过 |
-| 审批无 answerer 时 fail-closed | `[SRC-DSH]` | `dsh-user-approval/lib/index.js:26,128-130` | 只覆盖该服务版本 |
-| `agent/status` 只有 idle/running | `[SRC-DSH]` | `dsh-agent-loop/lib/index.js:791,798` | 不表达「空闲多久」等语义 |
-| 07 是唯一真拦写的样本 | `[OBS]` | 17 样本横向对照 + 07 memo | 归纳性判断，非穷尽 |
+| `pre-execute` 是 waterfall，默认 allow，可 deny/ask，后接单调 `guard()` | `[SRC-DSH]` | `dsh-tools/src/pipeline.ts:315`、`lib/index.js:846-856` | 只覆盖工具调用路径，shell 内部不经过 |
+| 审批无 answerer 时 fail-closed | `[SRC-DSH]` | `dsh-user-approval/lib/index.js:27,42,156-165` | 只覆盖该服务版本 |
+| `dsh-atomic-write` `withFileLock` 提供单机跨进程写锁，但无 `fsync` | `[SRC-DSH]` | `dsh-atomic-write/lib/index.js:126,207`、`README.md:124-127` | 限单机单 PID 命名空间，非写路径 epoch |
+| 07 是唯一真拦写的样本 | `[OBS]` | 18 样本横向对照 + 07 memo | 归纳性判断，非穷尽 |
 | 锁+无 epoch 会静默失锁 | `[OBS]` | 07 memo 的失效路径 | 待 B2 复现 |

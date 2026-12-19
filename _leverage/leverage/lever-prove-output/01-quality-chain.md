@@ -6,13 +6,13 @@ positioning: "质量链底盘：六环里只有检查点与版本新鲜度是原
 takeaway: "六环骨架 + 六条设计律；生态几乎全挤在⑥验收。"
 read_when: "要先知道上游到底保证了什么，再决定把门装在哪。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 01 · 质量链：六环里只有两环是硬的
 
-> **状态**:`observed` · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b` · **样本**:6 组,回读 catalog 原文
-> **修订(本轮)**:`263311487-ux/dsh-verify` 的定位从「另一种运行时」收窄为「独立进程」;2×2 表补了适用边界;撤下 1 行无样本支撑的失败模式;补 3 行有样本支撑的失败模式;新增 2 条开放问题;交叉引用 [02](./02-goal-gate-hard-floor.md)–[10](./10-quality-control-playbook.md)。
-> **一句话**:DSH 原生的质量保证只有两处是**机制**——动作前的持久化检查点、以及文件版本新鲜度。其余四环要么是提示词，要么根本不存在；生态把绝大部分力气花在最后那环（验收）上。
+> **状态**:`observed` · **基线**:DSH `0.3.0-rc.4`(388 包) · 名单 @ `edb224dca`(Sync 0009, 16,390 条, 2026-12-19) · **样本**:主 12 样本 + `odai` / 主动式 Agent 源码对照
+> **修订(2026-12-19)**:对齐 `@deepseek-ai/dsh@0.3.0-rc.4`（`dsh-goal` 256 轮持久化目标、`dsh-atomic-write` `withFileLock` 仍无 `fsync`、`dsh-fs-observation-policy` 补 `fs/delete-intent` 但仍不跨 resume）；引入 `orziz/odai@8bd12891`（`0o600`/`fsyncSync` 独立 JSONL 账本 + 不可变评审快照 + 0.2.2+ `tools.register({when})`）与主动式 Agent `observe→auto` / `grill` / `ack`；`## 证据与边界` 与 [`00`](./00-sample-lineage.md) 锁定 commit 对齐。
+> **一句话**:DSH 原生的质量保证仍集中在**动作前持久化检查点**与**文件版本新鲜度**（`0.3.0-rc.4` 新增 `dsh-goal` 持久化与 `withFileLock` 跨进程锁，但仍无 `fsync` 与原生验收环）；生态把绝大部分力气花在最后那环（验收）上。
 
 > **本卡是本域的底盘,不是结论。** 六环骨架在这里;[02](./02-goal-gate-hard-floor.md)–[09](./09-discipline-loop.md) 是九个样本的逐卡深挖,[10](./10-quality-control-playbook.md) 是横向结论。**只读这张卡会得到两个错误印象**:以为「验收整环缺席」等于「没人做」;以为四个做法穷尽了生态——⑥ 环至少有五种判官位置,其中最硬的一种(`llm/stream`)全库只有 **不少** 条。
 
@@ -83,17 +83,15 @@ updated: 2026-10-31
 
 **这解释了生态为什么有 235 条“计划/门禁”样本**:官方的计划环是软的，所以想做硬门禁的人只能自己造。
 
-### 3.4 产物环：原子但不持久 `[DSH]`
+### 3.4 产物环：原子加锁但仍不持久 `[SRC-DSH]`
 
-`dsh-atomic-write`:替换文件时不暴露部分内容、不跟随临时路径符号链接、跨进程串行化读-改-写、每次替换在新 inode 上用调用方指定的权限位。**但它明确不保证崩溃持久性,因为不调用 `fsync`。**
+`dsh-atomic-write@0.3.0-rc.4`:`writeFileAtomic` 保证替换文件时不暴露部分内容、不跟随临时路径符号链接、新 inode 带调用方权限位；**`0.3.0-rc.4` 还提供 `withFileLock` 跨进程写锁**（`<filename>.lock` `wx` 排他创建 + PID 存活探测 + `<filename>.lock.takeover-<hash>` 崩溃接管，`README.md:43-85`）。**但它依然明确不保证崩溃持久性，因为不调用 `fsync`**（`README.md:124` “Atomic, not durable”，`:135` `settings-atomic-durability` 仍处于 open）。
 
-`present` 呢?它记录路径与说明、**不复制文件内容**,而且官方限制写得很直白:
+`dsh-tool-present@0.3.0-rc.4` 维持原状：记录绝对路径与说明、**不复制文件内容**，Session ZIP 导出仍只含声明不含字节——“Persistent delivery versions and copy-on-write storage are deferred”（`README.md:99-101`）。
 
-- 元数据与路径检查**无法原子性地**阻止桌面应用打开文件前发生的路径替换
-- 编辑会改变打开的内容;源文件删除/移动后无法通过原声明打开
-- **Session ZIP 导出包含声明，不包含文件内容**——“交付版本持久化和写时复制存储延期实现”
+**补：原生目标服务 `dsh-goal@0.3.0-rc.4`**：提供单会话持久化完成目标（默认 `defaultMaxGoalRounds: 256`、四持久态 `active/paused/blocked/complete`、CAS 修订校验、跨 turn/resume/fork/重启存活），但与 `dsh-tool-goal` 配合时**仍只机械约束连续 3 轮阻塞，不对 `complete` 施加任何原生验收门**（见 [`02`](./02-goal-gate-hard-floor.md) §6）。
 
-**结论**:DSH 的“交付”是**指针**，不是**快照**。产物在磁盘上被改、被删、被移动，交付声明不会知道。
+**结论**:DSH 的“交付”仍是**指针**而非**快照**，文件写入是**原子+跨进程互斥**而非**崩溃持久**；真正把治理证据落成 `0o600` + `fsyncSync` + 短写 `ftruncate` 回滚账本的，反而出现在生态插件 `orziz/odai@8bd12891`（见 §4 做法 E）。
 
 ### 3.5 验收环：完全没有原生机制
 
@@ -127,7 +125,14 @@ updated: 2026-10-31
 
 **修正(本轮)**:上一版写的是"另一种运行时",这个说法过强。`dsh-verify` 是一个**独立进程**,但它跑在**同一台机器、同一个 OS** 上,只把被判对象换成了**浏览器渲染后的页面**。真正的"另一种运行时"是 `veriscope` 式的**纯 Node 阈值判定**(不启浏览器、不调模型),或 CI 上的一次干净重跑。判定的独立性来自**三个可分别成立的维度**——换进程、换引擎、换机器——而不是笼统的"换环境"。
 
-四种做法合起来覆盖证据环的两个正交维度:
+### 做法 E · 独立 `fsync` 证据账本 + 不可变评审快照 + 灰度/人工验收门 `[CARD]`
+
+2026-11 后的高成熟度生态样本把 ④⑤⑥ 三环向前推进了两步：
+
+- **`orziz/odai@8bd12891`**（`_digested/view_workflow/governance/01-odai.md`）：治理事件**不写进 DSH 核心日志**（卸载后旧会话仍可读），而是落盘独立 `$DSH_HOME/odai/session-evidence/<sha256(sessionId)>.jsonl`，走 `openSync(..., 0o600)` + `writeSync` + **`fsyncSync`** + 短写 `ftruncate` 回滚（`session-evidence.mts:99-136,249-279`）；派发 reviewer 前构造带 SHA-256 digest 的**不可变证据快照**（2 MB / 500 条 / 64 KB / 40 次读取预算，`review-evidence.mts:21-38`），要求“有比最后一次写更新的 diff 且有成功 test/check”（`routing-context.mts:533-609`）；工具准入面向 DSH `0.2.2-rc.1` 使用 `tools.register(def, { when })` + `ctx.tools.guard`（`tool-runtime.mts:106-115,282-352`），但该写法在 `0.2.1-rc.5` 会静默退化，且 **`0.3.0-rc.4` 的 `dsh-tools/lib/types/index.d.ts:77` 已恢复单参 `register(tool)` + 作用域 `restrict(filter)`（`:123`）**，再次印证 rc 级 API 耦合风险。
+- **主动式 Agent 验收底线**（`_digested/view_proactive_agent/`）：无论是 `HiSeax/dsh-windows-superagent@2f3dd46e` 默认 **`observe`→`auto`** 灰度准入（先只记录“本来会接什么”再切自动）+ 主会话 **`grill` 卡**（`src/admission.ts:9`、`src/policy.ts:84`），还是 `MYCF711/dsh-session-superagent@fe1c356e` 的人类 **`watch_ack`** + 写操作显式 `confirm: true`（`lib/index.js:4958-4970`），收敛到同一结论：**即便进入主动派活，最终验收权仍由人持有。**
+
+四种做法（外加做法 E 的持久化/快照/灰度补齐）覆盖证据环的两个正交维度:
 
 | | 证明"发生过" | 证明"结果对" |
 |---|---|---|
@@ -297,13 +302,15 @@ updated: 2026-10-31
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。样本机制按其 README/自述，未逐样本固定版本复核。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`（388 包）；全部生态样本的 40 位锁定 commit 与锚点见 [`00-sample-lineage.md`](./00-sample-lineage.md)（其中 `goalloop@6b4b1fa` 读过打包产物 `lib/index.js`，`odai@8bd12891` / `HiSeax@2f3dd46e` / `MYCF711@fe1c356e` 有 ★★★ 源码卡，其余主样本按锁定 commit 的 README/测试清单核对）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 模型请求与顶层工具副作用前有语义检查点，失败 fail-closed | `[SRC-DSH]` | `dsh-session-checkpoint-policy/lib/types/index.d.ts:12-16` | 只覆盖这两个边界，不覆盖样本自己的账本 |
-| `tools/pre-execute` 可 deny/ask，`tools/post-execute` 可检查/替换结果 | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:47,92` | 接缝存在 ≠ 质量门覆盖全部路径 |
-| `agent/turn-stopping` 可在提交前 steer，但已流出文本不能撤回 | `[SRC-DSH]` | `dsh-agent/lib/types/runtime-types.d.ts:387-405` | 只对 turn 边界生效 |
-| “质量链 = 事前/事中/事后三段” | `[OBS]` | 本章归纳 | 经验框架，不是宿主保证 |
+| 模型请求与顶层工具副作用前有语义检查点，失败 fail-closed | `[SRC-DSH]` | `dsh-session-checkpoint-policy/lib/types/index.d.ts:12-17` | 只覆盖这两个边界，不覆盖样本自己的账本 |
+| `tools/pre-execute` 可 deny/ask，`tools/post-execute` 可检查/替换结果，`tools/result` 只观察；`agent/turn-stopping` 可 steer 但不携草稿、不能撤回已流出文本 | `[SRC-DSH]` | `dsh-tools/lib/types/events.d.ts:17,40,48`；`dsh-agent/lib/types/runtime-types.d.ts:423` | 接缝存在 ≠ 质量门覆盖全部路径 |
+| `0.3.0-rc.4` 新增 `dsh-goal`（256 轮持久化目标）与 `dsh-atomic-write` `withFileLock` 跨进程锁，但 `atomic-write` 仍不 `fsync`、`present` 仍延迟交付版本持久化、`fs-observation-policy` 仍不跨 resume 持久化 | `[SRC-DSH]` | `dsh-goal/README.md`；`dsh-atomic-write/README.md:43-85,124,135`；`dsh-tool-present/README.md:99-101`；`dsh-fs-observation-policy/README.md:12,28,128` | `dsh-tool-goal` 的 `complete` 仍无原生验证门 |
+| `orziz/odai@8bd12891` 的 `0o600`+`fsyncSync` JSONL 账本、SHA-256 不可变评审快照与 `tools.register({when})`；及主动式 Agent 的 `observe`→`auto` + `grill`/`watch_ack` | `[CARD]` | `_digested/view_workflow/governance/01-odai.md`；`_digested/view_proactive_agent/{runtime-forks/01-hiseax,design-derivatives/01-mycf711}.md` | `odai` 精确 peer 为 `0.2.2-rc.1`，`0.3.0-rc.4` 的 `dsh-tools` 已恢复单参 `register(tool)`（`index.d.ts:77`） |
+| 其余主样本机制（`qiushi@94fae13`、`veriscope@5299b64`、`dsh-verify@e7ce637`、`agent-clinic@e88d6ec`） | `[DOC]` | 各自锁定 commit 的 README（见 [`00`](./00-sample-lineage.md) §1–§2） | 除 `goalloop@6b4b1fa`、`doublecheck@22fe2e0` 三处行号与上述 ★★★ 源码卡外，未逐行审所有实现 |
+| “质量链 = 六环骨架，供给与硬度倒挂” | `[OBS]` | 本章归纳 | 经验框架，不是宿主保证 |
 
-**未验证**：样本质量门在真实失败集上的误杀/漏杀、跨样本的门禁差异，均 `[OPEN]`。
+**未验证**：多样本质量门在统一失败基准集上的误杀/漏杀横向对比，均 `[OPEN]`。

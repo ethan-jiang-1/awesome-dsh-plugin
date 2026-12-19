@@ -2,17 +2,17 @@
 title: "lever-prove-output：质量门禁"
 domain: prove-output
 kind: charter
-positioning: "本域宪章：六环质量链、六条设计律、12 个样本坐标与按用途的阅读导览。"
-takeaway: "64 条编号原则 + 八问评估 + 12 个样本的坐标与 commit。"
+positioning: "本域宪章：六环质量链、六条设计律、12+3 个样本坐标（含 odai 与主动式 Agent）与阅读导览。"
+takeaway: "64 条编号原则 + 八问评估 + 15 个样本坐标与 commit + 0.3.0 dsh-goal/atomic-write 边界。"
 read_when: "要做质量/门禁/验收；或评审一个质量插件。"
 status: observed
-updated: 2026-10-31
-budget: 320
+updated: 2026-12-19
+budget: 340
 ---
 # lever-prove-output · 门禁装在哪一环，产物凭什么算完成
 
 > **标语**:*Where is the gate that turns "looks done" into "proven"?* —— 质量是门禁位置，不是评审力度。
-> **状态**:`observed`(机制已核) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
+> **状态**:`observed`(机制已核) · **基线**:DSH `0.3.0-rc.4`(388 个 `@deepseek-ai/*` 包) · 名单 @ `edb224dca`(Sync 0009, 16,390 条, 2026-12-19)
 > **作业区**:**本目录自足、可独立开工**。只读共享件,不写共享件;不引用其他域的结论,不等待其他域的进度。两域并行作业契约见 [`../README.md`](../README.md#两域并行作业契约)。
 > **借阅入口**:想抄 → [64 条原则](./10-quality-control-playbook.md#7-可借鉴可搬走的原则总表本域的核心产出) · 想选型 → [选择要求](#选择要求) · 想评审 → [八问检查顺序](./10-quality-control-playbook.md#8-一份可执行的检查顺序) · 想回源 → [精确坐标](#精确坐标重新挖掘的入口) · 跨域 → [BORROW](../BORROW.md)
 > **规则源**:准入/分级以 [`horizon`](../horizon.md) 为准;本域的准入副本是摘要。
@@ -89,8 +89,8 @@ budget: 320
 | **S** | 官方 `dsh-session-checkpoint-policy` | G | 三处屏障写自官方 README;全库唯一 fail-closed 的**副作用前**屏障 | 保证「至少知道发生了什么」,不保证「只发生一次」 |
 | **S** | 官方 `dsh-fs-observation-policy` | G | 唯一把「读过」变成**版本约束**的机制 | 策略只做决策不做 I/O 的范式 |
 | **S** | 官方 `dsh-plan-mode` | G | `exit_plan_mode` 评审式退出;官方自述「引导而非强制」 | ② 环唯一的官方接缝,**明说是软的** |
-| **S** | 官方 `dsh-atomic-write` / `dsh-tool-present` / `dsh-workspace-changes` | G | present 明说「交付版本持久化与写时复制存储延期实现」;atomic-write 明说不 `fsync` | ⑤ 环原生只给**指针 + 本轮摘要** |
-| **S** | 官方 `dsh-tool-goal` | G | 唯一处「模型不能自宣终止」的硬约束(`blocked` 需连续 3 轮,机械拒绝) | 原生的硬约束全部朝向**「不许放弃」**,没有一条朝向**「不许自宣成功」** |
+| **S** | 官方 `dsh-atomic-write` / `dsh-tool-present` / `dsh-workspace-changes` | G | `0.3.0-rc.4` `atomic-write` 新增 `withFileLock` 跨进程锁，**仍不 `fsync`**(`README.md:124`)；`present` 仍明言交付版本持久化与 CoW 延期 | ⑤ 环原生只给**指针 + 本轮摘要 + 跨进程锁(无崩溃持久)** |
+| **S** | 官方 `dsh-goal` / `dsh-tool-goal` | G | **`0.3.0-rc.4` 新增持久化目标服务 `dsh-goal`**（默认 256 轮上限、四持久态、CAS 修订、跨 resume/fork/重启）；`blocked` 仍需连续 3 轮，**`complete` 仍无原生验证门** | 原生硬约束仍全部朝向**「不许轻易放弃」**，无一条朝向**「不许自宣成功」** |
 
 生态样本(每条都已回读来源 README 或源码,不再只依赖 catalog 简介):
 
@@ -108,6 +108,8 @@ budget: 320
 | **A** | `PerryLink/dsh-doublecheck` | C·D·F·G | ★**59**(本域最高)· `test evidence` 不少 | 多接缝 + fork 子代理 | 六阶段纪律环;**red 必须先于实现**;默认 `remind` | [09](./09-discipline-loop.md) |
 | **A** | `CAI-MH/dsh-quality-review` | C·D·G | ★2 / fork1 | `agent/turn-stopping` | 四维 + **团队 SOP 目录**(文件名当关键词,整目录当标准) | [06](./06-judge-placement.md) |
 | **A** | `Jonah-Wu23/dsh-gungnir` | C·D·F | ★6 · `假完成` 很少 之一 | `tools/pre-execute` | 目标锁定 + 自适应轮次;给出 **54 runs** 分臂实验数据 | [02](./02-goal-gate-hard-floor.md) |
+| **A** | `orziz/odai` | C·D·F·G | ★133 / npm 1,951 · ★★★ 源码卡(`8bd12891`) | 独立 `fsync` JSONL + 不可变快照 + `tools.register({when})` | `0o600`+`fsyncSync` 独立账本 + SHA-256 不可变评审快照 + 0.2.2+ 条件工具准入 | [01](./01-quality-chain.md) / [05](./05-custody-chain.md) / [06](./06-judge-placement.md) |
+| **A** | 主动式 Agent 验收对照（`HiSeax` · `MYCF711`） | B·C·G | ★143(`2f3dd46e`) / ★60 · npm 36,514/月(`fe1c356e`) | `observe`→`auto` 灰度 + `grill` / `watch_ack` | 主动派活收敛到同一条底线：**默认 `observe` 先记后切 `auto`，人凭 grill / ack 保留最终验收权** | [08](./08-delivery-receipt.md) / [09](./09-discipline-loop.md) / [10](./10-quality-control-playbook.md) |
 
 **B 级(不立卡,只作对照行)**:`JayYuen666/dsh-quality-gate` @ `abb6266`(轮末命令白名单 + `agent.followup` 修复轮;脆在版本耦合)、`1052326311/dsh-plan-lattice` @ `ea4d4f7`(② 环自建网格,★3,v0.3.0)、`Jonah-Wu23/dsh-gungnir#dsh-plugin` @ `4038c3e`(**monorepo 子包** `packages/dsh-plugin`)、`1687210989/agent-clinic` @ `e88d6ec`(22 项诊断 + `#L<a>-L<b>` 定位符)。
 
@@ -204,7 +206,7 @@ budget: 320
 
 ## 本域基线(冻结)
 
-> 快照 **2026-10-31** · 名单 @ `efe602e7b` · DSH `0.2.1-rc.3`。**本域只引用这份快照读到的事实,不维护统计口径。**
+> 快照 **2026-12-19** · 名单 @ `edb224dca`(Sync 0009, 16,390 条) · DSH **`0.3.0-rc.4`**(388 个 `@deepseek-ai/*` 包)。**原 12+5 样本锁定 commit 见 [`00`](./00-sample-lineage.md)，本轮新增 `orziz/odai` 与主动式 Agent ★★★ 源码对照；`01–04` 证据表已与 `00` 逐项对齐。**
 
 样本重叠是正常的:本域与产品线 / 协作册 / LIMIT 都有样本交集。四个方向是**并列的提问**,不是互斥分类——独立性靠「编辑权 + 主读归属 + 不依赖他域结论」保证,不靠样本不重叠。
 
@@ -219,11 +221,11 @@ budget: 320
 - `dsh-fs-observation-policy` 的"已观察状态不跨会话保留"若被修复（持久化观测），③④ 两环结论都要改
 - `dsh-session-checkpoint-policy` 的检查点位置或 fail-closed 语义变化
 - `dsh-plan-mode` 从"引导"变成有强制手段（目前 `:32` 明说「不限制 agent:每个工具都仍可调用」）
-- `atomic-write` 加上 `fsync`（目前明确不保证崩溃持久性）
-- `dsh-tool-present` 补上"交付版本持久化与写时复制存储"（目前明说延期实现）
+- `atomic-write` 加上 `fsync`（`0.3.0-rc.4` 已补 `withFileLock` 跨进程锁，但 `README.md:124,135` 仍确认不 `fsync`、`settings-atomic-durability` 仍未关）
+- `dsh-tool-present` 补上"交付版本持久化与写时复制存储"（`0.3.0-rc.4` `README.md:101` 仍明言 deferred）
 - **出现官方「拦截最终文本」的机制**——本域 [01](./01-quality-chain.md) [03](./03-turn-end-reconciliation.md) [06](./06-judge-placement.md) 的核心结论（只能追赶、不能撤回）全部要改
-- `agent/turn-stopping` 的载荷若加上本轮草稿（`dsh-agent/README.md:67` 目前只说 can steer），`llm/stream` 派系的存在理由消失、[06](./06-judge-placement.md) 的判官位置表要重建
-- `dsh-tool-goal` 若增加「完成必须过验证」的原生语义，[02](./02-goal-gate-hard-floor.md) 整张卡的生态缺口被官方补上
+- `agent/turn-stopping` 的载荷若加上本轮草稿（`0.3.0-rc.4` `dsh-agent/lib/types/runtime-types.d.ts:423` 仍只有 `{agent, turn, signal}`），`llm/stream` 派系的存在理由消失、[06](./06-judge-placement.md) 的判官位置表要重建
+- `dsh-goal` / `dsh-tool-goal` 若增加「完成必须过验证」的原生语义（`0.3.0-rc.4` 补齐了 256 轮持久化目标服务，但 `complete` 仍无原生验收门），[02](./02-goal-gate-hard-floor.md) 整张卡的生态缺口被官方补上
 
 **生态侧**:
 

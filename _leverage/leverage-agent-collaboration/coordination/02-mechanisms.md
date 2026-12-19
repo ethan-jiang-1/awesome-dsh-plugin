@@ -6,11 +6,11 @@ positioning: "九家协作样本在三笔税上各选了什么机制，以及 §
 takeaway: "配方 A/B/C：状态归属、冲突裁决（含 epoch）、失败收敛的三层。"
 read_when: "要动手写协作机制；或要比较两种协作实现的失效条件。"
 status: observed
-updated: 2026-11-01
+updated: 2026-12-19
 ---
 # 02 · 三笔税的机制谱：状态归谁、冲突谁裁、崩了谁收敛
 
-> **状态**:`observed` · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b` · **样本**:9 个协作插件逐条回读源码(见 [03](../encyclopedia.md))
+> **状态**:`observed` · **基线**:DSH `0.3.0-rc.4`（388 包）· 名单 @ `edb224dca`（Sync 0009，16,390 条，2026-12-19）· **样本**:18 张协作样本 + 5 类主动式/治理延伸参照（见 [样本百科](../encyclopedia.md)）
 > **一句话**:同一笔税，生态里存在**互不兼容的几种交法**。看懂一个协作插件,只要问它三句话:权威状态写在哪张纸上、冲突靠什么裁决、崩溃后靠什么收敛。
 
 ## 1. 命题
@@ -35,9 +35,9 @@ updated: 2026-11-01
 
 | 机制 | 权威在哪 | 代表 | 它换来了什么 | 它付出的代价 |
 |---|---|---|---|---|
-| 宿主日志派生 | 会话事件流 | 官方 `dsh-experimental-agent-team` | 只凭日志即可重建,重放安全 | 单进程;跨进程读不到 |
-| 磁盘自有真相源 | `<workspace>/.<plugin>/<teamId>/*.json` | `NanmiCoder/dsh-agent-teams`(`team.json`)、`Mlte0907/dsh-teams-x`(`.teams-x/`) | 面板可以直读、可与会话日志解耦 | **绕过了宿主日志**,并发进程直接覆盖写 |
-| 宿主存储域 | `ctx.storageDomain` 的表 | `limuyang2/agent-team`(`agent_team` 5 表)、`toolclub/dsh-agent-team-gui`(`agent_team_gui` 8 表) | 有官方持久化后端、有 schema | 只能读自己域内的表,团队状态依然不可移植 |
+| 宿主日志派生 | 会话事件流 | 官方 `dsh-agent-team`（`0.3.0-rc.4` 毕业，仅存 `team/task` 与 `team/mode`，弃历史 roster/mailbox 投影） | 只凭日志即可重建,重放安全 | 单进程;跨进程读不到 |
+| 磁盘自有真相源 / 独立账本 | `<workspace>/.<plugin>/*.json` 或 `$DSH_HOME/odai/*.jsonl` | `NanmiCoder/dsh-agent-teams`（`team.json`）、`Mlte0907/dsh-teams-x`、`orziz/odai`（`0o600`+`fsyncSync` JSONL 证据账本） | 面板直读、卸载后旧 DSH 会话仍可读（`odai`） | 绕过宿主日志，跨进程须自带文件锁（`0.3.0-rc.4` `withFileLock` 无 `fsync`） |
+| 宿主存储域 / 本地 SQLite | `ctx.storageDomain` 或 `node:sqlite` | `limuyang2/agent-team`（5 表）、`toolclub/dsh-agent-team-gui`（8 表）、`shengsheng90/DSH-taskboard`（11 表 + 唯一部分索引） | 有明确 schema、支持 CAS 与人验收闸（`requireHuman`） | SQLite 缺 `busy_timeout` 跨进程 0 ms 报错（`DSH-taskboard`）；Proactive D2 读 `orchestrator.sqlite` 私有表易随上游漂移 |
 | 独立 broker | 进程外的中继/端口 | `Noelune/dsh-agent-relay`(HMAC broker)、`zbzbhs/dsh-remote-agent`(WS + relay) | 真跨进程 | 多一个常驻进程与一套认证 |
 | 文件总线 | 同步盘上的目录 | `IKEASven69/dsh-takeover`(`~/.handoff/`) | 零基础设施 | 没有实时性,冲突由同步盘决定 |
 
@@ -50,10 +50,10 @@ updated: 2026-11-01
 | 裁决机制 | 谁拦住写 | 代表 | 失效条件 |
 |---|---|---|---|
 | 不裁决 | 没人 | 官方 Team、`agent-teams`、`team-gui`、`dsh_workflow`、`eteams` | 后写覆盖先写,无人察觉 |
-| 建议性写范围 | 提示词 | 官方 Team(`writeScopes` 只产生 warning:「they never block anything」) | Bash/formatter 绕过 |
-| 完成时审计 | 事后的 | `NanmiCoder/dsh-agent-teams`(`changedPaths` 审计) | 发现得了,拦不住 |
-| **租约 + 服务端拦截** | **`tools/pre-execute` 返回 deny** | **`Nwflower/dsh-file-claim`** | 只覆盖 `write`/`edit`/`bash`/`pwsh`;shell 解析失败 fail-open |
-| CAS | 陈旧写入被拒 | 官方 Team(`expectedRevision` → `TEAM_TASK_STALE_REVISION`) | 只保护**任务元数据**,不保护文件 |
+| 建议性写范围 | 提示词 | 官方 `dsh-agent-team`（`0.3.0-rc.4` `writeScopes` 仍仅告警：「Warnings never block operations」，`README.md:77,196`） | Bash/formatter 绕过 |
+| 完成时审计 | 事后的 | `NanmiCoder/dsh-agent-teams`（`changedPaths` 审计）、`orziz/odai`（不可变 SHA-256 证据快照审 diff/test 时序） | 发现得了,拦不住已发生的坏写 |
+| **结构性工具掩码 + 服务端拦截** | **`tools/pre-execute` deny / `tools.guard` / preset 工具分裂** | **`Nwflower/dsh-file-claim`**（`pre-execute` deny）、`Jon-Gaara/dsh-agent-orchestrator`（Router 零执行工具 `[DOC]`）、`odai`（child 锁 8 只读工具） | 文件级仅覆盖内置写工具、shell 解析失败 fail-open；无写路径 epoch/fencing |
+| CAS / 单机文件写锁 | 陈旧写入被拒 / 单机互斥 | 官方 `dsh-agent-team`（`expectedRevision` → `TEAM_TASK_STALE_REVISION`）、`DSH-taskboard`（SQLite `expected_version` + 独占开发上下文）、`dsh-atomic-write`（`withFileLock`） | 任务板 CAS 不护文件；`withFileLock` 无 `fsync`、限单机单 PID 命名空间、非写路径 fencing |
 | 独立检出目录 | 物理隔离 | `worktree`(45 条样本) | 合并仍是人的活 |
 
 **`Nwflower/dsh-file-claim` 是全生态唯一在文件写入路径上真拦住写的样本**——它注册 `ctx.on('tools/pre-execute')` 返回 `{kind:'deny'}`(`index.mjs:577-585`),认领存为与被保护文件同目录的边车 `<目标>.dshclaim`。稀缺性可复核: 命中 **很少**。
@@ -80,15 +80,17 @@ updated: 2026-11-01
 
 | 样本 | 状态归属 | 冲突裁决 | 失败收敛 | 组合结论 |
 |---|---|---|---|---|
-| 官方 `dsh-experimental-agent-team` | 会话日志派生 | 建议性写范围 | 人工改派 | 元数据硬、工作区软 |
-| `NanmiCoder/dsh-agent-teams` | 磁盘 `team.json` | 完成时审计 | 停驻 + 冷恢复 | 用可观察性换并发安全 |
-| `Mlte0907/dsh-teams-x` | 磁盘 `.teams-x/` | 完成时审计 | 对账器 | 同上,粒度更粗 |
-| `toolclub/dsh-agent-team-gui` | 宿主 storageDomain | 无 | 不收敛(重启全 interrupted) | 持久运行记录 ≠ 可恢复 |
+| 官方 `dsh-agent-team`（`0.3.0-rc.4`） | 会话日志派生（仅 task/mode） | 建议性写范围 | 人工改派 | 元数据硬、工作区软，与 subagent 合流 |
+| `NanmiCoder/dsh-agent-teams` | 磁盘 `team.json` | 完成时审计 | 停驻 + 冷恢复 | 用可观察性换并发安全（0.1.30 仍进程内锁） |
+| `Mlte0907/dsh-teams-x` | 磁盘 `.teams-x/` | 完成时审计 | 对账器 | 同上,粒度更粗（0.2.0 发布物无跨进程锁） |
+| `toolclub/dsh-agent-team-gui` | 宿主 storageDomain | 无 | 不收敛(重启全 interrupted) | 持久运行记录 ≠ 可恢复（0.1.5 peer 阻断） |
 | `limuyang2/agent-team` | 宿主 storageDomain | 无(`leases` 表是空的) | 启动恢复 + 重投 | schema 里有,代码里没有 |
-| `omdsh-dev/dsh_workflow` | 不可变胶囊快照 | 无 | 快照重跑 | 可恢复的是**答案**不是**状态** |
+| `omdsh-dev/dsh_workflow` | 不可变胶囊快照 | 无 | 快照重跑 | 可恢复的是**答案**不是**状态**（0.2.x/0.3.0-rc.4 只读 fail-closed） |
 | `Nwflower/dsh-file-claim` | 工作区边车 | **服务端 deny** | 租约过期 + pid 判活 | 唯一真裁决,但无 fencing |
-| `Chinesezjc/dsh-interconnect` | 对端实例的会话 inbox | 不适用 | 无幂等、无离线队列 | 传输可靠 ≠ 语义可靠 |
+| `Chinesezjc/dsh-interconnect` | 对端实例的会话 inbox | 不适用 | 无幂等、无离线队列（0.17.0 增配对/self） | 传输可靠 ≠ 语义可靠 |
 | `zbzbhs/dsh-remote-agent` | 副机本地 DSH | 不适用 | 心跳 + 断点续传 | 工作与链路解耦 |
+| 参照：`DSH-taskboard` / `odai` | SQLite（无 `busy_timeout`）/ 独立 `fsync` JSONL | 独占分支索引 + `requireHuman` / 8 只读工具 + 证据 digest | 孤儿 claim 人工接管 / `odai` 路由回退 | 把「验收权与证据」做成硬门槛，但跨进程/跟版各留新债 |
+| 参照：`Proactive/Superagent` · `dsh-agent-orchestrator` · `dsh-superagent-ptc` | `orchestrator.sqlite` 工单 / 独立 Worker 会话 / 原生 Goal+Teams | Router 零执行工具硬分裂 `[DOC]` / Mandate 有界委派 `[DOC]` | Watchdog 取消静默 Worker + 报告重试 / `SnapshotProof` `[DOC]` | 外部事件工单范式；与聊天内派生子代理本质不同，Q5/Q6 缺口仍待 L1/L2 实证 |
 
 **这张表读出来的一句话**:本文对照的九家里,没有任何一个样本在三笔税上都交得漂亮。**交得最狠的一笔,往往就是它其余两笔最弱的地方**——`file-claim` 把冲突裁决做到服务端拦截,代价是它根本没有成员模型;`agent-team` 把成员异构做到极致,代价是依赖图、租约、文件裁决三样都空着。
 
@@ -130,13 +132,14 @@ updated: 2026-11-01
 锁    :单写者。同一 workspace 只允许一个宿主进程持有写权(用 workspace 级独占文件,不是进程内 promise)
 ```
 
-**为什么这么选**:官方 `dsh-experimental-agent-team` 的设计前提是「持久日志、派生状态」——日志权威才换来重放与并发安全。生态里把磁盘升成真相源的样本都要自己解决并发：`agent-teams` 只有进程内 promise 链，多进程即覆盖写；`teams-x` 默认加了跨进程文件锁，但只串行化写入、不提供跨进程归属（见各自样本 memo）。
+**为什么这么选**:官方 `dsh-agent-team`（`0.3.0-rc.4` 已毕业）坚持「持久日志、派生状态」——日志权威才换来重放与单进程并发安全。生态里把磁盘升成真相源的样本都要自己解决并发：`agent-teams` 只有进程内 promise 链，多进程即覆盖写（R4a）；`teams-x` 跨进程文件锁仅在未发布的 v0.3+ 源码，npm 0.2.0 同样丢更新（R4b/R5）。
 
-**如果你偏要磁盘权威**(为了面板直读、为了不与会话日志耦合),那你必须同时做三件事,少一件都会出事:
+**如果你偏要磁盘权威**(为了面板直读、为了不与会话日志耦合),那你必须同时做四件事,少一件都会出事:
 
-1. **workspace 级独占**:不是一个进程内 promise 链,而是一个 `open(write.lock,'wx')` 或等价的跨进程互斥;
-2. **整文件原子替换**:`tmp` 写入 + `rename`,只保证「不出现半截文件」,不保证「不丢更新」;
-3. **不要声称多进程安全**。`agent-teams` 的 `docs/usage.md` 明写「多进程同时操作同一团队不保证一致」——这是诚实,不是缺陷。**把做不到的写出来,比假装有锁更可信。**
+1. **单机跨进程写锁**：直接复用 `0.3.0-rc.4` 内置 `@deepseek-ai/dsh-atomic-write` 的 **`withFileLock`**（`lib/index.js:207`，创建 `<file>.lock` `wx` 写 `<pid>\n`，经 `ESRCH` 判活与 `.takeover-<hash>` 安全接管，超时抛 `FILE_LOCK_TIMEOUT`），取代进程内 promise 链——**并显式认领其两条边界**：不调用 `fsync`（崩溃可能回滚 rename，`README.md:124`），且只对单机单 PID 命名空间成立（NFS/多容器共享卷会误接管，`README.md:127`）；
+2. **整文件原子替换**：`writeFileAtomic`（`tmp` `wx` + `rename`）只保证「不出现半截文件」，不保证「不丢更新」；若要崩溃级持久（如 `odai` 证据账本），必须自行 `fsyncSync` + 短写 `ftruncate` 回滚；
+3. **若换 SQLite 权威**：必须显式设 `PRAGMA busy_timeout`，否则会像 `DSH-taskboard` 一样在跨进程 `BEGIN IMMEDIATE` 时 0 ms 报错 `database is locked`；
+4. **不要声称多机多进程安全**。把做不到的边界写出来，比假装有分布式锁更可信。
 
 ### 配方 B · 冲突裁决:建议 → 审计 → 拦截,三段都要有对应产物
 
@@ -231,24 +234,24 @@ updated: 2026-11-01
 ## 9. 开放问题
 
 - [ ] `[OPEN]` 磁盘自有真相源 vs 宿主日志派生:哪一个是长期正解?前者换来面板可观测性,后者换来重放与并发安全,目前没有插件同时拿到两者。
-- [ ] `[OPEN]` 为什么我们看过的样本里没有一个给自己的租约加 **epoch/fencing**?是成本问题,还是宿主没给「拒绝写」的通用钩子（只有 `tools/pre-execute`,而 shell 一绕就没）?
-- [ ] `[OPEN]` `limuyang2/agent-team` 的「schema 有、代码无」(leases/dependencyIds)是个案,还是生态里“设计先行、实现未跟上”的普遍现象?需要更大样本的盘点。
-- [ ] `[OPEN]` 若官方把 Agent Teams 的成员配置（每成员模型/权限/技能包）补上,三家自建 roster 的存在理由还剩几条?
+- [ ] `[OPEN]` **Q6（写路径 fencing / epoch）**：截至 `edb224dca` + `0.3.0-rc.4`，`dsh-atomic-write` 的 `withFileLock` 补齐了单机文件读改写互斥（无 `fsync`），`dsh-agent-team` / `DSH-taskboard` 的 CAS 仅护任务元数据，工具写路径（`tools/pre-execute`）上仍无带单调 epoch 的实证样本（`07-file-claim` 仍无 epoch）。
+- [ ] `[OPEN]` **Q5（离线队列与幂等）**：截至 `edb224dca` + `0.3.0-rc.4`，原生 `dsh-schedule.submit` 忙即拒 `SOURCE_TASK_BUSY` 不排队，`08-interconnect@0.17.0` 仍无队列/幂等（联邦 Draft 0.1 未实现），`13-agent-relay` 0.6–0.8 未发 npm；`Jon-Gaara/dsh-agent-orchestrator` 的报告投递重试待 L1/L2 源码核对。
+- [ ] `[OPEN]` `dsh-agent-team` 毕业并合流 `dsh-subagent` 树后，若未来补上成员异构配置或 worktree 隔离，生态自建 roster 的剩余存在理由还有哪些？
 
 ---
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。样本级断言待各自 memo 固定版本后回填；这里先钉住宿主侧机制。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`（388 包），名单 `edb224dca`（16,390 条）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| `kick()` 吞掉 turn 内错误，只留 `agent/error` 事件出口 | `[SRC-DSH]` | `dsh-agent-loop/lib/index.js:887-890`（`try { while (await this.turn()); } catch (_error) {}`） | 只证明错误不会从 kick 返回；是否有其它出口需看调用方 |
-| 工具执行前有 `tools/pre-execute` waterfall，可返回 deny | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:47,515-519` | 只证明接缝存在；样本的 deny 覆盖面需逐样本核 |
-| `agent/created`/`agent/status` 是可用的事件边沿 | `[OBS]` | 本章转述样本实现；未在宿主类型里逐字核 | 事件名与负载随版本可能变化，引用前重核 |
-| `agent-teams` 把磁盘升为真相源、锁只在进程内 | `[SRC-TARGET]` | `_证据/01-agent-teams-源码复核.md`（固定 0.1.28） | 只覆盖单进程串行；跨进程会覆盖 |
-| `teams-x` 默认跨进程文件锁，但只串行写、不提供归属 | `[SRC-TARGET]` | `_证据/05-teams-x-源码复核.md`（固定 `9c56100`） | 锁 stale 30s、获取超时 10s |
-| `file-claim` 用租约 + 服务端 deny，但无 fencing/epoch | `[SRC-TARGET]` | `_证据/07-file-claim-源码复核.md`（固定 `42f07e2`） | 只覆盖四工具；pid 是宿主进程粒度 |
-| 生态样本普遍“三笔税只交一笔” | `[OBS]` | 本章 14 样本横向归纳 | 归纳性判断，不是可证伪实验 |
+| `kick()` 吞掉 turn 内错误，只留 `agent/error` 事件出口 | `[SRC-DSH]` | `dsh-agent-loop/lib/index.js:690-693`（`0.3.0-rc.4`） | 只证明错误不会从 kick 返回；调用方需自行监听 |
+| 工具执行前有 `tools/pre-execute` waterfall 与单调 `tools.guard()` | `[SRC-DSH]` | `dsh-tools/src/pipeline.ts:315`、`lib/index.js:846-856`、`README.zh.md:96,120` | 只覆盖工具调用路径，shell 内部不经过 |
+| `dsh-atomic-write` 提供 `withFileLock`（PID 判活接管），无 `fsync`、限单机单 PID 命名空间 | `[SRC-DSH]` | `dsh-atomic-write/lib/index.js:63,126,176,207`、`README.md:85,124-127` | 解决 R4a/R4b 单机覆盖写，非崩溃耐久、非写路径 fencing |
+| `dsh-agent-team` 毕业后保留 `expectedRevision` CAS 与建议性 `writeScopes` | `[SRC-DSH]` | `dsh-agent-team/README.md:77,134,142,150,196`、`lib/index.js:163,478` | 单进程共享 checkout，无自动释放 owner |
+| `agent-teams`（0.1.30 仍进程内锁）、`teams-x`（0.2.0 无锁）、`file-claim`（无 epoch） | `[SRC-TARGET]`/`[RUN]` | 各自 memo + R3/R4a/R4b/R5 + `_digested/01-agent-teams.md` | R4a/R4b 为模块级复现 |
+| `DSH-taskboard`（0 ms `database is locked` + `requireHuman`）与 `odai`（`fsyncSync` JSONL + 8 工具） | `[SRC-TARGET]` | `_digested/view_workflow/multi-agent/02-dsh-taskboard.md`、`governance/01-odai.md` | 源码级复核；`dsh-agent-orchestrator`/`dsh-superagent-ptc` 仅核到 `[DOC]` |
+| 生态样本普遍“三笔税只交一笔” | `[OBS]` | 本册 18 样本 + 5 类延伸参照横向归纳 | 归纳性判断，不是可证伪实验 |
 
-**未验证**：`agent/status` 的精确负载与空闲语义、各样本 `pre-execute` 的实际覆盖、多进程覆盖写的复现路径，均标 `[OPEN]`。
+**未验证**：`dsh-agent-orchestrator` 与 `dsh-superagent-ptc` 源码实现、真实多进程下 `withFileLock` 在容器/NFS 的误接管实测，均标 `[OPEN]`。

@@ -6,12 +6,12 @@ positioning: "证据索引：只判出处不判语义，并把防误杀做成五
 takeaway: "五级反误杀阶梯 + converted/charity 反向指标；判决绑定输入。"
 read_when: "要给回答加「有没有出处」的硬门；或你的门禁误杀太多。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 04 · 证据索引：把「防误杀」做成阶梯，而不是阈值
 
-> **状态**:`observed`(机制与指标已核) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
-> **样本**:2 组(主标杆 `AaronandWork/dsh-evidence-gate` · 对照 `rootsbymenda/dsh-second-angle` 的判决分级)
+> **状态**:`observed`(机制与指标已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca`
+> **样本**:3 组(主标杆 `AaronandWork/dsh-evidence-gate@845ddf4` · 对照 `rootsbymenda/dsh-second-angle@9ac01ed` · 新对照 `orziz/odai@8bd12891` 的 SHA-256 不可变评审证据快照)
 
 [`03`](./03-turn-end-reconciliation.md) 讲的是**语义对账**(矛盾能不能被发现)。本卡讲同一条路的另一种做法:**不判语义,只判出处**——以及它必须付出的代价:一套精心设计、可被审计的**误杀防线**。
 
@@ -133,6 +133,10 @@ P1 不成立:`own-session → 输出关键词 → 跨会话(子代理)→ 存在
 | 是否拦文本 | 不能 | 不能(轮末 steer) |
 
 **结论:两者不是替代关系,是两道筛子。** 先用便宜的索引筛掉「完全没出处」,再用贵的语义对账筛「出处与结论矛盾」——这个组合在生态里**还没有人做**,是本域 §10 的一条开放问题。
+
+### 5.2 新对照 · `orziz/odai@8bd12891`：把「证据索引」升级为「不可变快照 + 写后新鲜度门」`[CARD]`
+
+`evidence-gate` 的索引面向主会话关键词回查，而 `orziz/odai@8bd12891`（`_digested/view_workflow/governance/01-odai.md`）则把工具观测 `odai/tool-observed` 落盘到独立 `0o600`/`fsyncSync` JSONL 账本（`session-evidence.mts:249-279`），并在派发 reviewer 时冻结一份**带 SHA-256 digest 的不可变证据快照**（2 MB / 500 条 / 64 KB / 40 次读取预算，`review-evidence.mts:21-38`），同时用序号门禁要求「有比最后一次写更新的 diff 且最后一次写之后有成功的 test 或只读 check」（`routing-context.mts:533-609`）。这把本卡的“只判有无出处”推进到了“**把本轮证据打包成带摘要、有读取预算、可验写后新鲜度的不可变快照交给独立判官**”。
 
 ---
 
@@ -268,15 +272,14 @@ P1 不成立:`own-session → 输出关键词 → 跨会话(子代理)→ 存在
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。样本侧（`AaronandWork/dsh-evidence-gate` 等）未做固定版本源码复核。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；样本锁定坐标见 [`00-sample-lineage.md`](./00-sample-lineage.md)（`AaronandWork/dsh-evidence-gate@845ddf4` 锁定 README，未逐行读打包产物 `lib/index.js`；`orziz/odai@8bd12891` 有 ★★★ 源码卡）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 会话持久化把事件作为 event-sourced log，header 元数据不可重放 | `[SRC-DSH]` | `dsh-session-persistence/lib/types/index.d.ts:1-7` | 只证明存储模型；不证明某样本真的索引了这些事件 |
-| `append` 只保证被接受/有序/本实例可读；**只有 `flush` 解析后才承诺崩溃后仍存在** | `[SRC-DSH]` | `dsh-session-persistence/lib/types/handle.d.ts:80-98` | 引用会话日志做证据时若不 flush，崩溃可能丢最后一批 |
-| `tools/result` 可监听工具结果 | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:92` | 监听 ≠ 建立可检索索引 |
-| 宿主系统提示装配 seam 是 `system-prompt/assemble`（waterfall） | `[SRC-DSH]` | `dsh-system-prompt/lib/types/index.d.ts:27` | 本章出现的 `systemPrompt.section(order 550)` 未在宿主找到，可能是样本自有封装 |
-| 五级反误杀阶梯、三个反向指标、400 条索引 | `[DOC]` | 样本 README/自述 | 未核实现与误杀率 |
+| 会话持久化把事件作为 event-sourced log，header 元数据不可重放；仅 `flush` 解析后才承诺崩溃后仍存在 | `[SRC-DSH]` | `dsh-session-persistence/lib/types/index.d.ts:3,105-121`、`handle.d.ts:81-88` | 引用会话日志做证据时若不 flush，崩溃可能丢最后一批 |
+| `tools/result` 可只读监听工具结果；`ctx.systemPrompt.section(section)` 与 `system-prompt/assemble` 均为原生接口 | `[SRC-DSH]` | `dsh-tools/lib/types/events.d.ts:48`；`dsh-system-prompt/lib/types/index.d.ts:32,315`、`README.md:67` | **修正前版误判**：`systemPrompt.section` 为宿主原生注册接口，但 `section()` 不会随工具被 `restrict` 自动隐藏（须用 `tool.guidance`） |
+| `evidence-gate@845ddf4` 的五级反误杀阶梯、`blocked`/`converted`/`charity` 三指标、400 条索引与 64 KB 同源桥 | `[DOC]` | `AaronandWork/dsh-evidence-gate@845ddf4` `README.md`（见 [`00`](./00-sample-lineage.md) §1.3） | 仓库无 `src/` 仅发布产物 `lib/index.js`，tarball 为浮动 `latest`；台账数字为示例非基准 |
+| `orziz/odai@8bd12891` 的 `0o600`+`fsyncSync` 证据账本、SHA-256 不可变评审快照与写后新鲜度门 | `[CARD]` | `_digested/view_workflow/governance/01-odai.md`（`session-evidence.mts:249-279`、`review-evidence.mts:21-38`、`routing-context.mts:533-609`） | 每条治理事件同步 `fsync` 在长会话/多子代理下有真实延迟成本 |
 | “多数证据插件只记日志、不核对声明” | `[OBS]` | 本章目录检索 + 判断 | 归纳性判断，不是抽样实验 |
 
-**未验证**：`systemPrompt.section` 的真实来源、阶梯各级的真实转换率、跨压缩持久化的实现路径，均 `[OPEN]`。
+**未验证**：`evidence-gate` 在长会话与跨压缩恢复下的真实 `converted`/`charity` 分布，均 `[OPEN]`。

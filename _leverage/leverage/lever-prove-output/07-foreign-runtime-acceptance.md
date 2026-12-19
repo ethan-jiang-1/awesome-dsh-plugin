@@ -6,13 +6,13 @@ positioning: "换运行时验收：判官不在会话里，是⑥环唯一真正
 takeaway: "换进程/换运行时；退出码给门禁、结构化判决给诊断；规格仍可能由被判者写。"
 read_when: "要做独立验收/真浏览器验收；或要设计外部进程判定。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 07 · 换运行时验收：判官不在会话里
 
-> **状态**:`observed`(机制、退出码、能力边界已核) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
-> **样本**:3 组(`263311487-ux/dsh-verify` 主标杆 · `4444wjt/dsh-plugin-veriscope` 对照 ·
-> `Jonah-Wu23/dsh-gungnir#dsh-plugin` 的离线复核器借用一句)
+> **状态**:`observed`(机制、退出码、能力边界已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca`
+> **样本**:3 组(`263311487-ux/dsh-verify@e7ce637` 主标杆 · `4444wjt/dsh-plugin-veriscope@5299b64` 对照 ·
+> `Jonah-Wu23/dsh-gungnir#dsh-plugin@4038c3e` 的离线复核器借用一句)
 
 前三张卡里的判官都还在会话里:它们读文本、调模型、发 steer。本卡讲**另一种**:把判定搬到**另一个进程、另一种运行时**里,让被判定者**无法参与判决过程**。这是 ⑥ 环唯一一种真正意义上的「独立验收」。
 
@@ -350,13 +350,12 @@ P2 不成立——见 §6.1:`REVIEW` 是把「机器判不了」这一事实**�
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；生态样本锁定 commit 见 [`00-sample-lineage.md`](./00-sample-lineage.md)（`dsh-verify@e7ce637`、`veriscope@5299b64`、`gungnir@4038c3e`）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| ACP/SDK/Codex/Claude Code 等外部执行只支持一次性，不能继续输入 | `[DOC]` | `dsh-subagent/README.md` 与 `interrupt_agent` 描述 | 具体 provider 能力随版本变化，需逐包核 |
-| 外部执行没有持久父信箱，父不在时消息被拒 | `[SRC-DSH]` | `dsh-subagent/README.md:207,212` | 只覆盖 in-process continuable 子代理；外部执行不适用 |
-| 验收外来产物需自行定义证据与重放 | `[OBS]` | 本章命题 | 宿主没有“外来运行时验收”原语 |
-| 样本的验收矩阵 | `[DOC]` | 样本 README/自述 | 未核实现 |
+| 外部执行（ACP/SDK/CLI）通常只支持一次性运行，不享有进程内持续子代理的父信箱语义 | `[SRC-DSH]` | `dsh-subagent/README.md` 外部执行与父信箱边界说明 | 具体 provider 能力随版本变化，需逐包核 |
+| `dsh-verify@e7ce637` 的 JSON 规格、0/1 退出码、四条“不”免责与 `generate_and_verify`；`veriscope@5299b64` 的 `REVIEW 永不转 PASS` 与输入失效 | `[DOC]` | 各自锁定 commit 的 README（见 [`00`](./00-sample-lineage.md) §1.9–1.10） | `veriscope` peer 钉在 `0.2.1-alpha.2`，`0.3.0-rc.4` 未实测 |
+| 换运行时是 ⑥ 环唯一真独立验收，但独立性仍取决于“谁写规格、谁触发” | `[OBS]` | 本章命题 | 宿主没有“外来运行时验收”原生原语 |
 
-**未验证**：外部 provider 的实际中断/恢复语义、验收矩阵覆盖，均 `[OPEN]`。
+**未验证**：外部 provider 的实际中断/恢复语义、以及三值 `REVIEW` 接手工位的团队真实吞吐，均 `[OPEN]`。

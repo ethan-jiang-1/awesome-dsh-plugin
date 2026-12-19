@@ -6,12 +6,12 @@ positioning: "纪律环：把六环串成流程，让默认值决定它是否真
 takeaway: "red 先于 green；默认 remind → 装上≠生效；对抗评审放进分叉子代理。"
 read_when: "要做流程型质量插件（TDD/评审环）；或要设置门禁默认档。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 09 · 纪律环：把质量写成流程，然后让默认值决定它是否真实存在
 
-> **状态**:`observed`(机制逐条有源码行号佐证) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
-> **样本**:2 组(`PerryLink/dsh-doublecheck` 主标杆 · `1052326311/dsh-plan-lattice` 对照)
+> **状态**:`observed`(机制逐条有源码行号佐证 + 主动式 Agent 灰度对照) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca`
+> **样本**:3 组(`PerryLink/dsh-doublecheck@22fe2e0` 主标杆 · `1052326311/dsh-plan-lattice@ea4d4f7` 对照 · 主动式 Agent `HiSeax/dsh-windows-superagent@2f3dd46e` 的 `observe`→`auto` 灰度与 grill 门对照)
 
 前面七张卡都在**某一个接缝**上做判定。本卡讲另一种野心:**把六环串成一条流程**,让每一步都有门。它有本域最高的星标,也踩到一个本域反复看到的坑——**默认档位决定了门是不是真实存在**。
 
@@ -167,6 +167,10 @@ README 自己写明:`strict.patch.yml` 是「每个门都 `block` 强度、且�
 - **做法**:把计划做成**可复用的网格(lattice)**,契约与进度落在会话日志里
 - **代价**:② 环官方明确是软的;把计划落到工具里并不改变「执行时可以不看计划」这一点
 - **结论**:②环的自建实现证明了一件事——**只要官方不提供强制接缝,这一环的硬化只能靠「后续环节回头查计划」**,而不能靠计划本身。doublecheck 的 `review` 阶段正是这么做的(对抗批评**对着规格**审)。
+
+### 新对照 · 主动式 Agent 的「灰度演进默认值」：`observe` → `auto` + `grill`（`HiSeax@2f3dd46e`）`[CARD]`
+
+`doublecheck` 用默认 `remind` + `strict.patch.yml` 解决“默认硬会劝退首次用户”的矛盾；在主动式 Agent（`_digested/view_proactive_agent/runtime-forks/01-hiseax.md`）里，同一条设计规律演化为更适合后台自动化的 **`off / observe / auto` 三态灰度默认值**：`HiSeax/dsh-windows-superagent@2f3dd46e`（`src/admission.ts:9`、`src/policy.ts:84`）默认落盘 `observe` 模式——**只记录“如果自动执行，本来会接受哪些外部工单”**，等团队看清误触发率后再切 `auto`，并在主会话用 **grill 卡**做需求审问。相比静态 `remind`（容易沦为无人看的噪音），`observe` 把“默认软”变成了**可量化的灰度试跑阶段**。
 
 ---
 
@@ -339,13 +343,13 @@ The gate is red. Re-open the work in plan mode to re-check the open items before
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；生态样本锁定 commit 见 [`00-sample-lineage.md`](./00-sample-lineage.md)（`doublecheck@22fe2e0` 三处源码行号实核、`plan-lattice@ea4d4f7` 锁定 README、`HiSeax@2f3dd46e` 有 ★★★ 源码卡）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 检查点在模型/工具副作用边界 fail-closed | `[SRC-DSH]` | `dsh-session-checkpoint-policy/lib/types/index.d.ts:12-16` | 不覆盖样本自己的纪律状态 |
-| `agent/turn-stopping` 可 steer 修正，但不能撤回已流出内容 | `[SRC-DSH]` | `dsh-agent/lib/types/runtime-types.d.ts:387-405` | 只对 turn 边界生效 |
-| 审批与工具拦截是两条不同接缝 | `[SRC-DSH]` | `dsh-user-approval/lib/types/types.d.ts:81`；`dsh-tools` pre-execute | 方案选择取决于“早拦/晚拦”的代价 |
-| “纪律环路 = 计划-执行-对账-修正” | `[OBS]` | 本章命题 | 经验框架；无对照实验 |
+| 检查点在模型/工具副作用边界 fail-closed；`agent/turn-stopping` 可 steer 但不能撤回已流出文本；`dsh-plan-mode` 仍是“引导而非强制” | `[SRC-DSH]` | `dsh-session-checkpoint-policy/lib/types/index.d.ts:12-17`；`dsh-agent/lib/types/runtime-types.d.ts:423`；`dsh-plan-mode/README.md` | 不覆盖样本自己的纪律状态 |
+| `doublecheck@22fe2e0` 的 `src/guard/prose.ts:191-192`、`src/guard/command.ts:156`、`tests/command.spec.ts:201-208` 路径与内容核验通过（README 中 `plugins/...` 为内部布局 404） | `[SRC-TARGET]` | `PerryLink/dsh-doublecheck@22fe2e0`（见 [`00`](./00-sample-lineage.md) §1.12） | `engines.dsh` 为 `>=0.2.1-0 <0.3.0`，`0.3.0-rc.4` 未实测 |
+| `HiSeax/dsh-windows-superagent@2f3dd46e` 默认 `observe`→`auto` 灰度准入 + 主会话 grill 卡 | `[CARD]` | `_digested/view_proactive_agent/runtime-forks/01-hiseax.md`（`src/admission.ts:9`、`src/policy.ts:84`） | 整树分叉维护成本高，仅限单仓团队场景 |
+| “默认值决定门是否存在；流程硬度取决于其中最硬的可机械判定步” | `[OBS]` | 本章命题 | 经验框架；无跨团队对照实验 |
 
-**未验证**：纪律环路在长任务上的漂移、样本的完成判据，均 `[OPEN]`。
+**未验证**：纪律环路在超长任务上的漂移率、`doublecheck` 升级至 `0.3.0-rc.4` 的兼容性，均 `[OPEN]`。

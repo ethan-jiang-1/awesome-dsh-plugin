@@ -6,13 +6,13 @@ positioning: "Dataelem 的桌面发行版：签名安装包、Safe Mode、六小
 takeaway: "闭环恢复：Safe Mode 只挂官方 bundle，`--safe-mode` 是最后一条入口。"
 read_when: "要做桌面发行版/安装器/安全模式；或判断第三方壳能占用哪个 profile。"
 status: observed
-updated: 2026-10-31
-budget: 186
+updated: 2026-12-19
+budget: 192
 ---
 # 桌面应用 · DSH Desktop（Dataelem）:把 Harness 装成普通桌面软件
 
 > **研究范围**：`dataelement/dsh-desktop` HEAD [`1a6212e`](https://github.com/dataelement/dsh-desktop/commit/1a6212edb321509c3ee00e5d857fadfce13a7790)，最近 tag `v0.13.0` → `2c197a55`（比 HEAD 早 10 个提交）；宿主 pin `@deepseek-ai/dsh@0.2.1-rc.3`，但发行版用 patch-package 修改了宿主 CLI。只读，未安装/构建/运行。详见[`04 源码复核`](./_证据/04_桌面应用-dsh-desktop-源码复核.md)。
-> **类**:`1` 壳与工作台 · **层**:2(表层)+ 5(默认值)+ 6(首启)+ 7(分发) · **★ 16,975 / forks 586 / open issues 136**(GitHub API,2026-10-31)
+> **类**:`1` 壳与工作台 · **层**:2(表层)+ 5(默认值)+ 6(首启)+ 7(分发) · **★ 16,975 / forks 586 / open issues 136**(GitHub API,2026-10-31) · **注册状态：`off-registry`**（未收录于 `data/plugins/` Sync 0009 16,390 条）
 > **一句话**:它不是"给 Web GUI 加个窗口",而是**把运行时、安装包、更新通道、恢复面、手机通道一起当产品做**:安装即用、数据在应用目录外、坏了进 Safe Mode。
 > **借鉴价值**:**① "Safe Mode = 只挂官方 core bundle 的隔离 profile",把插件故障变成可退出的状态而不是白屏;② 安装包按**目标平台各自构建**,签名/公证是分发的一部分;③ 更新**先问再下、装完再重启**,并且允许"跳过这一版";④ 手机是**独立配对桥**,不是把 127.0.0.1 打个洞;⑤ 渲染器**无 Node + 上下文隔离 + 沙箱**,壳的安全基线不靠自觉。**
 
@@ -20,7 +20,7 @@ budget: 186
 > **样本档案**
 > **repo**:[`dataelement/dsh-desktop`](https://github.com/dataelement/dsh-desktop) · **npm**:无(桌面发行版) · **许可证**:MIT · **版本注意**：tag `v0.13.0` 的 `package.json` 仍是 `0.12.1`，安装包实际版本由发布流水线注入
 > **宿主注意**：发行版 pin rc.3 但打了 36 个 patch（含改 `dsh/lib/bin.js` 的退出行为），不能把其 CLI 等同于 npm 上的 rc.3
-> **目录条目**:**无**(口径外样本:它不在插件目录里,这正是"宿主侧会被目录系统性漏掉"的实例)
+> **目录条目**:**`off-registry`（注册表外）**——Sync 0009（`edb224dca`，16,390 条）`data/plugins/` 中未收录（独立桌面发行版，不走 `dsh plugin add`，这正是"宿主侧会被插件目录系统性漏掉"的实例）
 > **装法**:官网 <https://www.dshdesktop.com/> 下载 stable;或 GitHub Releases 取 Pre-release
 > **平台**:macOS(Apple Silicon / Intel,签名+公证) · Windows x64(代码签名 NSIS) · **不支持 Linux / Windows ARM64**
 > **已在本地挖掘**:[`../_证据/01_桌面与终端-原始挖掘.md`](./_证据/01_桌面与终端-原始挖掘.md) §二.1(README 原文摘录 + API 数字)

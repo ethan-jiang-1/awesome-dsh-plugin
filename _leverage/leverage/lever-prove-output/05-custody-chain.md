@@ -6,12 +6,12 @@ positioning: "保管链：用两个样本划出哈希链的能力边界。"
 takeaway: "证「没被改」不证「事是真的」；锚点必须在链外；只存哈希不存内容。"
 read_when: "要做审计/回执/证据链；或有人拿「不可篡改」当卖点。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 05 · 保管链：哈希链能证什么、不能证什么
 
-> **状态**:`observed`(检测边界表双方都公开,已核) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
-> **样本**:2 组(`030611/qiushi-dsh-evidence-audit` 主标杆 · `zhengqiuyang/dsh-attest-chain` 对照)
+> **状态**:`observed`(检测边界表与 `odai` `fsyncSync` 账本已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca`
+> **样本**:3 组(`030611/qiushi-dsh-evidence-audit@94fae13` 主标杆 · `zhengqiuyang/dsh-attest-chain@bf83778` 对照 · `orziz/odai@8bd12891` `0o600`/`fsyncSync` 独立 JSONL 账本对照)
 
 ④ 证据环里最容易被高估的一格。两个插件都诚实地列出了**自己检测不到什么**,而那张表比任何宣传语都值钱。本卡的核心结论是:**哈希链证明的是「这份文件没被改过」,不是「记录的事是真的」;而它连「这份文件被整个删掉了」都证不了。**
 
@@ -160,6 +160,10 @@ attest-chain 有一节叫 **Kill criteria**:若 DSH 出了一等公民的签名�
 | 防止「被整体删除」 | **都不行** | 必须自己把 head 发布到链外(PR / object storage / 另一台机器) |
 
 **「都不行」那一行是本卡的结论性判断**:两个插件都把「发布 head」写成了**用户的动作**,而不是插件的能力。这说明**锚点问题无法在插件里解决**——锚点必须在插件之外,否则它就是链的一部分,可以一起被重写。
+
+### 6.2 新对照 · `orziz/odai@8bd12891`：把「防断电丢尾」落到 `0o600` + `fsyncSync` + 短写回滚 `[CARD]`
+
+`qiushi` 与原生 `dsh-atomic-write@0.3.0-rc.4`（已补 `withFileLock`，但 `README.md:124` 仍不 `fsync`）在“断电丢尾”上都留了缺口。`orziz/odai@8bd12891`（`_digested/view_workflow/governance/01-odai.md`）给出了另一条实现样板：把治理事件与 DSH 核心日志彻底解耦（卸载插件后旧会话仍可读），按 `sha256(sessionId)` 写入 `$DSH_HOME/odai/session-evidence/<hash>.jsonl`，以稳定 JSON 的 SHA-256 去重，追加路径走 `openSync(..., 0o600)` + 循环 `writeSync` + **`fsyncSync`**，遇到短写立即 `ftruncate` 回滚并重抛（`session-evidence.mts:99-136,249-279`）；读取则以 `size:mtimeMs` 失效缓存，非严格读跳过半行并告警、严格追加路径直接抛错。代价同样具体：**每条治理事件一次同步 `fsync` 在长会话/多子代理下构成真实延迟成本**，且仍不含链外锚点（删整文件仍无解）。
 
 ---
 
@@ -314,13 +318,13 @@ attest-chain 有一节叫 **Kill criteria**:若 DSH 出了一等公民的签名�
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；生态样本锁定 commit 见 [`00-sample-lineage.md`](./00-sample-lineage.md)（`qiushi@94fae13`、`attest-chain@bf83778` 锁定 README；`orziz/odai@8bd12891` 有 ★★★ 源码卡）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 会话是 event-sourced log，header 元数据单独存放、不可重放 | `[SRC-DSH]` | `dsh-session-persistence/lib/types/index.d.ts:1-7` | 只证明存储模型；不证明内容未被篡改 |
-| `append` 只保证有序/可读；`flush` 才承诺崩溃后仍存在 | `[SRC-DSH]` | `dsh-session-persistence/lib/types/handle.d.ts:80-98` | 保管链若依赖“已 append”会丢最后一批 |
-| 宿主没有内建哈希链/签名/公证原语 | `[OBS]` | 本机安装树未见 custody/notary 类服务 | “不可否认”需外接签名或第三方时间戳 |
-| 样本的 custody chain 设计 | `[DOC]` | 样本 README/自述 | 未核实现与攻击面 |
+| 会话是 event-sourced log，header 元数据单独存放、不可重放；仅 `flush` 承诺崩溃后存活 | `[SRC-DSH]` | `dsh-session-persistence/lib/types/index.d.ts:3,105-121`、`handle.d.ts:81-88` | 保管链若依赖“已 append”会丢最后一批 |
+| `0.3.0-rc.4` `dsh-atomic-write` 补齐 `withFileLock` 跨进程锁，但仍明确不 `fsync`（`settings-atomic-durability` 未关） | `[SRC-DSH]` | `dsh-atomic-write/README.md:43-85,124,135` | 宿主仍无内建哈希链/签名/公证原语 |
+| `orziz/odai@8bd12891` 实现 `0o600` + `writeSync` + `fsyncSync` + 短写 `ftruncate` 回滚的独立 JSONL 证据账本 | `[CARD]` | `_digested/view_workflow/governance/01-odai.md`（`session-evidence.mts:99-136,249-279`） | 无链外锚点，无法检测整文件删除；同步 `fsync` 有长会话延迟代价 |
+| `qiushi@94fae13` 的检测边界“No”表与 `attest-chain@bf83778` 的 ed25519 / `verifyChain` / Kill criteria | `[DOC]` | 各自锁定 commit 的 README（见 [`00`](./00-sample-lineage.md) §1.4–1.5） | 未逐行审实现；签名只归因到密钥而非人 |
 
-**未验证**：样本的链式哈希范围、密钥保管、离线验证器，均 `[OPEN]`。
+**未验证**：`qiushi`/`attest-chain` 的离线校验器源码细节与真实多进程竞态实测，均 `[OPEN]`。

@@ -1,12 +1,12 @@
 ---
-title: "TRAPS · 照抄就中招的十五条"
+title: "TRAPS · 照抄就中招的二十二条"
 domain: lifecycle
 kind: guide
-positioning: "从 25 张产品卡、15 张阶段样本（另有 1 张反例）与两轮实测里抽出的十五种失败形态：症状、机制、反例、正确做法。"
+positioning: "从 25 张产品卡、15 张阶段样本（另有 1 张反例）、隔离实测与 Sync 0007–0009 抽出的 22 种失败形态：症状、机制、反例、修法。"
 read_when: "发布前自查；或排查“明明装好了却不对”的问题。"
 status: living
-updated: 2026-11-01
-budget: 120
+updated: 2026-12-19
+budget: 230
 ---
 # 照抄就中招
 
@@ -30,7 +30,7 @@ budget: 120
 
 **症状**：用户照抄，得到 `error: profile "desktop" is managed exclusively by the Electron application`。
 **机制**：CLI 对 `desktop` 双门禁闭（启动与 `plugin` 都给拒），只有 Electron carrier 用程序化开关能进。
-**反例**：`[RUN]` 实测两次都被拒；`bin.js:36`、`:119` `[DSH]`。
+**反例**：`[RUN]` 实测两次都被拒（E2 + `0.3.0-rc.4` E30）；`lib/bin-W6I3O0EG.js:35,111,118` `[DSH]`。
 **做法**：永远不要在文档里给这条命令。
 
 ## 4. 用 home 层给所有 profile "供货"
@@ -57,15 +57,15 @@ budget: 120
 ## 7. 版本门只写在 README 里
 
 **症状**：README 写"支持 0.2.x"，一台机器装得上、另一台直接判不兼容；或坏版本也照装进来。
-**机制**：宿主只读 manifest——有 `engines.dsh` 就只看它，没有才回落到 `@deepseek-ai/dsh*` peer 范围 `[DSH]`（`dsh-app-boot/lib/index.js:252-304`）。`dsh.compatibility.*` 是给市场、CI 与安装证据看的元数据，`0.2.1-rc.3` 不读它。
-**反例**：产品册 `31_驾驶舱` 同时写 `engines.dsh` 与 `dshReleases`，其 memo 已复核 **rc.3 内没有任何读取 `dshReleases` 的代码** `[CARD]`——把 `dshReleases` 当第二道门是误读。
+**机制**：宿主只读 manifest——有 `engines.dsh` 就只看它，没有才回落到 `@deepseek-ai/dsh*` peer 范围 `[DSH]`（`dsh-app-boot/lib/index.js:1426-1482`）。`dsh.compatibility.*` 是给市场、CI 与安装证据看的元数据，`0.3.0-rc.4` 仍不读它。
+**反例**：产品册 `31_驾驶舱` 同时写 `engines.dsh` 与 `dshReleases`，其 memo 已复核宿主内没有任何读取 `dshReleases` 的代码 `[CARD]`——把 `dshReleases` 当第二道门是误读。
 **做法**：manifest 里写 `engines.dsh`（或精确的 DSH peer 范围），README 的范围只作说明；说"某条门已生效"必须带宿主版本。
 
 ## 8. 把首启交给 `welcome-notice`
 
 **症状**：web 上有欢迎语，Desktop 上没有，且没有任何报错。
 **机制**：那一步在 Desktop 里**根本不注册**（`if (!('dshDesktop' in globalThis))`）。
-**反例**：`[DSH]` `dsh-client-ui-settings-models/lib/client.js:4502`。
+**反例**：`[DSH]` `dsh-client-ui-settings-models/lib/client.js:20`（`const nativeShell = 'dshDesktop' in globalThis`）。
 **做法**：首屏不要依赖单个 step；必须依赖时给 Desktop 分支。
 
 ## 9. 把 localStorage 当配置的家
@@ -117,3 +117,52 @@ budget: 120
 **机制**：`DSH_HOME` 只决定**profile 与宿主数据**的位置；插件自己配置里的绝对路径（状态文件、名单、审计、备份目录）**不会跟着变**。
 **反例**：`[RUN]` `dsh-isolation-gate@1.13.7` 在隔离 profile 下回显的默认路径是 `~/.agents/门禁-授权.json`、`~/.agents/门禁-名单.txt`、`~/.dsh/dsh-isolation-gate/access-log.jsonl`，备份目录还是硬编码的 `D:\回收站\门禁-名单改前`——**四条里三条在真实 home，一条是 Windows 专用**。
 **做法**：测任何插件前，先读它 patch 里的路径配置，用 `--patch` 覆盖到隔离目录；测完核对真实 home 的目标文件**是否被创建或修改**（本次核对：均未被创建）。
+
+## 16. 刚发 npm 24 小时内，跑 `dsh plugin add <pkg>` 装不到最新版
+
+**症状**：刚 `npm publish` 新版，马上 `dsh plugin --profile web add <pkg>`，退出码 0，跑的却是昨天的旧版（新包甚至装不进）。
+**机制**：DSH 内置 pnpm 11 默认启用 24 小时发布冷却期（`minimumReleaseAge`），不带版本号时静默解析到发布满 24h 的最新版。
+**反例**：`[DOC]` `contributing.md:112`（2026-12-03 实测于 DSH `0.2.2-rc.5` / pnpm `11.28.5`）——`dsh-mobile-plugin` 落到 `0.5.153`（25.00h）跳过 `0.5.154`（22.14h）；`dsh-agent-compare` 落到 `3.4.1`（84.5h）跳过 `3.6.1`（23.23h）。
+**做法**：发版 24h 内验证或给早期用户命令时，必须钉精确版本号：`dsh plugin --profile web add <pkg>@1.2.3`。
+
+## 17. 原生构建依赖（如 `node-pty`）污染整个 profile 的后续安装
+
+**症状**：装过一个带原生构建脚本的插件后，不但它自己报 `ERR_PNPM_IGNORED_BUILDS` 退出 1，之后在同一 profile 里装任何毫不相干的纯 JS 插件也全部报同样错误。
+**机制**：pnpm 11 把未批准构建脚本的依赖记录留在 profile 依赖树中，阻止后续一切安装；且 pnpm 11 已弃用并**静默忽略旧键 `onlyBuiltDependencies`**，改认 `allowBuilds`。
+**反例**：`[DOC]` `contributing.md:114`（2026-12-03 实测）——装入 `node-pty` 类依赖后，同一 profile 内 10 个无关包 **10/10 安装失败**，而这 10 个包在全新 profile 全部成功。
+**做法**：在 profile 的 `pnpm-workspace.yaml` 合并写入 `allowBuilds: { node-pty: true }`（不要写 `onlyBuiltDependencies`，也不要重复开键）；对需要原生构建的插件，优先发布预构建 `tarball` 避免让普通用户改 workspace 文件（Sync 0009 已有 2,840/16,390 = 17.3% 采用 `tarball`）。
+
+## 18. Release `tarball` 漏 `-w` 或把版本号写进 `/releases/latest/download/`
+
+**症状**：给用户 `dsh plugin --profile web add <tarball>` 在 workspace 根直接报错；或今天还能装，发完下一个 Release 后地址立刻 404。
+**机制**：DSH profile 目录本身是 pnpm workspace 根，安装 URL tarball 必须显式加 `-w`；而 `/releases/latest/download/pkg-1.0.0.tgz` 中的 `latest` 会在发版后重定向到新 tag，新 tag 下找不到旧带版本号文件名。
+**反例**：Sync 0007 `scripts/build-site.mjs` `releaseTarballCmd()` 专门补齐 `-w`；`site/guides-content.mjs:954` 记录动态 `latest` + 版本号文件名 404 陷阱。
+**做法**：命令统一写成 `dsh plugin --profile web add -w "<tarball>"`；URL 二选一——固定 tag 路径（`/releases/download/v1.0.0/pkg-1.0.0.tgz`）或无版本号稳定资产名（`/releases/latest/download/pkg.tgz`）。
+
+## 19. 把 `npm publish` 回显成功当可装（`npmmirror` `0.0.0-stage` 坏包）
+
+**症状**：作者本机 `npm publish` 成功就发公告，国内用户安装却报 `ERR_PNPM_TARBALL_EXTRACT … Invalid checksum for TAR header`。
+**机制**：新包发布时可能短暂留下 `0.0.0-stage` 空占位版；国内默认镜像 `registry.npmmirror.com` 可能数小时内持续把 `0.0.0-stage` 当作 `dist-tags.latest`。
+**反例**：`[DOC]` `contributing.md:188-190`（2026-11-23 实测）——上游 `latest` 已是 `0.1.0` 数小时，镜像仍指 `0.0.0-stage`，包代码尚未运行即解压报错。
+**做法**：发版验收标准不是 publish 回显，而是核验 `dist-tags.latest` + `dist.tarball` 可下载 + 干净 profile 实装；若镜像滞留占位版，执行 `curl -X PUT https://registry.npmmirror.com/<name>/sync` 等待数分钟再核。
+
+## 20. `cordis.patch.yml` 写 `disabled: !!js !expr` 引发 YAML 双 tag 崩溃
+
+**症状**：想在缺环境变量时禁用 MCP 行，写了 `disabled: !!js !process.env.TREG_TOKEN`，结果整个 profile 启动解析失败。
+**机制**：YAML 语法把紧跟在 `!!js` 后且以 `!` 开头的表达式读成第二个 tag 属性，直接报 `duplication of a tag property`。
+**反例**：`[SRC-TARGET]` `superdesigndev/treg@8f9d28d` `dsh/cordis.patch.yml:23-28` 与契约测试 `tests/test_plugin.py:315-333` 专门禁止 `!!js !` 开头。
+**做法**：统一写成显式比较 `disabled: !!js (process.env.TREG_TOKEN ?? '') === ''`；并记清 `!!js` 在启动期求值，补齐环境变量后需重启 DSH。
+
+## 21. 子进程 / MCP 插件指望自动继承 API Key 或把 OAuth 塞静态 config
+
+**症状**：宿主环境里明明配好了 `ANTHROPIC_API_KEY` / `DEEPSEEK_API_KEY` / `DSH_*`，拉起的 stdio MCP 子进程却全报缺密钥；或用官方 `dsh-mcp-client` 接 OAuth 服务，令牌一过期就全员 401。
+**机制**：`dsh-subprocess` 默认经 `SENSITIVE_ENV_PATTERN = /KEY|PASSWORD|SECRET|TOKEN/i` 与 `scrubbedParentEnv()` 剥离敏感变量及全部 `DSH_*` `[DSH]`（`dsh-subprocess/lib/index.js:102,120`）；而 `dsh-mcp-client` 的 HTTP transport 只发静态 headers、无 `authProvider`。
+**反例**：`[SRC-TARGET]` `Q00/ouroboros@c0a64b7`（`cordis.patch.yml:80-86`）被迫逐个显式写 `!!js process.env.X ?? ''` 并在 CI 用契约测试钉死；`yikart/AiToEarn@5c327587`（`lib/mcp.js:4`、`lib/index.js:19,148-172`）因令牌会刷新放弃 `dsh-mcp-client`，改用自管客户端 + 15 秒轮询 `~/.aitoearn/oauth.json` mtime 实现免重启热重同步。
+**做法**：静态密钥在 patch `env:` 用 `!!js process.env.X ?? ''` 按最小名单显式转发；会过期刷新的 OAuth 凭据走独立客户端 + `0600` 令牌文件热重同步（并在文档写明令牌明文落盘位置）。
+
+## 22. HTTP 路由只写 `auth: "required"` 却不锁 `engines.dsh >= 0.2.3`
+
+**症状**：作者给 `ctx.webServer.register(...)` 加上 `auth: "required"` 以为已安全，目录审核却仍要求保留“未鉴权 HTTP 路由”风险披露，旧版宿主用户依然可被任意浏览器网页跨站调用本地接口。
+**机制**：DSH `0.2.3+` / `0.3.0` 的 `dsh-host-webserver` 支持原生路由准入（默认 `auth ?? "required"`，`dsh-host-webserver/lib/index.js:653-675` `[DSH]`），但 **`<=0.2.2` 直接忽略 `WebRoute.auth` 字段**；且手写 `Host`/`Origin` 校验不等于宿主鉴权。
+**反例**：`site/guides-content.mjs:866-908` 明确记录该版本陷阱；Sync 0009（`edb224dca`）全库仍有 **1,030 / 16,390（6.28%）** 条目带 HTTP 无鉴权披露。
+**做法**：需兼容 `<=0.2.2` 时，在每条路由入口 fail-closed 调 `connection.requestRejection(req)` / `connection.admit(req)`（缺失 `connection` 一律返回 403），或内部前端接口改用 `ctx.connection.fetch.register(...)`；仅面向新版才单用 `auth: "required"` 并同时在 `package.json` 锁死 `engines.dsh: ">=0.2.3"`，发新包到真实安装源后再申请移除披露。

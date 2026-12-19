@@ -1,18 +1,18 @@
 ---
-title: "安装面：装前看形状、装后可回滚"
+title: "安装面：装前看形状、装后审权限与真回滚"
 domain: draw-limit
 kind: card
-positioning: "安装面：事前看「组合形状」，事后只做可回滚的隔离。"
-takeaway: "组合形状四规则 + 五步自救 + 判据选择法；可逆性优于预测。"
-read_when: "要做装前审计/升级回滚；或要判断一个扫描器是不是装后才跑。"
+positioning: "安装面：事前看「组合形状」，事后核查高权限自救工具的原地改写、窄回滚与 safeMode 代价。"
+takeaway: "组合形状四规则 + 判据选择法 + 自救工具边界审计（警惕原地补丁与无锁改写）。"
+read_when: "要做装前审计/升级回滚；或评估安装面自救工具的权限面与真回滚边界。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
-# 08 · 安装面:事前审计「组合特征」,事后只做「可回滚的隔离」
+# 08 · 安装面:事前审计「组合特征」,事后审清「可逆性工具自身的权限面」
 
-> **状态**:`observed` · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b` · **样本**:`BotonJ/dsh-plugin-sentinel`(回读 README + `src/rules.js` / `src/audit.js`)+ `Noob-stupid/dsh-plugin-gating-hub`(回读 README 升级/门控/自救章节)
-> **坐标**:`BotonJ/dsh-plugin-sentinel`(GitHub:`BotonJ/dsh-plugin-sentinel` · 仓库 **0.1.0** · ⚠️ npm 同名包属于 `dushaobindoudou`,勿混)+ `Noob-stupid/dsh-plugin-gating-hub`(GitHub 同名 · npm `@noob-stupid/dsh-plugin-console` **0.5.98**)
-> **一句话**:安装面没有「运行期强制点」可用,只有两个动作:**装之前看一眼**,和**装坏之后退回去**。前者正确的判据不是「有没有危险 API」,而是**「危险 API 的组合形状」**;后者正确的判据不是「预测哪个插件会坏」,而是**「坏了能不能一条命令回到上一版」**。
+> **状态**:`observed`(双样本源码均已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca` · **样本**:`BotonJ/dsh-plugin-sentinel@3dcff7a125d7151f2b75a8962c65425d0d9aa0b8`(源码 `src/*` 已核)+ `Noob-stupid/dsh-plugin-gating-hub@23167976a4f806ffc74dfbe2a1784365eb1880b3`(源码 `lib/server/*` 已核，另对照 `_digested/view_tools/toolchain-meta/01-gating-hub.md` @ `3d25799572058813cb0c9eaceb992e231e142b98`)
+> **坐标**:`BotonJ/dsh-plugin-sentinel@3dcff7a125d7151f2b75a8962c65425d0d9aa0b8`(仓库 **0.1.0** · ⚠️ npm 同名包属于 `dushaobindoudou`,勿混)+ `Noob-stupid/dsh-plugin-gating-hub@23167976a4f806ffc74dfbe2a1784365eb1880b3`(npm `@noob-stupid/dsh-plugin-console` **0.5.98**; `3d257995` 为 0.5.110)
+> **一句话**:安装面没有运行期沙箱可用，只有两个动作：**装之前看「组合形状」**，和**装坏之后退回去**。但源码复核 `gating-hub` 给出了本域最锋利的反照：**在宿主未提供受控运维 API 时，“做可逆性的工具”自己往往会膨胀成直接原地改写宿主与第三方源码的高权限控制面——README 里的“自动回滚 / 只禁确证行”在源码里窄得多，且带全量 `safeMode` 杀伤面。**
 
 ## 1. 命题
 
@@ -25,10 +25,10 @@ updated: 2026-10-31
 | 样本 | 位置 | 阶梯级 | 它在这一层做什么 |
 |---|---|---|---|
 | sentinel | 安装**前**:读 tarball | 7(市场/协议) | 静态审计源码与 manifest,给 `pass / review / block` |
-| gating-hub | 安装**后**:版本门 + 回滚点 + 自动隔离 | 7(市场/协议) | 升级前契约预检、失败自动回滚、有确证证据才禁用 |
-| 两者共同依赖 | `plugin_manager` 的安装流程 | 7 | 官方只强制**版本兼容**与**构建脚本批准**(且批准不核实对话) |
+| gating-hub | 安装**后**:原地改宿主/他仓源码 + 升级/回滚 + 隔离 | 7(市场/协议) | **源码实核**：无宿主 API 写入 `cordis.patch.yml`/`dsh-app-boot`/他仓源码；窄树损自动回滚；无肇事者退入 `safeMode` 关全部第三方行 |
+| 两者共同依赖 | `plugin_manager` 的安装流程 | 7 | 官方只强制**版本兼容**与**构建脚本批准**(且批准不核实对话)；`0.3.0-rc.4` 的 `dsh-atomic-write` 提供 `withFileLock`，但 `gating-hub` 未用跨进程锁 |
 
-**强制点可命名**:sentinel 是**装前拒绝**(人可以不看,它不拦);gating-hub 是**装后隔离 + 回滚**(它真的改 profile 配置)。
+**强制点可命名**:sentinel 是**装前静态审计**（人可不看，不拦截运行态）;gating-hub 对宿主的写入是**无 API 中介的直接文件改写**（`cordis.patch.yml`、profile `package.json`、`.agent-presets`、已装第三方插件源码与 `@deepseek-ai/dsh-app-boot/lib/index.js`），它本身就是进程内权限最高的控制面。
 
 ## 3. 机制
 
@@ -82,25 +82,22 @@ README 自述的四条,逐条都是「用它要防的那类能力」的反面:
 
 它自己声明的边界也诚实:**不是完整 AST,不具对抗完备性**——退化的写法(动态 `import(变量)`、拼接的 `require`)能绕过。
 
-### 3.4 可逆性:升级前的四个「先」 `[CAT]`
+### 3.4 可逆性的真相：`gating-hub` 源码与 README 的四处关键落差 `[SRC-TARGET]`
 
-gating-hub 的升级链是一条**先建立退路、再动手**的顺序:
+上一版仅读 README 把 `gating-hub` 概括为“先建退路、失败自动全树回滚、只禁确证证据行、绝不杀进程”。按锁定提交 `23167976a4f806ffc74dfbe2a1784365eb1880b3`（并与 `_digested/view_tools/toolchain-meta/01-gating-hub.md` 的 `3d257995` 核对一致）逐文件复核源码后，真实机制包含四处必须点明的**高权限与窄触发边界**：
 
-| 顺序 | 动作 | 失败时的意义 |
-|---|---|---|
-| 1 | 契约预检(消息契约 / 依赖 API / 配置 schema / 被移除的 API / loader 契约) | 装之前就知道会不会不兼容 |
-| 2 | 备份配置 + **全树回滚点**(校验回滚点有效) | 有退路 |
-| 3 | 在线安装(服务保持运行) | 不停机 |
-| 4 | **版本校验** | 防「假成功」 |
-| 5 | 失败 → **自动全树回滚**;卡死 → 15 分钟硬超时 + 诊断日志无更新即切源 | 不留在半坏状态 |
+| 维度 | 源码实核行为（`23167976` / `3d257995`） | 源码坐标 | 为什么必须写清 |
+|---|---|---|---|
+| **① 原地补丁宿主核心文件** | `applyFrameworkTolerancePatchOnce()` 直接定位并**原地修改 `@deepseek-ai/dsh-app-boot/lib/index.js`**，往 `parsePatchList` 注入 `tryDropEmptyArrayPlaceholder` 容错补丁（留 `.bak-issue5`）；另无 DSH API 直接拼写 `cordis.patch.yml`、profile `package.json` 与 `.agent-presets`，**无跨进程文件锁** | `lib/server/domain/framework.js:59-115` | 它不是在“沙箱/API 之内做保护”，而是直接改写宿主引导代码；与官方 `dsh plugin add` 并发写 `cordis.patch.yml` 存在竞态 |
+| **② 原地重写其他已装插件源码** | 契约预检的 `applyFormatPatch()` 对上报的已装第三方插件与 `.agent-presets` **原地改写 JS 源码**（把 V3 `kind: 'plugin'` 改写成 `'plugin:<name>'`，留 `.bak-preflight-*`）；手写 `maskComments()` 不认正则字面量（如 `/'/u` 后的注释里写 `kind: 'plugin'` 会被误判为 blocker 并改写），且重写**不看目标版本** | `lib/server/domain/format-scan.js:112-136,172-221,358-415` | “预检适配器”实际持有修改其他第三方插件源码的写权限；`rules.json` 只是人读登记册，非执行引擎 |
+| **③ 自动回滚仅限窄“框架树损坏”标记** | 升级拉起失败时先跑最多 3 轮隔离；**只有失败输出命中 7 条窄框架树损坏字符串**（`Cannot find package`、`ERR_MODULE_NOT_FOUND`、`MODULE_NOT_FOUND`、`Cannot find module`、`ERR_PACKAGE_PATH_NOT_EXPORTED`、`找不到 dsh 的 bin.js`、`package.json 不存在`）才触发自动回滚，其余一律保留升级后框架并降级为手动命令 + 人工点回滚 | `lib/server/domain/framework-relaunch.js:56-64,137-156,421` | README 易被读成“拉起失败即自动全树回滚”；实为极窄白名单（端口占、秒退无日志等一律不自动回滚）；且一键升级/回滚生成 PowerShell + `schtasks`，**非 win32 返回 501、Electron 桌面端返回 409**，扁平安装树跳过 `.pnpm` store 镜像会导致一键回滚不可用 |
+| **④ 找不到肇事者即 `safeMode` 停掉全部第三方行** | 常驻证据禁用（`auto-disable.js`）确实只认三种确证证据并先落 `safe-boot` 快照；但在**升级拉起失败隔离链**中，当 `planQuarantine()` 未匹配到明确肇事者（`presets.length === 0 && rows.length === 0`）时返回 `safeMode: true`，PowerShell 会**把当时所有第三方行一次性追加 `disabled: true` 写进 `cordis.patch.yml`**，并把故障预设原地改名为 `.broken-<ts>` | `lib/server/domain/quarantine.js:94-128` · `lib/server/routes/framework-upgrade.js:580-635` | 救得回服务，但直接推翻了“无确证证据绝不动任何行”的宣传句；用户重启后会看到全部第三方插件突然消失 |
 
-配套的三条「绝不」,比功能列表更重要:
+**附加安全面边界（同样经源码复核）**：
+- 其 `/plugin-console` HTTP 路由仅用自写 `isLoopback` + `Host`/`Origin`/`Sec-Fetch-Site` 校验（`lib/index.js:107-122`），**未接入 DSH `0.2.3+` 宿主 `connection.requestRejection` / `auth: "required"`**；
+- 市场索引指向自己仓库可变指针 `marketplace/index.json@main`（无摘要/签名校验），搜索富化并行竞速调用 `gh` CLI（可能消耗用户本机 GitHub 凭据）。
 
-- **安装脚本绝不自动放行**,pnpm 的供应链闸**绝不绕过**;
-- **绝不 kill / spawn 进程或抢端口**(「那正是『应用无法启动或已意外停止』的来源」);
-- 自动禁用**只禁有确证证据的行**,`@deepseek-ai/*` 与受保护/核心行**永不禁用**,禁前先写「安全启动快照」,每次禁用留一条**可读的恢复命令**。
-
-「有确证证据」被定义成三种可核事实:行引用的包**在所有解析基准上都解析不到**、`file://` 目标确实不存在、启动失败日志**点名**该行。**没有证据就不动**——这条把「自动修复」从猜测变成了执行。
+**但这不否定它可借鉴的工程资产**：先验 `lib/bin.js` 存在才建回滚点（`framework-upgrade.js:173-189`）、先写 `compat-pending.json` 读回核实才删原隔离记录（`quarantine.js:137-190`）、禁用前落 `safe-boot` 快照并给离线恢复脚本 `scripts/safe-boot.mjs`（`safe-boot.js:207-280`），以及 §3.5 的闭包判据——**正确的读法是拆走它的状态机与离线自救原语，拒绝它的“原地改宿主与他仓源码”权限膨胀。**
 
 ### 3.5 判据要选对:「目录空不空」vs「依赖闭包能不能解析」 `[CAT]`
 
@@ -118,7 +115,7 @@ gating-hub 的升级链是一条**先建立退路、再动手**的顺序:
 | 样本 | 时点 | 能防 | 不能防 |
 |---|---|---|---|
 | sentinel | 装前 | 生命周期脚本、动态执行、凭据外传组合、patch 越权 | 退化写法、运行时下载的二次载荷 |
-| gating-hub | 装后 | 不兼容升级、半坏状态、框架被掏空 | 恶意的「正常工作」插件 |
+| gating-hub | 装后 | Windows 升级前备份/窄树损回滚、常驻证据禁用、离线闭包诊断 | 恶意“正常工作”插件；非 win32 / Desktop 升级通道；**自身原地改宿主 `dsh-app-boot` 与他仓源码构成新的最高信任面** |
 | 官方 `plugin_manager` `[DSH]` | 装时 | 版本兼容;**构建脚本批准**(自述「不核实对话」) | 内容审计 |
 | `dsh-permission-rules` `[CAT]` | 运行期 | 运行期动作 | 安装面 |
 
@@ -126,16 +123,16 @@ gating-hub 的升级链是一条**先建立退路、再动手**的顺序:
 
 ## 5. 标杆
 
-主样本 **gating-hub**(可逆性),对照 **sentinel**(组合特征)。
+主样本 **sentinel**（装前零自攻击面 + 组合形状），对照与反照样本 **gating-hub**（装后可逆性资产 + 无宿主 API 下的高权限反例）。
 
 | 必答项 | 内容 |
 |---|---|
-| **代表什么典型** | 安装面的两端:**装前的形状判断**与**装后的可逆性**;后者是本域唯一「失败时仍然成立」的保证 |
-| **为什么选它** | 过 **B 替代**(自述接管框架升级与插件页,自带市场)、**C 接缝**(patch 层写入 / `/toggle` 路由)、**D 能力**(披露含 `shell` / `network` / `fs-write`);`G` 已核(证据三条件、永不禁用的两类行、闭包判据、超时与回滚顺序均可回读) |
-| **影响力多大** | gating-hub:npm `@noob-stupid/dsh-plugin-console` 月下载 **15,638**(2026-09-30→10-29),**本域最高**;星标 93(2026-09-30)。sentinel:⚠️ npm 包名 `dsh-plugin-sentinel` 在 registry 里属于 **`dushaobindoudou`**(`latest` 0.0.1,自述「name reserved」),**月下载 423 是那个包的**;`BotonJ/dsh-plugin-sentinel`(仓库 0.1.0)未发布,无下载数。两者按名引用均为 0 |
-| **主要特点** | ①升级前契约预检 ②全树回滚点 + 自动回滚 + 版本校验防假成功 ③15 分钟硬超时 + 卡死检测 ④**只禁有确证证据的行**,框架行永不禁用 ⑤每次禁用留可读恢复命令 ⑥非 registry 来源物化为 `link:`,除非 registry 真能解析到 ⑦闭包判据(误报 237 → 0) |
-| **代价与失效条件** | ①**控制台自己跑在 dsh 里**——dsh 起不来它从未加载,所以必须有一条进程外的自救脚本(`scripts/fw-preflight.mjs`)②服务打不开时只能靠命令行,不能靠界面 ③「绝不 spawn 进程」意味着它不能替用户重启 ④宿主代码变更仍需重启 ⑤面板只在官方插件页存在时显示(老框架上「老界面 + 完整功能」) |
-| **证据级别** | `[CAT]`(自述 + 真机事故事后记录)+ `[DSH]`(安装流程与构建脚本批准);状态 `observed` |
+| **代表什么典型** | 安装面的两极：`sentinel` 代表**零自攻击面的装前形状判定**；`gating-hub` 代表**装后可逆性状态机及其权限膨胀代价** |
+| **为什么选它** | `sentinel` 过 **C + G**（源码实核组合规则与零依赖内存解 tar）；`gating-hub` 过 **B 替代 + C + D + E**（自述接管插件与升级面，源码揭露其原地改写 `dsh-app-boot` 与第三方源码、窄回滚与 `safeMode` 停全行，构成“安全工具自破边界”的真实对照） |
+| **影响力多大** | gating-hub:npm `@noob-stupid/dsh-plugin-console` 月下载 15,638(2026-10 锚点) / **21,968**(2026-12-19 实时),星标 139(2026-12-19),扩散 0。sentinel:⚠️ npm 同名包属于 **`dushaobindoudou`**（423 归那个包）；`BotonJ/dsh-plugin-sentinel`（0.1.0）未发布 |
+| **主要特点** | `sentinel`：①四条组合形状 + 绝对阈值 ②纯 JS 内存解 tar、无依赖、无 `child_process` ③保留 `${}` 插值宁可误报。`gating-hub`：①升级前全树 checkpoint 校验 `lib/bin.js` ②常驻证据禁用前写 `safe-boot` 快照并配离线脚本 ③依赖闭包判据（误报 237→0）④**同时原地补丁 `dsh-app-boot`、改写第三方插件源码、升级拉起失败无肇事者进 `safeMode` 停全量第三方行** |
+| **代价与失效条件** | `sentinel`：①非完整 AST，动态 `import(变量)` 可绕。`gating-hub`：①**无 API 中介直改宿主引导代码与他仓源码**，无跨进程锁 ②`format-scan.js` 注释掩码遇含引号正则会误改且不看目标版本 ③自动回滚仅限 7 条树损坏字符串，且一键升级/回滚仅支持 Windows PowerShell（非 win32 501 / Desktop 409）④无肇事者时 `safeMode` 一次性禁用全部第三方行 ⑤控制台跑在 dsh 内，起不来时依赖离线脚本 ⑥`/plugin-console` 未接宿主 `0.2.3+` 路由准入 |
+| **证据级别** | `[SRC-TARGET]`(`sentinel@3dcff7a1`、`gating-hub@23167976` 另对照 `3d257995`)+ `[SRC-DSH]`(`0.3.0-rc.4`);状态 `observed` |
 
 ## 6. 体验
 
@@ -152,10 +149,12 @@ gating-hub 的升级链是一条**先建立退路、再动手**的顺序:
 | sentinel 遇到退化写法(动态 import、拼接 require) | 漏报 | fail-open(自陈) |
 | 扫描超限文件(`maxFileKb`) | 标记为「不可审查」并计入 review | fail-safe |
 | tarball 里没有可审文本 | `review`(而不是 pass) | **fail-safe** |
-| gating-hub:控制台未加载(dsh 起不来) | 所有门控失效,只能靠进程外脚本 | 结构性缺口 |
-| 框架行被误判 | **永不禁用**已排除 | fail-safe |
-| 无确证证据 | 不动任何行 | 不改 |
-| 自动禁用后无人回滚 | 插件长期停用 | 可恢复 |
+| gating-hub:控制台未加载(dsh 起不来) | 面板门控全部失效，只能靠离线脚本 `scripts/safe-boot.mjs` / `fw-preflight.mjs` | 结构性缺口 |
+| gating-hub:原地补丁 `dsh-app-boot` 或改写第三方插件源码 | 污染安装树；含单引号正则触发注释掩码误改写；升级后宿主补丁被覆盖 | **高权限自改面** |
+| gating-hub:拉起失败但未命中 7 条树损坏字符串 | **不自动回滚**，停在“保留新树 + 手动命令” | 窄回滚边界 |
+| gating-hub:升级隔离未匹配明确肇事者 | 触发 `safeMode`，**一次性禁用全部第三方行**，预设改名 `.broken-<ts>` | 可恢复但强冲击 |
+| gating-hub:非 Windows / Electron 桌面端 / 扁平安装树 | 一键升级返回 501/409；扁平树跳过 `.pnpm` store 镜像导致一键回滚不可用 | 平台/布局边界 |
+| gating-hub:与官方 `dsh plugin add` 并发改 `cordis.patch.yml` | 无跨进程锁（未用 `dsh-atomic-write` `withFileLock`），可能产生重复装配或写覆盖 | 并发竞态 |
 
 ## 8. 评估清单
 
@@ -219,27 +218,25 @@ critical=10  high=5  medium=2  low=1
 
 > **原则**:「我没看到问题」和「问题不存在」是两件事。前者只能给 `review`,给 `pass` 就是把「没看」伪装成「安全」。
 
-### 9.4 装后自救:五步顺序(照抄)
+### 9.4 装后自救:五步顺序 + 自救工具的三条红线(照抄)
 
 ```
-1. 契约预检    ← 消息契约 / 依赖 API / 配置 schema / 被移除的 API / loader 契约
-2. 建退路      ← 备份配置 + 全树回滚点,并**校验回滚点有效**
-3. 在线安装    ← 服务不停机
-4. 版本校验    ← 防「假成功」
-5. 失败 → 自动全树回滚;卡死 → 硬超时(15 分钟)+ 诊断日志无更新即切源
+1. 只读预检    ← 先只读报告不兼容项；需要改写第三方源码时必须显式展示 diff，绝不默默原地改宿主
+2. 建退路      ← 备份配置 + 全树回滚点，并**强制校验关键入口（如 lib/bin.js）有效**，校验不过取消升级
+3. 加锁写入    ← 对共享的 cordis.patch.yml / package.json 走 `dsh-atomic-write` 的 `withFileLock` + 原子替换
+4. 明确回滚面  ← 写清哪些失败自动回滚、哪些只停留在手动恢复（不要把“窄树损坏回滚”宣传成“任意失败回滚”）
+5. 进程外逃生  ← 自救脚本必须零依赖、不联网、不依赖能启动的 DSH，且 `safeMode` 动作须留可一键恢复的快照
 ```
 
-**顺序本身就是设计**:先建退路再动手。绝大多数「升级把环境搞坏了」的事故,不是因为没有回滚代码,而是因为**回滚点在建完之后才想起来建**。
+**顺序与红线同等重要**：先建退路再动手；更关键的是——**不要为了补宿主缺口而让一个插件直接原地改写宿主核心文件（`dsh-app-boot`）与其他插件源码**。一旦“安全运维工具”自己成了最高权限的无锁改写者，它就违背了本域 README 的第一条红线。
 
-### 9.5 自动修复的三条铁律
+### 9.5 自动修复的三条铁律（对照源码修正后）
 
-| 铁律 | 样本做法 | 可搬的判断 |
+| 铁律 | 值得抄的源码原语 | 必须避开的坑（`gating-hub` 实核教训） |
 |---|---|---|
-| **只做有确证证据的事** | 三种可核事实:行引用的包在所有解析基准上都解析不到 / `file://` 目标确实不存在 / 启动失败日志**点名**该行 | **没有证据就不动**——把「自动修复」从猜测变成执行 |
-| **永不碰基础设施** | `@deepseek-ai/*` 与受保护/核心行**永不禁用**(70+ 行在 UI 标「受保护」) | 你的自动修复有没有「绝不碰」清单?没有的话它迟早会关掉一件必要的东西 |
-| **每次动作留可读的恢复命令** | 每次自动禁用都记:时间 / 行 / 证据 / **恢复命令** | 不是「已记录」,是「用户能一键撤回」 |
-
-**第三条最容易漏**:「我们有审计日志」不等于「用户能恢复」。样本写到 `dshHome()/plugin-console/auto-disable.log`,而且格式是**可直接复制执行的命令**。
+| **区分「常驻证据禁用」与「紧急安全模式」** | 常驻门控只认三类可核证据（包全基准不可解析 / `file://` 缺失 / 启动日志点名），并先写 `safe-boot` 快照 | 升级拉起失败的 `safeMode` 会停掉**全部第三方行**——两套模式必须在 UI 与 README 里明确分开说，不能用前者的话术覆盖后者 |
+| **永不碰宿主核心文件** | `@deepseek-ai/*` 与核心行永不禁用 | **绝不原地 patch `dsh-app-boot/lib/index.js`**，也不要用无 AST 的手写正则原地改其他插件源码 |
+| **先写清账单并读回校验，再归档原记录** | `mergeQuarantineRecord` 先写 `compat-pending.json` 读回校验成功才删 `fw-quarantine.json`，每次留可读恢复命令 | 写 `cordis.patch.yml` 若不加跨进程锁（`withFileLock`），会与官方 `dsh plugin add` 发生竞态 |
 
 ### 9.6 判据选择的通用方法:问「它对哪种失效形态免疫」
 
@@ -286,13 +283,13 @@ critical=10  high=5  medium=2  low=1
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；样本固定 `BotonJ/dsh-plugin-sentinel@3dcff7a125d7151f2b75a8962c65425d0d9aa0b8`（v0.1.0）与 `Noob-stupid/dsh-plugin-gating-hub@23167976a4f806ffc74dfbe2a1784365eb1880b3`（v0.5.98，并对照 `_digested/view_tools/toolchain-meta/01-gating-hub.md` 锁定 `3d25799572058813cb0c9eaceb992e231e142b98` v0.5.110）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 安装期会按 peer/engines 评估插件兼容性 | `[SRC-DSH]` | `dsh-app-boot` 的插件兼容判定（本册多份 memo 引用） | 只证明门存在；不同宿主版本判定字段不同 |
-| 存在显式版本豁免（allow-version），可绕过精确 peer | `[SRC-DSH]` | `dsh-plugin-manager` 的 allow-version 路径（本册多份 memo） | 豁免是显式风险接受，不是兼容证明 |
-| bundle 安装与 profile 行启用是两层 | `[SRC-DSH]` | `plugin_manager installBundle` 写 `dsh.profile.bundles` | 装上 ≠ 启用；patch 行可被禁用 |
-| “安装面也是攻击面” | `[OBS]` | 本章命题 | 经验判断；需按供应链逐项核 |
+| `0.3.0-rc.4` `dsh-app-boot` 启动时校验 `engines`/`peer` 兼容与必需插件激活；`dsh-atomic-write` 提供 `withFileLock` 跨进程锁，但 `dsh-plugin-manager` 仍不做代码内容审计 | `[SRC-DSH]` | `dsh-app-boot/lib/index.js:1482,5584,5785`；`dsh-atomic-write/README.md:43-85`；`dsh/lib/plugin-Faq1Np55.js:91` | 版本豁免不授权构建脚本；git/tarball 仍需拉取后判定 |
+| `sentinel@3dcff7a1` 定义 4 条组合规则（`COMBO-EXFIL-SECRETS` 等）、`PKG-LIFECYCLE-SCRIPTS` / `PKG-NO-DSH-BUNDLE`、`maxFileKb: 256`、零依赖内存解 tar | `[SRC-TARGET]` | `src/rules.js:40-59,157-205`、`src/audit.js:12-21`、`src/index.js:37,61-65`、`src/tarball.js` | 非完整 AST，动态 `import(变量)` 可绕过 |
+| `gating-hub@23167976` 原地补丁 `dsh-app-boot/lib/index.js`（留 `.bak-issue5`），原地改写已装第三方插件源码（`format-scan.js`），拉起失败仅命中 7 条 `TREE_DAMAGE_MARKERS` 才自动回滚，无肇事者进 `safeMode` 禁用全部第三方行 | `[SRC-TARGET]` | `lib/server/domain/framework.js:59-115`；`lib/server/domain/format-scan.js:112-136,172-221,358-415`；`lib/server/domain/framework-relaunch.js:56-64,137-156,421`；`lib/server/domain/quarantine.js:94-128`；`lib/server/routes/framework-upgrade.js:580-635` | 另在 `3d257995`（v0.5.110）复核同结构仍成立；未在 Windows 真机运行生成的 PowerShell 升级/回滚脚本 |
+| “在安装面，可逆性优于预测，但自救工具自身权限面必须受约束” | `[OBS]` | 本章源码反照归纳 | 经验判断；若上游补齐受控运维与回滚 API，插件侧直接改树将彻底失去正当性 |
 
-**未验证**：rc.3 上各样本的真实安装结果、豁免后的运行时行为，均 `[OPEN]`。
+**未验证**：`gating-hub` 生成的 Windows PowerShell `robocopy`/`schtasks` 实机回滚成功率、以及 `sentinel` 在真实恶意样本集上的假阴性率，均 `[OPEN]`。

@@ -5,7 +5,7 @@ kind: charter
 positioning: "产品线单一规则源：目录、命名、frontmatter、证据、影响力口径与维护流程。"
 read_when: "要新增/改名/合并产品线文件；或怀疑某条口径与别处冲突。"
 status: living
-updated: 2026-10-31
+updated: 2026-12-19
 budget: 280
 ---
 # 产品线宪章
@@ -34,19 +34,19 @@ leverage-reshape-product/
 ├── BORROW.md                          ← 跨 lever 的公共产出
 ├── BACKLOG.md                         ← 快筛不过 / 待深挖的候选
 ├── RESEARCH.md                        ← 逐样本研究与洞察提炼规程
-├── _证据/指标快照-2026-10-31.json   ← 25 张正式卡 + 1 个观察样本（共 26 个对象）的指标快照
+├── _证据/指标快照-2026-10-31.json   ← 2026-10-31 历史基线指标快照（26 对象；2026-12-19 刷新口径见各卡页头）
 ├── plugin/                            ← lever 1
 │   ├── README.md
-│   ├── 11_薄基座-dock.md … 81_协作-dsh-agent-teams.md
-│   └── _证据/01_壳与工作台-原始挖掘.md …
+│   ├── 11_薄基座-dock.md … 22_沙箱生成界面-dsh-visualize.md … 81_协作-dsh-agent-teams.md
+│   └── _证据/01_壳与工作台-原始挖掘.md … 18_沙箱生成界面-dsh-visualize-源码复核.md
 ├── profile/                           ← lever 2
 │   ├── README.md
 │   ├── 11_全家桶-dsh-web.md … 18_视觉资产-dsh-wallpaper-engine.md
-│   └── _证据/01_产品聚合-原始挖掘.md … 05_套件市场-dsh-agent-plugins-market-源码复核.md
+│   └── _证据/01_产品聚合-原始挖掘.md … 11_视觉资产-dsh-wallpaper-engine-源码复核.md
 └── shell/                             ← lever 3
     ├── README.md
-    ├── 11_桌面应用-dsh-desktop.md … 15_终端工作区-seektty.md、91_冻结分叉-better-sidebar-N23.md
-    └── _证据/01_桌面与终端-原始挖掘.md
+    ├── 11_桌面应用-dsh-desktop.md … 17_口袋真宿主-dsh-go.md、91_冻结分叉-better-sidebar-N23.md
+    └── _证据/01_桌面与终端-原始挖掘.md … 09_口袋真宿主-dsh-go-源码复核.md
 ```
 
 **只有一层 lever。** 除 `_证据/` 外，**不允许在 lever 里再切子目录**；文件多到装不下时，先问"是不是该拆 lever"（§8），不是加目录层级。
@@ -75,8 +75,8 @@ leverage-reshape-product/
 | 十位 | 类别 | 问什么 | 本线现有（个位 0–9） |
 |---|---|---|---|
 | `0` | **保留**（骨架文档不占卡片编号） | — | — |
-| `1` | 壳与工作台（2/3 层） | 人坐在哪张桌子前？ | plugin `11_`–`12_` · profile `11_`–`18_` · shell `11_`–`15_` |
-| `2` | 内容形态（3/4 层） | 答案本身长什么样？ | plugin `21_` |
+| `1` | 壳与工作台（2/3 层） | 人坐在哪张桌子前？ | plugin `11_`–`12_` · profile `11_`–`18_` · shell `11_`–`17_` |
+| `2` | 内容形态（3/4 层） | 答案本身长什么样？ | plugin `21_`–`22_` |
 | `3` | 驾驶舱（3 层） | 看不见的东西怎么被看见？ | plugin `31_` |
 | `4` | 上手（6 层） | 第一次打开看到什么？ | plugin `42_`–`43_`（`41_` 观察样本在 `_证据/`） |
 | `5` | 分发（7 层） | 从哪装、坏了怎么回？ | plugin `51_`–`52_` |
@@ -131,7 +131,7 @@ leverage-reshape-product/
 2. **npm 月下载**：`api.npmjs.org/downloads/point/last-month`，含 CI 与镜像，**≠ 用户数**；
 3. **仓库快照**：`data/stars.json` / `downloads.json`，**2026-08-19**，只代表当时——已有样本两个月内涨一个数量级。
 
-**卡片页头必须写时点**；同一张卡里不许拿快照数字冒充实时。**本线 25 张正式卡已于 2026-10-31 统一重采**（★/forks/issues 取 GitHub API，npm 取近 30 天；另 1 个观察样本也在快照中，共 26 个对象），原始响应存 `_证据/指标快照-2026-10-31.json`；仓库自带的 2026-08-19 快照只作历史对照，不再作为卡片的主口径。
+**卡片页头必须写时点**；同一张卡里不许拿快照数字冒充实时。2026-12-19 轮已按 `_digested/_data/health.md` / `live-2026-12-19.json` 刷新重叠卡与 3 张新卡（全线共 28 张正式卡 + 1 个观察样本），其余未覆盖条目沿用 2026-10-31 统一重采（原始响应存 `_证据/指标快照-2026-10-31.json`）；仓库自带的 2026-08-19 快照只作历史对照，不再作为卡片的主口径。对于未收录于 `data/plugins/` 的样本（如 `shell/11`、`shell/17`、`profile/15`、`profile/17`），须在卡头与样本档案显式标注 **`off-registry`**。
 
 **证据深度（卡片页头写一句）**：
 
@@ -199,7 +199,8 @@ Q3 有插件入口，但产品不是插件？（如桌面应用的 in-page 半�
 | `dsh-mobile` | plugin | 另起网关，但宿主仍是 `dsh web` |
 | `windowos` | shell | 插件只是安装器，产品是 exe |
 | `dsh-suite` | profile | 聚合 18 包 + 共享默认 + 整包更新 |
-| `dsh-desktop` | shell | 自带 DSH_HOME 与安装包 |
+| `dsh-desktop` / `EduWork` / `dsh-Go` | shell | 自带 DSH_HOME/运行时与独立安装包（桌面或移动真宿主） |
+| `dsh-visualize` | plugin | 沙箱 HTML 卡片，挂公开槽位装进现有 profile |
 | `dsh-bootstrap` | plugin | 首启面板装在现有 profile 里，不定义新产品 |
 
 ## 9. 公共产出放哪
@@ -238,7 +239,7 @@ Q3 有插件入口，但产品不是插件？（如桌面应用的 in-page 半�
 
 | 入口 | 怎么用 | URL / 路径 |
 |---|---|---|
-| 本仓库注册表 | 7,924 条，一条一个 yml；`category` + 双语描述 | `data/plugins/*.yml`（文件名 `owner__repo.yml`）；热度在 `data/stars.json` / `data/downloads.json`（**2026-08-19 快照**） |
+| 本仓库注册表 | **16,390 条**（Sync 0009 @ `edb224dca`，2026-12-19），一条一个 yml；`category` + 双语描述 | `data/plugins/*.yml`（文件名 `owner__repo.yml`）；热度在 `data/stars.json` / `downloads.json`（**2026-08-19 冻结快照**）或实时 `_digested/_data/health.md` |
 | npm | 按关键词搜包；查近 30 天下载 | `https://registry.npmjs.org/-/v1/search?text=dsh&size=250`；`https://api.npmjs.org/downloads/point/last-month/<pkg>` |
 | GitHub topic | 生态的自定义标签 | <https://github.com/topics/dsh-plugin> |
 | GitHub 搜索 | 按仓库找"整套产品"，或按代码找 bundle 形态 | `https://api.github.com/search/repositories?q=deepseek-harness&sort=stars`；代码搜索：`"dsh.bundle"` / `"dsh.profile"` / `"--profile web add"`（需登录） |
@@ -257,5 +258,5 @@ Q3 有插件入口，但产品不是插件？（如桌面应用的 in-page 半�
 2. **把"能一键装齐"当 profile 产品**：组合包不等于产品形态。
 3. **拿 2026-08-19 的快照当今天**：★/下载都已翻倍甚至百倍。
 4. **在 lever 里再开子目录**：层级一深，链接与心智负担同时爆炸。
-5. **公共产出塞进 lever**：22 条已经在根目录，不要再复制一份。
+5. **公共产出塞进 lever**：25 条已经在根目录 `BORROW.md`，不要再复制一份。
 6. **卡片没有借鉴节**：那是笔记，不是产品卡。

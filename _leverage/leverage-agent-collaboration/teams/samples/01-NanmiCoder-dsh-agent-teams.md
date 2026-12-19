@@ -7,7 +7,7 @@ takeaway: "磁盘 team.json 为真相源 + idle 边沿调度 + 消息 ack 在准
 read_when: "成员需要被反复追问、记住上一轮、人先批准再派工。"
 status: observed
 also_in: "pipelines"
-updated: 2026-11-01
+updated: 2026-12-19
 tier: 典型
 life: active
 evidence: L2
@@ -17,17 +17,17 @@ answers: Q3,Q7
 
 > **一句话**:把当前会话变成 captain,成员做成**可续聊子代理**,用磁盘状态 + 事件驱动调度器 + JSONL 邮箱,不造 workflow 引擎。
 > **边界**:1 同进程父子 + 2 同工作区多成员 · **过了哪些门**:C + D + G · **证据级别**:`observed`(源码逐文件读过)
-> **影响力**(2026-10-31 实时采样):**2592★ / 222 fork / npm 50,995 次/月**;catalog 2026-08-19 快照 573★ → 两个半月 ×4.5
+> **影响力**(2026-12-19 实时快照 [`health.md`](../../../../_digested/_data/health.md)):**3,388★ / npm 72,237 次/月**（仓库 `0.1.30` @ `4354b0f`，247 fork）；catalog 2026-08-19 快照 573★ → ×5.9
 > **什么时候找它**:成员需要被反复追问、需要记住上一轮、需要人先批准再派工
 
 > 导航:[样本索引](../../encyclopedia.md) · [域章程](../../00-map.md) · [三笔税机制谱](../../coordination/02-mechanisms.md) · [四道边界](../../coordination/01-taxonomy.md)
-> **证据链**：npm 0.1.28 ↔ tag `v0.1.28` ↔ commit `3331b90`；机制、签名与偏差见[`01 源码复核`](../_证据/01-agent-teams-源码复核.md)；两进程丢更新由 [`R4a`](../../_证据/00_实测环境与账本.md) 复现。
+> **证据链**：原固定复核 npm 0.1.28 ↔ `3331b90` 见[`01 源码复核`](../_证据/01-agent-teams-源码复核.md)，2026-12-19 同步至 **`0.1.30` @ `4354b0f`**（[`_digested/01-agent-teams`](../../../../_digested/view_workflow/multi-agent/01-agent-teams.md)，17,387 行源码 / 326 测试用例）；两进程丢更新由 [`R4a`](../../_证据/00_实测环境与账本.md) 复现（`0.1.30` 的 `withTeamLock` 仍在 `src/state.ts:58-84` 为进程内锁）。
 
 ## 设计思路
 
 **一句话设计思路**:不造 workflow 引擎,把当前会话变成 captain,成员做成**可续聊子代理**,用磁盘状态 + 事件驱动调度器 + JSONL 邮箱把 Claude Code 式的 teammate 体验搬到 DSH 上。作者 README 原话:「without requiring a separate workflow engine」。
 
-**成员是什么**:真子代理,且**可续**。`spawnMember` 经 `startMemberWithLenientFilter` 调 `ctx.subagents.start`；spec 除 `provider/label/request{parent,persona,toolFilter,agentOptions}` 外还必填 `prompt` 与 `signal`；rc.3 上 persona/toolFilter 被剥离后经 `runtimeSetup` 装回。成员跨轮、跨宿主重启保留会话。这是它与其余样本最根本的区别——`limuyang2/agent-team` 的成员是**独立根 Agent**,用它自己的架构守卫明令禁止 `parentSession`/`delegationDepth`。
+**成员是什么**:真子代理,且**可续**。`spawnMember` 经 `startMemberWithLenientFilter` 调 `ctx.subagents.start`；spec 除 `provider/label/request{parent,persona,toolFilter,agentOptions}` 外还必填 `prompt` 与 `signal`；0.2.x 上 persona/toolFilter 被剥离后经 `runtimeSetup` 装回（0.1.30 适配至 `0.2.2-rc.2`；注意 DSH `0.3.0-rc.4` 已将 `prepareContinuable` 换为 `continuable: true`，`0.1.30` 在 `0.3.0-rc.4` 实装表现 `[OPEN]`）。4 条 Web 路由 `/plugins/dsh-agent-teams/{state,halt,plan,assets}` 全部过宿主 connection 鉴权门（`src/web-routes.ts:100-127`：Connection 缺失返回 **503 fail-closed**，401/403 直传）。成员跨轮、跨宿主重启保留会话。这是它与其余样本最根本的区别——`limuyang2/agent-team` 的成员是**独立根 Agent**,用它自己的架构守卫明令禁止 `parentSession`/`delegationDepth`。
 
 **它为什么必须可续**(本卡最重要的一条推论):子代理**没有可拿来取结果的调用帧**;父收到的 notice 是散文、带 closing message 且可能重复,插件主动忽略它，改用邮箱持久化结构化报告。所以需要“队长回头追问成员”的设计,必须让**会话持久、setup 可恢复**（宿主可冷恢复缺席的 continuable 子会话）。`members.ts` 的模块注释把这条写成了因果链:「Its final assistant message is not readable programmatically, so the member persists its report into the captain's mailbox and the task records」。**成员可续不是炫技,是结果不可读的补丁。**
 
@@ -55,9 +55,9 @@ answers: Q3,Q7
 |---|---|
 | **仓库** | [`NanmiCoder/dsh-agent-teams`](https://github.com/NanmiCoder/dsh-agent-teams) |
 | **npm 包名** | `@nanmicoder/dsh-agent-teams`（本册还有其它带 scope 的包，非唯一） |
-| **版本(本次读)** | `0.1.28` · **声明版本** `0.1.28` |
+| **版本(本次读)** | `0.1.30` @ `4354b0f`（2026-11-13，适配至 `0.2.2-rc.2`；R4a 试验台工件仍钉 `0.1.28` @ `3331b90`） |
 | **License** | MIT |
-| **安装** | `dsh plugin --profile web add --save-exact @nanmicoder/dsh-agent-teams@0.1.28`（README 精确命令）或 GitHub 安装 |
+| **安装** | `dsh plugin --profile web add --save-exact @nanmicoder/dsh-agent-teams@0.1.30`（或钉已测版本）或 GitHub 安装 |
 | **附带 CLI** | `dsh-agent-teams-doctor`(可选,bin 字段) |
 | **接线方式** | `dsh.bundle.patch` → `cordis.patch.yml`;**还带 `dsh.client.inject`**(有 Web 端 UI) |
 | **复现要点** | 桌面端 pnpm 11 默认「最短发布年龄 24h」,装 `@latest` 可能拿到上一版导致 peer 不匹配——**必须钉精确版本**(README:87) |
@@ -73,5 +73,5 @@ answers: Q3,Q7
 
 ### 别照抄
 
-- 把磁盘 `team.json` 当唯一真相源、却用进程内 promise 链当锁——多进程就是覆盖写(`second-process-lost-update`)。
-- 还有一件事别误会:**`maxMembers` 默认 8 与宿主 `maxActiveSubagents` 默认 8 相同不是巧合**,它是硬天花板,不是可调参数。
+- 把磁盘 `team.json` 当唯一真相源、却用进程内 promise 链当锁——多进程就是覆盖写(`second-process-lost-update`)；在 DSH `0.3.0-rc.4` 下同类单机文件写至少应套 `@deepseek-ai/dsh-atomic-write` 的 `withFileLock`（仍需注意它无 `fsync`）。
+- 别把 `maxMembers` 默认 8 当成与宿主自动绑定的硬上限：`maxMembers` 本身是**可配参数**（`z.natural().min(1)`，见上文「并行度」），只是默认值碰巧与宿主 `maxActiveSubagents` 默认 8 相同——上调后若不同步抬宿主池上限，仍会撞 `ACTIVATION_LIMIT_REACHED`。

@@ -5,7 +5,7 @@ kind: charter
 positioning: "研究宪章：杠杆阶梯、命名约定、证据协议、文件约定与基线。"
 read_when: "要判断一个插件占的是哪一级位置；或要新增卡/新域、改口径时。"
 status: living
-updated: 2026-10-31
+updated: 2026-12-19
 budget: 170
 ---
 # 杠杆层 · 两个影响面领域(总章)
@@ -55,7 +55,7 @@ DSH 的扩展面是有限的、可枚举的:seam(fs/shell/sandbox/llm/subagent/w
 | [PROVE](./lever-prove-output/README.md) | 门禁装在哪一环,产物凭什么算完成 | 一个门禁位置(一环一卡) |
 | [LIMIT](./lever-draw-limit/README.md) | 谁能碰什么,由谁强制,留下什么证据 | 一个控制点/预算(一卡一样本) |
 
-**协作域已迁至 [`../leverage-agent-collaboration/`](../leverage-agent-collaboration/README.md)**（17 样本 + 四家族 + 横向卷）。**卡片数不随名单涨。** 全量文件清单见 [catalog](./catalog.md),按任务借用见 [BORROW](./BORROW.md)。
+**协作域已迁至 [`../leverage-agent-collaboration/`](../leverage-agent-collaboration/README.md)**（**18** 样本 + 四家族 + 横向卷）。**卡片数不随名单涨。** 全量文件清单见 [catalog](./catalog.md),按任务借用见 [BORROW](./BORROW.md)。
 
 ## 文件约定:frontmatter 与生长
 
@@ -115,12 +115,12 @@ DSH 的扩展面是有限的、可枚举的:seam(fs/shell/sandbox/llm/subagent/w
 
 | 项 | 值 | 时效 |
 |---|---|---|
-| 名单基线 | `main@efe602e7b`(2026-10-31,0005) | 当前 |
-| DSH 运行时 | `@deepseek-ai/dsh@0.2.1-rc.3`,安装内 306 个 `@deepseek-ai/*` 包 | 本机 checkout |
-| 能力披露 | `data/capabilities.json`,扫描于 2026-09-24(`dsh-trust-check@0.1.13`) | 旧扫描,非新采 |
-| 下载/星标 | 未重采;最后完整下载采样 2026-09-12,星标 2026-09-30 | 只作历史锚点 |
+| 名单基线 | `main@edb224dca`(2026-12-19, Sync 0009, 16,390 条 / 15,788 仓) | 当前 |
+| DSH 运行时 | `@deepseek-ai/dsh@0.3.0-rc.4`,安装内 **388** 个 `@deepseek-ai/*` 包 | 本机安装 + 隔离 CLI 实测 |
+| 能力披露 | `data/capabilities.json` 冻结于 2026-09-24（**3,724/16,390 = 22.7%**）；HTTP 无鉴权人工披露 **1,030/16,390 = 6.28%** | 静态扫描已稀释；路由披露持续维护 |
+| 下载/星标 | 边车（2026-09-12 / 09-30）仅作历史锚点；实时快照 2026-12-19 | 不可互证 |
 
-DSH 包的事实来自本机安装目录(`dsh --version` 与各包 README),不是上游源码 checkout;包版本变化时,`[DSH]` 条目需复核。
+DSH 包的事实来自本机安装目录(`dsh --version`、`lib/types/*.d.ts` 与各包 README)及隔离 `DSH_HOME` 实测；包版本变化时,`[SRC-DSH]` 条目需复核。
 
 ## 维护规则(增量,不改骨架)
 

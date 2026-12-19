@@ -5,8 +5,8 @@ kind: guide
 positioning: "不按文件罗列、按你要干的事路由：每个需求给一条判据、一个样本、一句代价。"
 read_when: "手上有一个具体需求，不想通读全册。"
 status: living
-updated: 2026-11-01
-budget: 80
+updated: 2026-12-19
+budget: 110
 ---
 # 按需求路由
 
@@ -19,7 +19,8 @@ budget: 80
 | 定一条能同时写进 web 与 Desktop 的装法 | [`reference/REFERENCE.md`](./reference/REFERENCE.md) | 发 bundle，让用户在应用内装；CLI 只作 web 自动化；先分清两种 Desktop |
 | 判断某个写法在另一面是否成立 | [`reference/SURFACES.md`](./reference/SURFACES.md) | 同一份 bundle、两个 profile 名；三处会静默失效 |
 | 决定用哪种载体 | [`reference/CARRIERS.md`](./reference/CARRIERS.md) | 载体只从包清单或源码判，不从 README 判 |
-| 发布前逐项自检 | [`practice/CHECKLIST.md`](./practice/CHECKLIST.md) | 十八项，每项都写"怎么核" |
+| 发布前逐项自检 | [`practice/CHECKLIST.md`](./practice/CHECKLIST.md) | 二十四项，每项都写"怎么核"（含 0007–0009 冷却/构建污染/路由准入） |
+| 排查"明明装了/发版了却不对" | [`practice/TRAPS.md`](./practice/TRAPS.md) | 二十二条照抄就中招，每条带反例与修法 |
 
 ## 2. 要做装
 
@@ -30,7 +31,8 @@ budget: 80
 | 判断“多路径安装”为什么不要做 | [`install/13`](./install/13_三条安装路径与空安装器-dsh-free-models-hub.md) | 反例：另造分发；只留“产物随包”的教训 |
 | 用 patch 覆盖宿主已有行 | [`install/14`](./install/14_覆盖行的身份陷阱-dsh-tinyfish.md) | 只写 `id` + `config`；`name` 是断言 |
 | 判"装上了没" | [`install/README.md`](./install/README.md) §2 | 三个成功分开核，只有进 roster 才算 |
-| 离线/内网分发 | [`install/README.md`](./install/README.md) §2 | `.tgz` + `file:` 可用，来源签名自己保证 |
+| 离线/内网分发或预构建 tarball | [`install/README.md`](./install/README.md) §1.1、§2 | Release tarball **必加 `-w`**，禁 `/releases/latest/download/<带版本号>.tgz`；本地 `.tgz` 用绝对路径 `file:$PWD/…` |
+| 刚发 npm 装不到新版 / 原生依赖污染 / 镜像坏包 | [`practice/TRAPS.md`](./practice/TRAPS.md) §16–§19 | 24h 冷却钉 `@1.2.3`；`node-pty` 污染写 `allowBuilds`（弃 `onlyBuiltDependencies`）或改 `tarball`；`npmmirror` 滞留 `0.0.0-stage` 先 `/sync` |
 
 ## 3. 要做起
 
@@ -42,6 +44,7 @@ budget: 80
 | 插件里拉起外部进程 | [`boot/23`](./boot/23_外部进程生命周期-dsh-noema.md) | 六个默认值：懒起/保活/退避/去重 |
 | 做自愈、修复、回滚 | [`boot/24`](./boot/24_事务式修复-dsh-doctor.md) | 修前检查点硬前置；救生链一律人工 |
 | 装完还差一步才生效 | [`boot/25`](./boot/25_装完还要一步-dsh-context-guardian.md) | 显式命令 + 默认 dry-run |
+| 给插件 HTTP 路由做 0.2.3 / 0.3.0 合规准入 | [`boot/README.md`](./boot/README.md) §1、[`TRAPS`](./practice/TRAPS.md) §22 | 跨版本用 fail-closed `connection.requestRejection`；仅写 `auth: "required"` 必收窄 `engines.dsh >= 0.2.3` |
 
 ## 4. 要做配
 
@@ -51,6 +54,7 @@ budget: 80
 | 做权限/名单类配置 | [`config/31`](./config/31_全禁状态-dsh-isolation-gate.md) | 读不到就拒绝；坏文件不覆盖 |
 | 替换宿主默认能力 | [`config/32`](./config/32_三档接管-dsh-free-search.md) | 只接出厂默认；被重置后补一次 |
 | 把多个包收成一个组合包 | [`config/33`](./config/33_换壳保-id-dfy-bundle.md) | 复用同 id；退役留给用户层 |
+| 零代码 MCP 条件门 / 子进程密钥 / OAuth 刷新 | [`config/README.md`](./config/README.md) §1.1、[`TRAPS`](./practice/TRAPS.md) §20–§21 | `disabled: !!js (process.env.X ?? '') === ''`（禁 `!!js !`）；显式转发 `*KEY/*TOKEN/DSH_*`；OAuth 走独立客户端 + 15s mtime 热重同步 |
 
 ## 5. 要做首启
 
@@ -66,7 +70,7 @@ budget: 80
 | 我要… | 去哪 | 一句话 |
 |---|---|---|
 | 加一张样本卡 | [`research/RESEARCH.md`](./research/RESEARCH.md) | 影响力门 → 机制门 → S1–S5 |
-| 查某个包为何没进卡 | [`research/BACKLOG.md`](./research/BACKLOG.md) | 16 排期（15 已成卡）/ 12 备选 / 8 降级 / 8 被拒（去重 42） |
+| 查某个包为何没进卡 | [`research/BACKLOG.md`](./research/BACKLOG.md) | 原 16 排期已闭环（15 已成卡、1 关单暂缓）/ 12 备选 / 8 降级 / 8 被拒（去重 42）+ Releases 载体缺口 |
 
 ## 7. 七条“别抄”
 

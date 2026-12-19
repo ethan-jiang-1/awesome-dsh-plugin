@@ -5,13 +5,13 @@ kind: charter
 positioning: "本册宪章：四家族 + 横向协调；十问、三道门、L0–L3 证据等级、样本分级与强制去重规则。"
 read_when: "要判断一个多 agent 方案属于哪类；或新增/修订样本、章节与判据时。"
 status: living
-updated: 2026-11-01
-budget: 215
+updated: 2026-12-19
+budget: 235
 ---
 # Agent 协作册 · 四家族与三道门
 
 > **标语**：*Who collaborates with whom, who owns the state, who converges?*
-> **状态**：2026-11-01 起按「小而深」重定标准（B0）。原 `lever-cross-boundary` 的 14 个样本与 memo 保留；分级与去重见 §9。
+> **状态**：2026-11-01 起按「小而深」重定标准（B0）；**2026-12-19 重定基线**至 `edb224dca`（Sync 0009，16,390 条）/ **`@deepseek-ai/dsh@0.3.0-rc.4`**（388 包，`dsh-agent-team` 毕业），并补入主动式代理（Proactive/Superagent）与治理协作对照。原 `lever-cross-boundary` 的 14 个样本与 memo 保留；分级与去重见 §9。
 > **本册自足**：`README` / `00-map` / `EVIDENCE` / `catalog` / `BORROW` / `encyclopedia` / `research/` / `reference/` 都在本目录。
 
 ## 0. 定调：小而深
@@ -52,7 +52,7 @@ budget: 215
 
 ## 4. 十个问题（全册的验收尺子）
 
-> 基线 2026-11-01。**每个问题必须 ≤2 跳可答**；「弱」格是本册的欠账，批次收口时更新本表。
+> 基线 2026-12-19（`edb224dca` / `DSH 0.3.0-rc.4`）。**每个问题必须 ≤2 跳可答**；「弱」格是本册的欠账，批次收口时更新本表。
 
 | # | 读者会问 | 去哪 | 现状 |
 |---|---|---|---|
@@ -65,31 +65,32 @@ budget: 215
 | 7 | 崩了谁收敛、stale 记录怎么办 | [`teams/05`](./teams/05-failure-modes.md) · [`coordination/05`](./coordination/05-failure-and-selection.md) | 强 |
 | 8 | 成本/容量：深度、并发、token、人工 | [`coordination/07`](./coordination/07-cost-and-observability.md) · [`delegation/01` §2](./delegation/01-host-contract.md) | 强 |
 | 9 | 怎么观测与验收一个协作系统 | [`coordination/07`](./coordination/07-cost-and-observability.md) · [`_证据/00` 账本](./_证据/00_实测环境与账本.md) | 强 |
-| 10 | 哪些做法在 rc.3 上已经死了 | [`reference/COMPAT`](./reference/COMPAT.md) | 强 |
+| 10 | 哪些做法在 `0.3.0-rc.4` 上已经死了 | [`reference/COMPAT`](./reference/COMPAT.md) | 强 |
 
 **分级口径**：强 = 有专门篇章 + 原生基线 + 判据 + 失效，关键断言 ≥L1；中 = 有路径与样本，但缺专门篇章或关键行为未实测；弱 = 无路径。
 
-**判据（2026-11-01 B4 修订）**：覆盖 **10/10**，其中强 **8/10**；Q5/Q6 的缺口是**实测**不是篇章，章内标 `[OPEN]`——硬凑样本比留缺口更不诚实。
+**判据（2026-12-19 复核）**：覆盖 **10/10**，其中强 **8/10**；Q5（离线队列）与 Q6（写路径 epoch/fencing）在 `edb224dca` + `0.3.0-rc.4` 下**仍保持「中」**——`dsh-atomic-write` 的 `withFileLock` 补了单机跨进程文件读改写互斥（仍无 `fsync`、非写路径 fencing），`dsh-schedule.submit` 忙即拒 `SOURCE_TASK_BUSY` 不排队，`08-interconnect@0.17.0` 仍无离线队列/幂等，章内继续标 `[OPEN]`。
 
 ## 5. 判定树
 
-0. **先问：单 agent 够吗？** 判据、反方证据与成本账见 [`coordination/06`](./coordination/06-when-not-multi-agent.md) 与 [`07`](./coordination/07-cost-and-observability.md)；三样买点一样都不占就不进多 agent 分支。
+0. **先问：单 agent（或原生 `dsh-goal` 256 轮续跑）够吗？** 判据、反方证据与成本账见 [`coordination/06`](./coordination/06-when-not-multi-agent.md) 与 [`07`](./coordination/07-cost-and-observability.md)；三样买点一样都不占就不进多 agent 分支。
 1. **你是「一个 agent 叫另一个 agent 干一件事」吗？** → delegation。先回答：成员可续吗？结果通过调用帧、通知还是邮箱回来？
-2. **你是「多个成员长期共处、共享任务板」吗？** → teams。先回答：roster 谁写、调度靠什么触发、ack 发生在哪一步。
-3. **你是「固定步骤/可重放流水线」吗？** → pipelines。先回答：控制流是图还是代码、缓存键是什么、暂停后从哪继续。
-4. **你只是「让另一台机器/另一个会话接上」吗？** → crossing。先回答：替换的是会话还是进程、传输是否加密、断链后消息丢不丢。
-5. **上面四个都能套，但争议在状态/冲突/收敛** → coordination 横向卷，用三笔税做对照。
+2. **你是「外部事件驱动开工单（GitHub/IM/定时）或 Router/Worker 结构性分离」吗？** → 先对照主动式代理模型（`SourceKind` 契约 + Policy/Mandate + Ticket，或 Router 零执行工具 / Worker 屏蔽路由工具的硬分裂），再决定落原生 `dsh-schedule` + `dsh-goal` 还是团队/跨界家族（见 [`encyclopedia` §2.1](./encyclopedia.md#21-延伸参照系主动式代理与治理型协作)）。
+3. **你是「多个成员长期共处、共享任务板」吗？** → teams。先回答：roster 谁写（`0.3.0-rc.4` 原生已去掉独立 roster，复用 `subagent` 树）、调度靠什么触发、验收权归人还是模型。
+4. **你是「固定步骤/可重放流水线」吗？** → pipelines。先回答：控制流是图还是代码、缓存键是什么、暂停后从哪继续。
+5. **你只是「让另一台机器/另一个会话接上」吗？** → crossing。先回答：替换的是会话还是进程、传输是否加密、断链后消息丢不丢。
+6. **上面都能套，但争议在状态/冲突/收敛** → coordination 横向卷，用三笔税做对照。
 
 ## 6. 四道边界（底层坐标）
 
 | 边界 | 新增的问题 | 原生支撑 |
 |---|---|---|
-| 0 同 agent | 无——上下文、工具、权限全共享 | — |
-| 1 同进程父子 | 上下文怎么切、深度/容量、结果怎么回 | `dsh-subagent`（spawn/fork 可续；ACP/SDK 等外部执行一次性） |
-| 2 同工作区多成员 | 文件冲突、任务归属、消息投递 | `dsh-experimental-agent-team`（CAS 任务板、inbox） |
-| 3 跨进程/跨机 | 身份、传输、信任、部分失败 | `dsh-api-gateway` / `dsh-acp` / worktree / SSH |
+| 0 同 agent | 长任务续跑与定时唤醒，仍共享上下文/权限 | `dsh-goal`（256 轮续跑）+ `dsh-schedule`（定时与 `submit` 本地 Source） |
+| 1 同进程父子 | 上下文怎么切、深度/容量、结果怎么回 | `dsh-subagent`（`continuable: true` 本地可续；外部一次性）+ `dsh-tool-subagent-control`（含 `interrupt_agent`） |
+| 2 同工作区多成员 | 文件冲突、任务归属、消息投递 | **`dsh-agent-team`**（已毕业：CAS 任务板 + `expectedRevision`，弃历史 roster/mailbox 投影）+ `dsh-atomic-write`（`withFileLock` 单机写锁，无 `fsync`） |
+| 3 跨进程/跨机 | 身份、传输、信任、部分失败 | `dsh-api-gateway` / `dsh-acp` / `dsh-experimental-worktree` / SSH |
 
-**旧册结论仍然成立**：生态样本大多停在边界 1+2；边界 2 的三个致命约束（共享 checkout、单进程、owner 不自动释放）是官方实验包自己写进限制里的。**插件不是在填空白，是在和限制赛跑。**
+**旧册结论在 `0.3.0-rc.4` 上仍然成立**：`dsh-experimental-agent-team` 毕业为 `dsh-agent-team` 后把成员/消息合流回 `dsh-subagent` 树，但边界 2 的三条致命约束（单进程共享 checkout、`writeScopes` 仅告警不阻断、owner 不自动释放）**全部保留**（`dsh-agent-team/README.md:77,195-201`）。**插件不是在填空白，是在和限制赛跑。**
 
 ## 7. 三道门（先过门，再立卡）
 
@@ -137,7 +138,7 @@ budget: 215
 
 **去重删的是身份，不是证据。** 变体不再自称独立典型，但卡里的行号与实测仍有效——30 行硬帽会把证据删掉，所以只要求差异段说清「相对谁、差在哪、为什么留」。
 
-**当前分诊结果**（2026-11-01，明细见 [`research/BACKLOG.md`](./research/BACKLOG.md)）：14 个机制族 → **14 典型 + 4 变体**（02/05/12/15）；8 张有明确的发布物/宿主兼容问题（04/05/10/11/12/13/14/17）。**08 直连与 13 broker 拆成两族**——它们不是同一机制的两种写法。
+**当前分诊结果**（2026-12-19 复核，明细见 [`research/BACKLOG.md`](./research/BACKLOG.md)）：14 个机制族 → **14 典型 + 4 变体**（02/05/12/15）；9 张有明确的发布物/宿主兼容阻断（02/04/05/10/11/12/13/14/17，其中 17 已 `off-registry`，03 只读路径在 `0.2.x`/`0.3.0-rc.4` fail-closed）。**08 直连与 13 broker 拆成两族**——它们不是同一机制的两种写法。另在 `BACKLOG` 登记主动式代理/治理型参照样本（`DSH-taskboard` / `odai` / `dsh-superagent-ptc` / `dsh-agent-orchestrator` / `view_proactive_agent`）。
 
 ## 10. 文件与编号
 
@@ -151,10 +152,9 @@ budget: 215
 
 - ~~delegation：宿主契约 + fork/冷恢复 + 15/16 路由 + 17 截断 fork~~（已成稿）。
 - ~~pipelines：声明式 DAG、重放与幂等~~（2026-11-01 已成卡：样本 18；第 03 章待 B6）；
-- coordination：fencing / 租约（07 无 epoch）；
-- crossing：鉴权与离线队列（08 无幂等、无队列）；
-- 判断层：单 vs 多 agent 的代价账、成本/容量指标（十问 1/8）；
-- 观测：试验台、R 号账本、验收判据（十问 9）。
+- coordination：写路径 fencing / epoch（`0.3.0-rc.4` `withFileLock` 仅单机文件互斥且无 `fsync`，07 仍无 epoch）；
+- crossing：离线队列与消息幂等（`08@0.17.0` 仍无队列/幂等，联邦 Draft 0.1 未实现；原生 `dsh-schedule.submit` 忙即拒不排队）；
+- 主动式代理与结构性隔离：外部 `SourceKind` 工单模型（Superagent）、Router/Worker 零执行工具硬分裂（`Jon-Gaara/dsh-agent-orchestrator`）、preset-first 监督层（`dsh-superagent-ptc`）已纳入参照系与 `BACKLOG` 候选，待过 L1/L2 门禁后再判是否新立卡。
 
 批次与验收见 [`research/RESEARCH.md`](./research/RESEARCH.md) §6；候选与不立卡理由见 [`research/BACKLOG.md`](./research/BACKLOG.md)。
 
@@ -201,5 +201,6 @@ budget: 215
 |---|---|---|---|
 | 本册由原 cross-boundary 域迁出，14 样本与 memo 一一保留 | `[DOC]` | 迁移提交与 `catalog` | 目录结构，不是机制断言 |
 | 四家族 + 横向卷覆盖委派/团队/流水线/跨界 | `[OBS]` | 本册分类法 | 分类是观察框架，可争论 |
-| 生态样本多停在边界 1+2 | `[OBS]` | 17 样本横向归纳 | 归纳性判断，不是抽样实验 |
+| 生态样本多停在边界 1+2 | `[OBS]` | 18 样本横向归纳（含 2026-12-19 主动式/治理对照） | 归纳性判断，不是抽样实验 |
 | 14 机制族 / 14 典型 / 4 变体 | `[OBS]` | `research/BACKLOG.md` 分诊表 | 分级可争议，改级需同步三处 |
+| `dsh-agent-team` 毕业后保留单进程/共享 checkout/建议性 `writeScopes`/不自动释放 owner | `[SRC-DSH]` | `dsh-agent-team@0.3.0-rc.4` `README.md:77,134,142,150,195-201` | 随宿主版本复核 |

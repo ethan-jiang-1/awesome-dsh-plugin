@@ -5,7 +5,7 @@ kind: guide
 positioning: "2026-11-01 四域时代的审计基线（46 篇、14 样本）；协作域迁出后本册 29 篇，本文件作为历史记录保留。"
 read_when: "接续本册证据化工作时；或核对哪些样本/章节已升级、哪些仍是旧证据。"
 status: living
-updated: 2026-11-01
+updated: 2026-12-19
 ---
 # 历史审计基线（四域时代，2026-11-01）
 
@@ -44,4 +44,5 @@ updated: 2026-11-01
 - 2026-11-01：建立 `EVIDENCE.md` 与 `AUDIT.md`。
 - 2026-11-01：**14 张样本全部完成固定版本 memo 并回写卡片**（证据链、坐标、偏差纠正）；`verify.mjs` 已加样本 memo 存在+链接门。
 - 2026-11-01：**15 张机制卡 + 4 篇 playbook 全部加“证据与边界”**（拆册前口径为 6 篇，含协作侧 2 篇）；`verify.mjs` 已加章节门（≥3 行）。
-- 2026-11-01：协作域迁出后，本册 catalog 补齐 `EVIDENCE.md`；`verify.mjs` 扩到四册 catalog 双向核对。**本文件到此冻结。**
+- 2026-11-01：协作域迁出后，本册 catalog 补齐 `EVIDENCE.md`；`verify.mjs` 扩到四册 catalog 双向核对。历史四域基线到此冻结。
+- 2026-12-19（Sync 0009 / `edb224dca` / `@deepseek-ai/dsh@0.3.0-rc.4` 升版收口）：① 全册 29 篇重基线至 `0.3.0-rc.4`（388 包）与 16,390 条目录；② `lever-draw-limit` 11 仓全部锁定 40 位 `repo@commit` 并核验源码，清零 0-commit 债，重写 `08-install-face.md` 纠正 `gating-hub` README 偏差，并补入多根沙箱、跨平台读围栏断层、个人 Agent 出站四件套与 `0.2.3+`/`0.3.0` HTTP 路由准入；③ `lever-prove-output` 补入 `orziz/odai`、主动式 Agent `observe→auto`/grill/`ack`、`dsh-goal` 与 `dsh-atomic-write` `withFileLock`，并消除 `00` 与 `01–04` 证据表矛盾及 `systemPrompt.section` 误判。

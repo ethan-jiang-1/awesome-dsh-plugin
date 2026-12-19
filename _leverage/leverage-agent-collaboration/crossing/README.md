@@ -5,22 +5,23 @@ kind: index
 positioning: "家族篇：原生只给远程控制一个实例、不给实例间总线；五个样本的四类替换对象、三条判据与失效。"
 read_when: "要跨会话接力、跨实例投递或跨机执行，或判断某条通道的信任与丢失语义。"
 status: living
-updated: 2026-11-01
+updated: 2026-12-19
 budget: 135
 ---
 # 跨会话/实例/机器
 
 > 本家族篇固定四段：**原生怎么做 → 样本怎么偏离 → 三条判据 → 失效与开放问题**。样本细节在卡，证据在 memo。
 
-## 1. 原生怎么做（`@deepseek-ai/dsh@0.2.1-rc.3`）
+## 1. 原生怎么做（`@deepseek-ai/dsh@0.3.0-rc.4`）
 
-**原生只给「远程控制一个实例」，不给「实例之间发消息」。**
+**原生只给「远程控制一个实例」与「本地定时/Source 唤醒」，不给「实例间可靠消息总线」。**
 
 | 接缝 | 提供什么 | 不提供什么 |
 |---|---|---|
-| `dsh-api-gateway` | 带类型的远程调用与流：`/api/remote.mux` WebSocket（`lib/index.js:133`），每次调用必须指明 Peer | 实例间消息总线、离线队列 |
+| `dsh-api-gateway` | 带类型的远程调用与流：`/api/remote.mux` WebSocket（`lib/index.js:142`），每次调用必须指明 Peer | 实例间消息总线、离线队列 |
 | `dsh-api-remote-access` | 非 owner Peer 的**方法级**访问控制：按 role/resources 判定，列表逐项过滤，每 Peer 一份访问快照 | 资源级以外的授权模型 |
 | `dsh-acp` | 受信程序控制持久会话：创建/恢复/取消、模型选择、MCP 挂载、标准更新 | fork、删除、transcript 回放、附加目录 |
+| `dsh-schedule`（`0.3.0-rc.4`） | 宿主机定时任务 + `ctx.schedule.submit(id, candidate)` 本地 Source 投递（`README.md:188-228`） | 忙即拒 `SOURCE_TASK_BUSY` **无离线队列**、无幂等去重、无 Ticket/Mandate/审批层 |
 
 三条硬事实：
 
@@ -36,9 +37,9 @@ budget: 135
 |---|---|---|---|
 | [`09-takeover`](./samples/09-IKEASven69-dsh-takeover.md) | **典型** | **会话**（不是进程/端口/profile） | 文件总线 + `open(claim,'wx')` 恰好一次；四态证据账本；零实时性、无回执 |
 | [`06-remote-agent`](./samples/06-zbzbhs-dsh-remote-agent.md) | **典型** | **机器** | 副机跑完整 loop；凭证不过协议，但 hub 可 `exec`/`remote_read`——信任边界而非「永不出机」 |
-| [`08-interconnect`](./samples/08-Chinesezjc-dsh-interconnect.md) | **典型** | **DSH 实例** | 每对端一条持久 WS，投对端 session inbox；**无幂等、无离线队列**，断链即丢 |
-| [`14-team-rooms`](./samples/14-PerryLink-dsh-team-rooms.md) | **典型** | **跨会话房间** | 房间存储是权威 + 单写链；但 rc.3 的投影退化（见下），仓库已 archived |
-| [`13-agent-relay`](./samples/13-Noelune-dsh-agent-relay.md) | 变体 | **异构运行时** | HTTP broker + 长轮询；机制只在未发布的 0.6–0.8，npm 0.5.0 没有 |
+| [`08-interconnect`](./samples/08-Chinesezjc-dsh-interconnect.md) | **典型** | **DSH 实例** | 每对端一条持久 WS + `self` 回环 + HMAC-SHA256 配对（`0.17.0`，npm 停 `0.15.0`）；**仍无幂等、无离线队列** |
+| [`14-team-rooms`](./samples/14-PerryLink-dsh-team-rooms.md) | **典型** | **跨会话房间** | 房间存储是权威 + 单写链；但 `0.2.x`/`0.3.0-rc.4` 投影退化（见下），仓库已 archived |
+| [`13-agent-relay`](./samples/13-Noelune-dsh-agent-relay.md) | **典型**（C2b） | **异构运行时** | HTTP broker + 租约/幂等/长轮询/wake；机制只在未发布的 0.6–0.8，npm 0.5.0 没有（`unpublished`） |
 
 **14 的失效要说得比卡片更准**：不是「宿主拒绝 append」，而是三层叠加——宿主已知事件表不含 `team-room/fact` `[SRC-DSH]` `dsh-session/lib/types/known-event-types.js:21-80`；未标记 `ignorable` 的未知类型不会被当作 surface 保留（`lib/types/surface.js:201-206`）；插件自己的版本策略对 `0.2.x` 判 `forbidden`，于是根本不写这条 fact（目标仓 `src/audit.ts:105-112`）。结果是新日志的 `teamRoom` 投影为空 fold。**「房间是权威」成立，「日志重建」只在旧宿主成立。**
 
@@ -57,14 +58,14 @@ budget: 135
 
 ## 5. 读法
 
-[`01-session-handoff`](./01-session-handoff.md) → [`02-broker-and-relay`](./02-broker-and-relay.md) → [`03-remote-worker-trust`](./03-remote-worker-trust.md) → [`04-acp-remote-execution`](./04-acp-remote-execution.md) → [`05-rooms-and-persistence`](./05-rooms-and-persistence.md)；样本按 09 → 06 → 08 → 14 → 13（变体）。
+[`01-session-handoff`](./01-session-handoff.md) → [`02-broker-and-relay`](./02-broker-and-relay.md) → [`03-remote-worker-trust`](./03-remote-worker-trust.md) → [`04-acp-remote-execution`](./04-acp-remote-execution.md) → [`05-rooms-and-persistence`](./05-rooms-and-persistence.md)；样本按 09 → 06 → 08 → 14 → 13（`unpublished`）。
 
 ## 证据与边界
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| Gateway 拒绝发生在 Session 激活前 | `[SRC-DSH]` | `dsh-api-gateway/README.md`（Host 服务节） | 只覆盖非 owner Peer |
-| Peer 必填、无默认 | `[SRC-DSH]` | 同上；`lib/index.js:133` | 只覆盖该 Gateway 版本 |
+| Gateway 拒绝发生在 Session 激活前、Peer 必填无默认 | `[SRC-DSH]` | `dsh-api-gateway/README.md`、`lib/index.js:142` | 只覆盖非 owner Peer |
+| `dsh-schedule.submit` 忙即拒 `SOURCE_TASK_BUSY` 不排队 | `[SRC-DSH]` | `dsh-schedule/README.md:188-228`（`0.3.0-rc.4`） | 本地服务方法，非可靠消息队列 |
 | ACP 每会话单在途提示词 | `[SRC-DSH]` | `dsh-acp/README.md:112` | 只覆盖 ACP v1 服务器 |
-| `team-room/fact` 不在宿主已知事件表 | `[SRC-DSH]` | `dsh-session/lib/types/known-event-types.js:21-80` | 未知类型仍可入日志，但非 surface |
+| `team-room/fact` 不在 `0.3.0-rc.4` 宿主已知事件表 | `[SRC-DSH]` | `dsh-session/lib/types/known-event-types.js:21-80` | 未知类型仍可入日志，但非 surface |
 | 14 的投影退化为空 fold | `[SRC-TARGET]` | 目标仓 `src/audit.ts:105-112` + `src/facts.ts:66-75` | 插件自设策略，非宿主拒绝 |

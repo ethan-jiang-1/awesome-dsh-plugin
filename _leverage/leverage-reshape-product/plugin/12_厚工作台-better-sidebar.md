@@ -6,22 +6,22 @@ positioning: "`omdsh-dev/DSH-better-sidebar`：一个插件把自己做成 IDE�
 takeaway: "显式 disposer 的扩展注册表；按会话隔离的布局状态；按 session 合并跨路由冷 cwd 读取。"
 read_when: "要做厚工作台/多面板 IDE；或要设计第三方可扩展的注册表。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 厚工作台 · better-sidebar:一个插件,把自己做成了 IDE
 
-> **状态**:`observed` · **DSH 兼容声明**:`0.2.1-rc.1+`（目标仓库声明；CI mount lane 固定 rc.1；本机安装产物为 rc.3）· **样本版本**:`dsh-better-sidebar@0.28.2`
-> **类**:`1` 壳与工作台 · **层**: 3(槽位)→ 3+5 · **★ 4,765 / npm 245,373**（2026-10-31 实时；本线第 3）
+> **状态**:`observed` · **源码同步**:`dsh-better-sidebar@0.32.1`（commit `2811573`，2026-11-13，14 条 `@deepseek-ai/*` peer 钉 `^0.2.2-rc.2`；原复核锚点 `0.28.2` / `b0e0fab` 留存对照）
+> **类**:`1` 壳与工作台 · **层**: 3(槽位)→ 3+5 · **★ 5,526 / npm 331,403**（2026-12-19 实时；2026-10-31 快照 `4,765★ / npm 245,373`；Sync 0009 扩散候选 74 条）
 > **一句话**:不换表层、不碰官方布局，在右侧栏与底部增加组合工作台，把文件、编辑器、终端、Git、任务与侧聊放进同一个插件。
 > **借鉴价值**:**① 扩展注册显式返回 disposer，注销由调用方生命周期持有；② 每会话布局独立存储，结构修复采取局部 sanitize，而非假定全局约束；③ 当多个路由争用冷数据时，按 session 缓存并合并 in-flight 请求，同时把性能数字与测量来源分开。**
 
-> **来源基线**：目标仓库 `v0.28.2` tag 指向 commit [`b0e0fab`](https://github.com/omdsh-dev/DSH-better-sidebar/commit/b0e0fab50e68f54b07a1fc1e7898030409c7d979)（tag 未签名）；源码/测试复核见 [`源码复核`](./_证据/06_厚工作台-better-sidebar-源码复核.md)。未运行目标代码。
-> **证据成熟度**：注册和状态机制为 `机制参考`（固定目标源码已追踪、相关测试已读但未运行）；性能数值为作者报告、非本次复现；安全边界由目标源码与测试断言明确（测试未运行），不代表本次行为实测。各项证据不要合并成一个“全卡源码已验证”。
-> **repo**:[`omdsh-dev/DSH-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) · **npm**:`dsh-better-sidebar` · **目标版本**:`0.28.2`
+> **来源基线**：原复核锚点 `v0.28.2`（[`b0e0fab`](https://github.com/omdsh-dev/DSH-better-sidebar/commit/b0e0fab50e68f54b07a1fc1e7898030409c7d979)，详见 [`06 源码复核`](./_证据/06_厚工作台-better-sidebar-源码复核.md)）已于 2026-12-19 同步核验至 **`v0.32.1`**（commit `2811573c`，另见 `_digested/view_ui/enhance-shell/01-better-sidebar.md`）：确认 `registerBuiltins()` dogfooding（6 tabs + 5 viewers 同走 `ctx.betterSidebar`）、`cordis.patch.yml:42` `!!js` 双挂载去重守卫、以及 `Object.hasOwn` 路由派发。未运行目标代码。
+> **证据成熟度**：注册、dogfooding（`v0.32.1`）、去重守卫、布局状态与 fs 安全边界为固定源码 `机制参考`（测试已读未运行）；性能数值仍为作者报告、非本次复现。
+> **repo**:[`omdsh-dev/DSH-better-sidebar`](https://github.com/omdsh-dev/DSH-better-sidebar) · **npm**:`dsh-better-sidebar` · **同步版本**:`0.32.1`（原锚点 `0.28.2`）
 > **目录条目**:`data/plugins/omdsh-dev__DSH-better-sidebar.yml`(`ui`)
-> **装法**:`dsh plugin --profile web add dsh-better-sidebar@0.28.2`;或 `bash scripts/install.sh 0.28.2`;或把三行提示词粘给 DSH 让它自己装
-> **证据记录**:`_证据/01_壳与工作台-原始挖掘.md` 保留早期 README/DSH 摘录；[`06 源码复核`](./_证据/06_厚工作台-better-sidebar-源码复核.md) 对准目标 tag `v0.28.2` 与 DSH `0.2.1-rc.1`。
-> **需继续复核**：目标仓库当前 HEAD 是否已改变此卡所写的 `0.28.2` 行为；本卡不把 HEAD 结论回推到 `0.28.2`。
+> **装法**:`dsh plugin --profile web add dsh-better-sidebar@latest`（旧宿主需 pin 对应版本）→ 重启宿主并硬刷新浏览器
+> **证据记录**:`_证据/01_壳与工作台-原始挖掘.md` 保留早期摘录；[`06 源码复核`](./_证据/06_厚工作台-better-sidebar-源码复核.md) 对准 `v0.28.2`，2026-12-19 增量同步 `v0.32.1`（`2811573`）源码事实。
+> **需继续复核**：74 条扩散候选中真实调用 `registerTab` 的全量比例，以及 `v0.32.1` 在 DSH `0.3.0-rc.4` 上的隔离 `[RUN]` 挂载结果。
 
 ---
 
@@ -29,7 +29,7 @@ updated: 2026-10-31
 
 **意图。** 它要把右栏从“一个可替换的导航列”扩成一整套 IDE：文件树、编辑器、终端、Git、任务、侧聊都装进右栏与底部自绘工作台，同时给第三方一条与内置完全同形的扩展路径——`registerTab` / `registerFileViewer`，收 descriptor、返 disposer、由 `ctx.effect` 持有。它不换表层、不碰官方布局，也明确不做 push/pull/fetch。
 
-**意义。** 它面对的是 single 槽无法容纳复合工作台的问题：DSH 把 `sidebar` / `rightbar` 声明为 single/root，注册是替换，不是多方并列；目标项目因此另建 `ctx.betterSidebar` 注册面。前半是 `[SRC-DSH]` 槽位契约与 `[SRC-TARGET]` 项目选择之间的对应，因果解释属 `[OBS]`。README 另称内置 tab/viewer 走同一 API，且已有 30+ 插件；本次没有逐个审计这些生态采用数据和内置 descriptor，分别保留为 `[DOC]` 主张。
+**意义。** 它面对的是 single 槽无法容纳复合工作台的问题：DSH 把 `sidebar` / `rightbar` 声明为 single/root，注册是替换，不是多方并列；目标项目因此另建 `ctx.betterSidebar` 注册面，并由 `native/index.ts` 把每个第三方 Tab 翻译成宿主原生 `sidebarRightTabs` 类型。`v0.32.1`（`2811573`）源码已核实 `registerBuiltins()`（`src/client/builtins/index.ts:1-31`，注释自称 `"eating its own dogfood"`）确实把 **6 个内置 tab + 5 个内置 viewer** 全部注册进同一个 `ctx.betterSidebar` service；Sync 0009 注册表命中 **74 条扩散候选**（1 同名 fork + 73 描述提及，抽样 3 家呈硬依赖/软依赖/仅提及三档，74 为上限）。
 
 **用户价值。** 装之前，右栏只能挂一个替代导航栏的页面；装之后，一个包带来六个原生 tab 加底部工作台，窄屏 `<768px` 自动收敛成右栏全宽抽屉。重度用户在一个窗口里看文件、改代码、跑终端、查 Git，“值”发生在不再切窗口的那一刻。代价分两层：用户升级后必须硬刷新；部署者要接受 `fs` 路由自 v0.23.0 起不做 workspace 包含检查——作者把这条写在明处，而不是暗示有沙箱。
 
@@ -41,7 +41,8 @@ updated: 2026-10-31
 |---|---|---|
 | 扩展点形状 | 自建 `ctx.betterSidebar` 注册 tabs / viewers / file icons；注册返回 disposer，生命周期由调用者持有 | `[DOC]` README Plugin Ecosystem；`[SRC-TARGET]` `service.ts:898-974`；[`源码复核`](./_证据/06_厚工作台-better-sidebar-源码复核.md) |
 | 注册表数据与注销 | 三个独立 Map；重复 id 抛错；disposer 仅在当前 descriptor 仍相同才删除并通知订阅者 | `[SRC-TARGET]` `service.ts:898-974`；`[TEST]` `service.spec.ts:26-77` |
-| 为什么可信 | README 称内置 6 个 tab + 4 个 viewer 使用同一 API；目标源码 memo 未逐个审计内置 descriptor，不把这点写成已独立验证 | `[DOC]` README；核查范围见[`源码复核`](./_证据/06_厚工作台-better-sidebar-源码复核.md) |
+| 为什么可信 | **`v0.32.1` 源码已证实 dogfooding**：`registerBuiltins()` 把 **6 个内置 tab + 5 个内置 viewer** 全走同一 `ctx.betterSidebar` service（注释 `"eating its own dogfood"`） | `[SRC-TARGET]` `2811573` `src/client/builtins/index.ts:1-31`（原 `0.28.2` 复核未追此文件） |
+| 聚合包双挂载防护 | `cordis.patch.yml:42` 带 `!!js` 去重守卫：若前面已有启用中的同名 entry，本行自动 `disabled` 退让，避免 `/sidebar/api` `duplicate prefix route` 拖垮整棵树（反序无解） | `[SRC-TARGET]` `2811573` `cordis.patch.yml:26-42` |
 | 布局存哪 | 每会话 localStorage key 为 `dsh-sidebar:v1:<sessionId>`；bottom workbench state 含 `bottomSplits`，不是旧卡所写的 `dsh.sidebar-right.v1` / `{layout,minted}` | `[SRC-TARGET]` `state.ts:644-708` |
 | 坏布局如何恢复 | 缺失/读抛/JSON 或 sanitize 失败回默认；坏 key 不自动删除；显式 `?dsh-sidebar-reset` 尝试清理。写入 debounce 200ms，写失败吞掉并保留内存态 | `[SRC-TARGET]` `state.ts:644-708,1195-1216`；`[TEST]` `state.spec.ts:527-620` |
 | 状态一致性 | `sanitizeState` / `sanitizeNode` 做结构修复、ID 重铸和 active pane 回落；没有旧卡所述七条 `validateReferences()`，不验证 sizes 总和≈1 | `[SRC-TARGET]` `state.ts:719-779,800-893`；`[TEST]` `state.spec.ts:640-681` |
@@ -113,7 +114,7 @@ export function apply(ctx: Context) {
 
 四个可照抄的字段:`id`(**带前缀**)、`title`(字符串,**不是 thunk**)、`component`(入参 `{ scope }`)、返回 disposer 并由 `ctx.effect` 持有。
 
-**作者主张**：内置 6 tab + 4 viewer 使用同一 API（`[DOC]` README）。源码复核没有逐个追踪内置 descriptor，因此这里作为可核查主张保留，不写成已独立验证的“唯一证明”。若要把它抽成借鉴规则，应补查内置注册调用与测试。
+**源码已核（`v0.32.1` / `2811573`）**：`src/client/builtins/index.ts:1-31` 的 `registerBuiltins()` 确实将 **6 个内置 tab + 5 个内置 viewer** 注册进同一个 `ctx.betterSidebar` service（注释自称 `"eating its own dogfood"`），外部插件与内置功能处于同一注册表；`v0.32.1` 另通过 `cordis.patch.yml:42` 的 `!!js` 表达式在聚合包重复挂载时自动让位（仅对排在前面的聚合包有效），服务端 8 HTTP + 3 WS 路由以 `Object.hasOwn(api, method)` 派发防原型链注入。
 
 ### 2.2 注册 API 的 disposer 与 Cordis 生命周期
 
@@ -208,9 +209,9 @@ export function apply(ctx: Context) {
 
 | 口径 | 值 |
 |---|---|
-| ★ / npm | **4,765 / 245,373**（2026-10-31 实时） |
-| 生态面 | GitHub topic 下 **30+ 插件**基于其 `ctx.betterSidebar` |
-| peer 面 | **13 个 DSH peer floor 全部抬到 `^0.2.1-rc.1`** |
+| ★ / npm | **5,526★ / npm 331,403**（2026-12-19 实时；2026-10-31 快照 `4,765★ / npm 245,373`） |
+| 生态面 | Sync 0009（`edb224dca`）扩散候选 **74 条**（1 同名 fork + 73 描述提及，抽样呈硬依赖/软依赖/仅提及三档；74 为上限） |
+| peer 与 patch 面 | `v0.32.1`（`2811573`）：14 条 `@deepseek-ai/*` peer 钉 `^0.2.2-rc.2`；`cordis.patch.yml:42` `!!js` 去重守卫；8 HTTP + 3 WS 路由（44 顶层方法 + 9 `sidechat.*`） |
 | **已知偏差** | ① 走槽位 → 宿主改布局最坏是"tab 不上",但两处例外会**硬崩**(未注册 panel key、`root` 槽重复注册);② 浏览器侧代码改动**必须硬刷新**——页面保留自己的 module bootstrap,替换必须整页重载;③ 不做 push/pull/fetch,不是完整 IDE |
 
 
@@ -222,7 +223,8 @@ export function apply(ctx: Context) {
 
 | 触发问题 | 可迁移洞察 | 机制依据 | 为什么有效 / 代价 | 移植时改什么 | 成立边界 | 抄错后果 |
 |---|---|---|---|---|---|---|
-| 插件/模块要注册可扩展 UI | 当扩展项需要跨组件存活时，返回显式 disposer，并让**调用方生命周期**持有它。 | `[SRC-TARGET]` 三个 Map + identity-checked disposer：`service.ts:898-974`；`[TEST]` duplicate/dispose/subscription：`tests/service.spec.ts:26-77`。 | 生命周期归属明确，可注销且避免旧 disposer 删除新 descriptor；代价是调用方必须正确绑定 effect/fiber。 | 换成自己的 descriptor、owner scope、重名策略、替换语义与 disposer 幂等规则。 | 本仓服务用闭包注册表；DSH `SlotRegistry` 的 prototype-method 规则是**另一种实现**，不能误套。 | 忘传 disposer 会遗留入口；沿用错误的原型结论可能修错层或漏掉真正 owner。 |
+| 聚合包重复挂载同一插件 | 在 `cordis.patch.yml` 用 `!!js` 守卫探测前面是否已有启用中的同名 entry 并自动退让，但明确声明“仅对排在前面的聚合包有效、反序无解”。 | `[SRC-TARGET]` `v0.32.1`（`2811573`）`cordis.patch.yml:26-42`：`[...ctx.loader.entries()].some(...)`。 | 避免 `/sidebar/api` 等前缀路由重复注册导致整棵树启动失败；代价是依赖 `dsh.profile.bundles` 顺序且无运行时单例锁。 | 给有固定 HTTP/WS 前缀的插件加顺序守卫或声明式单例检查，并在安装说明标注 bundle 顺序。 | loader 仅可见排在前面的行；反序或两个不同 id 并发加载仍会撞路由。 | 两个挂载各注一次 `/sidebar/api` → `duplicate prefix route` 整棵插件树启动失败。 |
+| 插件/模块要注册可扩展 UI | 当扩展项需要跨组件存活时，返回显式 disposer，并让**调用方生命周期**持有它；内置功能走同一注册表（dogfooding）可提前暴露 ABI 缺口。 | `[SRC-TARGET]` 三个 Map + identity-checked disposer：`service.ts:898-974`（`v0.28.2`）；`v0.32.1` `builtins/index.ts:1-31` 实证 `registerBuiltins()` 注册 6 tabs + 5 viewers。 | 生命周期归属明确，可注销且内置/外置一视同仁；代价是调用方必须正确绑定 effect/fiber。 | 换成自己的 descriptor、owner scope、重名策略、替换语义与 disposer 幂等规则。 | 本仓服务用闭包注册表；DSH `SlotRegistry` 的 prototype-method 规则是**另一种实现**，不能误套。 | 忘传 disposer 会遗留入口；沿用错误的原型结论可能修错层或漏掉真正 owner。 |
 | 某会话工作区布局需持久化 | 当状态只属于一个 session 时，用 session id 隔离存储，并明确恢复/淘汰策略，不写跨会话共享 blob。 | `[SRC-TARGET]` `dsh-sidebar:v1:<sessionId>`、`bottomSplits`、32-session LRU/evict flush：`state.ts:644-708,905-918,1117-1216`；`[TEST]` migration/LRU。 | 切会话不串状态，LRU 限制内存并先 flush；代价是 32 项上限与跨会话后台读写逻辑。 | 若身份实际是 workspace/user/device，改 key 与 owner；定义多设备同步和淘汰后的可恢复性。 | 该 key 只覆盖 sidebar state，不代表产品所有偏好都 per-session。 | 身份粒度选错会串数据或丢状态；忽略 flush 会在 LRU 淘汰时丢待写变更。 |
 | 持久化布局可能损坏或来自旧版本 | 当布局 schema 可兼容修复时，对字段/树做局部 sanitize 并有默认回退；只有在产品确实需要取证/清理时才删除坏记录。 | `[SRC-TARGET]` sanitizer/recovery：`state.ts:719-779,800-893`；`[TEST]` malformed tree / unknown type / migration：`state.spec.ts:527-620,640-681`。该版本坏 key不自动删除，reset query 才尝试清理。 | 局部修复可保留可识别 tabs/状态；但静默回默认可能隐藏损坏原因，key 保留也可能反复触发 sanitize。 | 定义可恢复字段、不可恢复阈值、诊断可见性、何时迁移/隔离/删除；依据自家 schema 写不变量。 | v0.28.2 **没有**旧卡所述 `validateReferences()` 七项、`minted` 与总和校验。 | 抄不存在的校验会产生虚假安全感；把“回默认”写成“删坏数据”会让运维步骤无效。 |
 | 多路由并发读取同一会话的冷元数据 | 当多个入口争用同一 session 的慢 I/O，先量扇出，再按 session 共享缓存与 in-flight 请求；不要只在一个路由局部 single-flight。 | `[SRC-TARGET]` `storedCwdCache` / `storedCwdInFlight` 与 `sessionPersistence.stat()`：`index.ts:134-241,699-727`；`[TEST]` 12 concurrent requests share one stat：`smoke.spec.ts:791-855`。 | 跨入口消掉重复解析；代价是缓存失效、并发、fallback 优先级与 stale client hint 都需定义。 | 按数据权威源选 cache key/TTL/invalidation；实现时定义当前值、header、用户 hint 的优先级。 | 40.2 MB / 3ms 等数字是作者报告，本次未运行；不得直接外推到其他文件大小和机器。 | 只优化主 API 会漏掉 watcher/资源路径的扇出；无效缓存会选错 workspace 或掩盖真实状态。 |

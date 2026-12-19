@@ -6,13 +6,13 @@ positioning: "判官装在哪：五种位置，五种调解不了的风险。"
 takeaway: "判官能改什么取决于接缝；判动作能真拦，判文本只能追赶。"
 read_when: "要给回答加第二模型评审；或要判断一个「AI 评审」是不是验收。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 06 · 判官装在哪：五种位置，五种调解不了的风险
 
-> **状态**:`observed`(机制已核,评测与限制均来自作者原文) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
-> **样本**:5 组(`bycall/dsh-answer-reviewer` 主标杆 · `CAI-MH/dsh-quality-review` 对照 ·
-> `XiaoOu2024/dsh-self-review` 对照 · `PerryLink/dsh-doublecheck` 对照 · 官方 `dsh-experimental-auto-review` 借用一句)
+> **状态**:`observed`(机制已核,评测与限制均来自作者原文 + `odai` 源码卡) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca`
+> **样本**:6 组(`bycall/dsh-answer-reviewer@8c6186a` 主标杆 · `CAI-MH/dsh-quality-review@7c5a67d` 对照 ·
+> `XiaoOu2024/dsh-self-review@a903dff` 对照 · `PerryLink/dsh-doublecheck@22fe2e0` 对照 · `orziz/odai@8bd12891` 不可变快照 reviewer 对照 · 官方 `dsh-experimental-auto-review@0.3.0-rc.4` 借用一句)
 
 [`03`](./03-turn-end-reconciliation.md) 讲「拿本轮证据对账」,[`04`](./04-evidence-index.md) 讲「只判出处」。本卡讲最主流、也最容易被误认为验收的那一类:**请另一个模型打分**。生态把这条路走了至少四遍,四遍的差别**不在提示词,在判官装在哪、什么时候出结论、出结论之后能不能改文本**。
 
@@ -40,7 +40,8 @@ P2 不成立:answer-reviewer 自己说「**cap is a leak guard, not the real gat
 | `CAI-MH/dsh-quality-review` | 同上(`agent/turn-stopping`) | 同上 | 同上 | 四维可开关 + SOP 维度 |
 | `XiaoOu2024/dsh-self-review` | **`llm/stream` 扣留文本块** | 文本**送达前** | **能**(草稿从未发出) | 单一「只修不重写」判定 |
 | `PerryLink/dsh-doublecheck` | **分叉子代理**(`verifyProvider: 'fork'`)做对抗批评 + 四阶段门 | 交付前(`/gate run`) | 否,给的是 rework 判决 | 按维度并行(可 `all` / `single`) |
-| 官方 `dsh-experimental-auto-review` `[DSH]` | 每次工具调用前,用当前 agent 的模型 | **动作前** | —(判的是动作不是文本) | 单一风险分级 |
+| `orziz/odai` (`@8bd12891`) | **受限只读子代理 + SHA-256 不可变证据快照**（8 工具白名单 + `odai_review_evidence`） | 写后 diff + 成功 test/check 满足后派发 reviewer | 否，未走 `odai_responsibility_return` 标 unverified 自动续跑 | 绑定本轮 digest、2 MB / 500 条 / 40 次读取硬预算 |
+| 官方 `dsh-experimental-auto-review` `[SRC-DSH]` | 每次工具调用前,用当前 agent 的模型 | **动作前** | —(判的是动作不是文本) | 单一风险分级 |
 
 **这张表就是答案**:判官能改什么,取决于它**站在哪个接缝上**,而不是它多聪明。
 
@@ -188,9 +189,15 @@ P2 不成立:answer-reviewer 自己说「**cap is a leak guard, not the real gat
 | **主要特点** | ①**red 必须在实现编辑之前**:一次失败的测试跑证明缺口;green 是编辑通过;②对抗批评用**分叉子代理**(`verifyProvider: 'fork'`),还不止一个(`verifyMode: 'all'` 每个维度一个并行检查器);③`intensity` 三档(提醒/警告/**阻断**),默认 `remind`;④交付门输出 `Verdict: rework required — 2 red item(s)`;⑤每条例证附源码行号 |
 | **代价 / 失效** | ①流程本身有成本,`remind` 默认档意味着**默认不阻断**;②四个阶段全靠**模型遵守流程**,拦住的是「没跑测试就交付」,拦不住「跑了一个没用的测试」;③fork 子代理与被评审者共享模型;④与 rc 版本强耦合 |
 | **证据级别** | `[OBS]` 机制 + 逐条例证 · 状态 `observed` |
-| **精确坐标** | `XiaoOu2024/dsh-self-review` @ **`a903dff`**(2026-10-25)· `category: usage` · 依据 `README.md` · 安装 `dsh plugin add XiaoOu2024/dsh-self-review` · [`00`](./00-sample-lineage.md) §1.8 |
+| **精确坐标** | `PerryLink/dsh-doublecheck` @ **`22fe2e0`**(2026-10-26)· `category: workflow` · ★59 dl611 · 代码在根 `src/`（非 README 所写 `plugins/...`）· 安装 `dsh plugin add PerryLink/dsh-doublecheck` · [`00`](./00-sample-lineage.md) §1.12 |
 
 **为什么它是「对照」而不是「标杆」**:它的价值在**广度**(覆盖 ①–⑥ 六环中的五个),不在单点深度。而对本域而言,广度会带来一个副作用:**每一道门都默认不阻断**,质量就退化成「提醒」。这与 [`02`](./02-goal-gate-hard-floor.md) 的结论互为印证——**默认档决定门是否真实存在**。
+
+### 对照 D · `orziz/odai@8bd12891`：给 reviewer 冻结带 SHA-256 digest 的不可变快照 + 条件工具准入 `[CARD]`
+
+`answer-reviewer` 过滤插件消息、`doublecheck` 用 fork 子代理，而 `orziz/odai@8bd12891`（`_digested/view_workflow/governance/01-odai.md`）把“上下文独立”做成强数据契约：
+- **不可变证据快照**：派发 reviewer 前检查「有比最后一次写更新的 diff，且最后一次写之后有成功的 test 或只读 check」（`routing-context.mts:533-609`），随后冻结带 SHA-256 digest 的快照（2 MB / 500 条上限、单次读取 64 KB / 最多 40 次，`review-evidence.mts:21-38`）；读取必须携带本轮 digest，不匹配直接抛错。
+- **权限与模型映射解耦**：child 角色固定缩减到 8 个只读/回交工具，高风险未决时控制器降级到 13 个只读工具（`governance.mts:4-29,64-80`），面向 `0.2.2-rc.1` 采用 `tools.register(def, { when })` 条件准入 + `ctx.tools.guard`（`tool-runtime.mts:106-115,282-352`）——但注意 **`0.3.0-rc.4` 的 `dsh-tools/lib/types/index.d.ts:77` 恢复了单参 `register(tool)`**（改由 `tool.guidance` 与作用域 `restrict(filter)` `:123` 承担），暴露了紧贴 rc 特定 API 的升级漂移代价。
 
 ---
 
@@ -366,13 +373,14 @@ P2 不成立:answer-reviewer 自己说「**cap is a leak guard, not the real gat
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；生态样本锁定 commit 见 [`00-sample-lineage.md`](./00-sample-lineage.md)（`odai@8bd12891` 有 ★★★ 源码卡，`doublecheck@22fe2e0` 三处源码行号已核，其余锁定 README）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| `llm/stream` 是 waterfall，可包裹/替换流 | `[SRC-DSH]` | `dsh-llm/lib/types/index.d.ts:45` | 只证明接缝；不证明判官与执行者已隔离 |
-| 子代理可作为独立判官，但外部 provider 只支持一次性执行 | `[SRC-DSH]` | `dsh-subagent/README.md` 的 external execution 说明 | 判官能否续聊取决于 provider，不是通用能力 |
-| 判官应独立于执行者上下文 | `[OBS]` | 本章命题 | 经验判断；同模型判官仍可能同错 |
-| 样本的判官位置与提示词 | `[DOC]` | 样本 README/自述 | 未核实现与校准数据 |
+| `llm/stream` 是 waterfall，可包裹/替换流；`agent/turn-stopping` 仅携 `{agent, turn, signal}`，不携草稿 | `[SRC-DSH]` | `dsh-llm/lib/types/index.d.ts:46`、`dsh-agent/lib/types/runtime-types.d.ts:423` | 只证明接缝；不证明判官与执行者已隔离 |
+| `0.3.0-rc.4` `dsh-tools` 的 `register(tool)` 为单参（带 `guidance`），工具裁剪走作用域 `restrict(filter)` + 单调 `guard` | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:77,123,257` | `odai` 面向 `0.2.2-rc.1` 的 `register(def, {when})` 在 `0.2.1-rc.5` 与 `0.3.0-rc.4` 上均存在契约漂移 |
+| `orziz/odai@8bd12891` 的 SHA-256 不可变 reviewer 快照、写后 diff+test 门禁与 8 工具只读 child 白名单 | `[CARD]` | `_digested/view_workflow/governance/01-odai.md`（`review-evidence.mts:21-38`、`routing-context.mts:533-609`、`governance.mts:4-29`） | 仅承诺精确 peer `0.2.2-rc.1` |
+| `answer-reviewer@8c6186a`、`quality-review@7c5a67d`、`self-review@a903dff` 的判官位置与配置边界 | `[DOC]` | 各自锁定 commit 的 README（见 [`00`](./00-sample-lineage.md) §1.6–1.8） | `self-review` 的 `engines.dsh` 写死 `=0.2.1-rc.2`，在 `0.3.0-rc.4` 未实测 |
+| 判官应独立于执行者上下文；判动作能真拦，判文本只能追赶 | `[OBS]` | 本章命题 | 经验判断；同模型判官仍可能同错 |
 
-**未验证**：判官与执行者同模型时的相关性、判官被注入后的可靠性，均 `[OPEN]`。
+**未验证**：判官与执行者同模型时的相关性量化、以及 `odai` 在 `0.3.0-rc.4` 上加载后的工具目录退化实测，均 `[OPEN]`。

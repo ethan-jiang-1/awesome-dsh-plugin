@@ -2,17 +2,17 @@
 title: "网络门：进程级出口闸门"
 domain: draw-limit
 kind: card
-positioning: "网络门：沙箱没有网络词汇，只能在沙箱外再造一道进程出口闸。"
-takeaway: "四步定位法 + 出口门三规则 + 一键放行四件套；明确写下代理管不到谁。"
-read_when: "要拦外联/做网络策略；或要给 shell 子进程加出口门。"
+positioning: "网络门：沙箱无网络词汇下的进程出口闸，以及 DSH 0.2.3+/0.3.0 本地 HTTP 路由准入。"
+takeaway: "四步定位法 + 出口门三规则 + 一键放行四件套 + 0.2.3+/0.3.0 四种 HTTP 路由准入。"
+read_when: "要拦外联/做网络策略；或给 shell 子进程加出口门、迁移 webServer 路由鉴权。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 05 · 网络门:进程级出口闸门,以及一次「工程师的欲望」被明确拒绝
 
-> **状态**:`observed` · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b` · **样本**:`PerryLink/dsh-permission-rules`(回读 443 行 README · 网络策略 / 安全边界 / 已知限制 / 会话日志修复)
-> **坐标**:`PerryLink/dsh-permission-rules`(GitHub:`PerryLink/dsh-permission-rules` · npm `dsh-permission-rules` **0.7.20**)
-> **一句话**:官方沙箱的词汇里**没有网络**。这个插件做的不是「沙箱扩展」,而是**在沙箱外面再架一道自己的门**:给 shell 子进程装本地 HTTP/CONNECT 代理,按有序规则裁决每个连接。它最值得学的不是代理怎么造,而是它**明确写下代理管不到谁**——以及一次为了「更安全」而链式上游的改动,如何被自己的规则否决。
+> **状态**:`observed`(源码已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca`(Sync 0009, 16,390 条) · **样本**:`PerryLink/dsh-permission-rules@1371cd547f7c30cce0ec44b7f0e400e1b63dbd0d` + `0QwQ0/dsh-ui-auth@6c5e87b44be4e973b092910968001916bb97d22e`
+> **坐标**:`PerryLink/dsh-permission-rules@1371cd547f7c30cce0ec44b7f0e400e1b63dbd0d`(npm **0.7.20**)+ `0QwQ0/dsh-ui-auth@6c5e87b44be4e973b092910968001916bb97d22e`(npm **0.7.1**)
+> **一句话**:`0.3.0-rc.4` 官方沙箱词汇里**仍没有网络**(`dsh-sandbox-policy/README.md:162`)，出站侧仍只能在沙箱外给 shell 子进程架 HTTP/CONNECT 代理；而**入站侧**在 `0.2.3+`/`0.3.0` 已补上 `webServer.register` 默认 `auth: "required"`，填平了本机回环未鉴权路由被任意网页跨站调用的历史缺口。
 
 ## 1. 命题
 
@@ -78,8 +78,9 @@ updated: 2026-10-31
 | `dsh-permission-rules` | 工具前置 + 进程出口代理 | shell 子进程;web 工具的 URL 候选 | 代理建连失败 → 502(失败关闭) |
 | `PerryLink/dsh-defend` `[CAT]` | `tools/pre-execute` + `post-execute` | 命令文本与工具结果 | 检测而非执法;无应答者即失败关闭 |
 | `GDWhisper/dsh-web-startup-auth` `[CAT]` | 启动器(替换 `dsh web`) | 整个 HTTP 面 | 改环境 |
-| `0QwQ0/dsh-ui-auth` `[CAT]` | HTTP/WS 网关 | `/api/*`、`/plugins/*`、HMR、WS upgrade | 缺现代传输能力时挂「明确拒绝」监听(503 / WS 销毁) |
-| 官方 `dsh-sandbox-policy` `[DSH]` | 文件 | 文件操作 | 词汇里没有网络 |
+| `0QwQ0/dsh-ui-auth@6c5e87b4` `[SRC-TARGET]` | HTTP/WS 网关 | `/api/*`、`/plugins/*`、HMR、WS upgrade | 缺现代传输能力或未知流即明确拒绝（HTTP 503 / `socket.destroy()`） |
+| 官方 `dsh-host-webserver@0.3.0-rc.4` `[SRC-DSH]` | 入站 HTTP 路由准入 | 所有 `webServer.register(...)` 与 fallback 路由 | `0.2.3+`/`0.3.0` 默认 `auth: 'required'`（缺省需宿主 Peer，非手写 Host/Origin） |
+| 官方 `dsh-sandbox-policy@0.3.0-rc.4` `[SRC-DSH]` | 文件 | 文件写操作（含多可写根） | 词汇里仍没有网络与进程（`README.md:162`） |
 
 **对照结论**:四道门覆盖了四个不同的子集(子进程出口 / 命令文本 / 启动器 / HTTP 面),**没有一道覆盖「宿主自己发起的网络请求」**——README 明确指出:`undici` 全局 dispatcher 在启动器启动时就已设定,**宿主自身的 fetch 流量不经过该代理**。这正是「套层」的天花板。
 
@@ -92,7 +93,7 @@ updated: 2026-10-31
 | **影响力多大** | npm 月下载 **6,420**(2026-09-30→10-29);星标 115(2026-09-30);快照下载 6,059(2026-09-12)——**本族样本里最高**。本域按名引用几乎为零;宽松检索能命中同族邻居(含两条 `dsh-movein`、一条 `dsh-permissions`),说明**同名概念有邻居但没有引用关系** |
 | **主要特点** | ①**失败大声**:非法 YAML / 未知字段 / 坏 glob / 易回溯正则 / 超 `maxRules` 一律在**加载期**失败,不静默降级 ②`enforce: false` 试运行(审计策略会做什么,同时放行) ③`searchUp` 从会话 cwd 到根合并 `.dsh/rules.yaml`,就近优先 ④未知 agent 身份**永不匹配**(失败关闭) ⑤内置基线只读,用户规则更近可覆盖 |
 | **代价与失效条件** | ①代理只覆盖**衍生 shell 子进程**,宿主自身 fetch 不走(自陈)②URL 抽取只是「候选」,文本里拼出来的地址抽不到 ③glob 是保守子集(**无花括号展开**)④正则回溯护栏**非穷尽**,病态正则自负 ⑤`auto` 档在无沙箱策略服务时回落 `allow-all` ⑥热重载在 WSL `/mnt/*` 下改轮询 |
-| **证据级别** | `[CAT]` + `[DSH]`(沙箱词汇边界);状态 `observed` |
+| **证据级别** | `[SRC-TARGET]`(`PerryLink/dsh-permission-rules@1371cd54` `src/runtime.ts`、`src/proxy.ts`、`src/allow-host.ts`、`src/network.ts`)+ `[SRC-DSH]`(`0.3.0-rc.4`);状态 `observed` |
 
 ## 6. 体验
 
@@ -185,16 +186,28 @@ updated: 2026-10-31
 
 > **模式化**:「自动写配置」这类功能,统一用 `写入位置 + 最小维度 + 写后复验 + 拒绝清单` 四件套。样本的教训直接适用于任何「自动修复」「自动忽略」按钮。
 
-### 9.4 两个必须分开的门:出站 vs 入站
+### 9.4 两个必须分开的门:出站 vs 入站（含 DSH `0.2.3+`/`0.3.0` HTTP 路由准入）
 
-| | 出站(本卡) | 入站(HTTP 网关) |
+| | 出站(本卡) | 入站(HTTP 网关 / 路由准入) |
 |---|---|---|
-| 强制点 | 本地代理 | 在 dispatch 之前包住整个 HTTP 服务 |
-| 覆盖 | shell 子进程 | `/api/*`、`/plugins/*`、HMR、SPA fallback、WS upgrade |
-| 失败方向 | 502 | 401 / 302 / **WS destroy** |
-| 默认档 | 跟随沙箱预设 | 未认证即拒 |
+| 强制点 | 本地代理（`src/proxy.ts`） | `0.2.3+`/`0.3.0` 宿主 `webServer.register` 默认 `auth: "required"` + `webserver/authorize`；整站登录门由 `dsh-ui-auth` 包住 HTTP/WS |
+| 覆盖 | shell 子进程 | `/api/*`、`/plugins/*`、自定义插件路由、WS upgrade |
+| 失败方向 | 502（不静默回退直连） | 401 / 403 / 503 / **WS `socket.destroy()`** |
+| 默认档 | 跟随沙箱预设（无沙箱服务回落 `allow-all`） | 未认证即拒（`auth?: 'required'`） |
 
-**不要把它们做成一个插件**。样本 `0QwQ0/dsh-ui-auth` 的入站门有一个极具借鉴价值的细节:**缺现代传输能力时,挂「明确拒绝」监听(HTTP 503 + WS 销毁),而不是降级成不设门**。这就是 §9.2 规则二在入站侧的同一句话——**能力缺失 ≠ 安全默认**。
+**入站路由迁移的四条合规做法（DSH `0.2.3+` / `0.3.0` 与注册表审核口径）**：
+
+| 实现方式 | 保护 ≤0.2.2？ | 保护 0.2.3+/0.3.0？ | 适用场景 |
+|---|---|---|---|
+| `connection.requestRejection(req)`（缺失时 fail-closed 403） | 是 | 是 | 需同时兼容旧版与 0.2.3+/0.3.0 的插件 |
+| `connection.admit(req)`（缺失时 fail-closed 403） | 是 | 是 | 校验同时需读取当前 `PeerScope` |
+| `ctx.connection.fetch.register(...)` | 是 | 是 | 仅插件自身前端 UI 调用的内部接口 |
+| `auth: "required"` + **`engines.dsh: ">=0.2.3"`** | 阻断旧宿主安装 | 是 | 仅面向 0.2.3+/0.3.0 的插件 |
+| 仅手写 `Host`/`Origin` 或自建 token | 部分可绕过 | 未接宿主鉴权 | **不豁免目录无鉴权披露** |
+
+> **关键版本陷阱**：只在路由配置里加 `auth: "required"` 却不收窄 `engines.dsh >= 0.2.3`，`0.2.2` 宿主会静默忽略 `WebRoute.auth`，导致旧版用户仍可被浏览器中打开的任意网页跨站调用。截至 `edb224dca`（2026-12-19），目录中仍有 **1,030 / 16,390（6.28%）** 条目携带人工核验的 HTTP 无鉴权风险披露。
+
+**不要把出站与入站做成一个插件**。样本 `0QwQ0/dsh-ui-auth@6c5e87b4`（`src/modern-gateway.ts:277,299,623,664`）的入站门保留了一个极佳的工程细节：**缺现代传输能力或遇未知流时挂明确拒绝（503 / `socket.destroy()`），而不是降级成不设门**——与 §9.2 规则二是同一条原则。
 
 ## 10. 开放问题
 
@@ -207,13 +220,14 @@ updated: 2026-10-31
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；样本固定 `PerryLink/dsh-permission-rules@1371cd547f7c30cce0ec44b7f0e400e1b63dbd0d`（v0.7.20，注：`engines.dsh` 上限 `<0.3.0`）与 `0QwQ0/dsh-ui-auth@6c5e87b44be4e973b092910968001916bb97d22e`（v0.7.1）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 插件可在宿主 listener 上注册前缀/exact 路由 | `[SRC-DSH]` | `dsh-host-webserver` 的 register 契约（同前缀会抛错） | 能挂路由 ≠ 已做网络准入 |
-| 客户端 RPC 可经 `connection.fetch` 挂到 `/api` | `[SRC-DSH]` | `dsh-client-connection` 服务类型 | 只证明通道；鉴权仍需自建 |
-| 回环绑定是部署属性，不是通用强制 | `[OBS]` | 本册多个样本（mobile/relay/windowos）均出现“默认回环但可覆盖” | 引用时必须写“默认”还是“强制” |
-| 样本的网络门设计 | `[DOC]` | 样本 README/自述 | 未核实现与攻击面 |
+| `0.3.0-rc.4` `dsh-host-webserver` 为 `register()` 与 fallback 路由提供原生 `auth?: 'anonymous' \| 'required' \| 'deny'`，缺省即 `'required'`，由 `webserver/authorize` 与 `ctx.connection.admit(req)` 承接 | `[SRC-DSH]` | `dsh-host-webserver/lib/types/index.d.ts:48,80,111-112,127-139,268`；`dsh-client-connection/lib/types/rpc.d.ts:186`、`README.md:51` | ≤0.2.2 宿主忽略 `WebRoute.auth`；必须收窄 `engines.dsh >= 0.2.3` 或显式 `requestRejection`/`admit` |
+| 四种合规 HTTP 路由迁移写法，及目录 1,030 / 16,390（6.28%）条目带人工无鉴权披露 | `[CAT]` | `site/guides-content.mjs:870-908`；`edb224dca` 全量统计（`_digested/mechanics/registry-data/00-map.md:17`） | 审核以实际安装源（`npm > tarball > GitHub`）代码为准 |
+| `dsh-permission-rules@1371cd54` 在 `tools/pre-execute` 抽取 URL、内置 HTTP/CONNECT 代理（10 s 超时、502 关闭、`ips` 规则与回环禁链式）、`autoFallback` 无沙箱回落 `allow-all`、「放行」写索引 0（`items.unshift`） | `[SRC-TARGET]` | `src/runtime.ts:425,574-587,1657`、`src/proxy.ts:21,38,252-272,299,336`、`src/allow-host.ts:146`、`src/network.ts:15-41` | 代理仅覆盖 shell 子进程，不覆盖宿主 `undici` 全局 fetch |
+| `0QwQ0/dsh-ui-auth@6c5e87b4` 实现 PBKDF2 口令/KEK 加密、503 拒缺能力、未知 WS 流 `socket.destroy()` fail-closed | `[SRC-TARGET]` | `src/index.ts:417,513-590`、`src/modern-gateway.ts:277,299,438-664`、`src/model-profiles.ts:126-129` | 仅核源码，未做外部渗透测试 |
+| 回环绑定是部署属性，不是通用强制 | `[OBS]` | 多个远程/桌面样本均支持覆盖回环绑定 | 引用时必须区分“默认回环”与“强制准入” |
 
-**未验证**：隧道/反代下的真实暴露面、Origin/Host 校验覆盖，均 `[OPEN]`。
+**未验证**：反代/隧道穿透下的真实暴露面、以及 `dsh-permission-rules` 升级至 `0.3.0-rc.4` 后的兼容性，均 `[OPEN]`。

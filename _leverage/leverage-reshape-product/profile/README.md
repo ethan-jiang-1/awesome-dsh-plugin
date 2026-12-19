@@ -6,15 +6,15 @@ positioning: "profile 侧宪章：一套 bundle + 默认值 + 首启 + 分发，
 takeaway: "发货单位是 bundle；装成功 ≠ 挂载成功；接管/进口型也要可逆、可诊断。"
 read_when: "要做发行版/全家桶；或判断该发插件、发 profile，还是发独立应用。"
 status: observed
-updated: 2026-10-31
-budget: 160
+updated: 2026-12-19
+budget: 165
 ---
 # profile · profile 即产品：换个 profile，浏览器里就是另一个产品
 
 > **标语**:*The product is not a plugin — it's a profile.* —— 不发安装包，发一套 bundle;用户 `dsh web --profile <name>` 打开它。
 > **分工**:本 lever 只收**浏览器启动的 profile 级产品**;[`plugin` 侧](../plugin/README.md) 收能装进任何 profile 的**客人**;[`shell` 侧](../shell/README.md) 收换表层/自带宿主的**独立应用**。**先分 lever,再看编号。**
-> **状态**:`observed`(机制已核) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b` · **指标**:2026-10-31 重采
-> **范围**:兼容 **DSH `0.2.x`**;能把一整套 bundle 装进某个 profile,并在浏览器里交付完整体验。
+> **状态**:`observed`(机制已核) · **基线**:DSH `0.3.0-rc.4`（388 包） · 名单 @ `edb224dca`（Sync 0009，16,390 条，2026-12-19） · **指标**:2026-12-19 实时刷新（未覆盖项沿用 2026-10-31 快照）
+> **范围**:兼容 **DSH `0.2.x`/`0.3.x`**;能把一整套 bundle 装进某个 profile,并在浏览器里交付完整体验。
 > **借阅入口**:想判归属 → [§2 判据](#2-入桶判据) · 想抄 → [§4 设计检查清单](#4-profile-设计检查清单) · 想回源 → [§3 坐标](#3-卡表)
 
 ---
@@ -30,7 +30,7 @@ budget: 160
 
 **所以"做一个产品"= 发一个 bundle(带 patch)+ 让用户把它加进 bundles 列表**,而不是做新 bin、也不是改上游。第 5/6/7 层(默认值/首启/分发)全部落在**你那个 patch 文件**与**你那个包里**。
 
-> **名字的例外**:`desktop` 这个名字被保留给官方 Electron 应用(CLI 直接拒绝 boot 与 config-dump,`README.md:20`;`lib/bin.js:36`)。**做 profile 产品时,别碰这个名字。**
+> **名字的例外**:`desktop` 这个名字被保留给官方 Electron 应用（`0.3.0-rc.4` `lib/bin-W6I3O0EG.js:35` 直接拒绝 CLI 启动与 `dsh plugin --profile desktop`）。**做 profile 产品时,别碰这个名字。**
 
 ## 2. 入桶判据
 
@@ -57,7 +57,7 @@ budget: 160
 | 卡 | 产品 | npm 月下载 | ★(2026-10-31) | 判据 | 形态 | **能借鉴什么** |
 |---|---|---|---|---|---|---|
 | [`界面套件`](./12_界面套件-dsh-codex-ui.md) | `MichengAI/dsh-codex-ui` | **119,610** | 250 | F1(单包多模块)·F2·F3(默认值/共存) | 2.0.9 inserts six rows; theme/composer/sidebar have different probe/activation/cleanup lifecycles | theme final dispose doesn't run probe-failure restore; composer activates before async probe; settings 0 DOM is local branch only; sidebar/settings skin retain DOM/CSS coupling |
-| [`视觉资产`](./18_视觉资产-dsh-wallpaper-engine.md) | `elysia395/dsh-wallpaper-engine` | **109,268** | 4,189 | F1(外观层)·F2·F3(预设分发) | v1.4.0 main + 7 packages/rows; Scene/Web/Video/custom assets; versioned preset snapshots; zero tool/prompt contract | 1.4.0 has no glass row; better-sidebar optional; preset obsolete schema refuses migration; WebGL/ffmpeg behavior needs actual hardware runtime verification |
+| [`视觉资产`](./18_视觉资产-dsh-wallpaper-engine.md) | `elysia395/dsh-wallpaper-engine` | **109,268**（10-31） | **10,216**（12-19） | F1(外观层)·F2·F3(预设分发) | v1.4.0 main + 7 packages/rows; Scene/Web/Video/custom assets; versioned preset snapshots; zero tool/prompt contract | 1.4.0 has no glass row; better-sidebar optional; preset obsolete schema refuses migration; WebGL/ffmpeg behavior needs actual hardware runtime verification |
 | [`全家桶`](./11_全家桶-dsh-web.md) | `zhu1090093659/dsh-web` | **99,694** | 9,865 | F1·F2·F3(四项全中) | private root wrapper + aggregate bundle + family/satellite packages | aggregate manifest 生成 patch/exports/metadata；package、bundle roster 与 row enabled 是不同状态；family 更新与退役出口协同 |
 | [`闭环装配`](./17_闭环装配-better-session.md) | `morlay/dsh-plugin` | **8,561** | 9 | F1(闭环)·F2·F3(行+配置同居) | npm 0.1.10 tarball 将五个 exact deps/patch rows 与 SQLite default 组合；README 描述 edit/retry/rewind/fork | 发布 patch 可供 assembly review；session schema/状态迁移/事务和 side-effect safety 是 DOC/OPEN；preset sibling 不归本 bundle |
 | [`组合包`](./13_组合包-dsh-suite.md) | `STARDUSTLC666/dsh-suite` | **8,230** | 3 | F1·F2·F3(默认值/更新) | 0.9.1: 18 exact direct deps + 18 patch rows/defaults; same-package updater with profile-scoped prefs and gated updates | direct pins ≠ transitive lock; owner-aware suite member suppression; compensating old-version restore has crash window; defaults remain overridable by higher patches |
@@ -72,16 +72,16 @@ budget: 160
 
 ### 坐标(复现入口)
 
-| 卡 | repo | npm 包名 | 目录条目 | 装法(0.2.x) | 已挖 | 未挖 |
+| 卡 | repo | npm 包名 | 目录条目 | 装法(0.2.x/0.3.x) | 已挖 | 开放验证项 |
 |---|---|---|---|---|---|---|
-| `界面套件` | `MichengAI/dsh-codex-ui` | `@michengai/dsh-codex-ui@2.0.9` | `MichengAI__dsh-codex-ui.yml` (`ui`) | README: `dsh plugin --profile web add …` → 重启 → 硬刷新（未实测） | `_证据/01_产品聚合-原始挖掘.md` §三；`_证据/10_界面套件-dsh-codex-ui-源码复核.md` | theme dispose/root cleanup、composer probe timing、DOM selector compat、real browser disable/unmount、ds-bot conflict detection |
-| `全家桶` | `zhu1090093659/dsh-web` | `@linxin666/dsh-web-all`(聚合)+ 20 个 `@linxin666/dsh-*` | `zhu1090093659__dsh-web-ui--packages-dsh-web-ui-all.yml` (`ui`) | `dsh plugin --profile web add @linxin666/dsh-web-all@latest` → **重启** `dsh web`;或 GitHub 源(二选一) | `_证据/01_产品聚合-原始挖掘.md` §二 | 聚合包最终 bundle 数;patch 是追加还是改 `dsh-web-app` 的行 |
-| `组合包` | `STARDUSTLC666/dsh-suite` | `@stardustlc/dsh-suite@0.9.1` | `STARDUSTLC666__dsh-suite.yml` (`workflow`) | README: desktop/web profile add → 重启（未实测） | `_证据/01_产品聚合-原始挖掘.md` §三；`_证据/09_组合包-dsh-suite-源码复核.md` | consumer lock/transitive graph；manual/auto updater recovery 在真实 profile 中的实际恢复；18 package 的 runtime compat |
-| `视觉资产` | `elysia395/dsh-wallpaper-engine` | `dsh-plugin-wallpaper-engine@1.4.0` | `elysia395__dsh-wallpaper-engine.yml` (`theme`) | README: web/desktop profile add；装前退出 DSH（未实测） | `_证据/03_视觉资产-原始挖掘.md`；`_证据/11_视觉资产-dsh-wallpaper-engine-源码复核.md` | WebGL/GPU/ffmpeg runtime；preset obsolete schema UX；eight-package teardown；与其它 skin/sidebar 的共存 |
-| `闭环装配` | `morlay/dsh-plugin` | `@morlay/better-session@0.1.10` | **无**（目录外） | README: `dsh plugin --profile web add "@morlay/better-session"`（未实测） | `_证据/02_产品形态-原始挖掘.md` §三；`_证据/07_闭环装配-better-session-源码复核.md` | 0.1.10 source provenance；五个依赖的行为兼容；session schema/transactions/workspace ownership/recovery |
-| `接管套件` | `sidleo/dsh-plugins-plus` | `@sidleo3/dsh-plugins-plus` | **无**（目录外） | `dsh plugin --profile <profile> add @sidleo3/dsh-plugins-plus` → 重启 | `_证据/02_产品形态-原始挖掘.md` §一 | 接管引擎的 pre-step 时序；`/api/…/log` 字段 |
-| `套件市场` | `Sivan757/dsh-agent-plugins-market` | `dsh-agent-plugins-market` | `Sivan757__dsh-agent-plugins-market.yml` (`market`) | README: `dsh plugin --profile <name> add …` → 重启（未实测） | `_证据/02_产品形态-原始挖掘.md` §二；`_证据/05_套件市场-dsh-agent-plugins-market-源码复核.md` | 十种 layout 各自验证深度；OAuth provider lifecycle；hook executor trust boundary；用户 state 恢复 |
-| `聚合补丁` | `hyzyn/dsh-plugin-kit` | `@hyzyn/dsh-all@0.1.73` + 11 pinned members + transitive `dsh-kit` | `hyzyn__dsh-plugin-kit--packages-*.yml`(成员逐包) | README: `dsh plugin --profile web add @hyzyn/dsh-all` → 重启（未实测） | `_证据/01_产品聚合-原始挖掘.md` §三；`_证据/08_聚合补丁-dsh-all-源码复核.md` | duplicate row behavior、部分依赖安装恢复、Profile UI error paths、README impact matrix 对实际成员权限的准确性 |
+| `界面套件` | `MichengAI/dsh-codex-ui` | `@michengai/dsh-codex-ui@2.0.9` | `MichengAI__dsh-codex-ui.yml` (`ui`) | README: `dsh plugin --profile web add …` → 重启 → 硬刷新（未实测） | `_证据/10_界面套件-dsh-codex-ui-源码复核.md` | theme dispose/root cleanup、composer probe timing、DOM selector compat、ds-bot conflict |
+| `全家桶` | `zhu1090093659/dsh-web` | `@linxin666/dsh-web-all`(聚合)+ 20 个 `@linxin666/dsh-*` | `zhu1090093659__dsh-web-ui--packages-dsh-web-ui-all.yml` (`ui`) | `dsh plugin --profile web add @linxin666/dsh-web-all@latest` → **重启** `dsh web` | `_证据/04_全家桶-dsh-web-源码复核.md` | 隔离 `[RUN]` 家族升级与 tombstone 退役迁移 |
+| `组合包` | `STARDUSTLC666/dsh-suite` | `@stardustlc/dsh-suite@0.9.1` | `STARDUSTLC666__dsh-suite.yml` (`workflow`) | README: desktop/web profile add → 重启（未实测） | `_证据/09_组合包-dsh-suite-源码复核.md` | consumer transitive graph；auto updater crash recovery；18 包运行兼容 |
+| `视觉资产` | `elysia395/dsh-wallpaper-engine` | `dsh-plugin-wallpaper-engine@1.4.0` | `elysia395__dsh-wallpaper-engine.yml` (`theme`) | README: web/desktop profile add；装前退出 DSH（未实测） | `_证据/11_视觉资产-dsh-wallpaper-engine-源码复核.md` | WebGL/GPU/ffmpeg runtime；preset obsolete schema UX；8 包 teardown |
+| `闭环装配` | `morlay/dsh-plugin` | `@morlay/better-session@0.1.10` | **`off-registry`**（注册表外） | README: `dsh plugin --profile web add "@morlay/better-session"`（未实测） | `_证据/07_闭环装配-better-session-源码复核.md` | 0.1.10 source provenance；5 依赖行为兼容；session schema/transactions/recovery |
+| `接管套件` | `sidleo/dsh-plugins-plus` | `@sidleo3/dsh-plugins-plus@0.2.0` | **`off-registry`**（注册表外） | `dsh plugin --profile <profile> add @sidleo3/dsh-plugins-plus` → 重启 | `_证据/06_接管套件-dsh-plugins-plus-源码复核.md` | 0.2.0 tarball↔source provenance 对齐；planner/rollback/migration 源码复核 |
+| `套件市场` | `Sivan757/dsh-agent-plugins-market` | `dsh-agent-plugins-market@0.13.0` | `Sivan757__dsh-agent-plugins-market.yml` (`market`) | README: `dsh plugin --profile <name> add …` → 重启（未实测） | `_证据/05_套件市场-dsh-agent-plugins-market-源码复核.md` | 10 种 layout 各自验证深度；OAuth 生命周期；hook executor 信任边界 |
+| `聚合补丁` | `hyzyn/dsh-plugin-kit` | `@hyzyn/dsh-all@0.1.73` + 11 pinned members + transitive `dsh-kit` | `hyzyn__dsh-plugin-kit--packages-*.yml`(成员逐包) | README: `dsh plugin --profile web add @hyzyn/dsh-all` → 重启（未实测） | `_证据/08_聚合补丁-dsh-all-源码复核.md` | duplicate row behavior；部分依赖安装恢复；Profile UI 错误路径 |
 
 ## 4. Profile 设计检查清单
 
@@ -102,7 +102,7 @@ budget: 160
 **结论先说**:这一桶天然薄——profile 级产品的作者通常有三条去路(DIY 一个桌面壳、发单个插件、或被上游收编),留下来的多是 npm 下载高、星标低的"打包型"产品。**2026-10-31 用 npm 反向普查**(见下表)补了 3 张:接管型 / 进口型 / 闭环型,三种都不是"再加一个聚合包"。
 
 
-**方法**:对 7,924 条注册表描述做正则召回(`全家桶|整套|开箱即用|一键装齐|发行版|distribution|all-in-one|suite|一整套`),再按 F1–F3 逐条过。
+**方法**：2026-10-31 历史普查对当时全表做正则召回（`全家桶|整套|开箱即用|一键装齐|发行版|distribution|all-in-one|suite|一整套`），再按 F1–F3 逐条过；截至 Sync 0009（`edb224dca`，2026-12-19）注册表已增至 **16,390 条**，新一轮垂直发行版（`ECNU/EduWork`、`omnimux-ai/omnimux-client`）均自带桌面壳归入 `shell/` 侧。
 
 | 候选 | 命中什么 | 判定 |
 |---|---|---|
@@ -126,7 +126,7 @@ budget: 160
 - [ ] `dsh-web` 之外的**企业内部分发**:把 profile 当交付物(环境码/模板/锁定 bundle 列表)的实践——候选 `@huaweidevtools/aishell-dsh-base`(月 1,386,**未过门槛**,待看它的 base layer 语义)
 - [ ] **发行版 overlay**:`amplifthq/oh-my-dsh`(★16 / 月 481)自称"overlay, not a fork"、装两个独立 profile——**两头都差一点**,先判它算 profile 还是 shell
 - [ ] 官方 `desktop` profile 的**包结构**(它是唯一由上游自己交付的 profile 产品,可当"官方怎么做"的参照)
-- [x] 皮肤/预设这类**产品资产**已收:`18_视觉资产`(★4,189 / 月 109,268)证明外观是独立的产品形态;第二候选 `RevolutionLA/dsh-dream-skin`(★297 / 月 41,441)、`WYH66666666/DSH-Transparent-UI`(★428)见 BACKLOG
+- [x] 皮肤/预设这类**产品资产**已收:`18_视觉资产`（2026-12-19 实时 **★10,216** / 10-31 月下载 109,268）证明外观是独立的产品形态；原候选 `RevolutionLA/dsh-dream-skin` 仓库已 HTTP 404，`WYH66666666/DSH-Transparent-UI`（★428）见 BACKLOG
 
 **npm 反向普查(2026-10-31)**:`keywords:dsh-bundle` 有 322 个包;按月下载排前 20 后逐个人工判形态,过门槛且成卡的 3 个、进候选池的 4 个(见 [`BACKLOG`](../BACKLOG.md))。星标普遍 <20,说明**这类产品的"影响力"只能按下载看**。
 

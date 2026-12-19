@@ -2,25 +2,25 @@
 title: "生成式界面 · dsh-genui"
 domain: reshape-product
 kind: sample
-positioning: "pinned 0.15.0 source renders `dsh-ui` fences via DOM; npm artifact provenance and action trust unverified."
-takeaway: "在 pinned 0.15.0 source 中，DOM fence 是扩展机制而非 DSH native fence slot；但历史卡 npm artifact 未 pin 对齐。Schema/test 存在不构成安全、action 授权或恢复实测。"
+positioning: "pinned 0.16.0（原 0.15.0）source：60 组件白名单、≤1.6KB 提示+64KB SKILL.md、DOM 围栏 + render_ui 第二通道；无 iframe 沙箱。"
+takeaway: "声明式 JSON 白名单 + 同源 React 树（60 组件、≤1.6KB 系统提示 + 64KB 按需 skill + render_ui 第二通道）；无 iframe/CSP 隔离，对照 22_沙箱生成界面。"
 read_when: "要让模型输出可交互组件；或要设计容错的内容协议。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 生成式界面 · dsh-genui:把回复本身变成产品界面
 
-> **研究范围**：固定目标 source commit [`e00bdcf`](https://github.com/omdsh-dev/dsh-genui/commit/e00bdcfbf7d4492afc95d5e52af350d6b68882c6)（签名 verified；manifest package version `@changfenhuang/dsh-genui@0.15.0`），DSH 对照 `dsh-v0.2.1-rc.3` / commit `1f81c047…`。历史卡只给过宽 DSH version range，未给确切 npm version；因此本次 pin 只能归结论到仓库 source commit，npm 0.15.0 tarball 与该 commit 的 provenance 尚未证明。完整分源见[`07 源码复核`](./_证据/08_生成式界面-dsh-genui-源码复核.md)。
-> **证据成熟度**：pinned `0.15.0` 源码/test declarations 可作有限机制参考；发布 artifact 对齐、性能/成本、安全隔离及 runtime 行为不作断言。无 `[RUN]`，CI 只记录 workflow 配置，未查询 same-SHA run 状态。
-> **类**:`2` 内容形态 · **层**:3（槽位/内容）+ 4（身份/模型表达） · npm 近 30 天 48,798 / ★ 827（2026-10-31）
-> **一句话**：pinned source 以 DOM assistant-fence observer 实现 `dsh-ui` JSON 渲染；它不是 DSH 提供的 fence-level native slot。发布包版本与这份源码的精确对应仍待证明。
-> **借鉴价值（限 pinned source）**：**① 对 DOM fence 明确承认与 native slot 不同的耦合/清理合同；② strict schema 与节点级 fallback 可作为内容协议设计线索，但不能由 README 推安全或 node/action 上限；③ action payload 是模型事件，不等于用户授权、业务确认或幂等执行；④ unknown/invalid fence 保留可读 Markdown；⑤ Theme CSS/token ownership 需覆盖部分 surfaces 与不同失败/卸载路径。**
+> **研究范围**：2026-12-19 同步至 **`@changfenhuang/dsh-genui@0.16.0`**（commit `382a4a61`，2026-11-18，另见 `_digested/view_ui/inline-genui/01-genui.md`）；原固定版本复核锚点 `0.15.0`（commit [`e00bdcf`](https://github.com/omdsh-dev/dsh-genui/commit/e00bdcfbf7d4492afc95d5e52af350d6b68882c6)，完整分源见[`08 源码复核`](./_证据/08_生成式界面-dsh-genui-源码复核.md)）保留作历史对照。未运行目标构建与浏览器 e2e。
+> **证据成熟度**：`0.16.0`（`382a4a6`）的 60 组件注册表、`≤1.6 KB` 系统提示 + `64 KB` 按需 `SKILL.md`、`render_ui` 第二通道、同源 DOM 渲染与无 iframe 沙箱安全边界均为固定源码 `机制参考`；历史 `0.15.0` tarball provenance 缺口留档，无 `[RUN]`。
+> **类**:`2` 内容形态 · **层**:3（槽位/内容）+ 4（身份/模型表达） · **★ 1,172 / npm 60,443**（2026-12-19 实时；2026-10-31 快照 `827★ / npm 48,798`）
+> **一句话**：以声明式 JSON 协议（60 组件、`≤1.6 KB` 常驻系统提示 + `64 KB` 按需 `SKILL.md`）加宿主同源 React 渲染器实现生成式界面（主通道为 DOM `dsh-ui` 围栏观察器，第二通道为 `render_ui` 工具 + 会话面板 dock）——与 [`22_沙箱生成界面-dsh-visualize`](./22_沙箱生成界面-dsh-visualize.md) 构成「声明式同源组件 vs 不透明 iframe 沙箱 HTML」的路线对照。
+> **借鉴价值**：**① 系统提示压到 ≤1.6 KB、把 64 KB 组件字典外置为按需 `SKILL.md`，解决每轮 token 膨胀；② 主通道（DOM 围栏）+ 第二通道（`render_ui` 工具/dock 面板）共享同一 `processGenuiSpec` 修复流水线；③ strict JSON 白名单与节点级 `partialRepairGenuiSpec` 容错不是浏览器沙箱——无 iframe 隔离，mermaid/ECharts 渲染绕过即同源失守；④ action payload 只是 `[genui-action]` 用户消息，不等于授权或幂等保证。**
 
 > **样本档案**
-> **repo**:[`omdsh-dev/dsh-genui`](https://github.com/omdsh-dev/dsh-genui) · **npm**:`@changfenhuang/dsh-genui` · **审计 source version**:`0.15.0`（历史卡 npm pin 未对齐）
+> **repo**:[`omdsh-dev/dsh-genui`](https://github.com/omdsh-dev/dsh-genui) · **npm**:`@changfenhuang/dsh-genui`（**警惕**：非 scoped `dsh-genui` 是无关的 Vue/OpenTiny 包） · **同步版本**:`0.16.0`（`382a4a6`；原复核 `0.15.0`）
 > **目录条目**:`data/plugins/omdsh-dev__dsh-genui.yml`(`ui`)
-> **文档装法**:README 指示 `dsh plugin --profile web add @changfenhuang/dsh-genui`；旧 scope remove/reinstall 主张未复现
-> **证据链**：协议/schema、stream/fallback、action、theme、tests/CI 定义及 DSH 接缝见[`07 源码复核`](./_证据/08_生成式界面-dsh-genui-源码复核.md)。
+> **文档装法**:`dsh plugin --profile web add @changfenhuang/dsh-genui` → 重启宿主并刷新页面
+> **证据链**：原 `0.15.0` 复核见[`08 源码复核`](./_证据/08_生成式界面-dsh-genui-源码复核.md)；`0.16.0`（`382a4a6`）源码增量同步自 `_digested/view_ui/inline-genui/01-genui.md`。对照沙箱路线见 [`22_沙箱生成界面-dsh-visualize`](./22_沙箱生成界面-dsh-visualize.md)。
 
 ---
 
@@ -39,14 +39,13 @@ updated: 2026-10-31
 
 | 主张/机制 | 固定 source / DOC 证据 | 边界 |
 |---|---|---|
-| 当前 source identity | repo `omdsh-dev/dsh-genui` commit `e00bdcf…`；manifest `@changfenhuang/dsh-genui@0.15.0` | 历史卡没有 npm exact version；tarball→commit provenance 未确认 |
-| Extension point | README/代码用 assistant DOM `dsh-ui` fence observer | 不是 DSH native fence-level slot；有 DOM patch/lifecycle coupling |
-| Schema/fallback | SKILL.md + schema/root/guard tests；invalid/unrecognized fences fallback markdown | 本次只读未跑；不由此推出 node count/byte/latency budgets |
-| Actions | README/tests describe action payload, disabled controls, debounce/feedback | payload is model event, not authorization/confirmation/idempotency guarantee |
-| Trust | whitelist nodes, no eval/script claims, trusted host-controlled map/style inputs | 未证明 CSP/origin isolation/sandbox 或所有 URL schemes 被拒绝 |
-| Streaming/error recovery | Tests cover partial fence/render/repair/fallback and RAF cleanup | 测试源存在不是运行结果；异步 asset-load errors/全卸载无泄漏未证明 |
-| Cost / performance | README estimates 200–800 tokens/fence and performance phrases | 作者估计/宣称；本轮未复算/测量 |
-| Tests / CI / RUN | 测试与 workflow 配置存在；本次无运行 | same-SHA run 未确认成功，不宣称 CI green |
+| 当前 source identity | 同步至 `omdsh-dev/dsh-genui@0.16.0`（commit `382a4a6`，33,821 行 TS/TSX、161 spec）；原 `0.15.0` 复核留档于 `08` memo | `0.15.0` 历史卡 npm provenance 未补，以 `0.16.0` 源码为主 |
+| 组件与提示词分层 | **`COMPONENT_SCHEMAS` 60 个组件类型**（27 diagram kind、14 ECharts preset）；每轮系统提示 `genui:fence` 压在 **≤1.6 KB**（tests 钉 ≤1,600 字符），完整组件字典放随包 **64 KB `SKILL.md`**（rank 600 按需加载） | 复杂 UI 实际成本为“1 次 skill + 1 次 `validate_dsh_ui` + 1 次正文”，非零成本 |
+| 双通道渲染 | 主通道为 DOM `dsh-ui` 围栏观察器（`createRoot` 挂宿主 DOM）；**第二通道为 `render_ui` 工具**（宽松 `{ spec }` schema，`tool.call.toolview` 渲染并同步推至 `conversation.input.dock` 面板）+ `dsh-go` 原生桥 | DOM 通道依赖宿主 markdown class，不是 native fence slot；`render_ui` 工具卡片自身未装 `GenuiActionContext`，按钮动作经面板回传 |
+| Schema/fallback | `processGenuiSpec` 别名归一→确定性修复→校验→`partialRepairGenuiSpec` 逐错丢坏节点（上限 200 节点 / 8 层）；根不可修退回原代码块 + 诊断条；回合尾 `fence-feedback` 最多 `steer` 2 次 | 未实测运行；首次围栏后会 idle 预取 ~1.25 MB gzip 的 mermaid + three |
+| Actions | 正文/面板经 `conversation.send` 发 `[genui-action] <name> <JSON>` 用户消息；quiz 带 `correct` 本地判题；仅 slider 有 debounce | payload 是用户消息，非业务授权或幂等保证；`inputType:password` 配独立 `action` 仍可回传模型 |
+| Trust | 声明式 JSON 白名单、无 `eval`/`innerHTML`、`svg` 走 `data:image/svg+xml` 进 `<img>`；**直接挂载宿主同源 DOM，无 iframe/CSP 隔离** | mermaid 正则复检与 ECharts 清洗若被绕过即宿主同源失守；图片/音视频 URL 可外链打点。需要强隔离请看 [`22_沙箱生成界面`](./22_沙箱生成界面-dsh-visualize.md) |
+| Tests / CI / RUN | `0.16.0` 含 161 份 spec（28,655 行）与 `scripts/e2e.mjs` / `e2e-visual.mts`；本轮未运行 | 无 `[RUN]`，不宣称实机通过 |
 
 ---
 
@@ -120,8 +119,8 @@ README 的约束包括白名单节点、no `eval`/script injection、密码密�
 
 | 证据类型 | 当前结论 |
 |---|---|
-| 采用信号 | npm 月下载 48,798 / ★827（2026-10-31），不代表用户数或运行质量 |
-| Source pin | GitHub `e00bdcf…`, repository `package.json` 0.15.0；npm tarball/gitHead provenance 未对齐 |
+| 采用信号 | **★ 1,172 / npm 月下载 60,443**（2026-12-19 实时；2026-10-31 快照 `827★ / npm 48,798`），不代表用户数或运行质量 |
+| Source pin | 同步 `0.16.0`（commit `382a4a6`，60 组件、`≤1.6 KB` 提示 + `64 KB` `SKILL.md`、`render_ui` 第二通道）；原 `0.15.0`（`e00bdcf`）复核见 `08` memo |
 | README claims | `dsh-ui` protocol、action/UI behavior、token/performance estimates；是文档主张，性能数字未测 |
 | Source/tests | Schema/guard, DOM fence lifecycle, feedback/debounce/theme tests were read; no target tests run |
 | CI/RUN | workflow has configured current/legacy Node+DSH lanes; same-SHA run 未查询或引用成功；本轮无 install/build/test/run |
@@ -141,7 +140,8 @@ README 的约束包括白名单节点、no `eval`/script injection、密码密�
 | JSON UI 控件可以触发 agent action | 将无 receiver 的控件渲染为 disabled；本地筛选/排序不需要回模型则留本地。业务层另实现权限/确认/幂等。 | `[DOC][TEST]` README/API 描述 action/debounce/local interactions，测试集有 action/debounce/fence feedback；没证据证明 CSRF、idempotency、confirmation 或 auth gate。 | 避免 dead-click 和不必要模型往返；代价是分清 view event 与带副作用业务命令。 | 为 action 设权限 owner、confirmation policy、request id/dedup、rate/size limits、error feedback。 | action payload 是模型事件，不是权限已确认；本轮无 runtime dispatch。 | 将 UI action 直接当授权命令会导致重复/越权副作用。 |
 | UI 资源按需加载以减小首屏 | 懒加载重渲染引擎时，为 route/network/init failure 提供局部占位/重试；与 JSON fallback 分开。 | `[SRC-TARGET]` README/source 存在 ECharts/Mermaid/3D asset loading paths/tests；未验证加载失败后是否回 markdown。 | 缩短首屏；代价是引入 chunk/route/cache 生命周期与失败态。 | 测试网络失败、缓存失效、组件卸载中断、重试以及版本不匹配。 | 流式/invalid-fence fallback 不覆盖 engine chunk failure。 | 加载失败留下空白块却没有重试，用户误认为模型没回答。 |
 | 内容 UI 需要接入宿主皮肤 | 只暴露 scoped plugin tokens，并把不同 surface（card/table）单独建模，避免写宿主全局 token。 | `[SRC-TARGET]` README/token chain 与 pinned CSS/source；其 owner/selector scope 未逐声明穷尽。 | 降低主题冲突并保留不同 surface 层次；代价是建立稳定 alias contract。 | 给 tokens 做 namespace、fallback、disable/reset test 与 host theme matrix。 | 不能声称“一变量控制所有表面”或所有 theme lifecycle 已清理。 | 全局 token 覆盖会污染宿主/兄弟插件，卸载后残留样式。 |
-| 内容协议被宣传为“安全 UI” | 将白名单/无 eval 称为约束层；是否是 sandbox 要单独证明 origin、CSP、外部资源、action boundary。 | `[DOC]` README security promises；本次无源码证据证明 iframe/CSP/origin sandbox。 | 诚实披露信任范围；代价是有些节点类型需禁用或代理。 | 绘制模型输入→renderer→外链/host action 的信任边界，测试 URL schemes 和 CSP。 | 当前不能断言无外部请求、无 XSS 或隔离。 | 用户将“zero eval”误读为 sandbox，暴露 host/session 数据。 |
+| 内容协议被宣传为“安全 UI” | 将白名单/无 eval 称为约束层而非沙箱；需要执行不可信 HTML/JS 或强同源隔离时，改用不透明来源 iframe + CSP 架构。 | `[SRC-TARGET]` `0.16.0` `dom-fence.tsx:1310-1333` 直接 `createRoot` 挂宿主同源 DOM、无 iframe 沙箱；对照 [`22_沙箱生成界面`](./22_沙箱生成界面-dsh-visualize.md)。 | 诚实披露信任范围；同源渲染换来完整主题/可访问性/类型校验，代价是 mermaid/ECharts 绕过即同源失守。 | 绘制模型输入→renderer→外链/host action 的信任边界；高敏环境切换到 `<iframe sandbox="allow-scripts">` 路线。 | 当前 `0.16.0` 图片/音视频 URL 可外链打点，`password` 配独立 action 仍可回传模型。 | 用户将“zero eval”误读为 sandbox，暴露 host/session 数据。 |
+| 60 组件的 schema 会把每轮系统提示撑爆 | 常驻系统提示只留 ≤1.6 KB 的协议规则与 MUST 约束，完整 64 KB 组件字典通过 `skills.registerProvider` 作为 bundled skill 按需加载。 | `[SRC-TARGET]` `0.16.0` `src/plugin/index.ts:131-161,252-281` + `SKILL.md`（429 行 / 64 KB）+ `tests/plugin-genui.spec.ts:141-170`。 | 普通纯文本对话不背 64 KB 上下文税；代价是复杂 UI 需多一次 skill 加载与 `validate_dsh_ui` 工具步。 | 把协议短规则与完整组件词典拆分，并为“无 skill 工具宿主”保留压缩回退段。 | 若同名用户 skill 遮蔽 bundled skill，需由 `system-prompt/assemble` 钩子检测补齐。 | 把 60 组件 schema 全塞进 system prompt → 每轮对话固定燃烧上万 token。 |
 
 ---
 

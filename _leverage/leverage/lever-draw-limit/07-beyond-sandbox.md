@@ -2,17 +2,17 @@
 title: "沙箱之外：收紧与放松成本不对称"
 domain: draw-limit
 kind: card
-positioning: "沙箱之外：同一个缺口的收紧与放松，两者成本不对称。"
-takeaway: "重新围栏四规则 + 放绿灯五匹配 + 状态存放决策表。"
-read_when: "要在沙箱外再围一道，或要自动批准某类操作。"
+positioning: "沙箱之外：收紧与放松成本不对称，以及 0.3.0 多可写根落地后依然存在的读围栏断层。"
+takeaway: "重新围栏四规则 + 放绿灯五匹配 + 0.3.0 多根边界 + 跨平台读围栏与出站四件套。"
+read_when: "要在沙箱外再围一道、评估 0.3.0 多可写根，或解决 workspace-write 不拦读问题。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 07 · 沙箱之外:同一个缺口的两种利用——收紧与放松
 
-> **状态**:`observed` · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b` · **样本**:`DevilSpiderX/dsh-workspace-only-plugin`(回读 README/配置)+ `Fleey/dsh-workspace-folders`(回读 README + `src/approval.ts` 源码)
-> **坐标**:`DevilSpiderX/dsh-workspace-only-plugin`(仓库 **0.2.6**,npm 未发布)+ `Fleey/dsh-workspace-folders`(仓库 **0.1.0**,npm 未发布)
-> **一句话**:官方沙箱每会话只有一个工作区根,而「额外可写根」不在策略词汇里。同一个缺口,一个插件往里收(任何模式下越界都要裁决),一个往外放(读写目录的 `write`/`edit` **自动批准沙箱提权**)。两者都不是错的——**它们共同证明:缺一块策略词汇,既让收紧变贵,也让放松变得极其便宜。**
+> **状态**:`observed`(源码已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca` · **样本**:`DevilSpiderX/dsh-workspace-only-plugin@5a41d251a5d3bbf829da052e9c0f200abcccbbc7` + `Fleey/dsh-workspace-folders@e628a67b208dd3a9efe94897b0bbb2f88bfe6bb2` + 个人 Agent 读围栏/出站四件套对照
+> **坐标**:`DevilSpiderX/dsh-workspace-only-plugin@5a41d251a5d3bbf829da052e9c0f200abcccbbc7`(仓库 **0.2.6**,未发布)+ `Fleey/dsh-workspace-folders@e628a67b208dd3a9efe94897b0bbb2f88bfe6bb2`(仓库 **0.1.0**,未发布)
+> **一句话**:`0.2.x` 时官方沙箱每会话只有一个工作区根，催生了同缝反向的「重新围栏」与「自动批准提权」；**`0.3.0-rc.4` 已原生补齐多可写根（触发本卡复核条件）**，但官方沙箱依旧**只拦写不拦读**（Windows/macOS/Landlock 读围栏断层），迫使个人 Agent 生态转向原生 Linux `bwrap --tmpfs` 与出站安全四件套。
 
 ## 1. 命题
 
@@ -87,7 +87,17 @@ updated: 2026-10-31
 | 损坏处理 | — | **拒绝加载并指出文件路径,绝不用空列表覆盖** |
 | 默认方向 | 越界 → 拒绝 | 越界写 → 自动批准(仅限读写目录) |
 
-**两者共享同一个前提**:沙箱是「工作区根 + 提权」的二值结构,没有「多个根、各自权限」的表达。这个前提一天不改,这两种插件就一天不会消失。
+**两者共享同一个历史前提**（`0.2.x` 单工作区根）。而 `0.3.0-rc.4` 的演进让这对样本呈现出极清晰的分叉结局——见 §3.4。
+
+### 3.4 `0.3.0-rc.4` 复核触发：多可写根原生化，但「读围栏断层」接棒成为最大缺口 `[SRC-DSH]` + `[CARD]`
+
+本卡 §10 曾预言：「官方若给 `SandboxExecutionPolicy` 加多可写根，这两个插件的存在理由将被重写」。**该触发条件已在 `@deepseek-ai/dsh@0.3.0-rc.4` 落地**：
+
+- **被原生吸收的一半（写侧多根）**：`dsh-sandbox-policy@0.3.0-rc.4` 新增配置 `additionalWritableRoots`（`README.md:49`）与插件运行时 API `ctx.sandboxPolicy.registerWritableRoot(session, directory)`（`README.md:57`、`lib/types/index.d.ts:125`），并配套 `@deepseek-ai/dsh-sandbox-policy-git`（自动为 linked Git worktree 授予共享 `.git` 目录写权）与 `@deepseek-ai/dsh-sandbox-windows-acl`（Windows 低完整性受限令牌 + 能力 SID ACE）。`workspace-folders` 为 `write`/`edit` 做的“审批层预批准绕路”因此在非 Windows 宿主上已被原生策略吸收——**但在 Windows 上沙箱子进程仍忽略 `additionalWritableRoots`，且运行时注册不持久化、不跨子代理继承**。
+- **未被吸收的一半（读侧与 Full access）**：`workspace-only` 覆盖 `read`/`glob`/`grep` 与 `danger-full-access` 下敏感路径拦截的理由不仅没消失，反而被个人常驻 Agent 放大为全生态最痛的**跨平台读围栏断层**：
+  - `dsh-sandbox-local@0.3.0-rc.4` 与 `dsh-sandbox-windows-acl@0.3.0-rc.4` 实核表明：`workspace-write` 在 **macOS Seatbelt**（allow-default + `(deny file-write*)`）、**Windows ACL**（明言 `reads stay unconfined`）与 **Docker Landlock** 下**只拦写不拦读**；
+  - [`view_personal_agent`](../../../_digested/view_personal_agent/README.md) 源码审计中，`Fei-Craft/DS-Bot@7963e66a`、`MJ-CJM/DSH-Bot@4f08cf12`、`BotHarness/DeepSeekBot@b296cac7` 与 `modelflare-ai/AnyModelBot@06b05e26` 全部撞上同一堵墙——只有原生 Linux **`bwrap --tmpfs <dataDir>`** 能隐藏宿主密钥/数据库/他 Bot 记忆（`AnyModelBot` `src/agent/host.ts:1022-1121` 另配 `/proc` 进程树防子进程自批）。
+- **当读隔离与出站控制都在沙箱词汇之外时，个人 Agent 生态沉淀出四类沙箱外硬门禁**：① 跑在 LLM/PRoot 之外的 OS 原生 `SafetyGate`（`ccch1mneyyy/dsh-Go@3b9fbbbb` `SafetyGate.kt:8-350` 硬拒自身与 29 款金融 App）；② 凭据不进沙箱与 LLM 的盲填 Vault（`DeepSeekBot@b296cac7` `ask_secret`+`secret_http`/`secret_cli`；纯 Apache-2.0 蓝本 `n8n-io/nod@591788f6`）；③ 会话污点追踪 IFC + 内存不可序列化 5m TTL `OnceGrant`（`MJ-CJM/DSH-Bot@4f08cf12`）；④ 参数绑定 `HMAC-SHA256` 审批票据（`nano-muse/nanoMuse@f7d77524` `mcp_server.py:167-183`）+ 6 级说话人每回合 `tools.restrict` 动态剪枝（`roost-qq/dsh-roost@04af0822` `src/host.js:9264-9274,9838-9843`）。
 
 ## 4. 样本(对照)
 
@@ -109,7 +119,7 @@ updated: 2026-10-31
 | **影响力多大** | 两者在 2026-09-30 星标快照与 2026-09-12 下载快照中**均无记录**(新入库);npm 上 `dsh-workspace-only-plugin` / `dsh-workspace-folders` 均未发布(registry 查无)。本域按名引用均为 0。**因此本卡的入选依据是 E(同缝反向)与 G(机制已核),不是影响力 A/B/C/D**——这正是准入设计里「E 只能人工认定」的用途 |
 | **主要特点** | ①workspace-only:三键卡 + 默认拒绝 + 敏感路径永远询问 + 重复升权不跳过 + 会话级白名单 ②workspace-folders:五条匹配 + `allowed-once`(不是永久授权)+ 只覆盖 `write`/`edit` + 存储损坏时拒绝加载 |
 | **代价与失效条件** | ①workspace-folders 的目录列表可被手改(改完重启才生效),等于把边界写进一个 JSON ②`bash` 写入两边都不覆盖/只部分覆盖 ③workspace-only 的路径判定是启发式,符号链接与 `..` 需要规范化 ④两者都在「工具层」,直连 Node 的插件不受约束 |
-| **证据级别** | `[CAT]`(自述 + 源码)+ `[DSH]`(沙箱单根与提权语义);状态 `observed` |
+| **证据级别** | `[SRC-TARGET]`(`workspace-only@5a41d251`、`workspace-folders@e628a67b`)+ `[SRC-DSH]`(`0.3.0-rc.4` 多根与读围栏源码)+ `[CARD]`(个人 Agent ★★★ 源码卡);状态 `observed` |
 
 ## 6. 体验
 
@@ -230,7 +240,8 @@ updated: 2026-10-31
 
 ## 10. 开放问题
 
-- [ ] 官方会不会给 `SandboxExecutionPolicy` 加「多可写根 + 各自权限」?若加,这两个插件同时失去存在理由——这是本域最清晰的**复核触发条件**之一。
+- [x] ~~官方会不会给 `SandboxExecutionPolicy` 加「多可写根 + 各自权限」?~~ → **`0.3.0-rc.4` 已原生加入 `additionalWritableRoots` / `registerWritableRoot` / `dsh-sandbox-policy-git`**（仍无按根只读/读写读围栏，且 Windows 子进程忽略额外根）。
+- [ ] `dsh-sandbox-local` 未来是否会在 macOS Seatbelt / Windows ACL / Landlock 补齐**读围栏**，使普通宿主不必退化到命令词法正则或强依赖原生 Linux `bwrap`？
 - [ ] 「自动批准提权」是否应当被视为一种**策略变更**(而非体验优化)?若是,它就该像模式切换一样留下可回放事件——目前它只留下 `approval/asked` + `approval/decided`。
 - [ ] workspace-only 的白名单按主会话隔离,子代理继承快照——**继承的是权限还是目录**?两者的安全含义不同。
 - [ ] 「词法匹配 + 可选 realpath」这种双层结构,能否推广成通用做法?它把「默认便宜、需要时精确」做成了配置项。
@@ -239,13 +250,14 @@ updated: 2026-10-31
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；样本固定 `DevilSpiderX/dsh-workspace-only-plugin@5a41d251a5d3bbf829da052e9c0f200abcccbbc7`（v0.2.6）与 `Fleey/dsh-workspace-folders@e628a67b208dd3a9efe94897b0bbb2f88bfe6bb2`（v0.1.0，注：`engines.dsh` 上限 `<0.3.0`）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 沙箱策略有 `sandbox/mode` 事件、fold 与写路径 | `[SRC-DSH]` | `dsh-sandbox-policy/lib/types/index.d.ts:2-6` | 只证明策略面；不证明覆盖所有副作用 |
-| 工具前有 pre-execute、之后有 guard | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:47,512-524` | 逻辑门与 OS 沙箱是两层，不可互相替代 |
-| “沙箱之外还需要逻辑门/审批/审计” | `[OBS]` | 本章命题 | 经验判断；具体威胁模型需逐部署写 |
-| 样本的越界防护 | `[DOC]` | 样本 README/自述 | 未核实现 |
+| `0.3.0-rc.4` 沙箱支持 `additionalWritableRoots`、`registerWritableRoot(session, dir)`、`dsh-sandbox-policy-git` 与 `dsh-sandbox-windows-acl`，但仍仅限文件写、Windows 子进程忽略额外根且 Windows/macOS/Landlock 不拦读 | `[SRC-DSH]` | `dsh-sandbox-policy/README.md:49,57,162`、`lib/types/index.d.ts:58,81,125`；`dsh-sandbox-local/README.md`；`dsh-sandbox-windows-acl/README.md` | 运行时注册不持久化、不跨子代理继承 |
+| `workspace-only@5a41d251` 挂 `tools/pre-execute`，默认 `dialogTimeoutMs: 120_000`、`realpathCheck: false`，重复升权不跳过，白名单按血缘根存 `sessions/<rootSessionId>/whitelist.json` | `[SRC-TARGET]` | `src/host/index.js:30-49,103,115,154-160,237,539-552`、`src/host/ask.js:18,57`、`src/host/session-whitelist.js:3,23` | 属于工具层拦截，直连 Node fs 的宿主代码不受约束 |
+| `workspace-folders@e628a67b` 在 `tools/execute` 追踪目标并在 `approval/request`（`{ prepend: true }`）按五条件返回 `allowed-once`，配置落 `$DSH_HOME/workspace-folders.json` | `[SRC-TARGET]` | `src/index.ts:86-88`、`src/approval.ts:8-9,23,60-91`、`src/config.ts:16,34` | `bash` 不覆盖；在 `0.3.0-rc.4` 非 Windows 场景下核心写需求已被原生多根吸收 |
+| 跨平台 `workspace-write` 读围栏断层与个人 Agent 出站四件套（`bwrap --tmpfs` / `SafetyGate` / 盲填 Vault / IFC+`OnceGrant` / HMAC 票据+说话人剪枝） | `[CARD]` | `_digested/view_personal_agent/` ★★★ 源码卡（`AnyModelBot@06b05e26`、`dsh-Go@3b9fbbbb`、`DeepSeekBot@b296cac7`、`DSH-Bot@4f08cf12`、`nanoMuse@f7d77524`、`dsh-roost@04af0822`、`n8n-io/nod@591788f6`） | 原生 Linux `bwrap` 依赖容器外内核权限，Docker 默认退化为 Landlock |
+| “缺一块策略词汇既让收紧变贵，也让放松极便宜” | `[OBS]` | 本章对照归纳 | 经验判断；随上游补齐多根后在写侧已部分缓解，在读侧仍成立 |
 
-**未验证**：沙箱绕过路径、逻辑门与沙箱的优先级，均 `[OPEN]`。
+**未验证**：`dsh-sandbox-windows-acl` 与 `workspace-only` 叠加时的实际拦截优先级、以及多根下符号链接竞态实测，均 `[OPEN]`。

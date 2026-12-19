@@ -5,7 +5,7 @@ kind: guide
 positioning: "本册证据规程：分源标签、样本卡与机制卡的硬要求、tier/life/evidence 字段、变体门槛、索引门禁。"
 read_when: "要新增/修订本册样本或机制卡；或质疑某条断言有没有来源时。"
 status: living
-updated: 2026-11-01
+updated: 2026-12-19
 budget: 95
 ---
 # 证据规程（本册）
@@ -19,7 +19,7 @@ budget: 95
 |---|---|---|
 | `[DOC]` | 目标仓库 README/docs/CHANGELOG 的主张 | 作者声称什么；**不**证明实现如此 |
 | `[SRC-TARGET]` | 目标仓库固定 commit 的实现 | 该版本代码怎么走；不证明发布物字节一致 |
-| `[SRC-DSH]` | 本机 DSH `0.2.1-rc.3` 发行包 | 宿主契约/默认值；不证明其它宿主版本 |
+| `[SRC-DSH]` | 本机 `@deepseek-ai/dsh@0.3.0-rc.4` 发行包（388 包；历史 memo 保留 `0.2.1-rc.3` 基线说明） | 宿主契约/默认值；不证明其它宿主版本 |
 | `[TEST]` | 目标仓库测试源码 | 覆盖意图；**不**证明测试通过 |
 | `[CI]` | workflow/check-run | 同 SHA 的 CI 结果才算；workflow 存在不算 |
 | `[RUN]` | 本轮实际执行（试验台或隔离实测） | 只能写做过的事，并给 R 号；未跑就写 `[RUN] None` |

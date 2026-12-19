@@ -7,7 +7,7 @@ takeaway: "不可变胶囊 + 内容键缓存 → 卖可复现，不卖断点续�
 read_when: "要一条可复现的多 agent 流水线，接受「不是断点续跑」。"
 status: observed
 also_in: "teams"
-updated: 2026-11-01
+updated: 2026-12-19
 tier: 典型
 life: unpublished
 evidence: L1
@@ -17,11 +17,11 @@ answers: Q4
 
 > **一句话**:把一次性多 Agent 调度升级成可生成、可保存、可治理、可观察、可恢复的 **workflow 胶囊**。
 > **边界**:1 同进程父子 · **过了哪些门**:C + D + G · **证据级别**:`observed`(源码逐文件读过)
-> **影响力**(2026-10-31 实时采样):**153★ / 11 fork**;catalog 82★ → ×1.9
+> **影响力**(2026-12-19 实时快照 [`health.md`](../../../../_digested/_data/health.md)):**160★**（13 fork）；catalog 82★ → ×2.0
 > **什么时候找它**:要一条**可复现**的多 agent 流水线,接受「不是断点续跑」
 
 > 导航:[样本索引](../../encyclopedia.md) · [域章程](../../00-map.md) · [三笔税机制谱](../../coordination/02-mechanisms.md) · [四道边界](../../coordination/01-taxonomy.md)
-> **证据链**：固定 `main@44b83c1`（0.1.2）的机制、版本门与偏差见[`03 源码复核`](../_证据/03-dsh_workflow-源码复核.md)。
+> **证据链**：固定 `main@44b83c1`（0.1.2，最新 tag `v0.1.4` 不在 `main` 上）的机制、版本门与偏差见[`03 源码复核`](../_证据/03-dsh_workflow-源码复核.md) 与 [`_digested/03-dsh-workflow`](../../../../_digested/view_workflow/multi-agent/03-dsh-workflow.md)。
 
 ## 设计思路
 
@@ -35,7 +35,7 @@ answers: Q4
 
 **必须准确表述的一点**:**「可恢复」= 从不可变快照整体重跑 + 按内容键回放结果缓存,不是断点续跑**;进程重启丢的是**控制面**（内存 runs、pause/resume、任务句柄），磁盘记录会留下 stale `running`，需 `--force` 处理。而且它**明说不替换**原生 `ctx.workflows`——它是包在 `dsh-subagent` 之上的一层,不是替代。
 
-**代价与失效**:`minDshVersion` 已存但全仓无比较逻辑（0.1.2 的 `dshVersion` 还是硬编码 `0.0.1-rc.2`）;多进程共用绝对 runDirectory 无锁;嵌套 workflow 与父共享 maxAgents/token 配额;trusted-local 的 `.ts` 走 Node 模块缓存,不热更。
+**代价与失效**：**0.2.x / 0.3.0-rc.4 只读路径 fail-closed**——插件要求 provider 声明 `capabilities.toolFilter`（`engine.ts:483`、`author.ts:40`），而 DSH `0.2.x` 与 `0.3.0-rc.4` 的 `SubagentCapabilities` 仅有 `agentOptions`/`agentPreset`/`outputSchema`/`depthLimit` 四键（`dsh-subagent/lib/types/types.d.ts:129-132`），导致两个只读内建 workflow（`/workflow review`、`parallel-investigation`）与 `/workflow create` 均在第一个子代理前直接抛 `"cannot enforce read-only tool filtering"`，仅 `readOnly: false` 的 inline workflow 可绕过；此外 `main` 停更于 `0.1.2`（`dshVersion` 硬编码 `0.0.1-rc.2`，peer `^0.0.1-rc.2`，tag `v0.1.4` 仅升至 `^0.1.3-alpha.1`），`minDshVersion` 已存但全仓无比较逻辑；多进程共用绝对 runDirectory 无锁；嵌套 workflow 与父共享 maxAgents/token 配额；trusted-local 的 `.ts` 走 Node 模块缓存，不热更。
 
 ## 三笔税与代价
 

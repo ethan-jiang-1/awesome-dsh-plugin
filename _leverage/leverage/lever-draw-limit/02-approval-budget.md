@@ -6,12 +6,12 @@ positioning: "审批预算：把「问几次」当成可耗尽的资源，硬拒
 takeaway: "八层管道模板 + 额度折算四前提 + 三条验收测试。"
 read_when: "要做审批/放行/免打扰；或你的审批已经让人开始无脑点同意。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 02 · 审批预算：把「问几次」当成可耗尽的资源
 
-> **状态**:`observed` · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b` · **样本**:`IamNewHands/dsh-approval-gate`(回读 README/`docs/GUIDE.md`/CHANGELOG)
-> **坐标**:`IamNewHands/dsh-approval-gate`(GitHub:`IamNewHands/dsh-approval-gate` · 仓库版本 **0.9.14** · ⚠️ npm 上的同名包属于 `moon09300731`,勿混)
+> **状态**:`observed`(源码已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca` · **样本**:`IamNewHands/dsh-approval-gate@a661be9334050b07b72041bb9c4ba4ee056c5c66`(源码 `src/index.mjs` / `src/classifier.mjs` 已核)
+> **坐标**:`IamNewHands/dsh-approval-gate@a661be9334050b07b72041bb9c4ba4ee056c5c66`(仓库版本 **0.9.14** · ⚠️ npm 上的同名包属于 `moon09300731`,勿混)
 > **一句话**:它不试图把策略写全,而是给「人工打断」记一本账——**硬拒免费、围栏一次、确认有额度、判定器只是预算花完后的兜底**。灾难由那层不可推翻的硬拒挡住,复杂度由「只加顺序、不加分支」压住。
 
 ## 1. 命题
@@ -97,7 +97,7 @@ README 把管道写成**顺序**,而不是优先级表:
 | **影响力多大** | ⚠️ **口径必须点名**:npm 包名 `dsh-approval-gate` 在 registry 里绑定的是 **`moon09300731/dsh-approval-gate`**(`latest` = 0.5.0,星标 83,快照下载 2,413 @ 2026-09-12),因此 `curl .../last-month/dsh-approval-gate` 得到的 **3,709** 是**那个仓库**的下载量;**本卡研究的 `IamNewHands/dsh-approval-gate`(0.9.14)不在 npm 上,没有可核的下载数**。两者是独立实现,不可混算。**注意**:本域内按名引用为 0（唯一命中是自身）,说明这一族的影响力**不体现在互相引用上**,只体现在安装量上 |
 | **主要特点** | ①硬拒不可推翻 ②围栏排在白名单与学习**之前**(一次追认不能把「下载」永久放行)③匹配锚定真实命令 ④按 `callId` 严格命中失败时回溯最近同名调用,**只影响给人看的说明,不参与硬拒/规则/快照判定** |
 | **代价与失效条件** | ①围栏是**文本特征匹配**,作者自陈「能被刻意混淆绕过,挡的是模型被诱导,不是定向攻击」②规则表会膨胀(39 条真实规则的维护成本)③判定器要联网,待审内容会离开进程 ④diff 快照占会话内存(界面显示 `2.9 KB · 3 条`,需手动清理) |
-| **证据级别** | `[CAT]` 为主,`[DSH]` 用于审批接缝语义;状态 `observed` |
+| **证据级别** | `[SRC-TARGET]`(`IamNewHands/dsh-approval-gate@a661be93` `src/index.mjs`、`src/classifier.mjs`)+ `[SRC-DSH]`(`0.3.0-rc.4`);状态 `observed` |
 
 ## 6. 体验
 
@@ -201,15 +201,15 @@ README 把管道写成**顺序**,而不是优先级表:
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。样本侧（`IamNewHands/dsh-approval-gate` 0.9.14）只回读 README/`docs/GUIDE.md`/CHANGELOG，标 `[DOC]`。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；样本固定 `IamNewHands/dsh-approval-gate@a661be9334050b07b72041bb9c4ba4ee056c5c66`（v0.9.14）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 审批是 `approval/request` 上的 waterfall，可返回 allow/ask/deny 或 `next()` | `[SRC-DSH]` | `dsh-user-approval/lib/types/types.d.ts:81` | 只证明接缝与返回类型；不证明样本的 waterfall 顺序 |
-| 工具执行前有 `tools/pre-execute`，可返回 deny | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:47,515-519` | 只证明可拦；不证明样本覆盖哪些工具、失败是否 fail-open |
-| 样本的“硬拒 → 人工 → 危险词 → 围栏 → … → 判定 → 学习”十二层直线 | `[DOC]` | 样本 README 的管道描述（本次未逐层读实现） | 层数与顺序可能随版本变化；无逐层源码核对 |
-| “硬拒不可被白名单覆盖、敏感路径不可被规则放行” | `[DOC]` | README 声明 | 未核实现；属于产品承诺，不是宿主保证 |
-| 样本在 `approval/request` 回答、不自己执行动作 | `[DOC]` | README/接缝自述 | 执行仍由官方审批服务与沙箱决定；未核是否有旁路 |
+| 审批是 `approval/request` 上的 waterfall，可返回 `allowed-once`/`rejected`/`cancelled`/`unavailable` 或 `next()` | `[SRC-DSH]` | `dsh-user-approval/lib/types/types.d.ts:81` | 只证明接缝与返回类型；不证明样本的 waterfall 顺序 |
+| 工具执行前有 `tools/pre-execute`，可返回 deny | `[SRC-DSH]` | `dsh-tools/lib/types/events.d.ts:17` | 只证明可拦；不证明样本覆盖所有工具路径 |
+| 样本挂在 `approval/request` 瀑布最前，定义硬类别（`deletion/credential/remote/system/bulk`）+ `neutral`，经 `hardDenyFacts` 先行拦截并按 `callId` 回溯真实参数 | `[SRC-TARGET]` | `src/index.mjs:4-23,360,707,3251,3423`、`src/classifier.mjs:30,53` | 仅核该 commit 源码；文本特征围栏仍可被混淆命令绕过 |
+| 判定器不可用且 `neutral` 已达 `riskyThreshold`（默认 3）时按会话隔离键直接 `allowed-once`（带前提 fail-open），否则按 `judgeFailureLimit` 静默拒绝后转人工 | `[SRC-TARGET]` | `src/index.mjs:1050,1815,3580-3608` | ⚠️ 源码实核默认 `judgeFailureLimit` 为 `config.judgeFailureLimit \|\| 3`（`:3595`），若配置 >1 仍会先静默拒绝再转人工，与 README 简化表述略有差 |
+| “30 天 897 条自动放行里 30 条误放、收紧后人工提示 147→178（+21%）” | `[DOC]` | 样本 README 历史日志统计 | 作者自报历史数据，非本轮独立重放 |
 | “问几次是可耗尽资源” | `[OBS]` | 本章命题 | 经验判断；本章已给可证伪条件 |
 
-**未验证**：判定器与学习层的实际行为、白名单/路径匹配的真实覆盖、用久后误放行率，均 `[OPEN]`；引用前应先固定样本 commit 做源码复核。
+**未验证**：规则表长期膨胀后的真实误放行率与多审批插件并存时的 waterfall 抢答顺序，均 `[OPEN]`。

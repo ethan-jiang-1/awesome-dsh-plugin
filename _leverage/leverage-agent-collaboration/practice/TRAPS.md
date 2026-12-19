@@ -1,12 +1,12 @@
 ---
-title: "TRAPS · 协作照抄就中招的十六条"
+title: "TRAPS · 协作照抄就中招的十八条"
 domain: agent-collab
 kind: guide
-positioning: "从 18 个样本、R0–R7 实测与四篇判断层里抽出的十六种失败形态：症状、机制、反例、做法。"
+positioning: "从 18 个样本、R0–R7 实测、DSH 0.3.0-rc.4 与主动式代理参照里抽出的十八种失败形态：症状、机制、反例、做法。"
 read_when: "设计或评审一个多 agent 方案前；或排查「明明派了活却没结果」。"
 status: living
-updated: 2026-11-01
-budget: 150
+updated: 2026-12-19
+budget: 175
 ---
 # 照抄就中招（协作版）
 
@@ -15,7 +15,7 @@ budget: 150
 ## 1. 把 `writeScopes` 当互斥
 
 **症状**：两个成员同时改同一文件，任务板显示一切正常，产物互相覆盖。
-**机制**：官方 Team 的 `writeScopes` 只在投影里 `warnings.add`，**不拦任何写入** `[SRC-DSH]` `dsh-experimental-agent-team/lib/index.js:371`。
+**机制**：已毕业的官方 `@deepseek-ai/dsh-agent-team`（`0.3.0-rc.4`）的 `writeScopes` 仍只在投影里 `warnings.add`，「Warnings never block operations」`[SRC-DSH]` `dsh-agent-team/README.md:77,196`、`lib/index.js:163`。
 **反例**：样本 05 的质量门也只校验 `changedPaths`，不执行任何写锁。
 **做法**：互斥只能靠 `pre-execute` deny 或 worktree；`writeScopes` 当提示词用。
 
@@ -23,8 +23,8 @@ budget: 150
 
 **症状**：单进程测试全绿，两个成员一开就少一个。
 **机制**：`withTeamLock` 是进程内 promise 链，不是文件锁。
-**反例**：R4a/R4b——两进程各持锁、各加一个成员，最终只剩 `beta`，**退出码都是 0**。
-**做法**：跨进程要么文件锁 + 归属，要么 CAS + 重试；原子写只保证文件不半写。
+**反例**：R4a/R4b——两进程各持锁、各加一个成员，最终只剩 `beta`，**退出码都是 0**；即使换 SQLite，若像 `DSH-taskboard` 那样省略 `PRAGMA busy_timeout`，第二进程 `BEGIN IMMEDIATE` 在 **0 ms** 直接 `database is locked`。
+**做法**：单机文件读改写至少套 `0.3.0-rc.4` `@deepseek-ai/dsh-atomic-write` 的 `withFileLock`（并认领其**无 `fsync`**、限单机单 PID 命名空间，`README.md:124,127`）；SQLite 必须配 `busy_timeout`；原子写只保证文件不半写。
 
 ## 3. 相信 README 写的机制在发布物里
 
@@ -72,22 +72,22 @@ budget: 150
 
 **症状**：以为「要审批」就不会有两个写者。
 **机制**：approval 是**单次决策**，不是锁；它不阻止第二个调用。
-**反例**：`approval/asked` 与 `approval/decided` 成对落日志，但没有「持有」概念 `[SRC-DSH]` `dsh-user-approval/lib/index.js:139`。
+**反例**：`approval/asked` 与 `approval/decided` 成对落日志，但没有「持有」概念 `[SRC-DSH]` `dsh-user-approval/lib/index.js:158-165`。
 **做法**：互斥与审批分开设计；审批管「能不能做」，锁管「现在谁做」。
 
 ## 10. 让子代理自己找父邮箱
 
 **症状**：子代理跑完把结果发给父，父不在，消息消失。
-**机制**：宿主没有持久 parent mailbox。
-**反例**：child→parent 投递要求直接 parent 在线，父缺失时**拒绝而不排队** `[SRC-DSH]` `dsh-subagent/README.md:207,212`。
+**机制**：宿主没有持久 parent mailbox；`0.3.0-rc.4` `dsh-subagent` 仍为进程内驻留且不自动重放未落日志的已接收消息。
+**反例**：`send_message` 要求子代理树活 root 在线，离线或无映射则拒绝而不排队 `[SRC-DSH]` `dsh-tool-subagent-control/README.md:202`、`dsh-subagent/README.md:268-269`。
 **做法**：结果落文件/任务板/邮箱，父回来再读；别把「父在线」当前提。
 
 ## 11. 拿 `provider.start` 当委派入口
 
 **症状**：包装了 provider，路由却完全没生效。
-**机制**：rc.3 在 provider 有 `prepareContinuable` 时走 `startLocal`，`provider.start` 只在 external 分支被调。
-**反例**：`dsh-subagent/lib/index.js:3047`；样本 16 真正生效的是 `startActivation` 钩子。
-**做法**：路由钉在 `startActivation`；先确认 provider 声明了哪个方法。
+**机制**：0.2.x 在 provider 有 `prepareContinuable` 时走 `startLocal`，`0.3.0-rc.4` 改为检查 **`provider.continuable === true`**（`provider.start` 只在 external 分支被调）。
+**反例**：`dsh-subagent/lib/index.js:3387`（`0.3.0-rc.4`）；样本 16 真正生效的是 `startActivation` 钩子。
+**做法**：路由钉在 `startActivation`；升级宿主时先核 `continuable` 与 `capabilities` 键变化。
 
 ## 12. 把「有 DAG」当「能暂停」
 
@@ -124,10 +124,24 @@ budget: 150
 **反例**：lifecycle 的 TRAP 15（隔离 profile 下仍回显真实 home 路径）；本册 R0–R7 全部在 `.work`，不碰真实 profile。
 **做法**：临时 `DSH_HOME` + 临时 workspace + 限网；测完核对真实 home 是否被创建/修改。
 
+## 17. 用聊天提示词假装「结构性角色隔离」
+
+**症状**：写明「主会话只路由不动手」「子代理不能验收」，模型一漂移主会话就自己改文件，或子代理把任务标 `done`。
+**机制**：提示词是软约束，工具集合与状态机前置断言才是硬边界。
+**反例**：样本 02 自承「不能证明所有模型都不把简单任务派给小队」；反观 `Jon-Gaara/dsh-agent-orchestrator` 让 Router preset 零执行工具、Worker 屏蔽路由工具，`DSH-taskboard` 工具面删掉 `accept` 并由 `requireHuman` 锁 `done`，`odai` 用 `tools.guard` 将 child 锁死在 8 个只读工具。
+**做法**：把角色禁区写成**工具集掩码 + 后端 `requireHuman` / `tools.guard` 断言**，提示词只做解释。
+
+## 18. 把无队列触发器或设计态画布当「主动式工单引擎」
+
+**症状**：外部事件高峰到来时直接丢工单，或以为接上 workflow 编辑器节点就能自动跑。
+**机制**：本地定时/触发原语只负责投递而不排队，设计态画布没有执行器也不会自己跑。
+**反例**：`0.3.0-rc.4` 原生 `dsh-schedule.submit` 遇到执行中任务直接报 `SOURCE_TASK_BUSY` 且不入队（`dsh-schedule/README.md:222`）；`DSH-taskboard` 的 18 种 workflow 节点全仓零执行器注册（100% design-only，只渲染成提示词）。
+**做法**：要接外部源先核对「有没有持久化队列 + 准入/Mandate + 独立审批面板（解空闲 Worker 卡审批盲区）」；画布节点先 `grep` 注册的执行器。
+
 ## 证据与边界
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 16 条均可指到样本、行号或 R 记录 | `[SRC-TARGET]`/`[SRC-DSH]`/`[RUN]` | 各条内联 | 形态归纳，不是穷尽 |
+| 18 条均可指到样本、宿主源码、`_digested` 或 R 记录 | `[SRC-TARGET]`/`[SRC-DSH]`/`[RUN]`/`[DOC]` | 各条内联 | 形态归纳，不是穷尽；`dsh-agent-orchestrator` 为 `[DOC]` |
 | 多 agent ≈15× token | `[LIT]` | Anthropic 2025-06 复盘 | 其内部评测口径 |
-| 提示词不是拦截 | `[OBS]` | 样本 07 的 R3 | 只覆盖内置写工具 |
+| `withFileLock` 无 `fsync`、`dsh-schedule.submit` 忙拒不排队 | `[SRC-DSH]` | `dsh-atomic-write/README.md:124`、`dsh-schedule/README.md:222` | `0.3.0-rc.4` 包契约 |

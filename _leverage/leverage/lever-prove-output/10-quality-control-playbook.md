@@ -2,17 +2,17 @@
 title: "质量控制手册：64 条原则总表"
 domain: prove-output
 kind: playbook
-positioning: "质量控制手册：十二个生态样本的横向结论与 64 条编号原则。"
-takeaway: "Q/V/F/A/E/R/P/C 八组 64 条原则 + 八问评估顺序；只想记七条在 §7.9。"
+positioning: "质量控制手册：12+3 个生态样本（含 odai 与主动式 Agent）的横向结论与 64 条编号原则。"
+takeaway: "Q/V/F/A/E/R/P/C 八组 64 条原则 + 八问评估；补入 odai 不可变快照与主动式灰度/人工验收。"
 read_when: "要写/评审质量插件；或要把原则贴进设计文档引用（「按 Q3 处理」）。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 10 · 质量控制手册：十二个生态样本的横向结论
 
-> **状态**:`observed`(横切 [02](./02-goal-gate-hard-floor.md)–[09](./09-discipline-loop.md) 八张卡 + [01](./01-quality-chain.md) 原生层) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
-> **样本**:12 个生态仓库 + 5 个官方包 · **本卡不新立样本**,只做横切;六个必答字段在各源卡
-> **一句话**:质量控制不是选一个更严的评审,是回答四个问题——**门装在哪、判什么、错了怎么办、谁有权说「过了」**。十二个样本给出了四种截然不同的答案,而它们的**共同失败**比共同成功更有信息量。
+> **状态**:`observed`(横切 [02](./02-goal-gate-hard-floor.md)–[09](./09-discipline-loop.md) 八张卡 + [01](./01-quality-chain.md) 原生层 + `odai`/主动式 Agent 对照) · **基线**:DSH `0.3.0-rc.4`(388 包) · 名单 @ `edb224dca`(Sync 0009, 16,390 条)
+> **样本**:12 个主样本 + 3 个深度源码对照（`orziz/odai`、`HiSeax/dsh-windows-superagent`、`MYCF711/dsh-session-superagent`）+ `0.3.0-rc.4` 原生包（含 `dsh-goal`、`dsh-atomic-write`）
+> **一句话**:质量控制不是选一个更严的评审,是回答四个问题——**门装在哪、判什么、错了怎么办、谁有权说「过了」**。即便是 `0.3.0-rc.4` 补齐 256 轮持久化 `dsh-goal` 与 `withFileLock` 后，以及生态长出 `odai` 不可变快照与主动式 Agent 后，所有样本仍收敛到同一条底线：**确定性否决 + 不可变输入绑定 + 人类保留最终验收权（grill / ack / 无 `decide`）**。
 
 本卡是问答式的:先给结论表,再逐条给证据与反例。它不是新的一段论述,是前面八张深挖卡的**交叉引用网**。
 
@@ -93,6 +93,8 @@ updated: 2026-10-31
 | `veriscope` | **三值**,`REVIEW` 永不转 PASS | **`REVIEW` 本身** | 人(必须接手) |
 | `workproof` | 人决定;文件异常 → `missing`/`unverifiable`/`stale` | 无(等人看,但不阻塞) | 人 |
 | `doublecheck` | **`remind` 默认不阻断** | `rework required` | 人(回计划模式) |
+| `orziz/odai` (`@8bd12891`) | 写后 diff+test 门 + `0o600`/`fsyncSync` 账本 + SHA-256 不可变评审快照 | `unverified` 自动续跑 / 高风险降级 13 只读工具 | 人 / 控制器恢复 |
+| 主动式 Agent（`HiSeax@2f3dd46e` · `MYCF711@fe1c356e`） | 默认 **`observe` 灰度**先记后切 `auto`；写操作强制 `confirm: true` | **主会话 `grill` 卡 / 人类 `watch_ack`** | 人（最终验收权） |
 | `dsh-verify` | 退出码 0/1 | — | CI / 人 |
 
 ### 3.1 三条规律
@@ -325,12 +327,12 @@ updated: 2026-10-31
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；本章是横向 playbook，不引入新的宿主断言。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`（388 包）；本章是横向 playbook，所有样本锁定 commit 见 [`00-sample-lineage.md`](./00-sample-lineage.md)。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 门禁可装在 pre-execute / post-execute / turn-stopping / checkpoint 四类位置 | `[SRC-DSH]` | 前文各章已列的 `dsh-tools`、`dsh-agent`、`dsh-session-checkpoint-policy` 类型 | 只列接缝；组合效果需逐方案验证 |
-| “先证明后放行”优于“先放行后补救” | `[OBS]` | 本册多案例归纳 | 有反例（晚拦可避免死锁），需按任务定 |
-| 各样本的门禁成熟度 | `[DOC]` | 各样本卡与 memo | 未做统一基准测试 |
+| 门禁可装在 `tools/pre-execute` / `tools/post-execute` / `agent/turn-stopping` / `llm/stream` / 持久化检查点五类宿主位置；`0.3.0-rc.4` 补齐 `dsh-goal`（256 轮）与 `dsh-atomic-write` `withFileLock` 但仍无 `fsync` 与原生验收门 | `[SRC-DSH]` | `dsh-tools/lib/types/events.d.ts:17,40,48`；`dsh-agent/lib/types/runtime-types.d.ts:423`；`dsh-llm/lib/types/index.d.ts:46`；`dsh-session-checkpoint-policy/lib/types/index.d.ts:12-17`；`dsh-goal/README.md`；`dsh-atomic-write/README.md:43-85,124` | 只列接缝与原生边界；多门禁叠装组合效果需逐方案验证 |
+| `goalloop@6b4b1fa` 打包产物与 `doublecheck@22fe2e0` 三处源码行号核验；`odai@8bd12891`、`HiSeax@2f3dd46e`、`MYCF711@fe1c356e` 经 ★★★ 源码卡复核 | `[SRC-TARGET]`+`[CARD]` | [`00`](./00-sample-lineage.md) §1–§2；`_digested/view_workflow/governance/01-odai.md`；`_digested/view_proactive_agent/` | 其余主样本机制据各自锁定 commit 的 README（`[DOC]`） |
+| 64 条原则与“先证明后放行、默认灰度/软启动、人保留最终验收权” | `[OBS]` | 横切 01–09 的归纳框架 | 有反例（晚拦可避免死锁、早拦会推高摩擦），需按任务定 |
 
-**未验证**：playbook 在真实团队上的收益、误杀率，均 `[OPEN]`。
+**未验证**：64 条原则组合在真实研发团队上的量化返工率降幅、以及多门禁共存时的统一 deny 协议，均 `[OPEN]`。

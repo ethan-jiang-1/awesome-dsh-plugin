@@ -6,7 +6,7 @@ positioning: "判断层第二篇：三层额度、七个可测指标、宿主可
 takeaway: "先定额度（宿主池/编排上限/预算），再选指标（token、重投、stale、人工介入），最后用验收五问收口；测不了的项一律 [OPEN]。"
 read_when: "要估一个协作方案的成本、给团队设并发/预算，或验收一个多 agent 系统。"
 status: living
-updated: 2026-11-01
+updated: 2026-12-19
 budget: 125
 ---
 # 成本、容量与观测
@@ -18,7 +18,7 @@ budget: 125
 
 | 层 | 额度 | 超了会怎样 | 证据 |
 |---|---|---|---|
-| **宿主池** | `maxDepth` 默认 1；`maxActiveSubagents` 默认 8 | 抛 `ACTIVATION_LIMIT_REACHED`，**不排队** | `[SRC-DSH]` `dsh-subagent/lib/index.js:2979-2980`、`:1046-1047` |
+| **宿主池** | `maxDepth` 默认 1；`maxActiveSubagents` 默认 8；`dsh-goal` 默认 `maxGoalRounds` 256 | 抛 `ACTIVATION_LIMIT_REACHED`，**不排队**；goal 达上限落 `round-limit` blocker | `[SRC-DSH]` `dsh-subagent/lib/index.js:1167,3320-3321`、`dsh-goal/README.md:46` |
 | **编排上限** | 模板默认 `4 并发 / 100 节点次 / 10 分钟`；宿主 ceiling `16 / 1000 / 1h`；并发硬顶 64 | 模板值被 `min` 压回；超限报错或截断 | `[SRC-TARGET]` 样本 18 `lib/core/limits.js:4-27,47-54` |
 | **预算** | token、审批次数、人工时间 | 看不见，只能从日志估 | 见 §2 |
 
@@ -40,10 +40,10 @@ budget: 125
 
 ## 3. 宿主能读到什么（不用自己造）
 
-- **token 与上下文**：`ctx.tokenMeter` 估算会话的请求与上下文压力，或给单条消息计价；它**回放持久会话日志**、确定性、不调模型，`tokenUsage` / `contextPressure` / `contextBreakdown` 可直接消费 `[SRC-DSH]` `dsh-token-meter/README.zh.md`（概述节）、`lib/index.js:316-368`。
-- **状态**：`agent/status` 只有 `idle` / `running` `[SRC-DSH]` `dsh-agent-loop/lib/index.js:791,798`；更细的「空闲多久」要自己记。
-- **消息**：`agent/inbox/spliced` 是读取侧的事实来源，`next-turn` / `next-step` 两目标 `[SRC-DSH]` `dsh-experimental-agent-team/lib/index.js:772-775`。
-- **审批**：`approval/asked` 与 `approval/decided` 成对落日志，可当审计与预算 `[SRC-DSH]` `dsh-user-approval/lib/index.js:139`。
+- **token 与上下文**：`ctx.tokenMeter` 估算会话的请求与上下文压力，或给单条消息计价；它**回放持久会话日志**、确定性、不调模型，`tokenUsage` / `contextPressure` / `contextBreakdown` 可直接消费 `[SRC-DSH]` `dsh-token-meter/lib/index.js:204-207,399-402,454`。
+- **状态**：`agent/status` 只有 `idle` / `running` `[SRC-DSH]` `dsh-agent-loop/lib/index.js:597`；更细的「空闲多久」要自己记。
+- **消息与任务板**：`0.3.0-rc.4` `dsh-agent-team` 仅投影非删除任务与失败状态（`agentTeam` projection），不再投影历史邮箱（`dsh-agent-team/README.md:142,150`）；消息路由归 `dsh-subagent`。
+- **审批**：`approval/asked` 与 `approval/decided` 成对落日志，可当审计与预算 `[SRC-DSH]` `dsh-user-approval/lib/index.js:158-165`。
 - **后台工作**：`run_in_background` 注册为 `ctx.jobs` 任务，有 `job_output` / `job_kill` `[SRC-DSH]` `dsh-tool-workflow/README.md:42`。
 
 **没有现成的东西**：跨成员的「任务级」成本汇总、收敛时延、重投统计。这些要么自己从事件折叠，要么用 §2 的口径自己记。
@@ -72,7 +72,7 @@ budget: 125
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| 宿主池默认 1/8，耗尽抛错不排队 | `[SRC-DSH]` | `dsh-subagent/lib/index.js:2979-2980,1046-1047` | 只覆盖 rc.3 |
-| `ctx.tokenMeter` 可读四桶与上下文压力 | `[SRC-DSH]` | `dsh-token-meter/README.zh.md`、`lib/index.js:316-368` | 估算含固定启发式，不等于账单 |
-| 审批审计成对落日志 | `[SRC-DSH]` | `dsh-user-approval/lib/index.js:139` | 只覆盖该服务版本 |
+| 宿主池默认 1/8 耗尽抛错不排队；`dsh-goal` 默认 256 轮 | `[SRC-DSH]` | `dsh-subagent/lib/index.js:1167,3320-3321`、`dsh-goal/README.md:46` | 覆盖 `0.3.0-rc.4` |
+| `ctx.tokenMeter` 可读四桶与上下文压力 | `[SRC-DSH]` | `dsh-token-meter/lib/index.js:204-207,399-402,454` | 估算含固定启发式，不等于账单 |
+| 审批审计成对落日志 | `[SRC-DSH]` | `dsh-user-approval/lib/index.js:158-165` | 覆盖 `0.3.0-rc.4` |
 | 七个指标的口径 | `[OBS]` | 本册 18 样本与 R0–R7 | 经验框架，可增删 |

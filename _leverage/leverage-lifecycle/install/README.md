@@ -6,8 +6,8 @@ positioning: "三条安装通道、三种“成功”状态、版本门与离线
 takeaway: "安装有三个独立的成功：pnpm 成功、依赖写入、成为 profile 层；只有第三个才让功能存在。"
 read_when: "要定安装说明；或排查“装完了但功能不在”。"
 status: living
-updated: 2026-11-01
-budget: 150
+updated: 2026-12-19
+budget: 200
 ---
 # 阶段① · 装
 
@@ -21,11 +21,19 @@ budget: 150
 | `dsh plugin --profile <p> <pnpm 参数>` | 命令行，转发给 pnpm | 显式指定；**首次使用时自动初始化** `[DSH]` |
 | Electron carrier（程序化） | 桌面应用 | 只能它碰保留名 `desktop` `[DSH]`；社区壳另用私有 `web` |
 
-- CLI 通道的实质是**在 profile 目录里跑 pnpm**，外加一步 `reconcile()` `[DSH]`（`dsh-plugin-manager/lib/types/operations.js:95-122`）。
-- 首次使用会 `initProfile()`，用出厂模板的 bundle 列表；没有同名模板就用 `["@deepseek-ai/dsh-base"]` `[DSH]`（`operations.js:597`；`dsh-app-boot/lib/index.js:570`）。
-- 兼容门在安装时判：不满足会列出 `incompatible` 并提示精确豁免命令 `dsh plugin --profile <p> allow-version <pkg>@<ver> --dsh-version <exact> --accept-risk` `[DSH]`（`lib/plugin-BiveYA7h.js:95`）。
-- git 来源的包会跑 `prepare`，被 pnpm 拦下时需要往 profile 的 `pnpm-workspace.yaml` 加 `allowBuilds` `[DSH]`（`lib/plugin-BiveYA7h.js:97`）。
+- CLI 通道的实质是**在 profile 目录里跑 pnpm**，外加一步 `reconcile()` `[DSH]`（`dsh-plugin-manager/lib/types/operations.js:97-137`）；`0.3.0-rc.4` 的 `reconcile` 在写入 roster 前还会校验 `dsh.bundle.platforms`（`:117`）并预解析 patch 文件（`:126`）。
+- 首次使用会 `initProfile()`，从独立包 `@deepseek-ai/dsh-official-bundles` 取出厂模板的 bundle 列表（7 个模板：`acp`/`web`/`headless`/`sdk`/`sdk-preset`/`sdk-minimal`/`cua-mcp`，无 `desktop`）；没有同名模板就用 `["@deepseek-ai/dsh-base"]` `[DSH]`（`lib/plugin-Faq1Np55.js:5,39-42`、`dsh-official-bundles/lib/index.js:4-16,34`、`operations.js:655`）。
+- 并发安全与隔离：`0.3.0-rc.4` 对 `desktop` 写操作与 `plugin-manager.change()` 均用 `dsh-atomic-write` 的 `withFileLock(package.json)` 串行化（`lib/plugin-Faq1Np55.js:91`、`dsh-plugin-manager/lib/types/index.js:1508`），并在 profile 下建 `0o700` 目录 `.plugin-manager/` 写 `0o600` 的 `run.json` 与 `logs/operation-*/pnpm.log` 防孤儿 pnpm 踩踏（`operations.js:222-235,324-328`；E31 实测确认）。
+- 兼容门在安装时判：优先读 `engines.dsh`，缺省回落 `@deepseek-ai/dsh*` peer（仍不读 `dsh.compatibility.*`）；不满足会列出 `incompatible` 并提示精确豁免命令 `dsh plugin --profile <p> allow-version <pkg>@<ver> --dsh-version <exact> --accept-risk` `[DSH]`（`dsh-app-boot/lib/index.js:1426-1482`、`lib/plugin-Faq1Np55.js:96`）。
+- git 来源的包会跑 `prepare`，被 pnpm 拦下（`ERR_PNPM_GIT_DEP_PREPARE_NOT_ALLOWED`）时需要往 profile 的 `pnpm-workspace.yaml` 加 `allowBuilds` `[DSH]`（`lib/plugin-Faq1Np55.js:98`）。若改做**无 `dependencies`、无 `prepare` 的纯 ESM** 或纯配置 bundle（如 `superdesigndev/treg`、`Q00/ouroboros`、`yikart/AiToEarn`），git 直装可绕开编译期拦截。
 - **`file:` 相对路径按 profile 目录解析，不是当前工作目录**：`add file:./x.tgz` 会去找 `profiles/<p>/x.tgz`，报 `ERR_PNPM_LINKED_PKG_DIR_NOT_FOUND`；离线安装用绝对路径 `file:$PWD/x.tgz` `[RUN]`（E28 复现）。
+
+### 1.1 Sync 0007–0009 实测与生态统计的四个分发障碍
+
+1. **24 小时 pnpm 发布冷却期** `[DOC]`（[`contributing.md`](../../../contributing.md) §Installing what you just published，2026-12-03 实测于 DSH `0.2.2-rc.5` / pnpm `11.28.5`）：`dsh plugin add <pkg>` 会静默落到发布满 24h 的最新版（实测 `dsh-mobile-plugin` 装 `0.5.153` [25.00h] 跳过 `0.5.154` [22.14h]；`dsh-agent-compare` 装 `3.4.1` [84.5h] 跳过 `3.6.1` [23.23h]）。刚发版立测必须钉精确版本：`dsh plugin --profile web add <pkg>@1.2.3`（见 [`TRAPS`](../practice/TRAPS.md) §16）。
+2. **原生构建脚本污染整个 profile** `[DOC]`（`contributing.md:114`，同环境实测）：含 `node-pty` 等构建脚本的依赖让 `dsh plugin add` 以 `ERR_PNPM_IGNORED_BUILDS` 退出 1，并**毒化同一 profile 内后续 10/10 无关包的安装**（全新 profile 全部成功）。解锁唯一做法是在该 profile 的 `pnpm-workspace.yaml` 写 `allowBuilds: { node-pty: true }`——**pnpm 11 已静默忽略旧键 `onlyBuiltDependencies`**。用户难以自救，直接推动预构建 `tarball` 在目录中升至 **2,840 / 16,390（17.3%）**（Sync 0009 `edb224dca`；见 [`TRAPS`](../practice/TRAPS.md) §17）。
+3. **Release `tarball` 必加 `-w` 且禁动态版本文件名**：profile 目录是 pnpm workspace 根，不加 `-w` 会报错，标准命令为 `dsh plugin --profile web add -w "<tarball>"`（Sync 0007 `releaseTarballCmd()`）。且 URL 绝不能写成 `/releases/latest/download/<pkg>-1.0.0.tgz`——作者发新版后 `latest` 指向新 tag，旧带版本号文件名立刻 404，必须用固定 tag URL 或无版本号稳定资产名（`site/guides-content.mjs:954`；见 [`TRAPS`](../practice/TRAPS.md) §18）。
+4. **`npmmirror` 双源分化与 `0.0.0-stage` 坏校验和**：`npm publish` 回显成功不等于可装。2026-11-23 实测 `registry.npmmirror.com` 在上游 `latest` 已更新数小时后仍返回空占位 `0.0.0-stage`，安装即报 `ERR_PNPM_TARBALL_EXTRACT … Invalid checksum for TAR header`，需发 `curl -X PUT https://registry.npmmirror.com/<name>/sync` 并在干净 profile 实装验收（`contributing.md:188-190`；见 [`TRAPS`](../practice/TRAPS.md) §19）。目录侧 `scripts/probe-downloads.mjs`（Sync 0009）也已合并 `npmjs.org` + `npmmirror` 双源下载计数。
 
 ## 2. 实测读到什么
 
@@ -36,6 +44,7 @@ budget: 150
 | E5 读回 | `dsh --profile bundlep --dump-config` | 行真的在，带层来源横幅 `# == dsh-feas-probe` |
 | E13 离线 tarball | `dsh plugin --profile web add file:…/dsh-feas-client-0.0.1.tgz` | exit 0；依赖写的是 `file:…tgz`；roster 增一项 |
 | E14 删除 | `dsh plugin --profile bundlep remove dsh-feas-probe` | exit 0；**roster 自动回收**回 `[dsh-base]`；依赖键被整个移除 |
+| E30–E31（`0.3.0-rc.4`） | `dsh plugin --profile desktop list` / `… --profile web list` | `desktop` exit 1 被拒；`web` exit 0 初始化 `package.json`、`cordis.patch.yml`、`pnpm-workspace.yaml`（`nodeLinker: hoisted`、`autoInstallPeers: false`）与 `0700` `.plugin-manager/` |
 
 **所以状态有三个，必须分开核**：
 
@@ -87,7 +96,7 @@ budget: 150
 ## 5. 失效与开放问题
 
 - `[OPEN]` 应用内装在 Desktop 上的完整结果（`application`/`warnings`/`nextStep` 三字段）。社区壳源码级走同一 `pluginManager`（其 `web` profile），但未跑 UI；保留名 carrier 未知。复核条件：一台装过 dsh-desktop 的机器，装一个 bundle 读回结果。
-- `[OPEN]` 换 registry 后的 `ERR_PNPM_TARBALL_URL_MISMATCH`（产品线卡里提过，本册未复现）。
+- `[OPEN]` 换 registry 后的 `ERR_PNPM_TARBALL_URL_MISMATCH`（产品线卡里提过，本册未复现；`npmmirror` `0.0.0-stage` 坏校验和已作为独立机制记入 §1.1 与 [`TRAPS`](../practice/TRAPS.md) §19）。
 - **已关**：`remove` 之后 roster 会被 `reconcile` 自动回收，无需手工清理 `[RUN]`（E14）。但"运行中删除"仍受 [`BOOT`](../boot/README.md) §1 的 HMR 限制。
 
 ## 样本

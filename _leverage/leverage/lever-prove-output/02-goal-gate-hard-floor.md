@@ -6,13 +6,13 @@ positioning: "完成声明门禁：唯一能在副作用后说「不」的位置
 takeaway: "只拦 4 种完成声明、门禁自己重跑 AC、假完成 2 次冻结、契约改动即失效。"
 read_when: "要让「做完了」变成可验证的声明；或要设计一个 deny 分支。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 02 · 完成声明门禁：唯一能在副作用后说「不」的位置
 
-> **状态**:`observed`(源码已核,非仅自述) · **基线**:DSH `0.2.1-rc.3` · 名单 @ `efe602e7b`
-> **样本**:4 组(`samirliu/dsh-goalloop-agentteams` 主标杆 · `Jonah-Wu23/dsh-gungnir` 对照 ·
-> `JayYuen666/dsh-quality-gate` 对照 + 反例格 · 官方 `dsh-tool-goal` 借用一句)
+> **状态**:`observed`(`goalloop@6b4b1fa` `lib/index.js` 产物已核) · **基线**:DSH `0.3.0-rc.4` · 名单 @ `edb224dca`
+> **样本**:4 组(`samirliu/dsh-goalloop-agentteams@6b4b1fa` 主标杆 · `Jonah-Wu23/dsh-gungnir@4038c3e` 对照 ·
+> `JayYuen666/dsh-quality-gate@abb6266` 对照 + 反例格 · 官方 `dsh-goal` / `dsh-tool-goal@0.3.0-rc.4` 借用一句)
 
 本卡回答 [`01`](./01-quality-chain.md) 没敢答的问题:⑥ 验收环既然没有原生机制,**生态把门禁装在了哪一格**、那一格的代价是什么。答案比「换一个更严的评审」更结构性:**验收只能装在「完成声明」这个动作上,而那个动作一旦发生,副作用早已结束**。
 
@@ -38,7 +38,7 @@ updated: 2026-10-31
 | `samirliu/dsh-goalloop-agentteams` | `tools/pre-execute` 拦 `update_goal(complete)` 与任务板完成 | **5 → 6** | 把「完成」从一个**动词**降级为一个**需要证据才能发出的请求**;判断由门禁自己跑,不采信模型 |
 | `Jonah-Wu23/dsh-gungnir` | 同上 + 目标锁定 | 5 → 6 | 同一接缝的另一种组织:目标契约 + 自适应轮次 + 离线复核器 |
 | `JayYuen666/dsh-quality-gate` | `agent/turn-stopping` + `agent.followup` | 4 | 不在「声明」上拦,在「轮末」拦:命令白名单不通过就开修复轮 |
-| 官方 `dsh-tool-goal` | 工具自身的执行期下限 | 4 | 把「连续 3 轮同一阻塞条件」变成**机械拒绝**,模型只能描述、不能绕过 |
+| 官方 `dsh-goal` + `dsh-tool-goal` (`0.3.0-rc.4`) | 持久化目标服务（256 轮上限）+ 阻塞下限 | 4 | `dsh-goal` 补齐跨 turn/resume/fork/重启的目标状态与 CAS 修订；`dsh-tool-goal` 仍把「连续 3 轮同一阻塞条件」做成机械拒绝，但 `complete` 依旧无原生验证门 |
 
 **关键区分**:goalloop 与 gungnir 拦的是**一个人为定义的完成动作**;quality-gate 拦的是**轮次的自然结束**。前者可以被绕过(不调 `update_goal` 就永远不触发),后者不能被绕过(轮次总会结束)——但前者才能拿到「完成」的语义,后者只能拿到「这一轮改过的文件」。这是本域最锋利的一组取舍。
 
@@ -200,11 +200,11 @@ README 自己给了三层叠放关系(**直接引用,不依赖任何其他文档
 - **代价**:白名单**不可扩展**;沙箱不可解析 → 静默无门禁;依赖 `agent.followup`,而**该 API 的存在性随 rc 版本变动**(goalloop 的 README 记录过它在 `0.2.1-rc.2` 上不存在的实测)
 - **反例格**:`0.2.1-rc.3` 官方 `dsh-agent/README.md` 明写 handle 有 `followup()` / `steer()` / `inject()`——**同一条 API 在不同 rc 上时有时无,任何依赖它的质量门禁都有版本耦合**。这条记入 §8 失败模式表。
 
-### 官方借一句 · `dsh-tool-goal` 的机械下限 `[DSH]`
+### 官方借一句 · `dsh-goal` + `dsh-tool-goal`（`0.3.0-rc.4`）的机械下限 `[SRC-DSH]`
 
-原生把「门禁」做进了工具本身:`update_goal(action:'blocked')` **在连续 N 轮(默认 3)之前被机械拒绝**,模型只能在 `blocked_reason` 里描述条件;`complete/blocked` 只在**目标轮**里接受。这是原生里唯一一处「模型不能自宣终止」的硬约束——但注意它拦的是**放弃**,不是**完成**。`complete` 在目标轮里可以立即生效。
+`0.3.0-rc.4` 将目标持久化拆成独立服务 `@deepseek-ai/dsh-goal`（默认 `defaultMaxGoalRounds: 256`、四持久态 `active/paused/blocked/complete`、CAS 修订校验、跨 resume/fork/重启存活，`dsh-goal/README.md`），搭配 `@deepseek-ai/dsh-tool-goal` 提供 `get_goal`/`create_goal`/`update_goal`。其中 `update_goal(action:'blocked')` **在连续 N 轮（默认 3）之前被机械拒绝**，且官方文档明确写明「Same-condition blocking remains model judgment — an independent evaluator is deferred」（`dsh-tool-goal/README.md:148`），而 **`complete` 在目标轮里仍无任何原生验证门即可生效**。
 
-**由此得到本域的一条判据:原生的硬约束全部朝向「不许轻易放弃」,没有一条朝向「不许轻易宣布成功」。** ⑥ 环的空白因此不是疏忽,而是**方向性选择**:运行时相信模型能判断「做完了」,只对它「不干了」保持怀疑。
+**由此得到本域维持不变的判据：即便 `0.3.0-rc.4` 补齐了 256 轮持久化目标服务，原生的硬约束仍全部朝向「不许轻易放弃」，没有一条朝向「不许轻易宣布成功」。** ⑥ 环的空白仍是方向性选择。
 
 ---
 
@@ -365,15 +365,15 @@ README 自己给了三层叠放关系(**直接引用,不依赖任何其他文档
 
 ## 证据与边界
 
-> 核对时点 2026-11-01；宿主固定 `@deepseek-ai/dsh@0.2.1-rc.3`。本章样本（`samirliu/dsh-goalloop-agentteams` 等）只回读 README/源码自述，未做固定版本复核。
+> 核对时点 2026-12-19；宿主固定 `@deepseek-ai/dsh@0.3.0-rc.4`；样本锁定坐标见 [`00-sample-lineage.md`](./00-sample-lineage.md)（主标杆 `samirliu/dsh-goalloop-agentteams@6b4b1fad8cd61f98e6eedbb4f12ed10b5dc93f17` 已读 v0.9.2 打包产物 `lib/index.js`，与前版此处误写“未做固定版本复核”的矛盾已消除；对照 `gungnir@4038c3e` 与 `quality-gate@abb6266` 仅读锁定 commit 的 README）。
 
 | 主张 | 标签 | 来源/核对方式 | 边界 |
 |---|---|---|---|
-| `tools/pre-execute` 可在工具执行前返回 deny/ask | `[SRC-DSH]` | `dsh-tools/lib/types/index.d.ts:47` | 只证明可拦；不证明样本拦得住所有完成路径 |
-| `ctx.tools.guard` 是 pre-execute 之后的单调否决 | `[SRC-DSH]` | 同文件 `:512-524` | 不能用来做需要读文件/询问的判断 |
-| 语义检查点在模型请求与顶层工具副作用前 fail-closed | `[SRC-DSH]` | `dsh-session-checkpoint-policy/lib/types/index.d.ts:12-16`（“Checkpoint failures are fail-closed at the model and tool side-effect boundaries”） | 只覆盖模型/工具边界，不覆盖样本自己的账本/完成判定 |
-| 样本用 pre-execute 拦 `update_goal(complete)` 与任务板完成 | `[DOC]` | 样本 README/自述 | 未核实现与绕过路径；属产品声明 |
-| “早拦 vs 晚拦”的质量分水岭 | `[OBS]` | 本章命题 | 经验判断；可证伪条件是找到晚拦但无损的实现 |
-| 样本的账本 HMAC/digest/冻结/预算/冷席位判官 | `[DOC]` | 样本 README 能力清单 | 未逐项核；不能据此称已实现 |
+| `tools/pre-execute` 可在工具执行前返回 deny/ask，`ctx.tools.guard` 是 pre-execute 与审批决议之后的单调否决 | `[SRC-DSH]` | `dsh-tools/lib/types/events.d.ts:17`、`index.d.ts:257-260` | 只证明接缝语义；不证明样本拦住 `update_goal` 之外的完成路径 |
+| 语义检查点在模型请求与顶层工具副作用前 fail-closed | `[SRC-DSH]` | `dsh-session-checkpoint-policy/lib/types/index.d.ts:12-17` | 只覆盖模型/工具边界，不覆盖样本自己的账本 |
+| `0.3.0-rc.4` `dsh-goal` 提供 256 轮持久化目标与 CAS 修订，`dsh-tool-goal` 仍只对 `blocked` 设连续 3 轮下限、对 `complete` 无原生验证门 | `[SRC-DSH]` | `dsh-goal/README.md`；`dsh-tool-goal/README.md:1-35,146-150` | 同条件阻塞判定仍为模型自判，独立评估器延期 |
+| `goalloop@6b4b1fa` 在 `tools/pre-execute` 拦截 4 类完成声明、自跑 AC、`false-completes >= 2` 冻结、`treeDigest` 变动重判、`contract-revised` 作废批准、7 种 `{kind:'deny'}` 绝不 throw | `[SRC-TARGET]` | `samirliu/dsh-goalloop-agentteams@6b4b1fa` 打包产物 `lib/index.js`（v0.9.2，详见 [`00`](./00-sample-lineage.md) §1.1） | ⚠️ 存在版本落差：目录 tarball 为 v0.9.2，而 `main` 的 `package.json` 已到 `0.10.0`，新版本是否改写符号 `[OPEN]` |
+| `gungnir@4038c3e` 的 54 runs 分臂数据与 `quality-gate@abb6266` 的 4 命令白名单 | `[DOC]` | 各自锁定 commit 的 README（见 [`00`](./00-sample-lineage.md) §2） | 自建实验数据未经第三方复跑；`quality-gate` 强耦合 `agent.followup` |
+| “早拦 vs 晚拦”的质量分水岭 | `[OBS]` | 本章命题 | 经验判断；可证伪条件见 §1 |
 
-**未验证**：样本四条 deny 分支的真实覆盖、账本 HMAC 的密钥与重放防护、`update_goal` 之外的完成路径（如直接停止调用），均 `[OPEN]`。
+**未验证**：`goalloop` 从 v0.9.2 到 `0.10.0` 的源码变更、账本 HMAC 在多进程并发下的抗重放边界、以及 `update_goal` 之外直接停手的绕过统计，均 `[OPEN]`。

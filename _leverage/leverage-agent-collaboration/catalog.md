@@ -5,7 +5,7 @@ kind: index
 positioning: "本册全部文件的手工索引：家族入口、样本卡、固定版本 memo 与横向章节。"
 read_when: "想一次看全本册文件，或按关键词找入口。"
 status: living
-updated: 2026-11-01
+updated: 2026-12-19
 ---
 # catalog · Agent 协作册
 
@@ -19,9 +19,9 @@ updated: 2026-11-01
 | [`research/BACKLOG.md`](./research/BACKLOG.md) | index | 分诊结果（14 典型 + 4 变体）、兼容状态与十问缺口候选。 | 要补样本或问「为什么没有卡」时。 |
 | [`research/rig/README.md`](./research/rig/README.md) | guide | R0–R7 的可复跑试验台：固定版本、sha256、稳定判据。 | 复核 L2 结论时。 |
 | [`reference/SEAMS.md`](./reference/SEAMS.md) | guide | 接缝选择表：六条立场、四道边界矩阵、偏离登记。 | 要在原生接缝与自建之间选时。 |
-| [`reference/COMPAT.md`](./reference/COMPAT.md) | guide | 兼容性墙：18 张样本的生命状态与 rc.3 失效点。 | 引用样本前先确认它成不成立。 |
-| [`practice/TRAPS.md`](./practice/TRAPS.md) | guide | 16 条协作反模式，每条带反例。 | 设计/评审前扫一遍。 |
-| [`practice/CHECKLIST.md`](./practice/CHECKLIST.md) | guide | 15 项上线前自检，每项写「怎么核」。 | 上线或评审时逐项过。 |
+| [`reference/COMPAT.md`](./reference/COMPAT.md) | guide | 兼容性墙：18 张样本的生命状态与 `0.3.0-rc.4` 失效点。 | 引用样本前先确认它成不成立。 |
+| [`practice/TRAPS.md`](./practice/TRAPS.md) | guide | 18 条协作反模式，每条带反例。 | 设计/评审前扫一遍。 |
+| [`practice/CHECKLIST.md`](./practice/CHECKLIST.md) | guide | 16 项上线前自检，每项写「怎么核」。 | 上线或评审时逐项过。 |
 | [`_证据/00_实测环境与账本.md`](./_证据/00_实测环境与账本.md) | evidence | R0–R7 实测账本：环境、工件、观察与一条推翻。 | 引用 01/05/07/11 的 L2 结论前。 |
 | [`BORROW.md`](./BORROW.md) | guide | 按家族路由的借用入口。 | 要选型或评审协作方案。 |
 | [`coordination/01-taxonomy.md`](./coordination/01-taxonomy.md) | playbook | 四道边界与三笔税的总览（迁移自旧 01）。 | 要理解协作边界与代价。 |
@@ -37,7 +37,7 @@ updated: 2026-11-01
 | [`delegation/_证据/15-subagent-models-源码复核.md`](./delegation/_证据/15-subagent-models-源码复核.md) | evidence | 0.1.2/a105855；agent/request 覆写与 README 偏差。 | 引用 15 前核对。 |
 | [`delegation/samples/16-tkaiz0406-dsh-subagent-route-pin.md`](./delegation/samples/16-tkaiz0406-dsh-subagent-route-pin.md) | sample | provider 包装 + startActivation 钩子钉 child 路由。 | 需要创建前选路由。 |
 | [`delegation/_证据/16-route-pin-源码复核.md`](./delegation/_证据/16-route-pin-源码复核.md) | evidence | 固定 commit；provider 包装与 startActivation 分流。 | 引用 16 前核对。 |
-| [`delegation/samples/17-aleskxyz-dsh-subagent-fork-lite.md`](./delegation/samples/17-aleskxyz-dsh-subagent-fork-lite.md) | sample | 截断 fork 的 seed 窗口。 | 控制 fork 继承上下文。 |
+| [`delegation/samples/17-aleskxyz-dsh-subagent-fork-lite.md`](./delegation/samples/17-aleskxyz-dsh-subagent-fork-lite.md) | sample | 截断 fork 的 seed 窗口（0.1.x，`off-registry`）。 | 控制 fork 继承上下文。 |
 | [`delegation/_证据/17-fork-lite-源码复核.md`](./delegation/_证据/17-fork-lite-源码复核.md) | evidence | 0.1.1；截断 fork 与 0.2.x 不兼容。 | 引用 17 前核对。 |
 | [`delegation/README.md`](./delegation/README.md) | index | delegation 家族入口与样本索引。 | 要做 delegation 相关设计。 |
 | [`teams/01-roster-and-captain.md`](./teams/01-roster-and-captain.md) | card | roster 权威位置、成员模型与队长角色。 | 设计团队成员模型。 |
@@ -60,15 +60,15 @@ updated: 2026-11-01
 | [`coordination/README.md`](./coordination/README.md) | index | coordination 家族入口与样本索引。 | 要做 coordination 相关设计。 |
 | [`coordination/samples/07-Nwflower-dsh-file-claim.md`](./coordination/samples/07-Nwflower-dsh-file-claim.md) | sample | 边车认领 + pre-execute deny；唯一真拦写的典型。 | 要读该样本机制与代价。 |
 | [`crossing/samples/06-zbzbhs-dsh-remote-agent.md`](./crossing/samples/06-zbzbhs-dsh-remote-agent.md) | sample | hub/worker 双角色；跨机最终是信任边界。 | 要读该样本机制与代价。 |
-| [`crossing/samples/08-Chinesezjc-dsh-interconnect.md`](./crossing/samples/08-Chinesezjc-dsh-interconnect.md) | sample | 每对端一条持久 WS；跨实例投递，无幂等/离线队列。 | 要读该样本机制与代价。 |
+| [`crossing/samples/08-Chinesezjc-dsh-interconnect.md`](./crossing/samples/08-Chinesezjc-dsh-interconnect.md) | sample | 每对端一条持久 WS + HMAC 配对 + `self` 回环（0.17.0）；无幂等/离线队列。 | 要读该样本机制与代价。 |
 | [`crossing/samples/09-IKEASven69-dsh-takeover.md`](./crossing/samples/09-IKEASven69-dsh-takeover.md) | sample | 文件总线 + open(claim,'wx') 恰好一次；替换的是会话。 | 要读该样本机制与代价。 |
 | [`crossing/samples/13-Noelune-dsh-agent-relay.md`](./crossing/samples/13-Noelune-dsh-agent-relay.md) | sample | HTTP broker + 租约/幂等/wake；机制未发布到 npm。 | 要读该样本机制与代价。 |
 | [`crossing/samples/14-PerryLink-dsh-team-rooms.md`](./crossing/samples/14-PerryLink-dsh-team-rooms.md) | sample | 房间存储权威 + 单写链；已归档，rc.3 投影退化。 | 要读该样本机制与代价。 |
-| [`pipelines/samples/03-omdsh-dev-dsh_workflow.md`](./pipelines/samples/03-omdsh-dev-dsh_workflow.md) | sample | 内容键缓存 + 胶囊快照：卖可复现，不卖断点。 | 要读该样本机制与代价。 |
+| [`pipelines/samples/03-omdsh-dev-dsh_workflow.md`](./pipelines/samples/03-omdsh-dev-dsh_workflow.md) | sample | 内容键缓存 + 胶囊快照：卖可复现不卖断点；`0.2.x`/`0.3.0-rc.4` 只读 fail-closed。 | 要读该样本机制与代价。 |
 | [`pipelines/samples/11-february2015-dsh-taskswarm.md`](./pipelines/samples/11-february2015-dsh-taskswarm.md) | sample | 每 lane 一个 worktree；npm 下架，只作源码参考。 | 要读该样本机制与代价。 |
 | [`pipelines/samples/18-GM-HZ-agent-dag-workflow.md`](./pipelines/samples/18-GM-HZ-agent-dag-workflow.md) | sample | 声明式 DAG + 断点恢复 + 三档重放。 | 要暂停/恢复或事后重放。 |
-| [`teams/samples/01-NanmiCoder-dsh-agent-teams.md`](./teams/samples/01-NanmiCoder-dsh-agent-teams.md) | sample | 磁盘 team.json + idle 边沿调度；可续成员的团队典型。 | 要读该样本机制与代价。 |
-| [`teams/samples/02-toolclub-dsh-agent-team-gui.md`](./teams/samples/02-toolclub-dsh-agent-team-gui.md) | sample | 变体：产品化 runtime + pre-step 派工（相对 01）。 | 要读该样本机制与代价。 |
+| [`teams/samples/01-NanmiCoder-dsh-agent-teams.md`](./teams/samples/01-NanmiCoder-dsh-agent-teams.md) | sample | 磁盘 team.json + idle 边沿调度 + Web 503 门（0.1.30）；可续成员的团队典型。 | 要读该样本机制与代价。 |
+| [`teams/samples/02-toolclub-dsh-agent-team-gui.md`](./teams/samples/02-toolclub-dsh-agent-team-gui.md) | sample | 变体：产品化 runtime + pre-step 派工（相对 01；0.1.5 钉死，blocked）。 | 要读该样本机制与代价。 |
 | [`teams/samples/04-limuyang2-agent-team.md`](./teams/samples/04-limuyang2-agent-team.md) | sample | 成员＝独立根 Agent；异构团队的另一条路。 | 要读该样本机制与代价。 |
 | [`teams/samples/05-Mlte0907-dsh-teams-x.md`](./teams/samples/05-Mlte0907-dsh-teams-x.md) | sample | 变体：质量门自动返工；跨进程锁只在未发布源码（相对 01）。 | 要读该样本机制与代价。 |
 | [`teams/samples/10-Asher-2000-dsh-expert-mode.md`](./teams/samples/10-Asher-2000-dsh-expert-mode.md) | sample | 不写插件的 preset 路线；rc.3 装不起来。 | 要读该样本机制与代价。 |

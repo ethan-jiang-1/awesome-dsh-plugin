@@ -5,8 +5,8 @@ kind: charter
 positioning: "本册单一规则源：定位与边界、目录、命名、frontmatter、证据标签、入选门与不变量。"
 read_when: "要新增/改名本册文件；或怀疑某条口径与另三册冲突。"
 status: living
-updated: 2026-11-01
-budget: 230
+updated: 2026-12-19
+budget: 240
 ---
 # 分发与首启宪章
 
@@ -47,7 +47,7 @@ budget: 230
 | # | 判据 | 合格 | 不合格 |
 |---|---|---|---|
 | P1 | 分发/安装/启动走原生 | bundle + 应用内装 + `pluginManager`；CLI 只作 web 自动化 | 给**插件**加自带安装器 / launcher / 自更新器（shell 另议，见 [`REFERENCE` §4](./reference/REFERENCE.md)） |
-| P2 | 只扩展 host 暴露的接缝 | bundle patch、client slot、`index-inject`、`commands`、`agents`/`workspace`、settings | 运行时抢别人行的所有权、绕版本门 |
+| P2 | 只扩展 host 暴露的接缝 | bundle patch、client slot、`index-inject`、`commands`、`agents`/`workspace`、settings；自定义 HTTP 路由走宿主准入（`requestRejection` / `admit` / `fetch.register`，或 `auth: "required"` + `engines.dsh >= 0.2.3`） | 运行时抢别人行的所有权、绕版本门、暴露未鉴权本地 HTTP 路由 |
 | P3 | 状态诚实 | 失败落成 host 可读状态（warning / `restart-required`） | 静默缺失、假成功 |
 | P4 | 环境边界 | 路径从 `DSH_HOME`/settings 派生 | 写死 `~`/`D:\`，不跟 `DSH_HOME` |
 | P5 | 证据等级 | host/source > manifest > 文档/市场 | 把第三方市场/README 当语义标准 |
@@ -102,7 +102,7 @@ leverage-lifecycle/
 ├── first-run/         ← ④ 首启：README + 样本 + `_证据/`
 ├── negative/          ← 反例样本 + `_证据/`（无阶段篇）
 ├── practice/          ← 拿得走的两篇
-│   ├── TRAPS.md       十五条照抄就中招
+│   ├── TRAPS.md       常见坑（照抄就中招，持续增补）
 │   └── CHECKLIST.md   发布前自检
 ├── research/          ← 怎么做研究
 │   ├── RESEARCH.md    漏斗、分类、流水线、质量门
@@ -151,7 +151,7 @@ leverage-lifecycle/
 
 **为什么两道都要**：只用影响力，会收一堆"月下载高但不讲生命周期"的工具；只用机制，会收一堆 ★1 的自娱自乐。**第一道问有没有人用，第二道问有没有东西可学。**
 
-**配额**：每阶段 ≤ 5 张，总数 12–16 张起步（含 `negative/` 反例）。`boot/` 用满 5 张，是为覆盖五种「怎么生效」的载体；超了先问"是不是该加一个载体类"，而不是加卡。
+**配额**：每阶段 ≤ 5 张，总数 12–16 张起步（含 `negative/` 反例）。`boot/` 用满 5 张，是为覆盖五种「怎么生效」的载体；超了先问"是不是该加一个载体类"，而不是加卡。2026-12-19 基线（Sync 0009 / `@deepseek-ai/dsh@0.3.0-rc.4`）下首批 15 张阶段卡 + 1 张反例已齐备，非 npm 载体 8/9（GitHub Releases 发行版，如 `EduWork` / `OmniMux` / `dsh-Go`）记入 [`BACKLOG`](./research/BACKLOG.md) §5 作下轮专门召回方向。
 
 **已知代价**：这会筛掉 `dsh-bootstrap`（★1 / 月 763）——它恰好是唯一的"首启推荐 + 环境码"样本。处置：留在产品册的观察样本里，本册引用时标 `[CARD]`；2026-11-01 另立 `negative/91` 作反例记录。**`negative/` 不受影响力门约束**（它记的就是门槛误伤本身），且不计入四阶段样本数。门槛的价值就在于它也会误伤。
 

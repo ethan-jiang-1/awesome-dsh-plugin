@@ -6,20 +6,20 @@ positioning: "`@morlay/better-session@0.1.10`：npm tarball 的五个精确依�
 takeaway: "npm 0.1.10 tarball 可确认 five-package exact dependency graph 与发布 patch rows/SQLite default；session lifecycle 与 rollback 保持 DOC-only，仓库源码未能 pin 到该版本。"
 read_when: "要把多个自己的包装成一个产品；或要设计「一套闭环」的 bundle 边界与 preset 归属。"
 status: observed
-updated: 2026-10-31
+updated: 2026-12-19
 ---
 # 闭环装配 · better-session:一个 bundle 就是一条闭环
 
 > **研究范围**：目标 `@morlay/better-session@0.1.10` 第一方 npm tarball SHA-1 `e357b772…` / SHA-512 见[`07 源码复核`](./_证据/07_闭环装配-better-session-源码复核.md)；GitHub 无 tag、npm metadata 无 `gitHead`，可见源码只匹配后续 `0.1.11-alpha.0`，因此不把后续源码当本版实现。DSH 上游机制对照 pin 为 rc.3 commit `1f81c047…`。未安装、构建或运行目标。
 > **证据成熟度**：发布 tarball 的 dependencies/patch rows/SQLite default 属 `发布物清单证据`；edit/retry/rewind/fork 状态机、DB schema、事务/恢复、slot 使用正确性仍是 `[DOC]` / `[OPEN]`，不是目标源码机制或行为实测。
 > **类**:`1` 壳与工作台 · **层**:**3**（槽位）→ 5（默认值）→ 4（身份/preset）
-> **采用信号**：★ 9 / forks 4 / issues 0；npm 月下载 8,561（2026-10-31，含 CI/镜像，目录外样本）
+> **采用信号**：★ 9 / forks 4 / issues 0；npm 月下载 8,561（2026-10-31，含 CI/镜像） · **注册状态：`off-registry`**（未收录于 `data/plugins/` Sync 0009 16,390 条）
 > **一句话**：npm 发布 patch 将五个精确版本依赖的 rows 组合成 better-session bundle，并给 `session-rdb` 行写入 SQLite path default；README 将它定位为 edit/retry/rewind/fork 闭环，后者实现语义本次未核。
 > **借鉴价值**：**① 可借鉴“发布 manifest/patch 显式列出闭环依赖行”；② bundle 默认值不等于用户 effective config；③ README 中的“编辑不重放/重试重放”必须落实为不同状态转换并测试幂等、并发与副作用；④ preset 行清单不能归到本 bundle 0.1.10，需独立验证 sibling bundle。**
 
 > **样本档案**
 > **repo**:[`morlay/dsh-plugin`](https://github.com/morlay/dsh-plugin) · **npm**:`@morlay/better-session` · **版本**:`0.1.10`
-> **目录条目**:**无**（仓库不在 `data/plugins/`；同作者另有 4 个 bundle 未进目录）
+> **目录条目**:**`off-registry`（注册表外）**（Sync 0009 `edb224dca` `data/plugins/` 16,390 条中未收录；同作者另有 4 个 bundle 亦未进目录）
 > **装法**:`dsh plugin --profile web add "@morlay/better-session"`（README 指示；未实测）
 > **证据链**：早期 README 摘录见[`02 产品形态`](./_证据/02_产品形态-原始挖掘.md) §三；npm tarball、发布 patch rows、来源 pin 缺口及 DSH rc.3 对照见[`07 源码复核`](./_证据/07_闭环装配-better-session-源码复核.md)。
 
