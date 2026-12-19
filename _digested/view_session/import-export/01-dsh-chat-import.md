@@ -6,27 +6,48 @@ repo: Nwflower/dsh-chat-import
 commit: ba599183390164484d5f5894585ddb8f6abb2228
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-chat-import — 42 个纯函数转换器,加一层把 IR 合成为 DSH 原生会话日志的 host ABI 适配
 
 > 证据等级:★★★(源码级;`Nwflower/dsh-chat-import@ba599183390164484d5f5894585ddb8f6abb2228`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 71 为 2026-08-19 历史采样;2026-11-18 读数 318(约 4.5 倍)。
-> ⚠ 下载 4273 同为 2026-08-19 采样。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`348★`(纯 DSH 仓,pushed `2026-12-09`)/ npm `18,806/月`(2026-12-19 快照);⚠ 边车 `71★ / 4,273 下载`(2026-08-19 历史采样),见 [`_data/health.md`](../../_data/health.md)。
 
 ![dsh-chat-import 一图总览](01-dsh-chat-import.svg)
+
+## 它替谁解决什么问题
+
+**从 Claude Code、Codex、Cursor、OpenCode、Gemini CLI、Kimi、ChatGPT 等旧 AI 编程工具切进 DeepSeek Harness、却不想把手上聊到一半的长对话和工具调用现场全部重开一遍的开发者。** 现在的笨办法是在旧工具里手动让模型总结一份 Markdown,再复制到 DSH 新对话里当背景——不仅丢失工具调用历史、推理过程和工作区归组,而且手工拼 JSONL 极易踩中 DSH 严格的事件块序不变量(如 `tool_use` 必须位于 assistant 消息尾部),导致导入后发第一条续聊消息就被 provider 报 `400 INVALID_REQUEST` 拒收。
+
+`dsh-chat-import` 用 42 个零 DSH 依赖的纯函数转换器把 38 种来源格式归一为 turns IR,再按 DSH V3/V4 宿主不变量合成为可经 `agents.create({ seed })` 直接续聊的原生会话,同时提供回导 Claude/Codex/Kimi/OpenCode 的出边能力。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:需要将已有 38 种主流客户端历史对话一次性批量迁入 DSH 并接着往下聊的个人开发者,以及需要本地事件级无损打包备份(`export_bundle`/`restore_bundle`)且要求插件零联网的用户。
+- **不适合**:
+  - **要求导入时自动脱敏源对话里的 API Key / 凭据**的合规团队(疑似密钥只扫描报告 `{line, kind}`、原文照样写进 DSH 会话日志和模型上下文);
+  - 依赖保留源对话 fork 谱系、子代理转录、完整 token 用量统计或完美双向往返的场景(子代理整份跳过、`parentSession` 无转换器写入、仅 7 个转换器映射 `step.usage`、超 16k 文本 / 40k 工具结果默认裁切、导出再导入会丢失压缩摘要与原 UUID);
+  - 不愿让单个插件拥有扫描本机 37 个外部 agent 家目录及任意路径只读权限的环境。
+- **前置条件**:Node `>=22.13`(使用内置只读 `node:sqlite`,外部运行依赖仅 `fzstd`);DSH `>=0.1.5-rc.1`、`dsh-tools >=0.1.0-rc.6 <0.3.0`;核心服务需 `sessionPersistence`、`fs`、`tools`(可选 `webServer`/`commands`/`settings` 延迟挂载,headless/CLI 可运行)。
+
+## 业务价值
+
+- **能算清的**:
+  - **session 类原生纯插件的最高下载与星标**:单仓无宿主稀释,实测 **348★**(2026-12-09)与 npm 月下载 **18,806/月**(2026-12-19 快照,较 08-19 边车 `71★ / 4,273` 持续抬升),且插件自身零出网。
+  - **覆盖面与可核对的续聊约束**:源码实测覆盖 **37 个可发现源 + `local-jsonl` = 38 种输入格式**(远超注册表滞后自述的 13 家),161 个单测文件 / 40,270 行测试钉住 V3/V4 形状、`toolCallsLast` 块序、重复导入检测(已续聊时另铸副本不覆盖用户新消息)与 550k 默认预算裁剪。
+  - **第三方扩散为 0**:受限于一次性迁移场景和各家私有格式契约,注册表第三方引用为 0。
+- **只是预期(推断)**:把旧工具长会话直接 seed 进 DSH 活会话可能省去换工具后的上下文重建耗时;但真实 `dsh web` 里的「导入 + 首条续聊」闭环与导出到 Claude Code `--resume` 的真机加载均未被 CI 覆盖,无法量化跨版本零故障率。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `Nwflower/dsh-chat-import`([registry](../../../data/plugins/Nwflower__dsh-chat-import.yml)) |
-| 类目 | session([census](../../ecosystem/census.py) 914 条 / 全表 11 744 条) |
+| 类目 | session([census](../../ecosystem/census.py) `1,293` 条,占比 `7.9%`) |
 | 子分类 | `import-export`(数据跨越 DSH 边界:入边导入、出边导出) |
 | 自述 | registry 写「13 家」;`package.json:3` 与 README 写「25+」;代码里是 **37 个可发现来源 + 1 个只能显式指定的 `local-jsonl` = 38 个 `import_chat` 格式**(`lib/discovery/registry.mjs:36-44`、`lib/tools/import-sources.mjs:520`)。自述数字落后代码两代 |
-| 星标 ⚠ | **71**(2026-08-19 冻结采样);**2026-11-18 读数 318**(4.5 倍)。仓库级星标,单仓库非 monorepo,无归属争议 |
-| 下载 ⚠ | **4273**(2026-08-19);session 类第一,同口径次高 3568 |
+| 声量 | 实测 **348★**(2026-12-09,纯 DSH 仓)/ npm **18,806/月**(2026-12-19 快照);⚠ 边车 `71★ / 4,273 下载`(2026-08-19 冻结采样) |
 | 扩散 | **0**(`grep -ril 'chat-import' data/plugins/` 命中 **1** 条,即自身;命令见末节) |
 | 仓库 commit | `ba599183390164484d5f5894585ddb8f6abb2228`(2026-11-15,`main`,`fix(cherrystudio): local-jsonl 路径提示与跨平台发现根`);仓库创建 2026-08-13 |
 | 包形态 | npm `dsh-chat-import@0.26.7`;Cordis **bundle**(`package.json:46-55` 的 `dsh.bundle.patch` + `dsh.client.inject/platform`),`cordis.patch.yml` 全文 3 行、一条 `insert`;服务端插件 + 一个 398 KB 的浏览器 bundle(`lib/client.js` 4 872 行,由 `src/client/` 构建) |

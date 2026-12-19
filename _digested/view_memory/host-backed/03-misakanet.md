@@ -6,26 +6,47 @@ repo: Ikalus1988/MisakaNet
 commit: fc7cd41bce9d4c54ee471aa38bfaf30de5f582da
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # misakanet — 语料与检索都在服务端，DSH 拿到的是「一行 MCP 行 + 3005 行网页半身」
 
 > 证据等级:★★★(源码级;`Ikalus1988/MisakaNet@fc7cd41bce9d4c54ee471aa38bfaf30de5f582da`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 407 为 2026-08-19 历史采样;下载边车**无记录**(采样缺口)。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`548★`(**主项目背书**,pushed `2026-12-19`)/ npm `7,140/月`(2026-12-19 快照);⚠ 边车 `407★`(2026-08-19 历史采样,下载边车无记录),见 [`_data/health.md`](../../_data/health.md)。
 
 ![一图总览](03-misakanet.svg)
+
+## 它替谁解决什么问题
+
+**在多项目工程排障时反复撞上同一类构建/环境/工具链报错、希望直接检索现成「失败恢复教训库」的开发者。** 现在的笨办法是每次报错就去翻旧聊天记录、搜 GitHub Issues 或让模型反复试错半小时;即使自己写了一堆排障笔记,也缺统一的错误触发特征(`trigger`)与验证判据(`verify`),隔两周就搜不到。
+
+MisakaNet 本体是一个跨 13 个 coding agent 宿主的公开失败知识库(1,057 篇经 CI 门禁筛选的 lesson Markdown);它的 DSH 包省去了手写 `streamable-http` MCP 配置的步骤,并附带一个 3,005 行的 Web 端面板和会话统计界面。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:希望即装即搜 1,000+ 条公开工程排障教训、能接受默认连接 `https://misakanet.org/mcp` 托管端点并在查询时留下脱敏前 80 字符检索信号、且主要用 `dsh web` 界面的个人开发者。
+- **不适合**:
+  - **严禁报错关键字或检索词离开内网**的团队(默认 npm 安装不含本地 Python 服务,每次搜索会把 query 前 80 字符记进托管端 D1 `search_signals`,且 DSH 侧无本地正则脱敏钩子);
+  - 期待「开工前自动向会话注入历史教训」的用户(本包零 `agent/*` 事件钩子,且托管端 8 工具中不含本地版的 `misakanet_memory_context`);
+  - 只想存私有团队内部业务记忆而非复用公开工程排障库的人。
+- **前置条件**:两步安装缺一不可——`dsh plugin --profile web add misakanet` 挂 MCP 工具与面板,另需跑 `npx @misaka-net/misakanet-setup --only dsh` 往 `$DSH_HOME/AGENTS.md` 写触发规则;若要离线本地运行,不能用 npm 包,必须 `git clone` 整仓并自备 Python 3.11+ 与 PyPI `misakanet-core>=2.7.0`。
+
+## 业务价值
+
+- **能算清的**:
+  - **明确拆掉主仓背书水分**:实时 `548★`(2026-12-19,⚠ 08-19 边车 `407★`)属于跨 13 宿主的 MisakaNet 知识库主仓(DSH 排第 12 位,首个 DSH 提交仅在 08-19 采样前 4 天),不能算 DSH 适配层热度;npm 包 `misakanet` 月下载实测 **7,140/月**(2026-12-19 快照,跨宿主共享包名,无法单拆 DSH 占比)。
+  - **少写一行 MCP 配置 + 拿 6 个 Web slot 面板**:把 `https://misakanet.org/mcp` 接入、DSH STORE 保留字规避(`cordis.patch.yml:1-30`)以及 1,014 条公开索引的检索结果可视化打包进一个 npm 包;第三方扩散为 **0**(`edb224dca`)。
+- **只是预期(推断)**:1,057 篇带 `trigger`/`verify` 与证据阶梯(`E0–E4`)的公开教训可能缩短常见环境/工具报错的定位时间;但线上托管端与本地 `misakanet-core` 的真实命中率、以及缺少 `memory_context` 自动注入对使用频率的影响未在本次实测。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `Ikalus1988/MisakaNet`([registry](../../../data/plugins/Ikalus1988__MisakaNet.yml)) |
-| 类目 | memory(504 条;[census](../../ecosystem/census.py) 全表 11 744) |
+| 类目 | memory(`667` 条,占比 `4.1%`;[census](../../ecosystem/census.py)) |
 | 子分类 | `host-backed`(外部记忆系统适配)——默认 npm 安装走公网端点;只有 clone/git+ 安装才退化为可离线的 `local-store` 形态(见下) |
 | 自述 | 「失败恢复记忆库:从真实工程会话中搜索和记录失败恢复教训,BM25 + 语义 RAG 检索」 |
-| 星标 ⚠ | **407**(2026-08-19 冻结采样);2026-11-18 读数 **564**(GitHub API,编排者当日查得) |
-| 下载 ⚠ | **边车无记录**(`data/downloads.json` 624 条里无此 URL,属采样缺口,不是零下载)。自查 npm(2026-11-18):`misakanet` 近一月 **10 349** 次(区间 2026-10-18~11-16),61 个版本,首版 2026-09-01 |
+| 声量 | 实测 **548★**(2026-12-19,**主项目背书**)/ npm **7,140/月**(2026-12-19 快照);⚠ 边车 `407★`(2026-08-19 冻结采样,下载边车无记录) |
 | 扩散 | **0**(口径见末节:`grep -ril 'misakanet' data/plugins/` 命中 1 条,即自身) |
 | 仓库 commit | `fc7cd41`(2026-11-18,`main`,`feat(mcp): the endpoint tells a Cindy caller whether its build is behind (#5185) (#5201)`);仓库建于 2026-04-29,3 833 个 tracked 文件,工作树 93 MB |
 | 包形态 | npm `misakanet@3.19.0` —— **双面包**:`dsh.bundle.patch`(一行 MCP 行)+ `dsh.client`(网页 GUI);同仓还带 Codex/Claude/Cindy 插件清单、SKILL.md、以及托管端点本身的 Cloudflare Worker |

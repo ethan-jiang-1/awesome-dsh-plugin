@@ -6,26 +6,45 @@ repo: huiliyi37/dsh-tianshu-tui
 commit: fc6aa32b5c5b4f761db91c14eaf673ec8dba2b1b
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-tianshu-tui — 宿主进程内换壳:移植来的 ANSI 引擎直接接管终端,自己管 live 区与 scrollback
 
 > 证据等级:★★★(源码级;`huiliyi37/dsh-tianshu-tui@fc6aa32b5c5b4f761db91c14eaf673ec8dba2b1b`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 217、下载 1763 为 2026-08-19 历史采样;2026-11-18 星标读数 313。
+> 数据截止 `edb224dca`(2026-12-19;源码初查基线 `29b3ed46e`,2026-11-18)。⚠ 边车星标 217 / 下载 1,763 为 2026-08-19 历史采样;实时快照(2026-12-19):**324★ / 3,090 月下载**(仓库在 GitHub 已迁至 `Primordial-Order/dsh-tianshu-tui`,见 [`_data/health.md`](../../_data/health.md))。
 
 ![一图总览](02-dsh-tianshu-tui.svg)
+
+## 它替谁解决什么问题
+
+**给偏好原生终端 scrollback(不想被 alt-screen 清屏吞掉历史、常在 tmux / SSH / Windows conhost 下工作)的命令行重度开发者,以及研究“零 IPC 进程内换壳与非 Ink ANSI 渲染”的插件作者。** 常见终端壳要么切到全屏 alt-screen 让终端原生滚动回看失效,要么用 Ink 在内容超屏高时触发 `\x1B[2J` 清屏闪烁,遇到 CJK 宽字符、高延迟 SSH 方向键或外部进程往 TTY 误写字节时画面直接花掉。
+
+`dsh-tianshu-tui` 以标准 DSH profile bundle 直接运行在宿主同一进程里(零 HTTP/WS IPC),用自研 ANSI 引擎把终端划成“只追加不擦除的 scrollback + 底部增量行级 diff 的 live 区”,配 CPR 光标自愈、三档 CJK 宽度表与流式稳定前缀提交,把终端呈现层彻底替换掉。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:常驻终端/SSH/Windows 传统控制台、重视保留终端原生 scrollback 且愿意按 pnpm + Node `>= 24.9.0` 对齐宿主版本的开发者;以及想直接参考“非 React/Ink 终端行级 diff、CPR 污染自愈、CJK 宽度降级”源码实现的工程师。
+- **不适合**:宿主升级频繁却不愿被单个 RC 锁死的环境(16 个 `@deepseek-ai/dsh-*` peer 精确钉 `0.2.2-rc.3`,不匹配启动即 hard fail);需要把命令输出重定向进管道/CI 脚本的无 TTY 自动化场景(缺少启动前非 TTY 硬拒门,ANSI 序列会照常写出);不能接受界面插件在启动路径上自动检查 npm 并改写自身 profile 依赖或自动重启的环境(需显式设 `DSH_TUI_SKIP_UPDATE=1`);需要长时间离开座位等待人工审批的任务(审批 60 秒无应答自动 fail-closed 取消)。
+- **前置条件**:Node `>= 24.9.0`、pnpm(README/安装脚本注明 npm 11 安装官方 CLI 依赖易 OOM)、与 peer 精确匹配的 DSH 宿主版本;无独立 `bin`,需经 `dsh plugin --profile tui add @huiliyi37/dsh-tianshu-tui` 后运行 `dsh --profile tui`。
+
+## 业务价值
+
+- **能算清的**:
+  - **零 IPC 与可验证的渲染/架构守护**:宿主进程内直接消费 Cordis `Context`,消除重连/端口故障面;40,853 行 TS 源码配 **41,535 行 / 160 个 spec**(含真 Loader 组装测试与架构棘轮测试),支持三档 CJK 宽度与 100 行分片历史重放。
+  - **产品活跃度与真实下载**:⚠ 边车 217★ / 1,763 下载(2026-08-19 建仓第 6 天);实时 **324★ / 3,090 月下载**(2026-12-19 live 快照,pushed `2026-11-22`),33 个版本 / 338 提交,扩散为 **0**。
+- **只是预期**(推断):底部 live 区 + 原生 scrollback 在大输出/慢 SSH 下的阅读流畅度与 CJK 终端防错位体验可能优于清屏式全屏框架,但 1 万行长会话帧率与 Windows conhost 真机表现尚未实测。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
-| 条目 | `huiliyi37/dsh-tianshu-tui`([registry](../../../data/plugins/huiliyi37__dsh-tianshu-tui.yml)) |
-| 类目 | ui([census](../../ecosystem/census.py) 2351 条 / 全表 11 744 条) |
+| 条目 | `huiliyi37/dsh-tianshu-tui`([registry](../../../data/plugins/huiliyi37__dsh-tianshu-tui.yml);GitHub 现跳转 `Primordial-Order/dsh-tianshu-tui`) |
+| 类目 | ui([census](../../ecosystem/census.py),0009 基线 3,274 条 / 全表 16,390 条) |
 | 子分类 | `replace-shell`(换壳,见 [README](README.md)) |
 | 自述 | registry 只有一句「A terminal UI (TUI) for DeepSeek Harness.」;`package.json:3` 的 description 才列了流式 markdown、工具卡、16+ 主题、slash 命令、会话 tabs、LSP、成本、自更新——其中「会话 tabs」在 `src/` 里找不到实现(见「代价与边界」) |
-| 星标 ⚠ | **217**(2026-08-19 采样;建仓后第 6 天);2026-11-18 读数 **313**(+44%) |
-| 下载 ⚠ | **1763**(2026-08-19,同为第 6 天) |
+| 星标 | ⚠ **217**(2026-08-19 采样;建仓后第 6 天);实时 **324★**(2026-12-19 live 快照;11-18 初查 313) |
+| npm 月下载 | ⚠ **1,763**(2026-08-19 边车);实时 **3,090/月**(2026-12-19 live 快照,`@huiliyi37/dsh-tianshu-tui`) |
 | 扩散 | **0**(口径:`grep -ril 'tianshu' data/plugins/` 命中 1 条,减去自身为 0,唯一命中 `data/plugins/huiliyi37__dsh-tianshu-tui.yml`;中文名 `grep -rl '天枢' data/plugins/` 命中 0) |
 | 仓库 commit | `fc6aa32b5c5b4f761db91c14eaf673ec8dba2b1b`,2026-11-15,`docs(release): 记录 1.0.0-rc.6 已上线`;包版本 `1.0.0-rc.6`,Apache-2.0 |
 | 包形态 | npm 包 + DSH bundle 双角色,但**没有 `bin`**:`package.json` 184 行里无 `bin` 字段,入口只能是 `dsh --profile tui`;`package.json:55-59` 的 `dsh.bundle.patch: ./cordis.patch.yml` 让它成为 profile 的呈现层;`files` 只发 `lib/index.js`(1 123 521 字节)、`lib/invariant.js`、`lib/types/**/*.d.ts`、`cordis.patch.yml`,以及 `CHANGELOG.md` / `NOTICE` / `SOURCE-MAP.md` 三份说明——`src/` 不进包 |

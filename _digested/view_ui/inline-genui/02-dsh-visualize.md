@@ -6,26 +6,45 @@ repo: Nagi-ovo/dsh-visualize
 commit: 6a713a74795fc3043eaad86acf49ac23211ac238
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-visualize — 模型把整段 HTML 当工具参数交出来，宿主只负责把它关进不透明来源的 iframe
 
 > 证据等级:★★★(源码级;`Nagi-ovo/dsh-visualize@6a713a74795fc3043eaad86acf49ac23211ac238`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 180 / 下载无记录,均为 2026-08-19 边车采样;2026-11-18 星标读数 347。
+> 数据截止 `edb224dca`(2026-12-19;源码初查基线 `29b3ed46e`,2026-11-18)。⚠ 边车星标 180 为 2026-08-19 历史采样;实时快照(2026-12-19):**360★** / npm 未发布(`—`,见 [`_data/health.md`](../../_data/health.md))。
 
 ![一图总览](02-dsh-visualize.svg)
+
+## 它替谁解决什么问题
+
+**给希望模型在对话流里直接画出交互式图表、教学模拟器、Canvas/WebGL 演示或可点击工具卡片,但绝不愿把模型生成的任意 HTML/JS 放进宿主同源 DOM 的 DSH Web 端开发者与教学/分析用户。** 现在的笨办法要么让模型吐出整段 HTML 文件再手动保存拖进浏览器打开(来回切窗且断掉上下文),要么装不带沙箱隔离的内联渲染插件(一旦渲染器被绕过就暴露宿主同源凭据与 DOM)。
+
+`dsh-visualize` 把整段 HTML 片段作为唯一工具 `visualize` 的字符串参数交给宿主,宿主用 `<iframe sandbox="allow-scripts">`(刻意不加 `allow-same-origin`)+ 严格帧内 CSP(`connect-src blob: data:` 禁 fetch/XHR/WS)包进不透明来源隔离执行,并配 1,817 行静态 lint 闸门、流式增量预览与受控 `postMessage` 回填草稿通道。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:需要在 DSH Web 壳里高频产出高度自由的交互式可视化(图表、物理/算法模拟、自定义 SVG/Canvas/WASM),且将“不透明来源 iframe + CSP 硬隔离”视为底线的个人开发者、数据分析师与教学作者;以及研究“不可信生成式 UI 如何安全接入宿主”的插件工程师。
+- **不适合**:要求离线零外网且卡片不能引任何公共 CDN 资源的严格内网环境(CSP `script-src`/`img-src` 放行 7 个公共 CDN,理论上构成 `<img src>` 单向外带模型可见内容的通道);依赖 DSH 桌面端“新窗口/独立页面”打开重度画布的用户(README 标注桌面端新窗口打开存在已知无响应问题);期望宿主能直接校验/访问卡片内部组件树和语义事件的强结构化表单场景(宿主对帧内 DOM 一无所知)。
+- **前置条件**:DSH Web 壳(需 `tools`/`skills`/`fs`,兼容声明覆盖 `0.1.1-rc.2`–`0.2.2-rc.3`),无额外服务端或 API Key;安装走 `dsh plugin --profile web add @nagi-ovo/dsh-visualize`(或 GitHub/本地目录)。
+
+## 业务价值
+
+- **能算清的**:
+  - **三道可核安全隔离**:不透明来源 `sandbox="allow-scripts"` + `default-src 'none'` / `connect-src blob: data:` CSP + 零脚本新标签页外壳;卡片无法触发自动发送(`dshViz.prompt` 强制帧焦点 + `userActivation` + 仅写草稿不代发),每回合最多 2 次自我修复 steer。
+  - **高工程密度与原生声量**:零运行时依赖、9,521 行源码配 **5,307 行 / 329 个测试**(含 1 MB 敌意输入 200ms 预算与 SSRF 逐跳校验);⚠ 边车 180★(2026-08-19);实时 **360★**(2026-12-19 live 快照,pushed `2026-12-11`),原生单插件无母仓分账。
+- **只是预期**(推断):流式参数 150ms 预览与 `update` 增量补丁可能提升交互卡片迭代体感并降低重复吐全文的 token 浪费,但未在真实长会话中做 token 耗损与渲染成功率实测。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `Nagi-ovo/dsh-visualize`([registry](../../../data/plugins/Nagi-ovo__dsh-visualize.yml)) |
-| 类目 | ui([census](../../ecosystem/census.py) 2351 条 / 全表 11 744 条,本类占 20.0%,全表最大) |
+| 类目 | ui([census](../../ecosystem/census.py),0009 基线 3,274 条 / 全表 16,390 条,本类占 20.0%,全表最大) |
 | 子分类 | `inline-genui`(内联生成式 UI);⚠ 采样值在本子分类排第二 |
 | 自述 | 「对话内生成式 UI:模型把交互式 HTML 卡片直接画进会话流,带流式预览与沙箱渲染」。三项都能落到代码:工具调用产卡、参数流预览、`<iframe sandbox>` + 帧内 CSP |
-| 星标 ⚠ | 180(2026-08-19 采样);2026-11-18 读数 **347**(约 1.9 倍) |
-| 下载 ⚠ | **无记录**(边车 `data/downloads.json` 没有该 URL,是采样缺口,不是 0) |
+| 星标 | ⚠ 180(2026-08-19 采样);实时 **360★**(2026-12-19 live 快照;11-18 初查 347) |
+| npm 月下载 | ⚠ 无记录(2026-08-19 采样缺口);实时快照 `—`(`@dsh-external/dsh-visualize` 未发 npm) |
 | 扩散 | **0**(全表 11 744 条中没有一条点名它;token 与三词筛选见末节) |
 | 仓库 commit | `6a713a7`(2026-11-15,`chore: release 0.1.10`);仓库创建 2026-08-13(编排者 API),但**首提交 2026-08-08**,65 个提交全属这一个插件 |
 | 包形态 | npm `@nagi-ovo/dsh-visualize@0.1.10`,Cordis **bundle**(`dsh.bundle.patch`)+ 一个 web 客户端半(`dsh.client.platform: "web"`);无任何 runtime 依赖,9 个 peer 依赖全是 `@deepseek-ai/*` 与 react |

@@ -6,26 +6,45 @@ repo: taxueseek/argo
 commit: c7cd8599dbca3f642e94ca3f97726c9c23e79195
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # argo-dsh — 约 20 万行 Python 搜索基础设施的 4 千行 DSH 客户端,默认只露 2 个原生工具
 
 > 证据等级:★★★(源码级;`taxueseek/argo@c7cd8599dbca3f642e94ca3f97726c9c23e79195`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 101 为 2026-08-19 历史采样;2026-11-18 读数 271,两者均为主项目仓库级。
+> 数据截止 `edb224dca`(2026-12-19;源码初查基线 `29b3ed46e`,2026-11-18)。⚠ 边车星标 101 为 2026-08-19 历史采样(仓库级,属主项目);实时快照(2026-12-19):**295★(主仓) / 7,031 月下载(`@taxueseek/argo-dsh`)**(见 [`_data/health.md`](../../_data/health.md))。
 
 ![argo-dsh 一图总览](02-argo.svg)
+
+## 它替谁解决什么问题
+
+**给需要跨学术、代码、财经、新闻与多语种网页做并行深度调研,又不愿把搜索查询托付给第三方商业中转代理的个人研究者与技术分析者。** 现在的笨办法要么在 DSH 里只靠单一内置搜索引擎(覆盖垂直域弱、经常漏一手源),要么手动在 5–6 个垂直检索站和网页抓取脚本之间来回切换、自己整理来源链接列表。
+
+`@taxueseek/argo-dsh` 把本机约 20 万行 Python 搜索引擎集群(311 个声明引擎、99 个规则域、18×29 语言画像)接进 DSH 的 `tools` / `web` / `subagents` / `credentials` / `systemPrompt` 五个接缝:默认暴露 `argo_search`/`argo_fetch` 两个原生工具与常驻 stdio MCP 池,并提供由 DSH 子代理驱动的多轨 `wide_research` 编排工具。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:本机有 Python `>= 3.9` + `PyYAML` 与 Node `>= 18`、需要多引擎规则路由与直连自有搜索 API Key(无 Argo 云中转)、愿意按需调整 `ARGO_*` 开关与 Web provider 选中的调研型个人开发者。
+- **不适合**:不能容忍敏感环境变量透传给子进程的高敏机器(`specs.js:134` 直接 `{...process.env, ...overlay}` 绕过 DSH `SENSITIVE_ENV_PATTERN` 剥离,且本地 `usage_log` 默认明文记录 query);要求“全自动事实核验”且不能容忍死链入报告的场景(`wide_research` 门禁只查 `http(s)` 形态与 worker 自填的 `confidence`,不强制正文抓取,且在 rc.2 上 worker 工具白名单未生效);不想意外消耗已有 `DEEPSEEK_API_KEY` 额度的环境(默认 `keyRefs` 包含该 Key 且 `ARGO_PAID_SEARCH` 默认 `auto`)。
+- **前置条件**:本机安装 `python3`(3.9+)与 `PyYAML`、Node `>= 18`、DSH `0.2.0-rc.1`–`0.2.2-0`,通过 `dsh plugin --profile web add @taxueseek/argo-dsh` 安装(注意不要错装根包 `argo-search`,根包只有 MCP 面);想让宿主内置 `web_search`/`web_fetch` 改走 argo 须在 profile 手动指定 `searchProvider: argo`/`fetchProvider: argo`。
+
+## 业务价值
+
+- **能算清的**:
+  - **零云中转 + 304 个启用引擎**:无 Argo 托管中转服务,所有检索由本机 Python 进程直连目标引擎(311 声明 / 304 启用 / 264 自动路由),单引擎熔断/hedged race 防止慢源拖死整轮。
+  - **量纲拆清**:主仓实时 **295★**(2026-12-19,属 198k 行 Python 主项目,⚠ 边车 101★);真正属于 DSH 插件的独立量纲是 `@taxueseek/argo-dsh` 实时 **7,031 月下载**(2026-12-19 live 快照,pushed `2026-12-19`),第三方扩散为 **0**。
+- **只是预期**(推断):多轨 `wide_research` 子代理编排与规则域路由可能提升跨语种调研覆盖面,但未经真实模型端到端准确率基准评测。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `taxueseek/argo#dsh-plugin`([registry](../../../data/plugins/taxueseek__argo--packages-dsh-plugin.yml)) |
-| 类目 | [tools](../../ecosystem/census.py)(1,639 条;全表 11,744) |
+| 类目 | [tools](../../ecosystem/census.py)(0009 基线 2,408 条;全表 16,390 条) |
 | 子分类 | `single-purpose`(单点工具;本册成员表给它的注是"工具集成") |
 | 自述 | 「统一搜索与证据核验:120+ 引擎多语言路由,垂直域与结构化模态卡,10 个 MCP 工具与 `wide_research` 编排,fetch 核验回填证据分」——三个数字都停在 2026-08 的采样版本:现在 311 个引擎声明、19 个 MCP 工具(默认 `tools/list` 只列 4 个)、模态卡的生产端已在 2026-09-28 移除 |
-| 星标 ⚠ | **101**(2026-08-19 冻结采样;**仓库级,属主项目**);2026-11-18 读数 **271**(同一仓库级,不能当插件单独热度) |
-| 下载 ⚠ | 边车无记录(2026-08-19 采样缺口);`@taxueseek/argo-dsh` 到 2026-10-21 才首发 npm,采样时这个插件包还没有 npm 安装面 |
+| 星标 | ⚠ **101**(2026-08-19 冻结采样;**仓库级,属主项目**);实时 **295★**(2026-12-19 live 快照,主仓;11-18 初查 271) |
+| npm 月下载 | ⚠ 边车无记录(2026-08-19 采样缺口,`@taxueseek/argo-dsh` 于 2026-10-21 首发);实时 **7,031/月**(2026-12-19 live 快照) |
 | 扩散 | **0** 个第三方(口径见「为什么它突出」:原始 `grep -ril 'argo'` 16 命中,15 条是 owner 名/`cargo`/`Argon`/`jargon` 误命中,1 条是自身) |
 | 仓库 commit | `c7cd8599dbca3f642e94ca3f97726c9c23e79195`(2026-11-15,`main`);插件子目录最后提交 `d39866c`(2026-11-15),首个提交 `49f8a80`(2026-08-13),共 97 个提交 |
 | 仓库创建 | 2026-07-18(`created_at` 15:06:11Z);923 个提交;GitHub `size` 13,023 KB,工作树 12.34 MB |

@@ -5,28 +5,55 @@ subcategory: single-purpose
 repo: zhaoolee/notes
 commit: 416035cdccd0226aa94f045e8474b45bfd533961
 evidence: 3
-status: active
-asof: 2026-11-18
+status: frozen
+asof: 2026-12-19
 ---
 
 # notes — 两条能力共用一个 HTTP 客户端;所谓「便签 PNG」是服务端开 headless Chromium 截出来的
 
-> 证据等级:★★★(源码级;`zhaoolee/notes@416035cdccd0226aa94f045e8474b45bfd533961`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 147 / 下载 239 为 2026-08-19 历史采样,**星标是仓库级**(主项目是「开源版锤子便签」全栈 web 应用,插件在其 `dsh-plugin/` 子目录);2026-11-18 星标读数 **334**。
+> 证据等级:★★★(源码级;`zhaoolee/notes@416035cdccd0226aa94f045e8474b45bfd533961`,2026-11-18 源码核验基线)。
+> 实时快照(2026-12-19):主仓 **360★**(pushed_at `2026-12-07`,**仓库级**,主项目是「开源版锤子便签」全栈 web 应用,插件在其 `dsh-plugin/` 子目录)、npm `@zhaoolee/dsh-notes` 月下载 **779**(2026-11-19~12-18,含镜像/CI)。⚠ 2026-08-19 历史边车为 147★ / 239 下载。**状态标 `frozen`**:`dsh-plugin/` 子目录自 `2026-08-15`(`23463d79`)再无代码提交,且 `peerDependencies` 停在 `^0.1.0-rc.6`。
 
 ![notes 一图总览](03-notes.svg)
+
+## 它替谁解决什么问题
+
+**角色**:已经在自建或使用开源版锤子便签(`zhaoolee/notes`)的个人知识管理用户,以及想把 DSH 里的长对话一键转成锤子便签风格长图 PNG 发朋友圈/群聊的个人使用者。
+
+**场景**:在 DSH 里聊出一份总结或草稿,需要把它原样存进自己的 `zhaoolee/notes` 云端便签工作区,或直接渲染成带 6 套便签纸主题与 OPPOSans 字体的高清长图。
+
+**现有笨办法**:手工复制 Markdown 切到浏览器打开便签前端粘贴、调整目录/置顶再保存;想出长图还要手动截图或用第三方截图拼接工具逐屏拼接,长文一超屏就断字错位。
+
+**为什么不够**:DSH 内没有自带便签纸渲染器或 `zhaoolee/notes` 同步接口;但这个插件采取的是**薄 HTTP 客户端**路径——它并不在本地做渲染,而是把正文发给 `zhaoolee/notes` 后端的 Playwright Chromium 截完拿回 PNG,或整份拉取/写回 `/api/workspace`。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:已部署自建 `zhaoolee/notes` 全栈服务(且装好 Playwright Chromium)、目前仍停留在 DSH `0.1.0-rc.6` 或愿意自行修改 `peerDependencies` 重打包的老用户;以及想参考"DSH 插件如何用单测锁死 `peerDependencies` 与预编译 `lib/` 一致性"的插件作者。
+- **不适合**:
+  - **所有运行现代 DSH(`0.2.x`/`0.3.x`)的新用户**:`dsh-plugin/` 子目录自 2026-08-15 冻结、`peerDependencies` 仍写 `^0.1.0-rc.6`,不建议新装(`status: frozen`)。
+  - **任何对对话隐私敏感的个人或团队**:未配 `baseUrl` 时不报错、不提示,直接将对话正文匿名 POST 到作者公网演示服 `https://notes.fangyuanxiaozhan.com/api/export`,服务端落盘 `storage/images` 并以 `/images/<name>` 公开静态托管一年缓存。
+  - **希望离线本地出图或无自建后端的用户**:插件自身无渲染能力,所有样式与截图都在外部 Express + Playwright 服务端。
+- **前置条件**:`dsh-plugin/package.json` 要求 `@deepseek-ai/{cordis,dsh-tools} ^0.1.0-rc.6`;安全使用必须显式配置自建 `baseUrl` 与账号/skill-token,且自建后端须安装 Chromium(`npx playwright install chromium`)。
+
+## 业务价值
+
+- **能算清的**:
+  - **声量与归属(量纲分开)**:主仓 **360★**(2026-12-19 实时;较 2026-08-19 ⚠147★ 涨 +213★,全部发生在 `dsh-plugin/` 冻结之后,归属主项目而非插件);npm `@zhaoolee/dsh-notes@0.1.2` 月下载 **779**(2026-11-19~12-18,含镜像/CI);注册表扩散 **0**。
+  - **工程规模**:DSH 适配层仅 808 行 TS + 758 行测试(含 3 个打包契约测试),单个工具 `notes_export_conversation` 覆盖导出 PNG 与读写便签两条路径,写入冲突自动 409 重试最多 4 次。
+- **只是预期(推断,无实测)**:
+  - 对已有自建 `zhaoolee/notes` 的老用户,推断能把"复制→开网页→新建/截图"压成一次对话内工具调用,但没有真实装机留存、长对话 60 秒超时命中率或新版 DSH 兼容实测;本卡不给 ROI。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `zhaoolee/notes#dsh-plugin`([registry](../../../data/plugins/zhaoolee__notes--dsh-plugin.yml)) |
-| 类目 | tools([census](../../ecosystem/census.py) 1639 条 / 全表 11 744 条);子分类 `single-purpose` |
+| 类目 | tools(2026-11-18 审计基线 1,639/11,744;Sync 0009 全表 16,390 中占 2,408);子分类 `single-purpose` |
 | 自述 | 「把 DSH 对话导出为锤子便签风格 PNG,或在配置的账号工作区新建/更新 Markdown 便签」——两句话对应同一个工具的两次分叉,不是两个能力两个入口 |
-| 星标 ⚠ | **147**(2026-08-19 采样;**仓库级**,非插件级,归属拆解见「为什么它突出」);2026-11-18 读数 **334** |
-| 下载 ⚠ | **239**(2026-08-19,npm `@zhaoolee/dsh-notes`)。该值与 npm 官方 API 同期窗口(2026-08-14~08-19 = 516)不一致,口径不同,只当量级用;2026-11-18 读数:近月 685、近周 178 |
-| 扩散 | **0**。口径:`grep -ril 'notes' data/plugins/` 命中 **288** 条泛词,逐条筛选后无第三方引用;改用有辨识度的 token 复核,`zhaoolee` / `锤子便签` / `smartisan` 各只命中自身。筛选过程与命令见末节 |
-| 仓库 commit | `416035cd`(2026-10-31,`main`);`dsh-plugin/` 最后提交 `23463d79`(2026-08-15),此后代码未动 |
+| 星标 | 2026-12-19 实时 **360★**(2026-11-18 为 334★;⚠ 2026-08-19 历史边车 **147★**;**仓库级**,非插件级,归属拆解见「为什么它突出」) |
+| 下载 | 2026-12-19 实时 **779/月**(2026-11-19~12-18,npm `@zhaoolee/dsh-notes`,含镜像/CI;2026-11-18 曾读近月 685;⚠ 2026-08-19 边车 **239**,与同期 npm API 516 口径不同,只当量级用) |
+| 扩散 | **0**。口径:`grep -ril 'notes' data/plugins/` 命中 **288** 条泛词(2026-11-18 基线),逐条筛选后无第三方引用;改用有辨识度的 token 复核,`zhaoolee` / `锤子便签` / `smartisan` 各只命中自身。筛选过程与命令见末节 |
+| 仓库 commit | 源码核验基线 `416035cd`(2026-10-31,`main`;主仓最近 push `2026-12-07`);`dsh-plugin/` 最后提交 `23463d79`(2026-08-15),此后插件代码冻结 |
 | 包形态 | npm `@zhaoolee/dsh-notes@0.1.2`(共 3 个版本,全部 2026-08-14/15 发布)+ Cordis bundle:`package.json` 的 `dsh.bundle.patch` → 7 行 `cordis.patch.yml`;一个工具,无命令、无 UI、无 service |
 | 代码规模 | DSH 面 `src/**/*.ts` **808 行**(index 210 + notes-client 510 + types 88);测试 **758 行**;随源码提交的预编译 `lib/` 509 行 js + 172 行 d.ts;子目录 20 个文件共 2,495 行(含 27 KB `package-lock.json`)。主仓库 421 个 git 文件、`*.ts/*.tsx` 49,069 行,GitHub 记 63.7 MB |
 

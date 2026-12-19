@@ -6,13 +6,13 @@ repo: chenkezhen480/dsh-world
 commit: aab873ab110a7050b32055f760d79bb6c021968c
 evidence: 3
 status: active
-asof: 2026-11-27
+asof: 2026-12-19
 ---
 
 # dsh-world — 单依赖纯 DSH 插件搭建“自唤醒时间线 + 无工具压缩 + 微信/QQ + 独立浏览器/桌面”常驻个人世界
 
-> 证据等级 ★★★(源码级;`chenkezhen480/dsh-world@aab873ab`)。未在 Windows 实机跑测试、未验证 C++ 微信 DLL 注入与 SnowLuma 联调;生命线、无工具压缩、记忆存储、QQ/微信适配器与浏览器/桌面操控均经源码逐文件核验。
-> **未收录于 `awesome-dsh-plugin` 注册表**(GitHub + npm `dsh-world@0.8.5` 独立分发)。星标 454★ / 21 forks 为 2026-11-27 GitHub API 实时值。
+> 证据等级 ★★★(源码级;`chenkezhen480/dsh-world@aab873ab`,2026-11-25 源码核验基线)。未在 Windows 实机跑测试、未验证 C++ 微信 DLL 注入与 SnowLuma 联调;生命线、无工具压缩、记忆存储、QQ/微信适配器与浏览器/桌面操控均经源码逐文件核验。
+> **已收录于 `awesome-dsh-plugin` 注册表**(2026-12-01 PR `#20109` 合入 [`data/plugins/chenkezhen480__dsh-world.yml`](../../../data/plugins/chenkezhen480__dsh-world.yml),类目 `agi`;早先 11-27 曾独立分发)。实时快照(2026-12-19):**667★ / npm 月下载 25,859**(窗口 2026-11-19~12-18,`pushed_at 2026-12-19`;源码结构细节仍基于 `@aab873ab`)。
 
 ![dsh-world 一图总览](04-dsh-world.svg)
 
@@ -35,7 +35,7 @@ asof: 2026-11-27
 ## 业务价值
 
 - **能算清的**:
-  - **454★ / 21 forks / 10 open issues**(2026-11-27 实时值,建仓 1 个月连发 15 个 npm 版本至 `0.8.5`,与 HEAD 同步),配 **97 个零框架测试文件(15,695 行)**。
+  - **667★ / npm 月下载 25,859**(2026-12-19 实时快照,窗口 2026-11-19~12-18,含镜像/CI;11-27 实测为 454★ / 21 forks / 10 open issues,已于 2026-12-01 PR `#20109` 正式合入 `awesome-dsh-plugin` `agi` 类),`@aab873ab` 基线配 **97 个零框架测试文件(15,695 行)**。
   - **极低运行时依赖**:整个插件 `package.json` 只有 **`ws` 一个 runtime dependency**,记忆归档直接用 `node:sqlite`,桌面操控直接用内置 PowerShell(`win32.ps1`),浏览器直接用原生 CDP,大幅降低安装链复杂度。
   - **显式预算与防静默机制**:按人民币追踪每日 `assistant/message` 成本(`dailyBudget`),到额只提醒一次且停掉续问;闹钟落盘确认直到会话日志真正出现对应 `messageId`,5 分钟停滞自动重试。
 - **只是预期(推断)**:
@@ -45,10 +45,10 @@ asof: 2026-11-27
 
 | 项 | 值 |
 |----|----|
-| 仓库 / 注册状态 | `chenkezhen480/dsh-world`(**未收录于 `awesome-dsh-plugin`**,GitHub + npm `dsh-world@0.8.5` 独立分发) |
+| 仓库 / 注册状态 | `chenkezhen480/dsh-world`(**已收录于 `awesome-dsh-plugin`**,2026-12-01 PR `#20109` 合入 [`registry`](../../../data/plugins/chenkezhen480__dsh-world.yml),类目 **`agi`**;npm `dsh-world`) |
 | 子分类 | `cross-device-agents`(跨设备与常驻个人 Agent) |
-| 自述 | DSH 跨会话记忆、人格与生活节律插件,带世界控制台、无工具压缩、原生 QQ/Windows 微信与自主浏览器/桌面 |
-| 星标 / fork(2026-11-27) | **454★ / 21 forks / 10 open issues**;创建 `2026-10-24`,最近 push `2026-11-27` |
+| 自述 | DSH 跨会话记忆、人格与生活节律插件,带世界控制台、无工具压缩、原生 QQ/Windows 微信与自主浏览器/桌面(注册表披露:HTTP 路由无 DSH 权限校验) |
+| 实时声量(2026-12-19) | **667★ / npm 月下载 25,859**(窗口 2026-11-19~12-18,含镜像/CI);创建 `2026-10-24`,最近 push `2026-12-19`(11-27 曾测 454★ / 21 forks / 10 open issues) |
 | 包形态 / 许可 | 单 DSH 插件包(`dsh-world@0.8.5`)+ 可选 2.5D 小屋包(`dsh-world-room@0.1.0`);顶层 MIT,**但内置微信 C++ 引擎为非商用 `LicenseRef-helper-noncommercial-1.0`** |
 | 代码规模 | 非测试 **173 文件 / 24,835 行**(`src/` 20,202 行 + `dsh-world-room` 2,776 行 + 零构建 `client/index.js` 1,467 行);测试 **97 文件 / 15,695 行** |
 | 宿主钉版 | `node >=22.16.0`, `dsh: ">=0.2.1-rc.2 <0.3.0-0 \|\| >=0.2.2-rc.1 <0.3.0-0"`;**仅 1 个 runtime dep(`ws`)** + 11 核心/4 可选 peerDeps |
@@ -118,4 +118,4 @@ node --experimental-strip-types --test
 
 - 未实测无工具压缩(`dsh-world/compaction`)在超长周期(数周)个人生活对话中的信息保留率。
 - 未验证 `win32.ps1` 在高 DPI 多屏与 Windows 11 24H2 下的后台 `PrintWindow`/`PostMessage` 兼容性。
-- 未核验 `dsh-world` 在 npm 上的月下载量。
+- 2026-12-19 快照显示仓库持续更新(`pushed_at 2026-12-19`)且 npm 月下载已达 25,859,尚未复读 `@aab873ab`(11-25)之后的新提交是否修复了本地 HTTP 路由鉴权或微信引擎许可边界。

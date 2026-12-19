@@ -6,13 +6,13 @@ repo: NanmiCoder/dsh-agent-teams
 commit: 4354b0f6a793b75c1904c0ee85eef4043a37c733
 evidence: 3
 status: active
-asof: 2026-11-27
+asof: 2026-12-19
 ---
 
 # agent-teams — 队长就是当前会话，成员是宿主自己的 continuable subagent，任务板是磁盘上的 `team.json`
 
 > 证据等级:★★★(源码级;`NanmiCoder/dsh-agent-teams@4354b0f6a793b75c1904c0ee85eef4043a37c733`,2026-11-18)。
-> 数据截止 `8f1a1800e`(2026-11-25)。⚠ 边车星标 573、下载 10525 为 2026-08-19 历史采样;实时快照见 [`_data/health.md`](../../_data/health.md)。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`3,388★`(纯 DSH 仓,pushed `2026-12-13`)/ npm `72,237/月`(2026-12-19 快照);⚠ 边车 `573★ / 10,525 下载`(2026-08-19 历史采样),见 [`_data/health.md`](../../_data/health.md)。
 
 ![agent-teams 一图总览:事件驱动派活 + team.json 真源 + attemptId 防旧信 + 冷重启恢复](01-agent-teams.svg)
 
@@ -31,8 +31,8 @@ asof: 2026-11-27
 ## 业务价值
 
 - **能算清的**:
-  - **纯 DSH 原生且无星标水分**:仓库建于 2026-08-12 专为 DSH 打造,无母项目分账;⚠ 边车下载 10,525(2026-08-19)曾居 workflow 类第一,实时星标与月下载见 [`_data/health.md`](../../_data/health.md)。
-  - **workflow 唯一真扩散对象**:全库命中 **6 条真衍生/硬依赖**(含 `ChenXu233` 代码分叉、`Kippythisway/dsh-team-v3` 配置替换、`dadgrand` 成本看板、`dsh-agent-roster` 编制桥接等),证明它的 `team.json` 与 patch 行 id 已形成事实上的文件/配置层契约。
+  - **纯 DSH 原生且无星标水分**:仓库建于 2026-08-12 专为 DSH 打造,无母项目分账;实测 **3,388★**(2026-12-13)、npm 月下载 **72,237/月**(2026-12-19 快照,远超 08-19 边车 `573★ / 10,525`),居 workflow 类原生包首位。
+  - **workflow 唯一真扩散对象**:`edb224dca` 下 `delta` 窄词 `agent-teams` 命中 **2 个同名候选**,按宽正则 `agent-?teams` 逐条审计存量已确认 **6 条真衍生/硬依赖**(含 `ChenXu233` 代码分叉、`Kippythisway/dsh-team-v3` 配置替换、`dadgrand` 成本看板、`dsh-agent-roster` 编制桥接等),证明它的 `team.json` 与 patch 行 id 已形成事实上的文件/配置层契约。
   - **工程完备度可核**:17,387 行源码配 13,287 行测试与对抗验证脚本(326 个用例),外加 `dsh-agent-teams-doctor` 诊断命令。
 - **只是预期(推断)**:并行拆活加质量审查回路(`maxRepairAttempts: 2`)可能缩短复杂重构的交付周期并减少漏改,但多成员并发的真实 token 倍数与审查拦截率未做实测量化。
 
@@ -41,12 +41,11 @@ asof: 2026-11-27
 | 项 | 值 |
 |----|-----|
 | 条目 | `NanmiCoder/dsh-agent-teams`([registry](../../../data/plugins/NanmiCoder__dsh-agent-teams.yml)) |
-| 类目 | workflow([census](../../ecosystem/census.py) 703 条 / 全表 11 744 条) |
+| 类目 | workflow([census](../../ecosystem/census.py) `1,074` 条,占比 `6.6%`) |
 | 子分类 | `multi-agent` |
 | 自述 | registry 只有「AgentTeams 多智能体团队」一句;真正的自述在 README:队长 + 持久成员 + 带依赖任务 + 直接消息 + Web 树状监视 + 可选质量门 |
-| 星标 ⚠ | **573**(2026-08-19 采样);2026-11-18 读数 **3005**。⚠ 口径下 workflow 类第 3(前两名 5565、860),全表第 18 |
-| 下载 ⚠ | **10525**(2026-08-19);workflow 类**第一**,是类内第二(1951)的 5.4 倍;全表第 7 |
-| 扩散 | **6 条真衍生/硬依赖**(另 1 条互操作适配、2 条仅提及/撞名);口径与命令见「为什么它突出」末节。raw grep 两个 token 取并集 10 条(含自身) |
+| 声量 | 实测 **3,388★**(2026-12-13,纯 DSH 仓)/ npm **72,237/月**(2026-12-19 快照);⚠ 边车 `573★ / 10,525 下载`(2026-08-19 冻结采样) |
+| 扩散 | `edb224dca` 窄词 `agent-teams` 同名候选 **2 条**;宽正则 `agent-?teams` 卡内逐条判定 **6 条真衍生/硬依赖**(另 1 条互操作适配、2 条仅提及/撞名;详见「为什么它突出」) |
 | 仓库 commit | `4354b0f`(2026-11-13,`main`,`Merge pull request #355 from NanmiCoder/codex/harness-022-rc2-compat`);仓库创建 2026-08-12,首提交同日、提交信息已是「AgentTeams plugin for DeepSeek Harness」;314 个提交、25 个 release、247 fork、88 open issue |
 | 包形态 | npm `@nanmicoder/dsh-agent-teams@0.1.30`,Cordis **bundle**:`dsh.bundle.patch` → `cordis.patch.yml`(21 行),外加 `dsh.client.inject` 8 个浏览器侧包、`engines.dsh >= 0.1.2-alpha.2` |
 | 代码规模 | `src/**/*.ts(x)` **17 387 行**(宿主侧 12 840 + 浏览器侧 4 547);测试/验证脚本 **13 287 行**(37 个 `.test.mjs` 6 151 + 5 个 `*-tdd.mjs` 2 475 + 9 个 `*verify*.mjs` 4 661;326 处 `test(...)`);`lib/` 是提交进仓库的构建产物(18 666 行 JS / 1.6 MB),这也是 GitHub 把仓库语言标成 JavaScript 的原因 |

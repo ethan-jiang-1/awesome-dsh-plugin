@@ -4,38 +4,38 @@
 <rect x="0" y="0" width="1600" height="96" fill="url(#hdr)"/>
 <rect x="0" y="93" width="1600" height="3" fill="#f59e0b" fill-opacity="0.85"/>
 <text x="48" y="42" font-size="26" font-weight="800" fill="#f8fafc">session · 谁说了算,一眼看明白</text>
-<text x="48" y="72" font-size="13" fill="#94a3b8">7 张卡 · 4 个子分类 · 实测快照 2026-12-05 · 边车 2026-08-19 · 生成于 2026-12-08</text>
+<text x="48" y="72" font-size="13" fill="#94a3b8">8 张卡 · 4 个子分类 · 实测快照 2026-12-19 · 边车 2026-08-19 · 生成于 2026-12-19</text>
 <text x="1552" y="52" text-anchor="end" font-size="13" fill="#cbd5e1">头部 ranxianglei/billion-context</text>
-<text x="1552" y="76" text-anchor="end" font-size="20" font-weight="800" fill="#f59e0b">9,167★</text>
+<text x="1552" y="76" text-anchor="end" font-size="20" font-weight="800" fill="#f59e0b">9,556★</text>
 <a xlink:href="compression/01-billion-context.md" href="compression/01-billion-context.md">
-<g><title>ranxianglei/billion-context — 压缩代理 · 两行 bundle 抢车道 (边 — 实 9,167 ↓ 3,876,687 扩 6)</title>
+<g><title>ranxianglei/billion-context — 压缩代理 · 两行 bundle 抢车道(9 候选) (边 — 实 9,556 ↓ 3,076,174 扩 9)</title>
 <rect x="48" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="48" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
 <text x="516" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★★</text>
-<text x="68" y="168" font-size="30" font-weight="800" fill="#f59e0b">9,167<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="68" y="168" font-size="30" font-weight="800" fill="#f59e0b">9,556<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
 <text x="68" y="194" font-size="15" font-weight="700" fill="#f1f5f9">ranxianglei/billion-context</text>
-<text x="68" y="215" font-size="11.5" fill="#94a3b8">压缩代理 · 两行 bundle 抢车道</text>
-<text x="68" y="233" font-size="10.5" fill="#64748b">边 — · 实 9,167 · ↓ 3,876,687 · 扩 6</text>
+<text x="68" y="215" font-size="11.5" fill="#94a3b8">压缩代理 · 两行 bundle 抢车道(9 候选)</text>
+<text x="68" y="233" font-size="10.5" fill="#64748b">边 — · 实 9,556 · ↓ 3,076,174 · 扩 9</text>
 </g></a>
-<a xlink:href="import-export/01-dsh-chat-import.md" href="import-export/01-dsh-chat-import.md">
-<g><title>Nwflower/dsh-chat-import — 导入 · 38 格式兼容层 (边 71 实 341 ↓ 19,705 扩 0)</title>
+<a xlink:href="compression/02-dsh-infinite-gen.md" href="compression/02-dsh-infinite-gen.md">
+<g><title>Minglink/dsh-infinite-gen-5 — 被动 SQLite WAL 无损压缩 DAG + 逆向工作台(旧名已转向) (边 — 实 5,150 ↓ — 扩 1)</title>
 <rect x="556" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="556" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
-<text x="1024" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★★</text>
-<text x="576" y="168" font-size="30" font-weight="800" fill="#f59e0b">341<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
-<text x="576" y="194" font-size="15" font-weight="700" fill="#f1f5f9">Nwflower/dsh-chat-import</text>
-<text x="576" y="215" font-size="11.5" fill="#94a3b8">导入 · 38 格式兼容层</text>
-<text x="576" y="233" font-size="10.5" fill="#64748b">边 71 · 实 341 · ↓ 19,705 · 扩 0</text>
+<text x="1024" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">02 · ★★★</text>
+<text x="576" y="168" font-size="30" font-weight="800" fill="#f59e0b">5,150<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="576" y="194" font-size="15" font-weight="700" fill="#f1f5f9">Minglink/dsh-infinite-gen-5</text>
+<text x="576" y="215" font-size="11.5" fill="#94a3b8">被动 SQLite WAL 无损压缩 DAG + 逆向工作台(旧名已转向)</text>
+<text x="576" y="233" font-size="10.5" fill="#64748b">边 — · 实 5,150 · ↓ — · 扩 1</text>
 </g></a>
-<a xlink:href="rewind-edit/01-dsh-turn-rewind.md" href="rewind-edit/01-dsh-turn-rewind.md">
-<g><title>Anionex/dsh-turn-rewind — 回退 · 全树快照 + 宿主 fork (边 83 实 161 ↓ 6,935 扩 0)</title>
+<a xlink:href="import-export/01-dsh-chat-import.md" href="import-export/01-dsh-chat-import.md">
+<g><title>Nwflower/dsh-chat-import — 导入 · 38 格式 IR 兼容层 + 可撤回预览 (边 71 实 348 ↓ 18,806 扩 0)</title>
 <rect x="1064" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="1064" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
 <text x="1532" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★★</text>
-<text x="1084" y="168" font-size="30" font-weight="800" fill="#f59e0b">161<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
-<text x="1084" y="194" font-size="15" font-weight="700" fill="#f1f5f9">Anionex/dsh-turn-rewind</text>
-<text x="1084" y="215" font-size="11.5" fill="#94a3b8">回退 · 全树快照 + 宿主 fork</text>
-<text x="1084" y="233" font-size="10.5" fill="#64748b">边 83 · 实 161 · ↓ 6,935 · 扩 0</text>
+<text x="1084" y="168" font-size="30" font-weight="800" fill="#f59e0b">348<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="1084" y="194" font-size="15" font-weight="700" fill="#f1f5f9">Nwflower/dsh-chat-import</text>
+<text x="1084" y="215" font-size="11.5" fill="#94a3b8">导入 · 38 格式 IR 兼容层 + 可撤回预览</text>
+<text x="1084" y="233" font-size="10.5" fill="#64748b">边 71 · 实 348 · ↓ 18,806 · 扩 0</text>
 </g></a>
 <a xlink:href="import-export/README.md" href="import-export/README.md">
 <rect x="48" y="264" width="1504" height="32" rx="8" fill="#2563eb" fill-opacity="0.10"/>
@@ -48,17 +48,17 @@
 <rect x="48" y="306" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
 <text x="64" y="332" font-size="13.5" font-weight="700" fill="#334155">▲ Nwflower/dsh-chat-import</text>
 <text x="784" y="332" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · import-export</text>
-<text x="64" y="354" font-size="11.5" fill="#64748b">导入 · 38 格式兼容层</text>
-<text x="64" y="372" font-size="10.5" fill="#94a3b8">边 71 · 实 341 · ↓ 19,705 · 扩 0</text>
+<text x="64" y="354" font-size="11.5" fill="#64748b">导入 · 38 格式 IR 兼容层 + 可撤回预览</text>
+<text x="64" y="372" font-size="10.5" fill="#94a3b8">边 71 · 实 348 · ↓ 18,806 · 扩 0</text>
 </g>
 <a xlink:href="import-export/02-dsh-session-export.md" href="import-export/02-dsh-session-export.md">
-<g><title>whyihaveyou/dsh-suite — 导出 · live 会话散文投影 (边 42 实 69 ↓ 1,110 扩 0)</title>
+<g><title>whyihaveyou/dsh-suite — 导出 · live 会话散文投影 (边 42 实 71 ↓ 202 扩 0)</title>
 <rect x="824" y="306" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="824" y="306" width="4" height="76" rx="2" fill="#2563eb"/>
 <text x="840" y="332" font-size="14" font-weight="700" fill="#0f172a">whyihaveyou/dsh-suite</text>
 <text x="1560" y="332" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">02 · ★★★</text>
 <text x="840" y="354" font-size="11.5" fill="#334155">导出 · live 会话散文投影</text>
-<text x="840" y="372" font-size="10.5" fill="#64748b">边 42 · 实 69 · ↓ 1,110 · 扩 0</text>
+<text x="840" y="372" font-size="10.5" fill="#64748b">边 42 · 实 71 · ↓ 202 · 扩 0</text>
 </g></a>
 <a xlink:href="rewind-edit/README.md" href="rewind-edit/README.md">
 <rect x="48" y="416" width="1504" height="32" rx="8" fill="#059669" fill-opacity="0.10"/>
@@ -67,61 +67,70 @@
 <text x="183.2" y="438" font-size="12" fill="#475569">回退编辑</text>
 <text x="1534" y="438" text-anchor="end" font-size="11" fill="#64748b">3 卡</text>
 </a>
-<g opacity="0.55">
-<rect x="48" y="458" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
-<text x="64" y="484" font-size="13.5" font-weight="700" fill="#334155">▲ Anionex/dsh-turn-rewind</text>
-<text x="784" y="484" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · rewind-edit</text>
-<text x="64" y="506" font-size="11.5" fill="#64748b">回退 · 全树快照 + 宿主 fork</text>
-<text x="64" y="524" font-size="10.5" fill="#94a3b8">边 83 · 实 161 · ↓ 6,935 · 扩 0</text>
-</g>
+<a xlink:href="rewind-edit/01-dsh-turn-rewind.md" href="rewind-edit/01-dsh-turn-rewind.md">
+<g><title>Anionex/dsh-turn-rewind — 回退 · 全树快照 + 宿主 fork (边 83 实 161 ↓ 7,442 扩 0)</title>
+<rect x="48" y="458" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="48" y="458" width="4" height="76" rx="2" fill="#059669"/>
+<text x="64" y="484" font-size="14" font-weight="700" fill="#0f172a">Anionex/dsh-turn-rewind</text>
+<text x="784" y="484" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
+<text x="64" y="506" font-size="11.5" fill="#334155">回退 · 全树快照 + 宿主 fork</text>
+<text x="64" y="524" font-size="10.5" fill="#64748b">边 83 · 实 161 · ↓ 7,442 · 扩 0</text>
+</g></a>
 <a xlink:href="rewind-edit/02-dsh-message-edit.md" href="rewind-edit/02-dsh-message-edit.md">
-<g><title>Moeblack/dsh-message-edit — 回退 · 消息级分支/版本树 (边 32 实 57 ↓ 2,017 扩 3)</title>
+<g><title>Moeblack/dsh-message-edit — 回退 · 消息级分支/版本树(已停更) (边 32 实 57 ↓ 1,715 扩 3)</title>
 <rect x="824" y="458" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="824" y="458" width="4" height="76" rx="2" fill="#059669"/>
 <text x="840" y="484" font-size="14" font-weight="700" fill="#0f172a">Moeblack/dsh-message-edit</text>
 <text x="1069.0" y="484" font-size="11" font-weight="600" fill="#dc2626">停更</text>
 <text x="1560" y="484" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">02 · ★★★</text>
-<text x="840" y="506" font-size="11.5" fill="#334155">回退 · 消息级分支/版本树</text>
-<text x="840" y="524" font-size="10.5" fill="#64748b">边 32 · 实 57 · ↓ 2,017 · 扩 3</text>
+<text x="840" y="506" font-size="11.5" fill="#334155">回退 · 消息级分支/版本树(已停更)</text>
+<text x="840" y="524" font-size="10.5" fill="#64748b">边 32 · 实 57 · ↓ 1,715 · 扩 3</text>
 </g></a>
 <a xlink:href="rewind-edit/03-dsh-recall-plugin.md" href="rewind-edit/03-dsh-recall-plugin.md">
-<g><title>limbo947/dsh-recall-plugin — 回退 · 逐消息影子 git (边 21 实 57 ↓ 5,915 扩 0)</title>
+<g><title>limbo947/dsh-recall-plugin — 回退 · 逐消息影子 git (边 21 实 57 ↓ 5,680 扩 0)</title>
 <rect x="48" y="546" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="546" width="4" height="76" rx="2" fill="#059669"/>
 <text x="64" y="572" font-size="14" font-weight="700" fill="#0f172a">limbo947/dsh-recall-plugin</text>
 <text x="784" y="572" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">03 · ★★★</text>
 <text x="64" y="594" font-size="11.5" fill="#334155">回退 · 逐消息影子 git</text>
-<text x="64" y="612" font-size="10.5" fill="#64748b">边 21 · 实 57 · ↓ 5,915 · 扩 0</text>
+<text x="64" y="612" font-size="10.5" fill="#64748b">边 21 · 实 57 · ↓ 5,680 · 扩 0</text>
 </g></a>
 <a xlink:href="interconnect/README.md" href="interconnect/README.md">
 <rect x="48" y="656" width="1504" height="32" rx="8" fill="#d97706" fill-opacity="0.10"/>
 <rect x="48" y="656" width="5" height="32" rx="2.5" fill="#d97706"/>
 <text x="66" y="678" font-size="15" font-weight="700" fill="#0f172a">interconnect</text>
-<text x="192.39999999999998" y="678" font-size="12" fill="#475569">interconnect</text>
+<text x="192.39999999999998" y="678" font-size="12" fill="#475569">跨实例互联</text>
 <text x="1534" y="678" text-anchor="end" font-size="11" fill="#64748b">1 卡</text>
 </a>
 <a xlink:href="interconnect/01-dsh-interconnect.md" href="interconnect/01-dsh-interconnect.md">
-<g><title>Chinesezjc/dsh-interconnect — 互连 · 不共享日志的 WS (边 34 实 43 ↓ 1,166 扩 0)</title>
+<g><title>Chinesezjc/dsh-interconnect — 互连 · 不共享日志的 WS (边 34 实 44 ↓ 1,422 扩 0)</title>
 <rect x="48" y="698" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="698" width="4" height="76" rx="2" fill="#d97706"/>
 <text x="64" y="724" font-size="14" font-weight="700" fill="#0f172a">Chinesezjc/dsh-interconnect</text>
 <text x="784" y="724" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
 <text x="64" y="746" font-size="11.5" fill="#334155">互连 · 不共享日志的 WS</text>
-<text x="64" y="764" font-size="10.5" fill="#64748b">边 34 · 实 43 · ↓ 1,166 · 扩 0</text>
+<text x="64" y="764" font-size="10.5" fill="#64748b">边 34 · 实 44 · ↓ 1,422 · 扩 0</text>
 </g></a>
 <a xlink:href="compression/README.md" href="compression/README.md">
 <rect x="48" y="808" width="1504" height="32" rx="8" fill="#7c3aed" fill-opacity="0.10"/>
 <rect x="48" y="808" width="5" height="32" rx="2.5" fill="#7c3aed"/>
 <text x="66" y="830" font-size="15" font-weight="700" fill="#0f172a">compression</text>
 <text x="183.2" y="830" font-size="12" fill="#475569">压缩</text>
-<text x="1534" y="830" text-anchor="end" font-size="11" fill="#64748b">1 卡</text>
+<text x="1534" y="830" text-anchor="end" font-size="11" fill="#64748b">2 卡</text>
 </a>
 <g opacity="0.55">
 <rect x="48" y="850" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
 <text x="64" y="876" font-size="13.5" font-weight="700" fill="#334155">▲ ranxianglei/billion-context</text>
 <text x="784" y="876" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · compression</text>
-<text x="64" y="898" font-size="11.5" fill="#64748b">压缩代理 · 两行 bundle 抢车道</text>
-<text x="64" y="916" font-size="10.5" fill="#94a3b8">边 — · 实 9,167 · ↓ 3,876,687 · 扩 6</text>
+<text x="64" y="898" font-size="11.5" fill="#64748b">压缩代理 · 两行 bundle 抢车道(9 候选)</text>
+<text x="64" y="916" font-size="10.5" fill="#94a3b8">边 — · 实 9,556 · ↓ 3,076,174 · 扩 9</text>
+</g>
+<g opacity="0.55">
+<rect x="824" y="850" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+<text x="840" y="876" font-size="13.5" font-weight="700" fill="#334155">▲ Minglink/dsh-infinite-gen-5</text>
+<text x="1560" y="876" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · compression</text>
+<text x="840" y="898" font-size="11.5" fill="#64748b">被动 SQLite WAL 无损压缩 DAG + 逆向工作台(旧名已转向)</text>
+<text x="840" y="916" font-size="10.5" fill="#94a3b8">边 — · 实 5,150 · ↓ — · 扩 1</text>
 </g>
 <text x="48" y="980" font-size="11" fill="#64748b">图例:边 = 2026-08-19 冻结边车星标 · 实 = 最新实测快照(live)· ↓ = npm 月下载 · 扩 = 第三方提及(delta ③b 现算)· ★/★★/★★★ = 证据级 · 状态词(需注意/弃用/停更/冻结)只作参考,不建议新装;未标 = 活跃。</text>
 <text x="48" y="1002" font-size="11" fill="#94a3b8">本图由 <tspan font-weight="600" fill="#475569">_digested/_view/svggen.py</tspan> 从单卡 frontmatter + live/stars 快照生成,数字以卡内为准;点击卡片进单卡,点击子分类带进该分类 README。返回 <tspan font-weight="600" fill="#475569">view_session/README.md</tspan>。</text>

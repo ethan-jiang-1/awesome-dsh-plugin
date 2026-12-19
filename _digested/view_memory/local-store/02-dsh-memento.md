@@ -6,27 +6,49 @@ repo: PerryLink/dsh-memento
 commit: 26b5bf61505ba56f011cab03fed2b0df22e9d2cf
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-memento — 自建 `ctx.memory` 服务缝:零依赖 SQLite 双层记忆,写路径过审批与审计,快照按会话冻结,协议 v1 以 22 例套件自证
 
 > 证据等级:★★★(源码级;`PerryLink/dsh-memento@26b5bf61505ba56f011cab03fed2b0df22e9d2cf`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 58、下载 910 均为 2026-08-19 历史采样。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`147★`(pushed `2026-12-19`)/ npm `8,470/月`(2026-12-19 快照);⚠ 边车 `58★ / 910 下载`(2026-08-19 历史采样),见 [`_data/health.md`](../../_data/health.md)。
 
 ![一图总览](02-dsh-memento.svg)
+
+## 它替谁解决什么问题
+
+**担心模型悄悄把胡编乱造的结论写进长期记忆、要求每一笔写入都能审批留痕且严控上下文预算的个人开发者,以及正在设计 `ctx.memory` 标准服务接口与 Provider 验收测试套件的 DSH 插件作者。** 现在的笨办法是用普通 Markdown 记忆或无审批写入工具,结果模型想写就写、越滚越大,等发现记忆被污染时既查不出哪轮会话写的,也不知道当时注入给模型的是哪一版快照。
+
+`dsh-memento` 用零第三方 npm 依赖的单文件 `node:sqlite` 把「四格字符预算硬墙 + DSH 审批门控 + 审计表 + 按会话冻结快照」做成一条显式不变量,并抽出一份附带 22 例可执行一致性套件的 `dsh-memory-protocol/v1` 社区预演协议。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:运行 Node `^22.19.0 || >=24.9.0`、在带 `approval` 服务的 DSH profile 里需要离线单文件 SQLite 记忆、看重"每次写入可审批、拒绝有证据链、快照不破系统提示前缀缓存"的个人开发者,以及打算实现可互换记忆 Provider 的作者。
+- **不适合**:
+  - **把审批门当成防同进程恶意插件的安全边界**的团队(`service.store` 公开且允许传入自定义 `write.gate`,同进程代码可绕过 `writePolicy: 'off'` 直接落盘);
+  - 需要超大容量知识库、自动摘要压缩或多进程高并发强一致写的场景(默认 2,000/4,000 字符硬顶超限即拒、跨进程仅 last-writer-wins、数据库 schema 迁移非单事务中断会报 `STORE_CORRUPT`);
+  - 跑在无 `approval` 服务的极简 profile 或同时装了另一个 `provide('memory')` 插件的环境(缺 `approval` 永远 pending,槽位冲突直接抛错拒载)。
+- **前置条件**:Node `^22.19.0 || >=24.9.0`(内置 `node:sqlite`);宿主 profile 必须提供 `tools`、`systemPrompt`、`approval` 三个服务(`dsh` 兼容区间 `0.1.2-rc.1 ~ 0.2.2-0`,且无其他插件占用 `ctx.memory` 独占键)。
+
+## 业务价值
+
+- **能算清的**:
+  - **零运行时外部依赖 + 209 例单测 + 22/22 可分发一致性套件**:实跑 `node --test` 209/209 与 `protocol-conformance/run.mjs` 22/22 全绿,写前预算、审批期间并发复审、冻结快照逐字审计均可由第三方 Provider 复用验证。
+  - **稳定的纯插件消费量**:单仓无宿主背书,实时声量 `147★`、npm 月下载 **8,470/月**(2026-12-19 快照,较 08-19 边车 `58★ / 910` 显著增长)。
+  - **协议外部采纳尚未起势**:`edb224dca` 下 `delta` 描述候选 `1` 条(此前逐条复核确认 `baaai123/dsh-memory-protocol` 为同名无关条目,第三方 `ctx.memory` / 套件采纳为 0)。
+- **只是预期(推断)**:按会话冻结快照加硬预算可能降低长会话前缀缓存失效频率与记忆膨胀风险;但远程访问下 `/api/memento/*` 只读路由的暴露面及真实跨进程 `SQLITE_BUSY` 行为未实测,尚不能量化运维成本。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `PerryLink/dsh-memento`([registry](../../../data/plugins/PerryLink__dsh-memento.yml)) |
-| 类目 | memory([census](../../ecosystem/census.py) 504 条 / 全表 11 744 条) |
+| 类目 | memory([census](../../ecosystem/census.py) `667` 条,占比 `4.1%`) |
 | 子分类 | `local-store`(本地存储与检索)——单文件 SQLite,断网可用,数据路径可检查 |
 | 自述 | 「有界、分层、审批门控、可审计的跨会话记忆:typed `ctx.memory` seam + 零依赖 SQLite provider + `memory` 工具 + 冻结快照注入,外加 dsh-memory-protocol v1 预演(适配器注册表 + 可分发一致性套件)」——逐项在源码里都有落点,见下 |
-| 星标 ⚠ | **58**(2026-08-19 冻结采样;仓库 2026-08-13 创建,即公开后 6 天内累积);2026-11-18 读数 144,4 fork |
-| 下载 ⚠ | **910**(2026-08-19 冻结采样;边车无 start/end。按 npm 首发 2026-08-14 判断,这是首几天的量,不是整月口径);npm 2026-08 整月 2 941,2026-10-18~11-16 为 7 731 |
-| 扩散 | **0**(口径:`grep -ril memento data/plugins/` 命中 1 条 = 自身;`grep -ril 'dsh-memory-protocol'` 命中 2 条,除自身外是同名无关条目;详见"为什么它突出") |
+| 声量 | 实测 **147★**(2026-12-19)/ npm **8,470/月**(2026-12-19 快照);⚠ 边车 `58★ / 910 下载`(2026-08-19 冻结采样) |
+| 扩散 | `edb224dca` 描述候选 **1 条**(此前逐条核验 `grep -ril memento` 仅自身、`dsh-memory-protocol` 另 1 条为同名无关项,第三方 `ctx.memory` 采纳为 **0**;详见「为什么它突出」) |
 | 仓库 commit | `26b5bf61505ba56f011cab03fed2b0df22e9d2cf`(2026-11-14,`main`;本卡证据日 2026-11-18)。npm latest `0.5.31` 的 `gitHead` 正是此 commit,但树内 `package.json` 写 `0.5.30` |
 | 包形态 | npm `dsh-memento`,Cordis bundle:`dsh.bundle.patch` → 4 行 `cordis.patch.yml`;`dsh.client` Web 面板;`bin` 另有只读 MCP 入口。**0 个运行时 npm 依赖**(无 `dependencies` 键),5 个 peer(`dsh-tools`/`dsh-session`/`dsh-settings`/`cordis`/`schemastery`) |
 | 代码规模 | host 面 `index.mjs` 2 221 + `lib/*.mjs` 3 320 + `bin` 18 = **5 559 行**;`client/client.js` 1 226;`types.d.ts` 325;测试 21 个 `test/*.test.mjs` + 一致性套件 3 文件 = **5 081 行 / 209 个 `node:test` 用例**;一致性套件 **22 case**;git 文件 115 |

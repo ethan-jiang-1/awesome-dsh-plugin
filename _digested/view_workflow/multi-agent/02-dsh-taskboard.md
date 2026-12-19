@@ -6,26 +6,48 @@ repo: shengsheng90/DSH-taskboard
 commit: 69a3db3b46ee04a960968af64a26f0ac901c82a5
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-taskboard — 把共享任务状态压进一个 SQLite 文件，用 8 个窄工具把验收权锁在人手里
 
 > 证据等级:★★★(源码级;`shengsheng90/DSH-taskboard@69a3db3b46ee04a960968af64a26f0ac901c82a5`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 40 为 2026-08-19 历史采样;该 URL 在下载边车里无记录(采样缺口,不是零下载)。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`301★`(纯 DSH 仓,pushed `2026-11-02`)/ npm `@shengsheng/dsh-taskboard` `1,302/月`(2026-12-19 快照);⚠ 边车 `40★`(2026-08-19 历史采样,下载无记录),见 [`_data/health.md`](../../_data/health.md)。
 
 ![dsh-taskboard 一图总览:SQLite 单一权威 + 7 态状态机 + 人验收闸](02-dsh-taskboard.svg)
+
+## 它替谁解决什么问题
+
+**想在单机 DSH 里用一块本地任务看板统一管理多个待办项、让后台定时认领器拉起 agent 逐项领活干活,但死活不愿让模型自己把任务标成 `done` 糊弄过去的单仓开发者。** 现在的笨办法要么在聊天记录或临时 Markdown TODO 里口头派活(多会话并发极易领重、断电丢状态),要么用外部 Jira/Linear 同步一圈、缺本地无头 CLI 与 DSH 原生覆盖页的紧联动。
+
+`DSH-taskboard` 把项目、7 态任务、独占认领(`task_claims`)、依赖与审计全部压进一个本地 `node:sqlite` 数据库,对模型只暴露 8 个刻意去掉 `accept` 的 `taskboard_*` 工具(终点锁死在 `in_review`),并在浏览器侧通过 `shell.overlay` 提供零宿主 patch 的原生看板/甘特/列表覆盖页与 40+ 条无头 JSON CLI 命令。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:单机单 DSH 进程运行的个人开发者或单仓小团队,需要把人工验收(`in_review → done`)做成代码级硬闸门、希望兼顾 Web 原生看板与 JSON CLI 自动化脚本,且不介意「工作流画布只作提示词文档而非节点执行器」。
+- **不适合**:
+  - **多进程同时写同一个 SQLite 库**(例如同时开两个 DSH 进程或 Host 与 CLI 并发写入)的场景(未设 `PRAGMA busy_timeout`,实测跨进程 `BEGIN IMMEDIATE` 在 0ms 即抛原生 `database is locked`);
+  - 期待把 18 种画布节点当真正自动化编排引擎跑起来的用户(全仓零 `workflowNodes.register` 调用,18 种节点全是 `design-only` 指导文本,真正在跑的只有定时认领器);
+  - 需要多人区分验收人身份或防依赖死锁的团队(浏览器写操作一律记为常量 `human:web-client`,且 `blocks` 关系不做环检测,建环后任务永久不可认领)。
+- **前置条件**:Node `^22.19.0 || >=24.0.0`(内置 `node:sqlite`);DSH Web profile(22 个 peer 全标 `optional`,不设版本门靠 CI 自证);注意 npm `latest`(此前停在 `0.1.9`)与 GitHub 仓库(`0.1.11`)可能存在版本差,且随包携带的 `SKILL.md` 未自动注册须手工拷入宿主 skills 目录。
+
+## 业务价值
+
+- **能算清的**:
+  - **稳定的纯插件装机与工程契约**:单仓无宿主背书,实时 **301★**(2026-11-02)与 npm 月下载 **1,302/月**(2026-12-19 快照);146 个自动化单测钉死 8 工具清单无 `accept`、`requireHuman` 验收硬闸、同事务依赖/独占开发上下文重查与 5 类 CLI 退出码。
+  - **三层防重并发与零宿主侵入**:SQLite 唯一部分索引 `task_one_active_claim` + `expected_version` CAS + `BEGIN IMMEDIATE` 事务保证单进程内不重领,挂载纯走 `sidebar.footer.action` / `shell.overlay` 与 `/taskboard` 前缀路由,零宿主 patch。
+  - **扩散判定为 0 个真衍生**:同词命中 12 条逐条剥离后含 1 祖先(`chuspeeism`)、1 同宗与 3 个独立同类实现,证明「`taskboard_*` + 人验收」是被反复独立发明的心智模型,而非共享存储协议。
+- **只是预期(推断)**:强制要求 `submit_review` 附带非空验证证据与结果说明并把 `done` 留给人手点,可能减少 agent 虚假完工带来的返工;但 146 个用例未在本机实跑,且高并发多任务自动认领的稳定性与 UI 渲染开销未实测。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `shengsheng90/DSH-taskboard`([registry](../../../data/plugins/shengsheng90__DSH-taskboard.yml)) |
-| 类目 | workflow([census](../../ecosystem/census.py) 703 条 / 全表 11 744 条) |
+| 类目 | workflow([census](../../ecosystem/census.py) `1,074` 条,占比 `6.6%`) |
 | 子分类 | `multi-agent`(多 agent 共享一块任务板;本卡要回答的是"谁改哪一态、并发怎么裁决、失败怎么收敛") |
 | 自述 | 「本地 SQLite 任务板,以原生覆盖页呈现:项目、任务、评论、关联、附件与工作流自动化,…`taskboard_*` 工具(Agent 只能提交到 `in_review`)、无头 JSON CLI 与打包 skill」。逐条对得上源码,**两处要打折**:workflow 节点没有执行器(18 种全是 design-only),skill 只打包不注册(见"代价与边界") |
-| 星标 ⚠ | **40**(2026-08-19 采样);**2026-11-18 读数 328**(8.2 倍)。采样点距仓库创建 **5 天**、距 npm 首发 **3 天** |
-| 下载 ⚠ | 边车无记录;2026-11-18 读数查 npm `@shengsheng/dsh-taskboard` 为 **1695 次/月**(2026-10-18 ~ 11-16),非边车数,仅作实时对照 |
+| 声量 | 实测 **301★**(2026-11-02,纯 DSH 仓)/ npm `@shengsheng/dsh-taskboard` **1,302/月**(2026-12-19 快照);⚠ 边车 `40★`(2026-08-19 冻结采样,下载无记录) |
 | 扩散 | **0 个真衍生**(口径:`grep -ril 'taskboard' data/plugins/` 命中 **12** 条,减去自身 11 条逐条判定,见"为什么它突出"——其中 1 条是本仓库自述的祖先、1 条接同一祖先,其余是别人的派生或纯同类,都**不是**从本仓库派生) |
 | 仓库 commit | `69a3db3b46ee04a960968af64a26f0ac901c82a5`,2026-11-01(-0800,`Merge pull request #43 … release-v0.1.11`),push 至 2026-11-02;仓库创建 2026-08-14,Apache-2.0,约 2 MB |
 | 包形态 | npm/Cordis **bundle + 浏览器插件 + CLI** 三面一包:`dsh.bundle.patch` 指 `cordis.patch.yml`,`dsh.client.inject` 列 7 个前端服务,`bin.dsh-taskboard` 指 `lib/cli.js`(`package.json:13-15,86-102`) |

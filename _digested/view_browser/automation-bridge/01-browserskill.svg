@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="630" viewBox="0 0 960 630" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="630" fill="#ffffff"/>
+
+  <!-- 顶部标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="18.5" font-weight="800" fill="#f8fafc">BrowserSkill · 一图总览 —— 薄 Skill 壳 + Windows 守护监管 → bsk Rust 栈</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @e311bc6d · 2026-12-19</text>
+
+  <!-- ① 左列: DSH 宿主入口 -->
+  <rect x="24" y="84" width="212" height="260" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="24" y="84" width="212" height="26" rx="10" fill="#2563eb"/>
+  <text x="130" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主(无原生 ctx.tools)</text>
+
+  <text x="38" y="130" font-size="11.5" font-weight="700" fill="#0f172a">cordis.patch.yml (5 行)</text>
+  <text x="38" y="147" font-size="10.5" fill="#475569">id: browserskill</text>
+  <text x="38" y="162" font-size="10.5" fill="#475569">peer 仅 cordis + schemastery</text>
+
+  <line x1="36" y1="176" x2="224" y2="176" stroke="#bfdbfe"/>
+  <text x="38" y="196" font-size="11.5" font-weight="700" fill="#0f172a">ctx.skills + agent/created</text>
+  <text x="38" y="213" font-size="10.5" fill="#475569">注入 /browser-skill 技能面</text>
+  <text x="38" y="228" font-size="10.5" fill="#475569">防 ~/.agents/skills 副本遮蔽</text>
+
+  <line x1="36" y1="242" x2="224" y2="242" stroke="#bfdbfe"/>
+  <text x="38" y="262" font-size="11.5" font-weight="700" fill="#0f172a">DSH Shell 工具(bash)</text>
+  <text x="38" y="279" font-size="10.5" fill="#475569">模型执行 bsk open/click/sync</text>
+  <text x="38" y="294" font-size="10.5" fill="#475569">自动携带 DSH_SESSION_ID</text>
+  <text x="38" y="314" font-size="10" fill="#1d4ed8">无 Shell 场景改走 bsk mcp</text>
+  <text x="38" y="329" font-size="10" fill="#1d4ed8">接 @deepseek-ai/dsh-mcp-client</text>
+
+  <!-- 左下: 源码核验纠偏框 -->
+  <rect x="24" y="362" width="212" height="106" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+  <text x="38" y="384" font-size="11.5" font-weight="700" fill="#92400e">注册表描述漂移提醒</text>
+  <text x="38" y="403" font-size="10.5" fill="#78350f">data/plugins/*.yml 仍写旧版</text>
+  <text x="38" y="419" font-size="10.5" fill="#78350f">「原生工具 + Web UI 浮层」;</text>
+  <text x="38" y="435" font-size="10.5" fill="#78350f">实测 v0.7.1 已瘦身为纯 Skill</text>
+  <text x="38" y="451" font-size="10.5" fill="#78350f">+ CLI 守护胶水(零 ctx.tools)</text>
+
+  <!-- ② 中列: DSH 插件本地模块 -->
+  <rect x="276" y="84" width="320" height="384" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="276" y="84" width="320" height="26" rx="10" fill="#475569"/>
+  <text x="436" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 插件本地 · 1,616 行 TS/JS</text>
+
+  <rect x="292" y="122" width="288" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="304" y="142" font-size="11.5" font-weight="700" fill="#0f172a">src/skill.mts:49-157 · 三态技能与作用域</text>
+  <text x="304" y="159" font-size="10.5" fill="#475569">ready 零开销返 SKILL.md(35 行);missing/outdated</text>
+  <text x="304" y="173" font-size="10.5" fill="#475569">顶部拼安装升级引导;逐 agent 注入防旧副本遮蔽</text>
+
+  <rect x="292" y="190" width="288" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="304" y="210" font-size="11.5" font-weight="700" fill="#0f172a">src/env.mts:101-165 · PATH 自愈与回滚</text>
+  <text x="304" y="227" font-size="10.5" fill="#475569">自动补 ~/.local/bin;自定义 bskPath 精准前置,</text>
+  <text x="304" y="241" font-size="10.5" fill="#475569">dispose 时按原下标恢复 PATH</text>
+
+  <rect x="292" y="254" width="288" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="304" y="274" font-size="11.5" font-weight="700" fill="#0f172a">src/daemon.mts:178-470 · Windows 守护监管</text>
+  <text x="304" y="291" font-size="10.5" fill="#475569">绕开 Electron Job Object os error 5:BSK_AUTO_START=0</text>
+  <text x="304" y="305" font-size="10.5" fill="#475569">探活 → 复用外部守护,或托管隐藏前台 --daemon-idle 24h</text>
+  <text x="304" y="319" font-size="10.5" fill="#475569">校验协议 2.1(最低 2.0)与 CLI/扩展版本漂移</text>
+
+  <rect x="292" y="336" width="288" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="304" y="356" font-size="11.5" font-weight="700" fill="#0f172a">src/version.mts:148-243 · 版本与协议门禁</text>
+  <text x="304" y="373" font-size="10.5" fill="#475569">2s 超时探 bsk --version;SemVer 2.0 + 主协议号校验</text>
+
+  <rect x="292" y="400" width="288" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="304" y="420" font-size="11.5" font-weight="700" fill="#0f172a">bin/install-bsk.mjs:200-342 · 按需安装器</text>
+  <text x="304" y="437" font-size="10.5" fill="#475569">优先 bsk update -y(Win NTFS 热替换);失败退回</text>
+  <text x="304" y="451" font-size="10.5" fill="#475569">install.sh/ps1 从 GitHub Releases 下载并校验 SHA256</text>
+
+  <!-- ③ 右列: 外部 Rust 守护 + 浏览器扩展 -->
+  <rect x="636" y="84" width="300" height="384" rx="10" fill="#f0fdf4" stroke="#059669" stroke-width="1.5"/>
+  <rect x="636" y="84" width="300" height="26" rx="10" fill="#059669"/>
+  <text x="786" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">外部运行时 · Rust 守护 + MV3 扩展</text>
+
+  <rect x="652" y="122" width="268" height="102" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="664" y="142" font-size="11.5" font-weight="700" fill="#0f172a">crates/bsk-cli (95,949 行 Rust)</text>
+  <text x="664" y="160" font-size="10.5" fill="#475569">• scopes.rs:33-77:DSH_SESSION_ID → 隐式隔离</text>
+  <text x="664" y="175" font-size="10.5" fill="#475569">• 本地 IPC + VOM 增量缓存(@vom-diff 1)</text>
+  <text x="664" y="190" font-size="10.5" fill="#475569">• ws.rs:40-50:127.0.0.1:52800 校验扩展 Origin</text>
+  <text x="664" y="205" font-size="10.5" fill="#475569">• peer_authorization.rs:本地 HMAC / 远端 TLS</text>
+
+  <rect x="652" y="238" width="268" height="114" rx="8" fill="#ffffff" stroke="#6ee7b7"/>
+  <text x="664" y="258" font-size="11.5" font-weight="700" fill="#0f172a">apps/extension (248,692 行 WXT MV3)</text>
+  <text x="664" y="276" font-size="10.5" fill="#475569">• Chrome/Edge ≥125:debugger(CDP) + 后台窗口</text>
+  <text x="664" y="291" font-size="10.5" fill="#475569">• Firefox ≥153:零静态脚本 + 可选 BiDi 增强模式</text>
+  <text x="664" y="306" font-size="10.5" fill="#475569">• 独立 Agent Window;借用户标签需 tab borrow</text>
+  <text x="664" y="321" font-size="10.5" fill="#475569">• 截图 / 结构化抽取 / 网站调试 / 静默 MP4 录屏</text>
+  <text x="664" y="338" font-size="10" fill="#047857">复用宿主真实登录态与 Cookie(不上传作者云)</text>
+
+  <rect x="652" y="366" width="268" height="88" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="664" y="386" font-size="11.5" font-weight="700" fill="#0f172a">GitHub Releases (二进制分发源)</text>
+  <text x="664" y="404" font-size="10.5" fill="#475569">install.sh:134-160 按平台拉 bsk-v*-triple.tar.gz</text>
+  <text x="664" y="419" font-size="10.5" fill="#475569">比对 version.json SHA256(不匹配硬中止)</text>
+  <text x="664" y="436" font-size="10" fill="#64748b">扩展来自 Chrome Web Store / Edge Add-ons</text>
+
+  <!-- ④ 信任边界与结构性代价(红虚线框) -->
+  <rect x="24" y="484" width="912" height="90" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="505" font-size="12" font-weight="700" fill="#dc2626">信任边界与结构性代价(源码实测)</text>
+  <text x="40" y="525" font-size="10.5" fill="#991b1b">1. 高权限扩展 + 真实登录态:wxt.config.ts:58,81-130 申请 &lt;all_urls&gt; 与 debugger/webRequestBlocking;防页面提示词注入主要靠 SKILL.md 软规则。</text>
+  <text x="40" y="543" font-size="10.5" fill="#991b1b">2. 依赖 Shell 与外网首装:无 Shell Profile 不能用(需退回 bsk mcp);首装需直连 GitHub Releases,拉不到 version.json 时仅警告并跳过 SHA256(install.sh:159)。</text>
+  <text x="40" y="561" font-size="10.5" fill="#991b1b">3. Windows 宿主约束:manageDaemon 下升级 bsk 后必须重启 DSH 生效;默认 52800 端口在 Windows Hyper-V/WSL2 重启后可能被保留段冲突(ws.rs:91-97)。</text>
+
+  <!-- 箭头连线 -->
+  <line x1="276" y1="150" x2="236" y2="195" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="240" y="160" font-size="9.5" fill="#2563eb">注 skill</text>
+
+  <line x1="236" y1="278" x2="652" y2="168" stroke="#475569" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="598" y="192" font-size="9.5" fill="#475569">IPC</text>
+
+  <line x1="580" y1="290" x2="652" y2="190" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="594" y="256" font-size="9.5" fill="#475569">Win 监管</text>
+
+  <line x1="580" y1="428" x2="652" y2="410" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="596" y="434" font-size="9.5" fill="#475569">下载</text>
+
+  <line x1="786" y1="224" x2="786" y2="238" stroke="#059669" stroke-width="1.8" marker-end="url(#arr)"/>
+  <text x="794" y="234" font-size="9.5" fill="#047857">WS :52800</text>
+
+  <!-- 底部深色数字条 -->
+  <rect x="24" y="586" width="912" height="32" rx="8" fill="#0f172a"/>
+  <text x="40" y="607" font-size="12" fill="#f8fafc" font-weight="700">11,156★* / 839f(主仓,2026-12-19 实测)</text>
+  <text x="308" y="607" font-size="11" fill="#94a3b8">v0.7.1 · npm @wxg-prc-cpg/browser-skill-dsh-plugin(↓ —)</text>
+  <text x="668" y="607" font-size="11" fill="#94a3b8">MIT · Chrome/Edge/Firefox</text>
+  <text x="920" y="607" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

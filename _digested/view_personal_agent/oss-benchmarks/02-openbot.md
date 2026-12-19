@@ -7,6 +7,7 @@ commit: 8b185ee1b7883c7f629ebd27fbaf37125737fdc9
 evidence: 2
 status: active
 asof: 2026-11-27
+npm: none
 ---
 
 # CopilotKit/OpenBot — 合并 OpenDots + openfuse 的企业级 BYO-Harness 与 CEL 策略网关标杆

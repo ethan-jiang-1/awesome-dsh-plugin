@@ -6,28 +6,55 @@ repo: tong-io/tongflow
 commit: f7aae7743b3046ebd783f4e704d454ebe3566f2d
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-tongflow — dsh 面只有 1 039 行:19 个工具、一个会话视图 tab、一条 patch 行,引擎全在 Python 侧
 
-> 证据等级:★★★(源码级;`tong-io/tongflow@f7aae7743b3046ebd783f4e704d454ebe3566f2d`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 860 为 2026-08-19 历史采样,**仓库级、属 TongFlow 主项目**;2026-11-18 读数 1047。⚠ 下载 0 同为 2026-08-19。
+> 证据等级:★★★(源码级;`tong-io/tongflow@f7aae7743b3046ebd783f4e704d454ebe3566f2d`,2026-11-18 源码核验基线)。
+> 实时快照(2026-12-19):主仓 **976★**(pushed_at `2026-12-17`,**仓库级、属 TongFlow 主项目**;2026-11-18 曾读 1,047★)、npm `dsh-tongflow` 月下载 **2,514**(2026-11-19~12-18,含镜像/CI)。⚠ 2026-08-19 边车星标 860,下载边车未覆盖记 `—`(不是 0)。
 
 ![tongflow 一图总览:三层蛋糕,dsh 面 / studio 内联 / Python 引擎](02-tongflow.svg)
+
+## 它替谁解决什么问题
+
+**角色**:使用 TongFlow 做 AI 影视分镜、角色一致性参考图、图生视频与口型同步流水线的独立创作者或制作团队,希望在 `dsh web` 对话框里让 agent 帮搭/改 `.tongflow.json` 节点图,同时在同屏画布上直接微调节点与查看各版 take 产出。
+
+**场景**:一部短片包含角色设定、分镜图、图生视频与音画合成几十个媒体节点,每个节点对应不同生成模型与上游文件引用;创作者既想用自然语言让 agent 批量搭图、查报错、调参数,又需要可视化节点画布直观看见每次运行的编号输出(`.01.png`、`.02.png`)。
+
+**现有笨办法**:要么在独立节点画布里纯手工拖拽连线,要么在聊天窗口里让模型生成 JSON 再切去终端跑 Python CLI,聊天记录、节点图和产物预览散落在三个界面里来回切屏。
+
+**为什么不够**:TongFlow 原本就有独立 Web 页和 MCP server;本插件把 `tongflow-studio` 直接内联进 DSH 会话视图 tab,并按 `@tongflow` 隔离注入 19 个工具,让"对话改图"与"画布精修"共用同一份 `.tongflow.json` 文件与会话上下文。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:已经打算或正在使用 TongFlow Python 引擎做 AI 影视/多模态媒体工作流、日常跑在 `dsh web`、并且能接受本地建 Python venv + 拉取 46 个外部插件仓库的创作者与小团队。
+- **不适合**:
+  - **不想维护 Python 供应链的纯 JS/轻量 DSH 用户**:核心执行全在包外 `python -m tongflow engine`,首次运行需建 venv、装 PyPI 包并 shallow-clone 最多 46 个外部插件仓(各装依赖且共享本机 `env.json` 密钥)。
+  - **只用 TUI/headless 或不需要 TongFlow 画布的通用编排用户**:19 个工具紧绑 TongFlow 自有工作流 ABI,并非通用工作流编排器;客户端声明 `platform: web`。
+  - **要求强凭据安全或多人/人机并发改图的团队**:API key 以明文存在 `<studioRoot>/env.json`(chmod 0600);画布保存走 1 秒 debounce 无版本号、无锁,与 agent 同时改同一文件时后写者直接覆盖先写者;画布单节点运行不经过工具层的付费确认闸。
+- **前置条件**:本机具备 Python ≥3.10 + `venv` + `pip`、`git`、`ffmpeg`(视频接触表);安装 `dsh-tongflow@1.0.0`(13 条 `peerDependencies`);必须在**首条用户消息以 `@tongflow` 开头**才能激活工具与 Studio 模式(注释承诺的 cwd 自动触发未实现)。
+
+## 业务价值
+
+- **能算清的**:
+  - **声量与归属(量纲分开)**:主仓 **976★**(2026-12-19 实时;⚠ 2026-08-19 边车 860★ 产生在 DSH 子包首提交 ≤1 天内,主要属 TongFlow 主项目)、npm `dsh-tongflow` 月下载 **2,514**(2026-11-19~12-18,含镜像/CI;2026-08-19 边车为缺口 `—`)、注册表扩散 **0**。
+  - **按需隔离与零覆盖产出**:1,039 行 DSH 适配层内联 9,804 行 `tongflow-studio`,仅对 `@tongflow` 会话在 scoped ctx 注入 19 个工具与 Studio tab(普通会话零污染);每次 run 按 `<stem>.NN.<ext>` 顺序编号落盘不覆盖历史 take,且支持接入 `dsh-jobs` 后台运行。
+- **只是预期(推断,无实测)**:
+  - 同屏融合对话与节点画布推断可减少切屏与手动接线摩擦,但本卡未实跑真实视频流水线,且默认 Python SDK pin(`0.3.0`)与 npm JS ABI(`1.0.0`)跨 3 个 minor 的兼容性尚未实测;本卡不给 ROI。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `tong-io/tongflow#dsh-tongflow`(monorepo 子目录 `packages/dsh-tongflow`)([registry](../../../data/plugins/tong-io__tongflow--packages-dsh-tongflow.yml)) |
-| 类目 | workflow([census](../../ecosystem/census.py) 703 条 / 全表 11 744 条) |
+| 类目 | workflow(2026-11-18 审计基线 703/11,744;Sync 0009 全表 16,390 中占 1,074) |
 | 子分类 | `external-engine`(挂外部引擎) |
 | 自述 | 「影视片场」:agent 写 `.tongflow.json` 工作流 → TongFlow 插件执行;内嵌画布、镜头/角色/take 布局、漫剧模板、`@tongflow` 会话进 Studio。**「漫剧模板」已过时**:模板在 2026-08-19 被删(`6ba7fbc`,见末节) |
-| 星标 ⚠ | **860**(2026-08-19 采样);2026-11-18 读数 **1047**、fork 136。**属 TongFlow 主项目,不属本适配层**——采样点距本子包首个提交 ≤1 天 |
-| 下载 ⚠ | **0**(2026-08-19;口径为 npm 近 30 天窗口,且 `data/downloads.json` 只覆盖 11744 中的 624 条 → **采样缺口**,不可读成「无人使用」) |
+| 星标 | 2026-12-19 实时 **976★**(pushed_at `2026-12-17`;2026-11-18 曾读 1,047★ / 136 forks;⚠ 2026-08-19 边车 **860★**)。**属 TongFlow 主项目,不属本适配层**——08-19 采样点距本子包首个提交 ≤1 天 |
+| 下载 | —(2026-08-19 边车缺口; 2026-12-19 实时 **2,514/月**,npm `dsh-tongflow`,窗口 2026-11-19~12-18,含镜像/CI) |
 | 扩散 | **0**(口径:`grep -ril 'tongflow' data/plugins/` 命中 1 条,即自身;`dsh-tongflow`、`@tongflow` 同样各命中 1) |
-| 仓库 commit | 整仓 `f7aae77`,2026-11-13;子目录最后提交 `780f0a1`,2026-11-11 `chore(release): prepare 1.0.0`;仓库 2026-04-08 创建、2026-06-16 首个开源提交 |
+| 仓库 commit | 源码核验基线整仓 `f7aae77`(2026-11-13;主仓最近 push `2026-12-17`);子目录审读基线 `780f0a1`(2026-11-11 `chore(release): prepare 1.0.0`);仓库 2026-04-08 创建、2026-06-16 首个开源提交 |
 | 包形态 | npm `dsh-tongflow@1.0.0`(2026-11-12):Cordis **bundle** — `dsh.bundle.patch` → `cordis.patch.yml`(1 条 insert),`dsh.client` 声明 `platform: web` + 8 个注入包;unpacked 14.6 MB / 14 文件,13 个 peer |
 | 代码规模 | dsh 面 `packages/dsh-tongflow/src` **1 039 行 / 9 文件**;整包(含测试、skills、docs)2 385 行;构建期内联的宿主无关 studio `packages/tongflow-studio/src` **9 804 行**;主项目 747 个 git 文件、TS/TSX 69 996 行、Python SDK(`sdk/`)8 302 行 |
 
@@ -260,4 +287,4 @@ grep -n 'route.kind === "exact"' $DSH/node_modules/@deepseek-ai/dsh-host-webserv
 4. **画布与 agent 的并发覆盖窗口**:两个客户端同时写同一文件时的实际表现(我判断后写者赢)。
 5. **`ffmpeg` 缺失时的降级链**:`run-tools.ts:406-427` 有 catch 并提示改用 `tongflow_perceive`,但 `perceive` 自身还要装 describe 插件——两级降级都没实测。
 6. **46 个插件的首次安装真实体积与耗时**(`registry.ts:186-190` 的注释说「a few hundred KB each」,未核实;`:192-229` 的安装循环也不设超时)。
-7. **sidecar 的下载 0 是覆盖缺口还是真接近 0**:`data/npm-map.json` 不在本工作区,无法判定;npm 上 `dsh-tongflow` 确实发布过(0.1.x → 1.0.0),这一点可确证。
+7. **`f7aae77`(2026-11-13)之后的新提交是否修复默认 SDK pin 与 cwd 触发**:2026-12-19 实时快照确认主仓仍有持续更新(`pushed_at 2026-12-17`)且 npm 月下载为 **2,514**(已证实 2026-08-19 边车属于缺口 `—` 而非无下载),后续提交是否调整了 `DEFAULT_TONGFLOW_SDK_VERSION = "0.3.0"` 或补齐 cwd 激活尚未复读。

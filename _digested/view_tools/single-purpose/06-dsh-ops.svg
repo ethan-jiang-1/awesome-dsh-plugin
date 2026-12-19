@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <!-- 顶栏 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="18.5" font-weight="800" fill="#f8fafc">dsh-ops · 架构总览 —— Rust 能力沙箱工作进程 + Windows 受限 Bash IPC</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @1b6c50d1 · 2026-12-19</text>
+
+  <!-- 左列:DSH 宿主入口 -->
+  <rect x="24" y="80" width="218" height="270" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="24" y="80" width="218" height="26" rx="10" fill="#2563eb"/>
+  <text x="133" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">DSH 宿主 &amp; 策略入口</text>
+  <text x="38" y="126" font-size="11.5" font-weight="700" fill="#0f172a">cordis.patch.yml (单行组合根)</text>
+  <text x="38" y="143" font-size="10.5" fill="#475569">id: dsh-ops · 5 模式 + 可选组件</text>
+  <text x="38" y="164" font-size="11" font-weight="700" fill="#1d4ed8">宿主服务依赖</text>
+  <text x="38" y="180" font-size="10.5" fill="#475569">tools · systemPrompt · agentPresets</text>
+  <text x="38" y="195" font-size="10.5" fill="#475569">sandboxPolicy · subprocess · approval</text>
+  <text x="38" y="210" font-size="10.5" fill="#475569">fs (回发 fs/observed 对齐 CAS)</text>
+  <text x="38" y="232" font-size="11" font-weight="700" fill="#1d4ed8">Client (src/client/index.tsx)</text>
+  <text x="38" y="248" font-size="10.5" fill="#475569">remote.$mount(opsSettings)</text>
+  <text x="38" y="263" font-size="10.5" fill="#475569">plugins.row.config / detail / hero</text>
+  <text x="38" y="278" font-size="10.5" fill="#475569">remoteAccess 门控伴侣安装器</text>
+  <rect x="34" y="294" width="198" height="44" rx="6" fill="#dbeafe"/>
+  <text x="44" y="311" font-size="10" font-weight="700" fill="#1e40af">20 个 ops_* 工具 + ops-ptc 预设</text>
+  <text x="44" y="327" font-size="10" fill="#1e3a8a">默认屏蔽重复官方文件/pwsh 工具</text>
+
+  <!-- 左下:版本与平台边界红框 -->
+  <rect x="24" y="368" width="218" height="214" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="24" y="368" width="218" height="26" rx="10" fill="#dc2626"/>
+  <text x="133" y="386" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">严苛地板 &amp; 凭据围栏</text>
+  <text x="38" y="414" font-size="11" font-weight="700" fill="#991b1b">host-floor.ts:33-40 + package.json</text>
+  <text x="38" y="430" font-size="10.5" fill="#7f1d1d">Node ^24.22.3 || &gt;=26.13.1</text>
+  <text x="38" y="445" font-size="10.5" fill="#7f1d1d">DSH 0.2.3 / 0.3.0 范围外拒载</text>
+  <text x="38" y="460" font-size="10.5" fill="#7f1d1d">仅 win32/linux x64 + darwin x64/arm64</text>
+  <text x="38" y="483" font-size="11" font-weight="700" fill="#991b1b">credential-policy.ts:34-65,119-137</text>
+  <text x="38" y="499" font-size="10.5" fill="#7f1d1d">默认全模式(含 danger-full-access)</text>
+  <text x="38" y="514" font-size="10.5" fill="#7f1d1d">拦截 .ssh/.aws/.env/.dsh/.credentials</text>
+  <text x="38" y="529" font-size="10.5" fill="#7f1d1d">及 id_rsa/ed25519 等私钥路径</text>
+  <text x="38" y="550" font-size="10" font-weight="700" fill="#b91c1c">支持 DSH_OPS_DENY_READ 扩展</text>
+  <text x="38" y="566" font-size="10" fill="#991b1b">provenance.json 同目录防错配非防篡改</text>
+
+  <!-- 中列:TS 控制平面 + Rust Worker + Bash 兼容 -->
+  <rect x="278" y="80" width="352" height="502" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="278" y="80" width="352" height="26" rx="10" fill="#475569"/>
+  <text x="454" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">插件本地 · TS 36.9k 行 + Rust/C++ 51.3k 行</text>
+
+  <!-- 模块1: 组合根与官方工具隐藏 -->
+  <rect x="294" y="118" width="320" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="137" font-size="11.5" font-weight="700" fill="#0f172a">src/index.ts:33-99 + official-tool-hiding.ts:37-191</text>
+  <text x="306" y="154" font-size="10.5" fill="#475569">5 模式装配(minimal/standard/ptc/ops-ptc/cordis)</text>
+  <text x="306" y="170" font-size="10.5" fill="#475569">就绪核验通过才 tools.restrict({ deny }) · 缺件即回滚</text>
+  <text x="306" y="183" font-size="10" fill="#64748b">presets/ops-ptc/register.ts:50-54 运行时注册紧凑预设</text>
+
+  <!-- 模块2: TS 文件执行桥 -->
+  <rect x="294" y="202" width="320" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="221" font-size="11.5" font-weight="700" fill="#0f172a">src/execution/files.ts:109-246 + runtime.ts:35-122</text>
+  <text x="306" y="238" font-size="10.5" fill="#475569">解析 sandboxPolicy → 凭据围栏 → 写根/私有临时目录</text>
+  <text x="306" y="253" font-size="10.5" fill="#475569">spawn 前复核 sameAuthority 防并发切权漂移</text>
+  <text x="306" y="268" font-size="10.5" fill="#475569">经 ctx.subprocess.spawn 传 ≤2 MiB JSON 信封</text>
+
+  <!-- 模块3: Rust Worker -->
+  <rect x="294" y="288" width="320" height="92" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="306" y="307" font-size="11.5" font-weight="700" fill="#065f46">Rust Worker: native/src/{main,lib}.rs (10 crates)</text>
+  <text x="306" y="324" font-size="10.5" fill="#047857">#![forbid(unsafe_code)] + cap-std::fs::Dir 能力句柄</text>
+  <text x="306" y="340" font-size="10.5" fill="#047857">ops-files (CAS revision) · ops-search · ops-documents</text>
+  <text x="306" y="356" font-size="10.5" fill="#047857">ops-batch · ops-index (Win/Lin/Mac) · ops-results (ref://)</text>
+  <text x="306" y="372" font-size="10" fill="#047857">内置超时线程(exit 124) · 只读调用不触碰审计存储</text>
+
+  <!-- 模块4: Bash 执行与审批 -->
+  <rect x="294" y="392" width="320" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="411" font-size="11.5" font-weight="700" fill="#0f172a">src/shells/{execution,approval}.ts · ops_bash</text>
+  <text x="306" y="428" font-size="10.5" fill="#475569">经宿主 ctx.subprocess.spawn 执行(Electron 注入 NODE 标志)</text>
+  <text x="306" y="444" font-size="10.5" fill="#475569">提权须 justification + ctx.approval.request 单次审批</text>
+  <text x="306" y="458" font-size="10" fill="#64748b">伴侣检测: settings/companion.ts:7 (双向联动 dsh-win-pwsh7)</text>
+
+  <!-- 模块5: Windows Bash IPC 红框 -->
+  <rect x="294" y="476" width="320" height="92" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="306" y="495" font-size="11.5" font-weight="700" fill="#dc2626">Windows 受限 Bash 兼容层 (信任边界)</text>
+  <text x="306" y="512" font-size="10.5" fill="#991b1b">bash-pe.ts:2-24 + bash-ipc.ts:143-178: 仅改私有副本导入表</text>
+  <text x="306" y="527" font-size="10.5" fill="#991b1b">kernel32→opsipc.dll / ntdll→opsnt.dll (4 个 IPC API 代理)</text>
+  <text x="306" y="542" font-size="10.5" fill="#991b1b">或原生 Niubash v1.5.0 (niubash/runtime.ts:20-80)</text>
+  <text x="306" y="558" font-size="10" fill="#b91c1c">同 logon 会话 IPC 可见 · 保持 Windows partial 隔离定级</text>
+
+  <!-- 右列:系统/磁盘/可选外部载荷 -->
+  <rect x="664" y="80" width="272" height="502" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="664" y="80" width="272" height="26" rx="10" fill="#d97706"/>
+  <text x="800" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">本地工作区 / 沙箱 / 可选载荷</text>
+
+  <rect x="680" y="120" width="240" height="92" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="692" y="139" font-size="11.5" font-weight="700" fill="#0f172a">目标代码仓 &amp; 会话私有临时区</text>
+  <text x="692" y="156" font-size="10.5" fill="#475569">cap-std 句柄限定工作区写根</text>
+  <text x="692" y="172" font-size="10.5" fill="#475569">读取 UTF-8/CSV/DOCX/PDF · CAS 改写</text>
+  <text x="692" y="188" font-size="10.5" fill="#475569">独立会话临时目录(不共享 /tmp)</text>
+  <text x="692" y="203" font-size="10" fill="#92400e">拿走: 仅本地执行,无云端上传</text>
+
+  <rect x="680" y="226" width="240" height="84" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="692" y="245" font-size="11.5" font-weight="700" fill="#0f172a">本地持久与溢出存储 (~/.dsh/dsh-ops/)</text>
+  <text x="692" y="262" font-size="10.5" fill="#475569">bash-ipc/&lt;identity&gt;/ (世代隔离副本)</text>
+  <text x="692" y="278" font-size="10.5" fill="#475569">shells/niubash-prepared/&lt;sha256&gt;/</text>
+  <text x="692" y="294" font-size="10.5" fill="#475569">resultCache + spill 账本(30d / 256MiB)</text>
+
+  <rect x="680" y="324" width="240" height="102" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="692" y="343" font-size="11.5" font-weight="700" fill="#0f172a">按需 CLI 拉取的可选载荷 (Windows)</text>
+  <text x="692" y="360" font-size="10.5" fill="#475569">1. GitHub unixwin/niubash v1.5.0</text>
+  <text x="692" y="375" font-size="10" fill="#64748b">   32.9 MB tar.gz (钉死整树 SHA-256)</text>
+  <text x="692" y="392" font-size="10.5" fill="#475569">2. PortableGit / GNU Bash 5.3.15</text>
+  <text x="692" y="407" font-size="10" fill="#64748b">   dsh-ops provision-shells --bash 手动装</text>
+  <text x="692" y="420" font-size="10" fill="#92400e">注意: 载荷含 GPL/LGPL,二次分发须审</text>
+
+  <rect x="680" y="440" width="240" height="126" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="692" y="459" font-size="11.5" font-weight="700" fill="#334155">宿主 PowerShell &amp; 外部集成</text>
+  <text x="692" y="476" font-size="10.5" fill="#475569">pwsh7 交由宿主工具执行(可选隐藏)</text>
+  <text x="692" y="492" font-size="10.5" fill="#475569">伴侣插件: xinspark/dsh-win-pwsh7</text>
+  <text x="692" y="508" font-size="10.5" fill="#475569">源码构建须本地 Rust 1.88+ (cargo)</text>
+  <text x="692" y="524" font-size="10.5" fill="#475569">核心运行态零遥测 · 无后台云服务</text>
+  <text x="692" y="548" font-size="10" fill="#0f766e" font-weight="700">默认仅 1 个 JS 运行时依赖: semver</text>
+
+  <!-- 箭头 -->
+  <line x1="242" y1="156" x2="294" y2="156" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="246" y="148" font-size="9.5" fill="#2563eb">工具/预设</text>
+  <line x1="242" y1="238" x2="294" y2="238" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrBlue)"/>
+  <text x="246" y="230" font-size="9.5" fill="#2563eb">策略/子进程</text>
+  <line x1="242" y1="490" x2="294" y2="255" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+
+  <line x1="454" y1="276" x2="454" y2="288" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="454" y1="464" x2="454" y2="476" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+
+  <line x1="614" y1="334" x2="680" y2="170" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="614" y1="518" x2="680" y2="270" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+  <line x1="614" y1="536" x2="680" y2="375" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+  <!-- 底部数字条 -->
+  <rect x="24" y="598" width="912" height="30" rx="8" fill="#0f172a"/>
+  <text x="40" y="617" font-size="11.5" fill="#f8fafc" font-weight="700">6,456★ / 259f (2026-12-19 实时 · tools 原生第1)</text>
+  <text x="348" y="617" font-size="11" fill="#94a3b8">npm: dsh-ops@0.5.10 · MIT · 20 个 ops_* 工具</text>
+  <text x="642" y="617" font-size="11" fill="#94a3b8">TS 37k + Rust 51k + Tests 62k</text>
+  <text x="920" y="617" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

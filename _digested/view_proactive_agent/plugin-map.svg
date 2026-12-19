@@ -4,38 +4,38 @@
 <rect x="0" y="0" width="1600" height="96" fill="url(#hdr)"/>
 <rect x="0" y="93" width="1600" height="3" fill="#f59e0b" fill-opacity="0.85"/>
 <text x="48" y="42" font-size="26" font-weight="800" fill="#f8fafc">proactive_agent · 谁说了算,一眼看明白</text>
-<text x="48" y="72" font-size="13" fill="#94a3b8">6 张卡 · 3 个子分类 · 实测快照 2026-12-05 · 边车 2026-08-19 · 生成于 2026-12-08</text>
+<text x="48" y="72" font-size="13" fill="#94a3b8">7 张卡 · 3 个子分类 · 实测快照 2026-12-19 · 边车 2026-08-19 · 生成于 2026-12-19</text>
 <text x="1552" y="52" text-anchor="end" font-size="13" fill="#cbd5e1">头部 HiSeax/dsh-windows-superagent</text>
-<text x="1552" y="76" text-anchor="end" font-size="20" font-weight="800" fill="#f59e0b">142★</text>
+<text x="1552" y="76" text-anchor="end" font-size="20" font-weight="800" fill="#f59e0b">143★</text>
 <a xlink:href="runtime-forks/01-hiseax.md" href="runtime-forks/01-hiseax.md">
-<g><title>HiSeax/dsh-windows-superagent — Windows + 微信 + 看板;92/92 上游文件全改 (边 — 实 142 ↓ — 扩 0)</title>
+<g><title>HiSeax/dsh-windows-superagent — Windows + 微信 + 看板 · 92/92 上游文件全改 (边 — 实 143 ↓ — 扩 0)</title>
 <rect x="48" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="48" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
 <text x="516" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★★</text>
-<text x="68" y="168" font-size="30" font-weight="800" fill="#f59e0b">142<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="68" y="168" font-size="30" font-weight="800" fill="#f59e0b">143<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
 <text x="68" y="194" font-size="15" font-weight="700" fill="#f1f5f9">HiSeax/dsh-windows-superagent</text>
-<text x="68" y="215" font-size="11.5" fill="#94a3b8">Windows + 微信 + 看板;92/92 上游文件全改</text>
-<text x="68" y="233" font-size="10.5" fill="#64748b">边 — · 实 142 · ↓ — · 扩 0</text>
+<text x="68" y="215" font-size="11.5" fill="#94a3b8">Windows + 微信 + 看板 · 92/92 上游文件全改</text>
+<text x="68" y="233" font-size="10.5" fill="#64748b">边 — · 实 143 · ↓ — · 扩 0</text>
 </g></a>
 <a xlink:href="design-derivatives/01-mycf711.md" href="design-derivatives/01-mycf711.md">
-<g><title>MYCF711/dsh-session-superagent — 默认 inline:把 super-agent 缩成一次唤醒 (边 — 实 57 ↓ 34,768 扩 0)</title>
+<g><title>MYCF711/dsh-session-superagent — 默认 inline:把 super-agent 缩成一次唤醒 (边 — 实 60 ↓ 36,514 扩 0)</title>
 <rect x="556" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="556" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
 <text x="1024" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★★</text>
-<text x="576" y="168" font-size="30" font-weight="800" fill="#f59e0b">57<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="576" y="168" font-size="30" font-weight="800" fill="#f59e0b">60<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
 <text x="576" y="194" font-size="15" font-weight="700" fill="#f1f5f9">MYCF711/dsh-session-superagent</text>
 <text x="576" y="215" font-size="11.5" fill="#94a3b8">默认 inline:把 super-agent 缩成一次唤醒</text>
-<text x="576" y="233" font-size="10.5" fill="#64748b">边 — · 实 57 · ↓ 34,768 · 扩 0</text>
+<text x="576" y="233" font-size="10.5" fill="#64748b">边 — · 实 60 · ↓ 36,514 · 扩 0</text>
 </g></a>
 <a xlink:href="runtime-forks/02-local.md" href="runtime-forks/02-local.md">
-<g><title>mengzhongjie/dsh-superagent-local — 把入口从 GitHub 换成"坐在这台机器前的人" (边 — 实 11 ↓ — 扩 0)</title>
+<g><title>mengzhongjie/dsh-superagent-local — 把入口从 GitHub 换成"坐在这台机器前的人" (边 — 实 12 ↓ — 扩 0)</title>
 <rect x="1064" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="1064" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
 <text x="1532" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">02 · ★★★</text>
-<text x="1084" y="168" font-size="30" font-weight="800" fill="#f59e0b">11<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="1084" y="168" font-size="30" font-weight="800" fill="#f59e0b">12<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
 <text x="1084" y="194" font-size="15" font-weight="700" fill="#f1f5f9">mengzhongjie/dsh-superagent-local</text>
 <text x="1084" y="215" font-size="11.5" fill="#94a3b8">把入口从 GitHub 换成"坐在这台机器前的人"</text>
-<text x="1084" y="233" font-size="10.5" fill="#64748b">边 — · 实 11 · ↓ — · 扩 0</text>
+<text x="1084" y="233" font-size="10.5" fill="#64748b">边 — · 实 12 · ↓ — · 扩 0</text>
 </g></a>
 <a xlink:href="runtime-forks/README.md" href="runtime-forks/README.md">
 <rect x="48" y="264" width="1504" height="32" rx="8" fill="#2563eb" fill-opacity="0.10"/>
@@ -48,49 +48,58 @@
 <rect x="48" y="306" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
 <text x="64" y="332" font-size="13.5" font-weight="700" fill="#334155">▲ HiSeax/dsh-windows-superagent</text>
 <text x="784" y="332" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · runtime-forks</text>
-<text x="64" y="354" font-size="11.5" fill="#64748b">Windows + 微信 + 看板;92/92 上游文件全改</text>
-<text x="64" y="372" font-size="10.5" fill="#94a3b8">边 — · 实 142 · ↓ — · 扩 0</text>
+<text x="64" y="354" font-size="11.5" fill="#64748b">Windows + 微信 + 看板 · 92/92 上游文件全改</text>
+<text x="64" y="372" font-size="10.5" fill="#94a3b8">边 — · 实 143 · ↓ — · 扩 0</text>
 </g>
 <g opacity="0.55">
 <rect x="824" y="306" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
 <text x="840" y="332" font-size="13.5" font-weight="700" fill="#334155">▲ mengzhongjie/dsh-superagent-local</text>
 <text x="1560" y="332" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · runtime-forks</text>
 <text x="840" y="354" font-size="11.5" fill="#64748b">把入口从 GitHub 换成"坐在这台机器前的人"</text>
-<text x="840" y="372" font-size="10.5" fill="#94a3b8">边 — · 实 11 · ↓ — · 扩 0</text>
+<text x="840" y="372" font-size="10.5" fill="#94a3b8">边 — · 实 12 · ↓ — · 扩 0</text>
 </g>
 <a xlink:href="runtime-forks/03-nelson.md" href="runtime-forks/03-nelson.md">
-<g><title>NelsonLongXiang/dsh-open-a2a-net — 只 vendor 2,088 行纯内核,套 A2A 签名与结算 (边 — 实 11 ↓ 12,357 扩 0)</title>
+<g><title>NelsonLongXiang/dsh-open-a2a-net — 只 vendor 2,088 行纯内核,套 A2A 签名与结算 (边 — 实 11 ↓ 9,832 扩 0)</title>
 <rect x="48" y="394" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="394" width="4" height="76" rx="2" fill="#2563eb"/>
 <text x="64" y="420" font-size="14" font-weight="700" fill="#0f172a">NelsonLongXiang/dsh-open-a2a-net</text>
 <text x="784" y="420" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">03 · ★★★</text>
 <text x="64" y="442" font-size="11.5" fill="#334155">只 vendor 2,088 行纯内核,套 A2A 签名与结算</text>
-<text x="64" y="460" font-size="10.5" fill="#64748b">边 — · 实 11 · ↓ 12,357 · 扩 0</text>
+<text x="64" y="460" font-size="10.5" fill="#64748b">边 — · 实 11 · ↓ 9,832 · 扩 0</text>
 </g></a>
 <a xlink:href="runtime-forks/04-desktop.md" href="runtime-forks/04-desktop.md">
-<g><title>jinghuaihuaxiang-star/dsh-superagent-desktop — 装进现有 profile;npm 月下载 1,753 (边 — 实 1 ↓ 2,199 扩 0)</title>
+<g><title>jinghuaihuaxiang-star/dsh-superagent-desktop — 装进现有 profile · 补齐配置态与桌面托管入口 (边 — 实 2 ↓ 1,138 扩 0)</title>
 <rect x="824" y="394" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="824" y="394" width="4" height="76" rx="2" fill="#2563eb"/>
 <text x="840" y="420" font-size="14" font-weight="700" fill="#0f172a">jinghuaihuaxiang-star/dsh-superagent-desktop</text>
 <text x="1560" y="420" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">04 · ★★★</text>
-<text x="840" y="442" font-size="11.5" fill="#334155">装进现有 profile;npm 月下载 1,753</text>
-<text x="840" y="460" font-size="10.5" fill="#64748b">边 — · 实 1 · ↓ 2,199 · 扩 0</text>
+<text x="840" y="442" font-size="11.5" fill="#334155">装进现有 profile · 补齐配置态与桌面托管入口</text>
+<text x="840" y="460" font-size="10.5" fill="#64748b">边 — · 实 2 · ↓ 1,138 · 扩 0</text>
 </g></a>
 <a xlink:href="contract-extensions/README.md" href="contract-extensions/README.md">
 <rect x="48" y="504" width="1504" height="32" rx="8" fill="#059669" fill-opacity="0.10"/>
 <rect x="48" y="504" width="5" height="32" rx="2.5" fill="#059669"/>
 <text x="66" y="526" font-size="15" font-weight="700" fill="#0f172a">contract-extensions</text>
 <text x="256.79999999999995" y="526" font-size="12" fill="#475569">契约扩展</text>
-<text x="1534" y="526" text-anchor="end" font-size="11" fill="#64748b">1 卡</text>
+<text x="1534" y="526" text-anchor="end" font-size="11" fill="#64748b">2 卡</text>
 </a>
-<a xlink:href="contract-extensions/01-trace.md" href="contract-extensions/01-trace.md">
-<g><title>luckyxiang6688/dsh-superagent-trace — 只读 orchestrator.sqlite,把黑箱摊成泳道 (边 — 实 0 ↓ 1,151 扩 0)</title>
+<a xlink:href="contract-extensions/02-biz-ai-bridge-source.md" href="contract-extensions/02-biz-ai-bridge-source.md">
+<g><title>ITC-cloud-soft/biz-ai — 外部真 D2 SourceKind 扩展 · 打破单作者契约孤岛 (边 — 实 3 ↓ 429 扩 0)</title>
 <rect x="48" y="546" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="546" width="4" height="76" rx="2" fill="#059669"/>
-<text x="64" y="572" font-size="14" font-weight="700" fill="#0f172a">luckyxiang6688/dsh-superagent-trace</text>
-<text x="784" y="572" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
-<text x="64" y="594" font-size="11.5" fill="#334155">只读 orchestrator.sqlite,把黑箱摊成泳道</text>
-<text x="64" y="612" font-size="10.5" fill="#64748b">边 — · 实 0 · ↓ 1,151 · 扩 0</text>
+<text x="64" y="572" font-size="14" font-weight="700" fill="#0f172a">ITC-cloud-soft/biz-ai</text>
+<text x="784" y="572" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">02 · ★★★</text>
+<text x="64" y="594" font-size="11.5" fill="#334155">外部真 D2 SourceKind 扩展 · 打破单作者契约孤岛</text>
+<text x="64" y="612" font-size="10.5" fill="#64748b">边 — · 实 3 · ↓ 429 · 扩 0</text>
+</g></a>
+<a xlink:href="contract-extensions/01-trace.md" href="contract-extensions/01-trace.md">
+<g><title>luckyxiang6688/dsh-superagent-trace — 只读 orchestrator.sqlite,把黑箱摊成泳道 (边 — 实 0 ↓ 787 扩 0)</title>
+<rect x="824" y="546" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="824" y="546" width="4" height="76" rx="2" fill="#059669"/>
+<text x="840" y="572" font-size="14" font-weight="700" fill="#0f172a">luckyxiang6688/dsh-superagent-trace</text>
+<text x="1560" y="572" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
+<text x="840" y="594" font-size="11.5" fill="#334155">只读 orchestrator.sqlite,把黑箱摊成泳道</text>
+<text x="840" y="612" font-size="10.5" fill="#64748b">边 — · 实 0 · ↓ 787 · 扩 0</text>
 </g></a>
 <a xlink:href="design-derivatives/README.md" href="design-derivatives/README.md">
 <rect x="48" y="656" width="1504" height="32" rx="8" fill="#d97706" fill-opacity="0.10"/>
@@ -104,7 +113,7 @@
 <text x="64" y="724" font-size="13.5" font-weight="700" fill="#334155">▲ MYCF711/dsh-session-superagent</text>
 <text x="784" y="724" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · design-derivatives</text>
 <text x="64" y="746" font-size="11.5" fill="#64748b">默认 inline:把 super-agent 缩成一次唤醒</text>
-<text x="64" y="764" font-size="10.5" fill="#94a3b8">边 — · 实 57 · ↓ 34,768 · 扩 0</text>
+<text x="64" y="764" font-size="10.5" fill="#94a3b8">边 — · 实 60 · ↓ 36,514 · 扩 0</text>
 </g>
 <text x="48" y="828" font-size="11" fill="#64748b">图例:边 = 2026-08-19 冻结边车星标 · 实 = 最新实测快照(live)· ↓ = npm 月下载 · 扩 = 第三方提及(delta ③b 现算)· ★/★★/★★★ = 证据级 · 状态词(需注意/弃用/停更/冻结)只作参考,不建议新装;未标 = 活跃。</text>
 <text x="48" y="850" font-size="11" fill="#94a3b8">本图由 <tspan font-weight="600" fill="#475569">_digested/_view/svggen.py</tspan> 从单卡 frontmatter + live/stars 快照生成,数字以卡内为准;点击卡片进单卡,点击子分类带进该分类 README。返回 <tspan font-weight="600" fill="#475569">view_proactive_agent/README.md</tspan>。</text>

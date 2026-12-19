@@ -6,26 +6,45 @@ repo: omdsh-dev/dsh-data-agent
 commit: 6a649fe930aeab4247d3e8b936b6bf393aa71e8c
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-data-agent — 不引驱动:把九种数据库 CLI 包成 7 个工具,再给 schema 建一部版本化目录
 
 > 证据等级:★★★(源码级;`omdsh-dev/dsh-data-agent@6a649fe930aeab4247d3e8b936b6bf393aa71e8c`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 55 为 2026-08-19 历史采样;下载 1746 同为该日。`main` 的 HEAD 停在 2026-09-29。
+> 数据截止 `edb224dca`(2026-12-19;源码初查基线 `29b3ed46e`,2026-11-18)。⚠ 边车星标 55 / 下载 1,746 为 2026-08-19 历史采样;实时快照(2026-12-19):**145★ / 2,613 月下载**(见 [`_data/health.md`](../../_data/health.md))。
 
 ![dsh-data-agent 一图总览](01-dsh-data-agent.svg)
+
+## 它替谁解决什么问题
+
+**给要在公司多套异构数据库(MySQL/Postgres/SQLite/Oracle/Hive/Impala/Doris/SQL Server/ClickHouse)上查数、理表结构并出离线分析报告的数据分析师与研发工程师。** 现在的笨办法是手翻 Wiki 或连客户端敲 `SHOW TABLES`/`DESCRIBE`,手动把表结构贴进对话让模型写 SQL,再复制 SQL 回客户端跑、把结果粘回来做图表——一换库就得重配驱动或重搭 MCP 服务,且业务口径与指标定义散落在人脑里没法沉淀。
+
+`dsh-data-agent` 不给八种数据库打包 Node 驱动(只给 ClickHouse 引了客户端),而是直接调度本机已装好的 CLI 客户端(`mysql`/`psql`/`sqlite3` 等),用独立的 `data-agent` preset 把工具面收窄为 7 个读写分离的数据库工具,并在本地维护一套版本化 Schema Catalog(`assetId`/`revision`/`semantic` 状态机)与离线 HTML 报告生成器。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:本机已装好对应数据库命令行客户端、运行在已验证宿主版本(`0.2.0-rc.2` 线)、希望在本地单机完成跨库只读查询、schema 版本化沉淀与离线 HTML 报告输出的个人分析师或研发。
+- **不适合**:直接跑在 DSH `0.2.1-rc.5+` 且不愿手改 preset 的环境(其 `preset/data-agent/agent.cordis.yml:24` 使用 `{{cwd}}`,而 0.2.1-rc.5 系统提示变量白名单仅注册 `provider`/`model`,装配期可能抛 `unknown prompt variable`);强合规或多用户共用同一 DSH 实例的生产库场景(`readonly` 默认 `false`、`sql-write` 不接 DSH 审批栈、只读分类器为词法白名单而非真 SQL 解析器、`/plugins/data-agent` Web 路由无 `sessionId` 归属校验);单库资产超 50,000 的超大数据仓库(Catalog 扫描达 50,000 上限会直接抛错)。
+- **前置条件**:宿主 PATH 或配置路径下存在对应数据库 CLI(ClickHouse 除外),DSH `>=0.2.0-rc.1`(验证基线 `0.2.0-rc.2`),生产库务必使用**数据库侧只读账号**并通过 `passwordRef` 走 DSH `credentials` 服务解析。
+
+## 业务价值
+
+- **能算清的**:
+  - **免配 MCP 与驱动、单机直出结果**:装完 `@yejiming/dsh-data-agent` 即可复用本机 8 种数据库 CLI + ClickHouse HTTP,凭据按次从 `ctx.credentials` 解析且不落盘、不入 argv;15,201 行源码配 9,088 行 / 39 份测试(含 `npm pack` 真实 SQLite 零字节改动只读断言)。
+  - **版本化目录与下载信号**:Catalog 将 `sourceId` 绑定连接档案、按内容指纹增量生成 `r000000N` 不可变版本;⚠ 边车 55★ / 1,746 下载(2026-08-19);实时 **145★ / 2,613 月下载**(2026-12-19 live 快照,pushed `2026-11-01`),扩散为 **0**。
+- **只是预期**(推断):AI 富化业务口径与离线报告可能缩短分析师从取数到出图的链路,但词法分类器在真实复杂 SQL 上的误判率与业务口径准确率未做实测。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `omdsh-dev/dsh-data-agent`([registry](../../../data/plugins/omdsh-dev__dsh-data-agent.yml)) |
-| 类目 | tools([census](../../ecosystem/census.py) 1639 条) |
-| 子分类 | `integration-bridge`(外部服务/数据源)——本册当前唯一成员 |
+| 类目 | tools([census](../../ecosystem/census.py),0009 基线 2,408 条) |
+| 子分类 | `integration-bridge`(外部服务/数据源) |
 | 自述 | 「让 AI 帮你连数据库、写 SQL」。实际面比自述大:连接配置 + 读写分道的 SQL 工具 + 版本化 Catalog + 离线 HTML 分析报告 |
-| 星标 ⚠ | **55**(2026-08-19 采样;2026-11-18 读数 **226**,约 4.1 倍) |
-| 下载 ⚠ | **1746**(2026-08-19 采样;npm 上共 19 个版本,末版 `0.2.2` 发布于 2026-09-29) |
+| 星标 | ⚠ **55**(2026-08-19 采样);实时 **145★**(2026-12-19 live 快照;11-18 初查 226) |
+| npm 月下载 | ⚠ **1,746**(2026-08-19 采样);实时 **2,613/月**(2026-12-19 live 快照,`@yejiming/dsh-data-agent`,末版 `0.2.2` 发布于 2026-09-29) |
 | 扩散 | **0**(`grep -ril 'data-agent' data/plugins/` 命中 2 条,减自身后只剩同名独立实现 `tomowang/dsh-data-agent`;判断,见「为什么它突出」) |
 | 仓库 commit | `6a649fe9`(2026-09-29,`main`,`fix: 适配 DSH rc.2 并放宽版本限制 (0.2.2)`);仓库创建 2026-08-11,51 个 commit |
 | 包形态 | npm `@yejiming/dsh-data-agent@0.2.2`;一个 Cordis bundle(2 行)+ 一个 Web client 半 + 一个装进 `$DSH_HOME/.agent-presets/data-agent/` 的 preset。**不走 MCP,不需要外部服务** |

@@ -6,25 +6,44 @@ repo: HsiangNianian/dsh-auto-continue
 commit: dea916849980f2d65e09018589c7d6fed859f141
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-auto-continue — 把「继续」做成宿主侧单实例状态机:一张收尾判据表、九道闸门、32 条冷读预算
 
 > 证据等级:★★★(源码级;`HsiangNianian/dsh-auto-continue@dea916849980f2d65e09018589c7d6fed859f141`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 26、下载 3804 均为 2026-08-19 冻结采样;2026-11-18 星标读数 204(GitHub API;本卡复核时读到 205)。
+> 数据截止 `edb224dca`(2026-12-19;源码初查基线 `29b3ed46e`,2026-11-18)。⚠ 边车星标 26 / 下载 3,804 为 2026-08-19 冻结采样;实时快照(2026-12-19):**225★ / 15,082 月下载**(见 [`_data/health.md`](../../_data/health.md))。
 
 ![一图总览](05-auto-continue.svg)
+
+## 它替谁解决什么问题
+
+**给在弱网、限流(429/5xx)、长输出触顶(`max-tokens`)或宿主重启后跑长程多步任务的个人开发者与值守人。** 现在的笨办法是人一直盯着浏览器,每遇到断流、静默收尾或宿主意外重启,就手动敲一句“继续”——不仅打断工作流,多开几个标签页还容易重复发消息,或在 401/余额不足等永久错误上白烧预算。
+
+`dsh-auto-continue` 把“续跑”收口成跑在 **DSH Host 进程里的单实例状态机**:用一张 9 类 `turn/end` 收尾判据表区分临时中断、永久错误与人为中止(`aborted{user|parent|hook}` 永不续跑),叠 9 道闸门、指数退避、工具结果护栏与启动期 32 条冷读扫描,避免多标签页重复触发。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:跑多步代码改造/调研长任务、常碰上游抖动或 `max-tokens` 截断、使用 DSH Web 壳(`0.1.7`–`0.2.2-rc.1` 线)的个人开发者;需要“断网自动挂起、联网后再续”且能接受按次扣模型费用的工作流。
+- **不适合**:对模型 Token 账单高度敏感且打算无上限开启自主循环模式的团队(`loopMaxIterations` 默认 `0` = 无限,且成功续跑会清零 `maxConsecutive`);把 DSH Web 端口暴露给不受信任局域网或存在恶意跨站页面风险的环境(`/api/auto-continue-action` 无额外鉴权层且不检 `Content-Type`);希望隔夜(超过默认 15 分钟 `freshMs`)重启后仍自动拉起全部历史任务的无人值守场景。
+- **前置条件**:DSH Web 壳(提供 `agents`/`webServer`,可选 `subagents`),通过 `dsh plugin --profile web add dsh-client-auto-continue@latest` 安装;若需子会话冷恢复与目标重武装(`resumeGoals`)需在设置卡按需显式打开。
+
+## 业务价值
+
+- **能算清的**:
+  - **可核对的防失控护栏**:9 类收尾判据 + 9 道闸门 + 5 层重复防护(含 64 条回显 ID 去重、默认 `maxConsecutive=3` 与 20s→300s 指数退避),源码 6,956 行配 **8,974 行测试(32 个文件)** 与 6 个宿主版本 CI 矩阵。
+  - **高下载原生信号**:⚠ 边车 26★ / 3,804 下载(2026-08-19,首版发布后 5 天内窗口);实时 **225★ / 15,082 月下载**(2026-12-19 live 快照,pushed `2026-12-18`),单插件原生零母仓借势,94 天发 66 版。
+- **只是预期**(推断):在高频长任务中减少人工盯屏与手动敲“继续”的次数,并借工具结局护栏降低中断后重复执行副作用工具的概率——具体节省时长与误触发率未做生产统计。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `HsiangNianian/dsh-auto-continue`([registry](../../../data/plugins/HsiangNianian__dsh-auto-continue.yml)) |
-| 类目 | ui(2351 条;[census](../../ecosystem/census.py));子分类 [enhance-shell](README.md) |
+| 类目 | ui([census](../../ecosystem/census.py),0009 基线 3,274 条);子分类 [enhance-shell](README.md) |
 | 自述 | 「DSH Web 请求中断自动续跑:网络、超时或宿主崩溃等非人为失败后自动发送「继续」,支持错误分类、自适应退避、模板化继续文本与浏览器通知」。源码比 registry 自述多的四块:重启后的冷读扫描、子会话交接、goal 重新武装、循环守卫 |
-| 星标 ⚠ | **26**(2026-08-19 采样,建仓第 5 天);**实时 204**(2026-11-18) |
-| 下载 ⚠ | **3804**(2026-08-19;边车 `data/downloads.json`,npm `last-month` 口径——包首版 2026-08-14T04:24Z 才发布,所以这 3804 是「首 5 天」的月窗口值) |
+| 星标 | ⚠ **26**(2026-08-19 采样,建仓第 5 天);**实时 225★**(2026-12-19 live 快照;11-18 初查 204) |
+| npm 月下载 | ⚠ **3,804**(2026-08-19,首 5 天月窗口);实时 **15,082/月**(2026-12-19 live 快照,`dsh-client-auto-continue`) |
 | 扩散 | **0**(命令与逐条人工判定见「为什么它突出」) |
 | 仓库 commit | `dea916849980f2d65e09018589c7d6fed859f141`(2026-11-16,`chore: release v0.20.1`);API `created_at` 2026-08-14T03:08Z、`pushed_at` 2026-11-17、66 个 tag、25 forks、0 open issues、MIT、`size` 10892 KB、默认分支 main |
 | 包形态 | npm `dsh-client-auto-continue@0.20.1`(66 个版本,首版 0.2.0 在 `created_at` 后 76 分钟发布);`package.json:35-46` 同时声明 `dsh.bundle.patch` 与 `dsh.client`(web 平台 + 4 个 inject);host 半 ESM bundle、client 半 CJS 模块封装(`build.mjs:64-98`) |

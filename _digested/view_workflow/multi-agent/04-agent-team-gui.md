@@ -6,27 +6,48 @@ repo: toolclub/dsh-agent-team-gui
 commit: 9e952e0681d528975444568b70f3c554ac2984be
 evidence: 3
 status: watch
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # toolclub/dsh-agent-team-gui — 小队是 Settings 里的持久数据，不是别人能接过去的协议
 
 > 证据等级:★★★(源码级;`toolclub/dsh-agent-team-gui@9e952e0681d528975444568b70f3c554ac2984be`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 84 为 2026-08-19 历史采样(2026-11-18 读数 288);下载 ⚠ 边车无记录(同日采样缺口)。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`265★`(纯 DSH 仓,pushed `2026-11-01`)/ npm 未发布(`—`,404);⚠ 边车 `84★`(2026-08-19 历史采样,下载无记录),见 [`_data/health.md`](../../_data/health.md)。
 
 ![agent-team-gui 一图总览:Settings 持久小队 + pre-step 派工流水线 + 8 表存储](04-agent-team-gui.svg)
+
+## 它替谁解决什么问题
+
+**不想手写 YAML / 编排代码、希望直接在 DSH 设置页里点鼠标配好“前端/后端/审查”多模型小队,在输入框旁一键选队派活,并在 Run Center 里看每个成员 DAG 进度和逐成员 token 用量的非重度工程化 Web 用户。** 现在的笨办法是在每条新对话里手动复制角色人设提示词或反复调原生单次 subagent,不仅成员配置跨会话带不走,也看不到一次多模型协作到底在每个成员和审核/返工轮次上各烧了多少 token。
+
+`dsh-agent-team-gui` 把成员、小队、版本、项目默认与运行记录全部做成宿主 `storageDomain` 里的 8 张持久表,通过 4 个 Web UI slot 提供 Settings 编辑器、Composer 选择器与 Run Center 监视面板,在 `agent/pre-step` 自动拉起规划子代理按有界 DAG 分波派工并附带最多 2 轮 reviewer/repair 质量环。**但全部 21 个 peer 钉死在 `0.1.5.x`,当前在 `0.2.x` 上需改造后才能装。**
+
+## 适用面:谁该用、谁别用
+
+- **适合**:仍停留在 DSH `0.1.5.x` Web profile、偏好可视化点选配置团队与配方导入/导出的个人开发者,以及研究「如何把多 Agent 团队做成纯 UI/Settings 持久资产 + 逐成员官方 `tokenUsage` 归因」的插件设计者。
+- **不适合**:
+  - **使用 DSH `>=0.1.6` 或当前 `0.2.x` 宿主**的读者(21 个 peer 严格锁定 `>=0.1.5-rc.1 <0.1.6-0`,安装器直接拒装,且 `0.2.x` 已将成员启动依赖的 `toolFilter`/`persona` 契约替换为 `agentPreset`);
+  - 要求成员间 OS 级写隔离、严格硬性费用熔断或跨重启自动续跑的团队(`toolFilter` 不是沙箱、`tokenBudget` 只是调度前软预算、不配 `memberTimeoutMs` 时 DAG 成员可无限挂起、重启后活动 run 转 `interrupted` 不可续只能重放,且默认永不清理历史 run);
+  - 希望第三方插件接入同一套团队协议做二次扩展的作者(无公共协议面与服务键,团队数据全在私有 8 表内)。
+- **前置条件**:DSH Web profile `>=0.1.5-rc.1 <0.1.6-0`(硬依赖 7 个宿主服务,无 headless 形态);未发 npm(404),只能从 GitHub Release `.tgz` 安装并在装完后重启 Web 进程。
+
+## 业务价值
+
+- **能算清的**:
+  - **产品化发布带来的关注度,但无生态扩散**:单仓实测 `265★`(2026-11-01,⚠ 08-19 边车 `84★`,含 3.5 MB 演示视频与推广包),npm 未发布(`404`),注册表第三方扩散为 **0**(`edb224dca`,15 条 `dsh-agent-team` 命中经逐条排除无一引用本包)。
+  - **可核对的防重复与成本归因设计**:229 个自动化 `it` 用例钉住「一条人类消息对应一次派工」幂等认领、派工时冻结 `definitionSnapshot`、失败/部分完成时原样重放持久化 plan、以及从宿主官方 `tokenUsage` 投影按成员/attempt/review 分账(缺投影时返回 `undefined` 不伪造 0)。
+- **只是预期(推断)**:把团队配置放进 Settings 并挂在输入框右侧选择器,可能大幅降低普通用户使用多模型 DAG 与质量环的上手门槛;但 850ms 轮询在长会话下的开销、以及一条坏 run 行是否会拖垮整个 `storageDomain` 打开均未实测,无法量化实际稳定度。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `toolclub/dsh-agent-team-gui`([registry](../../../data/plugins/toolclub__dsh-agent-team-gui.yml)) |
-| 类目 | workflow([census](../../ecosystem/census.py) 703 条 / 全表 11 744 条) |
+| 类目 | workflow([census](../../ecosystem/census.py) `1,074` 条,占比 `6.6%`) |
 | 子分类 | `multi-agent` |
-| 状态 | ⚠ **需注意**:21 个 peer 钉 `0.1.5.x`,0.2.x 的 `toolFilter/persona` 已改为 `agentPreset`。**需改造后使用**,保留作团队/UI 机制参考。 |
+| 状态 | ⚠ **需注意(`watch`)**:21 个 peer 钉 `0.1.5.x`,0.2.x 的 `toolFilter/persona` 已改为 `agentPreset`。**需改造后使用**,保留作团队/UI 机制参考。 |
 | 自述 | 「持久化多模型小队在 Settings 中配置、从 Composer 选择,支持逐成员模型与工具策略;默认主 Agent 自行完成简单任务,派工按有界 DAG 执行并可有限审核/返工;Run Center 展示重试与官方 usage 的逐成员 token」 |
-| 星标 ⚠ | **84**(2026-08-19 采样);2026-11-18 读数 **288**(同日 GitHub API,6 fork / 16 open issues) |
-| 下载 ⚠ | 边车无记录(`data/downloads.json` 共 624 条,不含该 URL;2026-08-19 采样缺口,不能读作零下载) |
+| 声量 | 实测 **265★**(2026-11-01,纯 DSH 仓)/ npm 未发布(`404`,仅 GitHub release tgz);⚠ 边车 `84★`(2026-08-19 冻结采样,下载无记录) |
 | 扩散 | **0** 个第三方提及(口径:`grep -ril 'agent-team-gui' data/plugins/` 命中 1,即自身;`grep -ril 'toolclub' data/plugins/` 同样只命中自身) |
 | 仓库 commit | `9e952e0`,2026-10-08,`ci: isolate DSH installation to avoid duplicate native types`(main HEAD);发布版 v1.3.0 在 `14ea1196`(2026-09-19),HEAD 只比它多 3 个改 docs/CI 的提交 |
 | 包形态 | 单一包的 DSH **Web bundle**:`package.json` 的 `dsh.bundle.patch` + `dsh.client.platform: web`;**未发 npm**(`registry.npmjs.org/dsh-agent-team-gui` → 404),只从 GitHub release tgz 分发 |

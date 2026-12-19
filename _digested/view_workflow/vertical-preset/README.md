@@ -1,6 +1,6 @@
 # vertical-preset — 垂直工作台与预设
 
-> 为某一类工作整包配置:小说写作、科研流程、特定产出物。
+> 为某一类工作整包配置:小说写作、科研流程、特定产出物。数据截止 `edb224dca`(2026-12-19)。
 
 ## 定义
 
@@ -8,14 +8,16 @@
 
 ## 成员(人工确认)
 
-| 条目 | 星标 ⚠ | 说明 |
-|------|--------|------|
-| EthanYoQ/AI-Novel-Writer#dsh-ai-novel-writer | 393 | 独立第二实现(非桌面应用适配层);V1 逐文件 SHA-256 修订 + 原生审批,V2 SQLite 提案箱;0.1.0 已冻结([01](01-ai-novel-writer.md) ★★★) |
-| biociao/dsh-science | 19 | Claude Science 风格科研工作台,ReAct 研究循环 |
+| 条目 | 状态 | 实时声量(2026-12-19) / ⚠ 08-19 边车 | 说明 | 单卡 |
+|------|------|--------|------|------|
+| EthanYoQ/AI-Novel-Writer#dsh-ai-novel-writer | **frozen** | `3,416★`*(Pagekin 主仓) / `1,436/月` · ⚠ `393★` | 独立第二实现(非桌面应用适配层);V1 逐文件 SHA-256 修订 + 原生审批,V2 SQLite 提案箱;0.1.0 已冻结勿新装 | [01](01-ai-novel-writer.md) ★★★ |
+| biociao/dsh-science | — | — · ⚠ `19★` | Claude Science 风格科研工作台,ReAct 研究循环 | — |
 
 ## 立卡条件
 
 ≥300 星,或出现第二个同垂类竞争实现。
+
+> 0009 增量雷达新观察:写作与学术垂类新增 `Wooooooooood/ai-fiction-writer`(`88★` `pre-dsh-host`,npm `442/月`)与 `Chip-G0202/PaperEcho#dsh-paperecho`(`78★` `pre-dsh-host`),待观察其是否比已冻结的 `AI-Novel-Writer` 走通现行 DSH 0.2.x 兼容线。
 
 ## 生长
 

@@ -4,102 +4,122 @@
 <rect x="0" y="0" width="1600" height="96" fill="url(#hdr)"/>
 <rect x="0" y="93" width="1600" height="3" fill="#f59e0b" fill-opacity="0.85"/>
 <text x="48" y="42" font-size="26" font-weight="800" fill="#f8fafc">tools · 谁说了算,一眼看明白</text>
-<text x="48" y="72" font-size="13" fill="#94a3b8">8 张卡 · 3 个子分类 · 实测快照 2026-12-05 · 边车 2026-08-19 · 生成于 2026-12-08</text>
+<text x="48" y="72" font-size="13" fill="#94a3b8">10 张卡 · 3 个子分类 · 实测快照 2026-12-19 · 边车 2026-08-19 · 生成于 2026-12-19</text>
 <text x="1552" y="52" text-anchor="end" font-size="13" fill="#cbd5e1">头部 yikart/AiToEarn</text>
-<text x="1552" y="76" text-anchor="end" font-size="20" font-weight="800" fill="#f59e0b">29,132★</text>
+<text x="1552" y="76" text-anchor="end" font-size="20" font-weight="800" fill="#f59e0b">30,459★</text>
 <a xlink:href="integration-bridge/02-aitoearn.md" href="integration-bridge/02-aitoearn.md">
-<g><title>yikart/AiToEarn — 内容变现桥 · OAuth MCP + 13 技能 (边 — 实 29,132 ↓ — 扩 0)</title>
+<g><title>yikart/AiToEarn — 内容变现桥 · OAuth MCP + 13 技能 (边 — 实 30,459 ↓ — 扩 0)</title>
 <rect x="48" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="48" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
 <text x="516" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">02 · ★★★</text>
-<text x="68" y="168" font-size="30" font-weight="800" fill="#f59e0b">29,132<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="68" y="168" font-size="30" font-weight="800" fill="#f59e0b">30,459<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
 <text x="68" y="194" font-size="15" font-weight="700" fill="#f1f5f9">yikart/AiToEarn</text>
 <text x="68" y="215" font-size="11.5" fill="#94a3b8">内容变现桥 · OAuth MCP + 13 技能</text>
-<text x="68" y="233" font-size="10.5" fill="#64748b">边 — · 实 29,132 · ↓ — · 扩 0</text>
+<text x="68" y="233" font-size="10.5" fill="#64748b">边 — · 实 30,459 · ↓ — · 扩 0</text>
 </g></a>
-<a xlink:href="single-purpose/01-treg.md" href="single-purpose/01-treg.md">
-<g><title>superdesigndev/treg — 托管接入 · 150 行 + 4,197 API (边 477 实 10,511 ↓ — 扩 0)</title>
+<a xlink:href="toolchain-meta/02-dsh-market.md" href="toolchain-meta/02-dsh-market.md">
+<g><title>dsh-market/dsh-market — 15k 星分发总轨 · 双契约(market+v1 HTTP)+ 独立救生页 (边 1,100 实 15,093 ↓ 1,171,321 扩 32)</title>
 <rect x="556" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="556" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
-<text x="1024" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★★</text>
-<text x="576" y="168" font-size="30" font-weight="800" fill="#f59e0b">10,511<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
-<text x="576" y="194" font-size="15" font-weight="700" fill="#f1f5f9">superdesigndev/treg</text>
-<text x="576" y="215" font-size="11.5" fill="#94a3b8">托管接入 · 150 行 + 4,197 API</text>
-<text x="576" y="233" font-size="10.5" fill="#64748b">边 477 · 实 10,511 · ↓ — · 扩 0</text>
+<text x="1024" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">02 · ★★★</text>
+<text x="576" y="168" font-size="30" font-weight="800" fill="#f59e0b">15,093<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="576" y="194" font-size="15" font-weight="700" fill="#f1f5f9">dsh-market/dsh-market</text>
+<text x="576" y="215" font-size="11.5" fill="#94a3b8">15k 星分发总轨 · 双契约(market+v1 HTTP)+ 独立救生页</text>
+<text x="576" y="233" font-size="10.5" fill="#64748b">边 1,100 · 实 15,093 · ↓ 1,171,321 · 扩 32</text>
 </g></a>
-<a xlink:href="single-purpose/03-notes.md" href="single-purpose/03-notes.md">
-<g><title>zhaoolee/notes — HTTP 客户端 · 服务端出图 (边 147 实 355 ↓ 761 扩 0)</title>
+<a xlink:href="single-purpose/01-treg.md" href="single-purpose/01-treg.md">
+<g><title>superdesigndev/treg — 托管接入 · 150 行 + 4,197 API (边 477 实 11,110 ↓ — 扩 0)</title>
 <rect x="1064" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="1064" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
-<text x="1532" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">03 · ★★★</text>
-<text x="1084" y="168" font-size="30" font-weight="800" fill="#f59e0b">355<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
-<text x="1084" y="194" font-size="15" font-weight="700" fill="#f1f5f9">zhaoolee/notes</text>
-<text x="1084" y="215" font-size="11.5" fill="#94a3b8">HTTP 客户端 · 服务端出图</text>
-<text x="1084" y="233" font-size="10.5" fill="#64748b">边 147 · 实 355 · ↓ 761 · 扩 0</text>
+<text x="1532" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★★</text>
+<text x="1084" y="168" font-size="30" font-weight="800" fill="#f59e0b">11,110<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="1084" y="194" font-size="15" font-weight="700" fill="#f1f5f9">superdesigndev/treg</text>
+<text x="1084" y="215" font-size="11.5" fill="#94a3b8">托管接入 · 150 行 + 4,197 API</text>
+<text x="1084" y="233" font-size="10.5" fill="#64748b">边 477 · 实 11,110 · ↓ — · 扩 0</text>
 </g></a>
-<a xlink:href="single-purpose/README.md" href="single-purpose/README.md">
+<a xlink:href="toolchain-meta/README.md" href="toolchain-meta/README.md">
 <rect x="48" y="264" width="1504" height="32" rx="8" fill="#2563eb" fill-opacity="0.10"/>
 <rect x="48" y="264" width="5" height="32" rx="2.5" fill="#2563eb"/>
-<text x="66" y="286" font-size="15" font-weight="700" fill="#0f172a">single-purpose</text>
-<text x="210.79999999999998" y="286" font-size="12" fill="#475569">单点工具</text>
-<text x="1534" y="286" text-anchor="end" font-size="11" fill="#64748b">5 卡</text>
+<text x="66" y="286" font-size="15" font-weight="700" fill="#0f172a">toolchain-meta</text>
+<text x="210.79999999999998" y="286" font-size="12" fill="#475569">工具链元层</text>
+<text x="1534" y="286" text-anchor="end" font-size="11" fill="#64748b">2 卡</text>
 </a>
 <g opacity="0.55">
 <rect x="48" y="306" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
-<text x="64" y="332" font-size="13.5" font-weight="700" fill="#334155">▲ superdesigndev/treg</text>
-<text x="784" y="332" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · single-purpose</text>
-<text x="64" y="354" font-size="11.5" fill="#64748b">托管接入 · 150 行 + 4,197 API</text>
-<text x="64" y="372" font-size="10.5" fill="#94a3b8">边 477 · 实 10,511 · ↓ — · 扩 0</text>
+<text x="64" y="332" font-size="13.5" font-weight="700" fill="#334155">▲ dsh-market/dsh-market</text>
+<text x="784" y="332" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · toolchain-meta</text>
+<text x="64" y="354" font-size="11.5" fill="#64748b">15k 星分发总轨 · 双契约(market+v1 HTTP)+ 独立救生页</text>
+<text x="64" y="372" font-size="10.5" fill="#94a3b8">边 1,100 · 实 15,093 · ↓ 1,171,321 · 扩 32</text>
 </g>
+<a xlink:href="toolchain-meta/01-gating-hub.md" href="toolchain-meta/01-gating-hub.md">
+<g><title>Noob-stupid/dsh-plugin-gating-hub — 文件层门控 · 回滚/隔离 (边 54 实 139 ↓ 21,968 扩 0)</title>
+<rect x="824" y="306" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="824" y="306" width="4" height="76" rx="2" fill="#2563eb"/>
+<text x="840" y="332" font-size="14" font-weight="700" fill="#0f172a">Noob-stupid/dsh-plugin-gating-hub</text>
+<text x="1560" y="332" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
+<text x="840" y="354" font-size="11.5" fill="#334155">文件层门控 · 回滚/隔离</text>
+<text x="840" y="372" font-size="10.5" fill="#64748b">边 54 · 实 139 · ↓ 21,968 · 扩 0</text>
+</g></a>
+<a xlink:href="single-purpose/README.md" href="single-purpose/README.md">
+<rect x="48" y="416" width="1504" height="32" rx="8" fill="#059669" fill-opacity="0.10"/>
+<rect x="48" y="416" width="5" height="32" rx="2.5" fill="#059669"/>
+<text x="66" y="438" font-size="15" font-weight="700" fill="#0f172a">single-purpose</text>
+<text x="210.79999999999998" y="438" font-size="12" fill="#475569">单点工具</text>
+<text x="1534" y="438" text-anchor="end" font-size="11" fill="#64748b">6 卡</text>
+</a>
 <g opacity="0.55">
-<rect x="824" y="306" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
-<text x="840" y="332" font-size="13.5" font-weight="700" fill="#334155">▲ zhaoolee/notes</text>
-<text x="1560" y="332" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · single-purpose</text>
-<text x="840" y="354" font-size="11.5" fill="#64748b">HTTP 客户端 · 服务端出图</text>
-<text x="840" y="372" font-size="10.5" fill="#94a3b8">边 147 · 实 355 · ↓ 761 · 扩 0</text>
+<rect x="48" y="458" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+<text x="64" y="484" font-size="13.5" font-weight="700" fill="#334155">▲ superdesigndev/treg</text>
+<text x="784" y="484" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · single-purpose</text>
+<text x="64" y="506" font-size="11.5" fill="#64748b">托管接入 · 150 行 + 4,197 API</text>
+<text x="64" y="524" font-size="10.5" fill="#94a3b8">边 477 · 实 11,110 · ↓ — · 扩 0</text>
 </g>
+<a xlink:href="single-purpose/06-dsh-ops.md" href="single-purpose/06-dsh-ops.md">
+<g><title>T-Auto/dsh-ops — 原生第一工具箱 · 20 Rust 无 unsafe 能力句柄 + 凭据围栏 (边 — 实 6,456 ↓ 152,503 扩 1)</title>
+<rect x="824" y="458" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="824" y="458" width="4" height="76" rx="2" fill="#059669"/>
+<text x="840" y="484" font-size="14" font-weight="700" fill="#0f172a">T-Auto/dsh-ops</text>
+<text x="1560" y="484" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">06 · ★★★</text>
+<text x="840" y="506" font-size="11.5" fill="#334155">原生第一工具箱 · 20 Rust 无 unsafe 能力句柄 + 凭据围栏</text>
+<text x="840" y="524" font-size="10.5" fill="#64748b">边 — · 实 6,456 · ↓ 152,503 · 扩 1</text>
+</g></a>
+<a xlink:href="single-purpose/03-notes.md" href="single-purpose/03-notes.md">
+<g><title>zhaoolee/notes — HTTP 客户端 · 服务端出图(已冻结) (边 147 实 360 ↓ 779 扩 0)</title>
+<rect x="48" y="546" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="48" y="546" width="4" height="76" rx="2" fill="#059669"/>
+<text x="64" y="572" font-size="14" font-weight="700" fill="#0f172a">zhaoolee/notes</text>
+<text x="198.39999999999998" y="572" font-size="11" font-weight="600" fill="#64748b">冻结</text>
+<text x="784" y="572" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">03 · ★★★</text>
+<text x="64" y="594" font-size="11.5" fill="#334155">HTTP 客户端 · 服务端出图(已冻结)</text>
+<text x="64" y="612" font-size="10.5" fill="#64748b">边 147 · 实 360 · ↓ 779 · 扩 0</text>
+</g></a>
 <a xlink:href="single-purpose/02-argo.md" href="single-purpose/02-argo.md">
-<g><title>taxueseek/argo — 自研客户端 · 20 万行 Python 底座 (边 101 实 291 ↓ 6,768 扩 0)</title>
-<rect x="48" y="394" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<rect x="48" y="394" width="4" height="76" rx="2" fill="#2563eb"/>
-<text x="64" y="420" font-size="14" font-weight="700" fill="#0f172a">taxueseek/argo</text>
-<text x="784" y="420" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">02 · ★★★</text>
-<text x="64" y="442" font-size="11.5" fill="#334155">自研客户端 · 20 万行 Python 底座</text>
-<text x="64" y="460" font-size="10.5" fill="#64748b">边 101 · 实 291 · ↓ 6,768 · 扩 0</text>
+<g><title>taxueseek/argo — 自研客户端 · 20 万行 Python 底座 (边 101 实 295 ↓ 7,031 扩 0)</title>
+<rect x="824" y="546" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="824" y="546" width="4" height="76" rx="2" fill="#059669"/>
+<text x="840" y="572" font-size="14" font-weight="700" fill="#0f172a">taxueseek/argo</text>
+<text x="1560" y="572" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">02 · ★★★</text>
+<text x="840" y="594" font-size="11.5" fill="#334155">自研客户端 · 20 万行 Python 底座</text>
+<text x="840" y="612" font-size="10.5" fill="#64748b">边 101 · 实 295 · ↓ 7,031 · 扩 0</text>
 </g></a>
 <a xlink:href="single-purpose/04-dsh-computer-use.md" href="single-purpose/04-dsh-computer-use.md">
-<g><title>Anionex/dsh-computer-use — 桌面参考 · AX 快照 + 重校验 (边 22 实 116 ↓ 4,906 扩 0)</title>
-<rect x="824" y="394" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<rect x="824" y="394" width="4" height="76" rx="2" fill="#2563eb"/>
-<text x="840" y="420" font-size="14" font-weight="700" fill="#0f172a">Anionex/dsh-computer-use</text>
-<text x="1560" y="420" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">04 · ★★★</text>
-<text x="840" y="442" font-size="11.5" fill="#334155">桌面参考 · AX 快照 + 重校验</text>
-<text x="840" y="460" font-size="10.5" fill="#64748b">边 22 · 实 116 · ↓ 4,906 · 扩 0</text>
-</g></a>
-<a xlink:href="single-purpose/05-dsh-deepread.md" href="single-purpose/05-dsh-deepread.md">
-<g><title>xiehuan123/dsh-deepread — 精读工作流 · 分段提炼 (边 20 实 75 ↓ 2,899 扩 0)</title>
-<rect x="48" y="482" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<rect x="48" y="482" width="4" height="76" rx="2" fill="#2563eb"/>
-<text x="64" y="508" font-size="14" font-weight="700" fill="#0f172a">xiehuan123/dsh-deepread</text>
-<text x="784" y="508" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">05 · ★★★</text>
-<text x="64" y="530" font-size="11.5" fill="#334155">精读工作流 · 分段提炼</text>
-<text x="64" y="548" font-size="10.5" fill="#64748b">边 20 · 实 75 · ↓ 2,899 · 扩 0</text>
-</g></a>
-<a xlink:href="toolchain-meta/README.md" href="toolchain-meta/README.md">
-<rect x="48" y="592" width="1504" height="32" rx="8" fill="#059669" fill-opacity="0.10"/>
-<rect x="48" y="592" width="5" height="32" rx="2.5" fill="#059669"/>
-<text x="66" y="614" font-size="15" font-weight="700" fill="#0f172a">toolchain-meta</text>
-<text x="210.79999999999998" y="614" font-size="12" fill="#475569">工具链元层</text>
-<text x="1534" y="614" text-anchor="end" font-size="11" fill="#64748b">1 卡</text>
-</a>
-<a xlink:href="toolchain-meta/01-gating-hub.md" href="toolchain-meta/01-gating-hub.md">
-<g><title>Noob-stupid/dsh-plugin-gating-hub — 文件层门控 · 回滚/隔离 (边 54 实 140 ↓ 18,738 扩 0)</title>
+<g><title>Anionex/dsh-computer-use — 桌面参考 · AX 快照 + 重校验 (边 22 实 120 ↓ 4,591 扩 0)</title>
 <rect x="48" y="634" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="634" width="4" height="76" rx="2" fill="#059669"/>
-<text x="64" y="660" font-size="14" font-weight="700" fill="#0f172a">Noob-stupid/dsh-plugin-gating-hub</text>
-<text x="784" y="660" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
-<text x="64" y="682" font-size="11.5" fill="#334155">文件层门控 · 回滚/隔离</text>
-<text x="64" y="700" font-size="10.5" fill="#64748b">边 54 · 实 140 · ↓ 18,738 · 扩 0</text>
+<text x="64" y="660" font-size="14" font-weight="700" fill="#0f172a">Anionex/dsh-computer-use</text>
+<text x="784" y="660" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">04 · ★★★</text>
+<text x="64" y="682" font-size="11.5" fill="#334155">桌面参考 · AX 快照 + 重校验</text>
+<text x="64" y="700" font-size="10.5" fill="#64748b">边 22 · 实 120 · ↓ 4,591 · 扩 0</text>
+</g></a>
+<a xlink:href="single-purpose/05-dsh-deepread.md" href="single-purpose/05-dsh-deepread.md">
+<g><title>xiehuan123/dsh-deepread — 精读工作流 · 分段提炼(已停更) (边 20 实 75 ↓ 2,222 扩 0)</title>
+<rect x="824" y="634" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="824" y="634" width="4" height="76" rx="2" fill="#059669"/>
+<text x="840" y="660" font-size="14" font-weight="700" fill="#0f172a">xiehuan123/dsh-deepread</text>
+<text x="1051.8" y="660" font-size="11" font-weight="600" fill="#dc2626">停更</text>
+<text x="1560" y="660" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">05 · ★★★</text>
+<text x="840" y="682" font-size="11.5" fill="#334155">精读工作流 · 分段提炼(已停更)</text>
+<text x="840" y="700" font-size="10.5" fill="#64748b">边 20 · 实 75 · ↓ 2,222 · 扩 0</text>
 </g></a>
 <a xlink:href="integration-bridge/README.md" href="integration-bridge/README.md">
 <rect x="48" y="744" width="1504" height="32" rx="8" fill="#d97706" fill-opacity="0.10"/>
@@ -113,16 +133,16 @@
 <text x="64" y="812" font-size="13.5" font-weight="700" fill="#334155">▲ yikart/AiToEarn</text>
 <text x="784" y="812" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · integration-bridge</text>
 <text x="64" y="834" font-size="11.5" fill="#64748b">内容变现桥 · OAuth MCP + 13 技能</text>
-<text x="64" y="852" font-size="10.5" fill="#94a3b8">边 — · 实 29,132 · ↓ — · 扩 0</text>
+<text x="64" y="852" font-size="10.5" fill="#94a3b8">边 — · 实 30,459 · ↓ — · 扩 0</text>
 </g>
 <a xlink:href="integration-bridge/01-dsh-data-agent.md" href="integration-bridge/01-dsh-data-agent.md">
-<g><title>omdsh-dev/dsh-data-agent — 数据桥 · 9 CLI + Catalog (边 55 实 160 ↓ 2,677 扩 0)</title>
+<g><title>omdsh-dev/dsh-data-agent — 数据桥 · 9 CLI + Catalog (边 55 实 145 ↓ 2,613 扩 0)</title>
 <rect x="824" y="786" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="824" y="786" width="4" height="76" rx="2" fill="#d97706"/>
 <text x="840" y="812" font-size="14" font-weight="700" fill="#0f172a">omdsh-dev/dsh-data-agent</text>
 <text x="1560" y="812" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
 <text x="840" y="834" font-size="11.5" fill="#334155">数据桥 · 9 CLI + Catalog</text>
-<text x="840" y="852" font-size="10.5" fill="#64748b">边 55 · 实 160 · ↓ 2,677 · 扩 0</text>
+<text x="840" y="852" font-size="10.5" fill="#64748b">边 55 · 实 145 · ↓ 2,613 · 扩 0</text>
 </g></a>
 <text x="48" y="916" font-size="11" fill="#64748b">图例:边 = 2026-08-19 冻结边车星标 · 实 = 最新实测快照(live)· ↓ = npm 月下载 · 扩 = 第三方提及(delta ③b 现算)· ★/★★/★★★ = 证据级 · 状态词(需注意/弃用/停更/冻结)只作参考,不建议新装;未标 = 活跃。</text>
 <text x="48" y="938" font-size="11" fill="#94a3b8">本图由 <tspan font-weight="600" fill="#475569">_digested/_view/svggen.py</tspan> 从单卡 frontmatter + live/stars 快照生成,数字以卡内为准;点击卡片进单卡,点击子分类带进该分类 README。返回 <tspan font-weight="600" fill="#475569">view_tools/README.md</tspan>。</text>

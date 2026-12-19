@@ -6,13 +6,13 @@ repo: yikart/AiToEarn
 commit: 5c327587468445ce7dfb9364212a5402a166f50d
 evidence: 3
 status: active
-asof: 2026-12-05
+asof: 2026-12-19
 ---
 
 # aitoearn — 内容变现桥:OAuth 2.1 全套自实现的远程 MCP 桥 + 13 子技能包
 
 > 证据等级:★★★(源码级;`yikart/AiToEarn@5c327587468445ce7dfb9364212a5402a166f50d`,2026-12-04,插件位于 `skills/dsh-plugin-aitoearn/`)。
-> 数据截止 `9dd2d8e54`(2026-12-05)。⚠ 星标 29,096 / forks 4,985 为 **2026-12-05 gh api 实测**,且属**主项目**(DSH 插件只是仓内一个子目录);插件未发 npm,无下载量纲。
+> 数据截止 `edb224dca`(2026-12-19;初立卡基线 `9dd2d8e54`,2026-12-04)。⚠ 星标 **30,447★** 为 **2026-12-19 live 快照实测**(2026-12-05 初查时为 29,096★ / 4,985 forks),且属**主项目**(DSH 插件只是仓内一个子目录);插件未发 npm,无下载量纲。
 
 ![AiToEarn 一图总览](02-aitoearn.svg)
 
@@ -43,7 +43,7 @@ asof: 2026-12-05
 | 条目 | `yikart/AiToEarn#dsh-plugin-aitoearn`([registry](../../../data/plugins/yikart__AiToEarn--skills-dsh-plugin-aitoearn.yml)),tools 类 |
 | 迁移 | 0008 轮从 `packages/dsh-plugin-aitoearn` **改名迁移**到 `skills/dsh-plugin-aitoearn`(76% 相似度);0007 前已入册(PR #18128「omnichannel content operations plugin」) |
 | 自述 | 「自媒体运营增长变现专家:生成文案/图文/短视频,一键分发抖音、快手、小红书、公众号、bilibili、Facebook、TikTok 等」 |
-| 星标 | **29,096★ / 4,985 forks**(2026-12-05 实测;主项目,创建于 2025-02-24,TypeScript,377 MB) |
+| 星标 | **30,447★**(2026-12-19 live 快照实测;2026-12-05 初查 29,096★ / 4,985 forks;主项目创建于 2025-02-24,TypeScript,377 MB) |
 | 包形态 | `dsh.bundle.patch`(`package.json` 的 `dsh.bundle.patch` 指向 2 行 `cordis.patch.yml`);**不发 npm**,走 dsh-market / git 直装;`engines.node >= 20`;插件版本 0.1.1 |
 | 代码规模 | 插件 JS 共 **1,433 行**(oauth 672 + mcp 193 + index 184 + tool-bridge 113 + cli 153);技能内容 856 KB(13 个子技能 SKILL.md + references + evals JSON) |
 | 远程依赖 | AiToEarn 云 MCP:`https://aitoearn.cn|ai/api/ai/agent/mcp`,Streamable HTTP;工具面由服务端动态返回 |
@@ -84,10 +84,10 @@ asof: 2026-12-05
 
 ## 为什么它突出
 
-- **声量**:29,096★ / 4,985 forks(2026-12-05 实测),主项目带 Trendshift 徽章——在注册表全部条目里,这个量级只出现在 OpenViking、hindsight、archify、Mole 等少数宿主背书仓;而 AiToEarn 是**社区项目**(非机构官方)。
+- **声量**:**30,447★**(2026-12-19 live 快照实测;2026-12-05 初查 29,096★ / 4,985 forks),主项目带 Trendshift 徽章——在全库中属于极少数达到 3 万星量级的**社区项目**(非机构官方宿主背书仓)。
 - **形态信号**:0008 轮把收录路径从 `packages/` 迁到 `skills/` 并随包自带 `registry/data/plugins/` 条目副本——上游项目把 DSH 当**一等分发目标**维护,而不是顺手挂个链接。
-- **机制独特性**:注册表里这是第一个「OAuth 2.1 全套自实现(DCR+PKCE+设备码)+ skills bundle」的双提供方桥。同类桥里 `treg` 复用官方 `dsh-mcp-client` 用环境变量门控(不支持令牌刷新注入),百度爱企查三件套同样走 OAuth MCP 但尚无源码级卡;AiToEarn 的 15 秒 mtime 热重同步是独有细节。
-- **扩散**:0(0008 delta ③b 无 aitoearn 同名/描述候选)。
+- **机制独特性**:自身集成了「OAuth 2.1 全套自实现(DCR + PKCE + 设备码兜底)+ 自维护 Streamable HTTP MCP 客户端(突破静态 cordis config 注入限制,支持 401/403 自动刷新重试)+ 15 秒 mtime 热重同步 + 13 子技能包」的双提供方结构;各集成桥路线的横向比较见 [integration-bridge/README.md](README.md)。
+- **扩散**:0(0009 delta ③b 无 aitoearn 同名/描述候选)。
 
 ## 代价与边界
 
@@ -107,7 +107,7 @@ git clone --depth 1 https://github.com/yikart/AiToEarn.git && cd AiToEarn
 git rev-parse HEAD                 # 5c327587468445ce7dfb9364212a5402a166f50d
 wc -l skills/dsh-plugin-aitoearn/lib/*.js skills/dsh-plugin-aitoearn/scripts/*.mjs
 cat skills/dsh-plugin-aitoearn/cordis.patch.yml
-gh api repos/yikart/AiToEarn --jq .stargazers_count   # 2026-12-05 实测 29096
+gh api repos/yikart/AiToEarn --jq .stargazers_count   # 2026-12-19 实测 30447(12-05 初查 29096)
 ```
 
 ## 待验证

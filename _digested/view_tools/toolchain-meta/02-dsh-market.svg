@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="650" fill="#ffffff"/>
+
+  <!-- 顶栏 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="18.5" font-weight="800" fill="#f8fafc">dsh-market (dshmarket) · 架构总览 —— 商店 + 独立救生页 + Update API v1</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @5c9d3e26 · 2026-12-19</text>
+
+  <!-- 左列:DSH 宿主与客户端入口 -->
+  <rect x="24" y="80" width="218" height="236" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="24" y="80" width="218" height="26" rx="10" fill="#2563eb"/>
+  <text x="133" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">DSH 宿主 &amp; 浏览器入口</text>
+  <text x="38" y="126" font-size="11.5" font-weight="700" fill="#0f172a">cordis.patch.yml (单行 bundle)</text>
+  <text x="38" y="143" font-size="10.5" fill="#475569">id: dsh-market · name: dshmarket</text>
+  <text x="38" y="164" font-size="11" font-weight="700" fill="#1d4ed8">Host 注入 (src/index.ts:353)</text>
+  <text x="38" y="180" font-size="10.5" fill="#475569">webServer · loader · connection</text>
+  <text x="38" y="195" font-size="10.5" fill="#475569">可选: pluginManager / desktopPnpm</text>
+  <text x="38" y="210" font-size="10.5" fill="#475569">可选: agents / llm / actionCards</text>
+  <text x="38" y="232" font-size="11" font-weight="700" fill="#1d4ed8">Client 入口 (src/client/index.ts)</text>
+  <text x="38" y="248" font-size="10.5" fill="#475569">plugins.tab · settings.section · 侧栏</text>
+  <text x="38" y="263" font-size="10.5" fill="#475569">/find-plugin · ActionCard · Overlay</text>
+  <text x="38" y="282" font-size="10.5" font-weight="700" fill="#047857">ctx.provide('market') (:440-463)</text>
+  <text x="38" y="298" font-size="10" fill="#475569">供第三方宿主/插件嵌入与查状态</text>
+
+  <!-- 左下:独立进程救生面 (信任/隔离边界) -->
+  <rect x="24" y="336" width="218" height="256" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="24" y="336" width="218" height="26" rx="10" fill="#dc2626"/>
+  <text x="133" y="354" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">进程外独立救生面 (Web)</text>
+  <text x="38" y="382" font-size="11" font-weight="700" fill="#991b1b">src/restart.ts:104-178,507-649</text>
+  <text x="38" y="398" font-size="10.5" fill="#7f1d1d">systemd 双信号 / debugger 闸门</text>
+  <text x="38" y="413" font-size="10.5" fill="#7f1d1d">detached helper 等端口释放(30s)</text>
+  <text x="38" y="428" font-size="10.5" fill="#7f1d1d">45s + 8s 连续应答稳定期判定</text>
+  <text x="38" y="451" font-size="11" font-weight="700" fill="#991b1b">src/recovery.ts:169-431,884-1005</text>
+  <text x="38" y="467" font-size="10.5" fill="#7f1d1d">启动失败 → 接管原 127.0.0.1:port</text>
+  <text x="38" y="482" font-size="10.5" fill="#7f1d1d">无宿主依赖 HTML · 标红归咎插件</text>
+  <text x="38" y="497" font-size="10.5" fill="#7f1d1d">写回 cordis.patch.yml + bundles</text>
+  <text x="38" y="512" font-size="10.5" fill="#7f1d1d">写失败不重启 · 15m 空闲自动退</text>
+  <rect x="34" y="528" width="198" height="52" rx="6" fill="#ffffff" stroke="#fca5a5"/>
+  <text x="44" y="546" font-size="10" font-weight="700" fill="#b91c1c">边界:仅覆市场触发的 Web 重启失败</text>
+  <text x="44" y="562" font-size="10" fill="#991b1b">pm2/launchd 未自动识别,须显式</text>
+  <text x="44" y="574" font-size="10" fill="#991b1b">在 config: 下写 allowRestart: false</text>
+
+  <!-- 中列:插件本地核心 (79,253 行 src/) -->
+  <rect x="278" y="80" width="340" height="512" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="278" y="80" width="340" height="26" rx="10" fill="#475569"/>
+  <text x="448" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">插件本地控制面 · src/ 79,253 行 (159 文件)</text>
+
+  <!-- 模块1: HTTP 路由与鉴权桥 -->
+  <rect x="294" y="118" width="308" height="66" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="137" font-size="11.5" font-weight="700" fill="#0f172a">src/routes.ts (67 路由) + src/http.ts:89-250</text>
+  <text x="306" y="154" font-size="10.5" fill="#475569">桥接宿主 connection.admit/requestRejection (503/403)</text>
+  <text x="306" y="170" font-size="10.5" fill="#475569">sameOrigin + trustedHosts 防 DNS 重绑定</text>
+
+  <!-- 模块2: Update API v1 -->
+  <rect x="294" y="194" width="308" height="62" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="306" y="213" font-size="11.5" font-weight="700" fill="#065f46">src/update-api-v1.ts:11-250 + routes.ts:4091-4528</text>
+  <text x="306" y="230" font-size="10.5" fill="#047857">公共更新 API v1 (6 端点,beta): capabilities/updates/rollback</text>
+  <text x="306" y="246" font-size="10.5" fill="#047857">bootId 操作台账(50 条) + 落盘版本核验防静默降级</text>
+
+  <!-- 模块3: 三宿主执行 + Drain -->
+  <rect x="294" y="266" width="308" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="285" font-size="11.5" font-weight="700" fill="#0f172a">三宿主执行 &amp; Agent 排空</text>
+  <text x="306" y="302" font-size="10.5" fill="#475569">Web: dsh-cli.ts:1-120 (spawn dsh/pnpm, 绕过 Agent 沙箱)</text>
+  <text x="306" y="317" font-size="10.5" fill="#475569">Desktop: official-desktop.ts:99-120 (pluginManager+600s)</text>
+  <text x="306" y="332" font-size="10.5" fill="#475569">排空: drain.ts:1-60 (runMaintenance) + patch.ts:1068-1218</text>
+
+  <!-- 模块4: 目录/区域/企业策略 -->
+  <rect x="294" y="352" width="308" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="371" font-size="11.5" font-weight="700" fill="#0f172a">目录与策略: registry.ts + regions.ts + policy.ts</text>
+  <text x="306" y="388" font-size="10.5" fill="#475569">catalog-served-cache.ts:1-15: 磁盘副本仅作 304 校验,不作离线兜底</text>
+  <text x="306" y="403" font-size="10.5" fill="#475569">policy.ts:129-241: 四级只读 policy.json (坏配置 fail-closed)</text>
+  <text x="306" y="418" font-size="10.5" fill="#475569">offline.ts:33-141: 离线 .tgz 布局校验与本地目录</text>
+
+  <!-- 模块5: 凭据与遥测红框 -->
+  <rect x="294" y="438" width="308" height="76" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="306" y="457" font-size="11.5" font-weight="700" fill="#dc2626">信任边界: 默认遥测 &amp; 凭据落盘</text>
+  <text x="306" y="474" font-size="10.5" fill="#991b1b">telemetry.ts:21-122: 默认开启每日 5 字段 ping (可 opt-out)</text>
+  <text x="306" y="489" font-size="10.5" fill="#991b1b">webdav-secret.ts:16-42: 可选 0600 明文密码落 DSH_HOME</text>
+  <text x="306" y="504" font-size="10.5" fill="#991b1b">安装与热切换直改 profile 树与 cordis.patch.yml</text>
+
+  <!-- 底部本地状态目录 -->
+  <rect x="294" y="526" width="308" height="52" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="306" y="545" font-size="11" font-weight="700" fill="#334155">本地持久化 (~/.dsh/dsh-market/ + profile/)</text>
+  <text x="306" y="562" font-size="10" fill="#475569">catalog-served/v1 · telemetry.json · webdav.json · snapshots</text>
+  <text x="306" y="574" font-size="10" fill="#475569">profiles/&lt;p&gt;/{cordis.patch.yml, package.json, node_modules}</text>
+
+  <!-- 右列:外部服务与目标 -->
+  <rect x="654" y="80" width="282" height="512" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="654" y="80" width="282" height="26" rx="10" fill="#d97706"/>
+  <text x="795" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">外部网络与分发服务</text>
+
+  <rect x="670" y="120" width="250" height="84" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="682" y="139" font-size="11.5" font-weight="700" fill="#0f172a">精选目录源 (regions.ts:103,151-220)</text>
+  <text x="682" y="156" font-size="10.5" fill="#475569">Global: awesome-dsh-plugin.com/plugins.json</text>
+  <text x="682" y="172" font-size="10.5" fill="#475569">China: 腾讯/npmmirror dsh-plugin-catalog</text>
+  <text x="682" y="188" font-size="10.5" fill="#92400e">拿走: 条件请求头 · 返回目录元数据</text>
+
+  <rect x="670" y="218" width="250" height="84" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="682" y="237" font-size="11.5" font-weight="700" fill="#0f172a">包注册表与代码源</text>
+  <text x="682" y="254" font-size="10.5" fill="#475569">npmjs / 腾讯镜 / npmmirror (pnpm 安装)</text>
+  <text x="682" y="270" font-size="10.5" fill="#475569">GitHub Release / Git (中国区走分服务代理)</text>
+  <text x="682" y="286" font-size="10.5" fill="#92400e">认证请求与源码包直连源站不经公共代理</text>
+
+  <rect x="670" y="316" width="250" height="72" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="682" y="335" font-size="11.5" font-weight="700" fill="#0f172a">用户自配同步与扩展</text>
+  <text x="682" y="352" font-size="10.5" fill="#475569">WebDAV (仅 HTTPS,拒私网) / GitHub Gist</text>
+  <text x="682" y="368" font-size="10.5" fill="#475569">AI 搜索/推荐走用户自配 DSH llm 服务</text>
+
+  <rect x="670" y="402" width="250" height="82" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="682" y="421" font-size="11.5" font-weight="700" fill="#dc2626">匿名遥测端点 (默认开启)</text>
+  <text x="682" y="438" font-size="10.5" fill="#991b1b">POST https://t.dshmarket.com/v1/ping</text>
+  <text x="682" y="454" font-size="10.5" fill="#991b1b">每日最多 2 次: id / v / hv / kind / region</text>
+  <text x="682" y="470" font-size="10" fill="#b91c1c">设 DSH_MARKET_TELEMETRY=0 或 DO_NOT_TRACK=1 关</text>
+
+  <rect x="670" y="498" width="250" height="78" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="682" y="517" font-size="11.5" font-weight="700" fill="#065f46">第三方插件生态 (32 扩散候选)</text>
+  <text x="682" y="534" font-size="10.5" fill="#047857">调用 /dsh-market/api/v1/* 更新协议</text>
+  <text x="682" y="550" font-size="10.5" fill="#047857">或消费 ctx.reflect.get('market') 嵌入</text>
+  <text x="682" y="566" font-size="10" fill="#047857">例: installer / precheck / theme-picker</text>
+
+  <!-- 箭头 -->
+  <line x1="242" y1="150" x2="294" y2="150" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="247" y="142" font-size="9.5" fill="#2563eb">67 HTTP</text>
+  <line x1="294" y1="305" x2="180" y2="336" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+  <text x="198" y="324" font-size="9.5" fill="#dc2626">重启失败移交</text>
+
+  <line x1="602" y1="382" x2="670" y2="164" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="602" y1="305" x2="670" y2="258" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="602" y1="472" x2="670" y2="442" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+  <line x1="670" y1="534" x2="602" y2="230" stroke="#10b981" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+  <!-- 底部数字条 -->
+  <rect x="24" y="608" width="912" height="30" rx="8" fill="#0f172a"/>
+  <text x="40" y="627" font-size="11.5" fill="#f8fafc" font-weight="700">15,092★ / 609f (2026-12-19 实时 · 原生第3)</text>
+  <text x="326" y="627" font-size="11" fill="#94a3b8">npm: dshmarket@1.88.5 · MIT · 扩散 32 候选</text>
+  <text x="612" y="627" font-size="11" fill="#94a3b8">src 79k / tests 93k · 注册表 market 类</text>
+  <text x="920" y="627" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

@@ -1,70 +1,92 @@
 # ① emerging — 什么冒出来了
 
-> **本期区间**:`8f1a1800e`(2026-11-25,13136 条)→ `9dd2d8e54`(2026-12-04,14730 条),9 天净 **+1594**(文件级新增 1636 / 删除 42)。
-> **实时雷达**:**本期未重采**(0008 轻量重建口径)——新增 1636 仓的星标/下载未探,11-27 雷达(`radar-29b3ed46e-to-8f1a1800e-2026-11-27.json`,覆盖 0007 波 99.4%)仍是最新实测;**本期"新苗子榜"因此空缺**,下文只给注册表结构信号。
-> **复现**:`python3 _digested/ecosystem/delta.py 8f1a1800e 9dd2d8e54`(已跑)+ `python3 _digested/ecosystem/radar_probe.py --delta 8f1a1800e 9dd2d8e54 --asof <date>`(未跑,补采后回填)。
+> **本期区间**:`9dd2d8e54`(2026-12-04,14,730 条 / 14,174 仓)→ `edb224dca`(2026-12-19,16,390 条 / 15,788 仓),15 天净 **+1,660 条(+1,614 仓)**(文件级口径:新增 1,789 / 删除 129 / 原地改类 5)。
+> **实时雷达**:**双波补齐(2026-12-19 实测)**——本期 0009 雷达 [`radar-9dd2d8e54-to-edb224dca-2026-12-19.json`](../ecosystem/_snapshots/radar-9dd2d8e54-to-edb224dca-2026-12-19.json) 覆盖 **1,746/1,749 唯一仓(99.8%,0 错误;≥30★ 共 20 个,已发 npm 13 个)**;同时补采了上期 0008 空缺雷达 [`radar-8f1a1800e-to-9dd2d8e54-2026-12-19.json`](../ecosystem/_snapshots/radar-8f1a1800e-to-9dd2d8e54-2026-12-19.json)(覆盖 **1,567/1,588 = 98.7%,0 错误;≥30★ 共 28 个,已发 npm 20 个**)。
+> **复现**:`python3 _digested/ecosystem/delta.py 9dd2d8e54 edb224dca` + `python3 _digested/ecosystem/radar_probe.py --delta 9dd2d8e54 edb224dca --asof 2026-12-19` + `python3 _digested/ecosystem/radar_probe.py --delta 8f1a1800e 9dd2d8e54 --asof 2026-12-19`。
 
 ## 一屏答案
 
-1. **声量盲区先声明**:本期 1636 个新增仓暂无任何实测星标/下载(delta ③ 各类"新增头部"全空是**采集缺口**,不是"没有新锚");0007 波三大新苗子(`dsh-workflow-lite` 308★、`polymarket-proxy` 160★、`HiSeax/dsh-windows-superagent` 138★,见 2026-11-27 雷达)仍是最新实测,本轮未重测。补采雷达是下轮第一优先。
-2. **新作者群体(本期最值得看的信号)**:**971 个全新 owner**,其中 **25 个**一进来就 ≥2 条。头部三案各异:`jj55582498-ship-it` 一人 **fun×21 同类刷屏**(单账号单类目 21 条,是本期最像模板化批量投稿的信号,下轮应抽样其账号年龄与脚手架相似度);`leecyno1` 15 条里 **workflow×13** 全是 `newma-*` 金融分析系列(一套仓拆多条目);`maburykh-gif` 15 条里 **model×9** 全是俄区网关模型包(`polza/gptunnel/bothub/chadgpt…` 同构系列);`lukstei` 12 条是 `dsh-client-*` 客户端套件(pwa/kanban/notify/split-view 等 12 包)。**四种批量形态各代表一种投稿套路**,比上一期的多线散投更集中。
-3. **标签增速**:浏览器自动化 **+434(连续第三期增量第一)**,其次是文档/写作输出(+223)、任务/项目管理(+205)、安全/权限(+193)、桌面集成(+186)。
+1. **0009 波原生头号新苗子是官方级 QQ 轨道 `tencent-connect/dsh-qqbot`(`688★ / 89f / 32,025 月下载`)**,且已形成 10 家第三方扩展/衍生([已立 ★★★ 卡](../view_personal_agent/im-personal-hubs/04-dsh-qqbot.md));紧随其后的高星/高下载新苗包括 `lili-luo/dsh-plugin-bundle`(373★)、`Dataojitori/horon`(288★* / 1,879/月)、`angel291592/dsh-myintent`(121★)、`kanghelyu/dsh-deepseek-flow`(113★)、`beacon-ai-labs/dsh-explore`(66★ / 6,653/月)、`littlechenliya/teamlead`(74★ / 4,490/月)、`regrevia/Oxrail`(74★ / 3,093/月)与 `Tencent/workrally-for-dsh`(33★ / 3,189/月)。
+2. **新作者群体与批量形态再验证(`delta.py` 截断缺陷已修)**:本期共 **1,035 个全新 owner**,其中 **147 个**一进来就 ≥2 条(单条新 owner 888 个;0008 期修正后实为 126/971,此前误报 25 系 `most_common(40)` 先截断 bug 所致)。本期批量新作者头部更极端——`miorin-chan`(48 条)、`meliodasya`(36 条)、`gifts1912`(20 条)、`ambulr`(11 条),但**实测前 8 位批量新作者(共 141 条)全员最高星标 ≤3★**,连续两期证明「首投铺量 ≠ 社区采用」。
+3. **标签增速易主**:`安全/权限`(+218)与 `桌面集成`(+214)在 Sync 0009 首次反超 `浏览器自动化`(+188,此前连续三期第一),随后是 `任务/项目管理`(+198)与 `文档/写作输出`(+177)。
+4. **0008 补采纠偏**:补采完整 0008 雷达后,`yikart/AiToEarn`(30,448★*)、`Hithink-Tech-Org/Financial-API`(7,151★* / 2,867/月)、`chenkezhen480/dsh-world`(667★ / 25,859/月)、`ECNU/EduWork`(502★)、`LarryE135/dsh-flash-presets`(361★ / 12,846/月)领跑;此前 12-05 误判为「上表即 404」的 `mochi-fish/dsh-fish` 实测存活且高下载(**246★ / 26f / 22,921/月**);`meka-im/google-trends-for-agent`(698★ / 仅 4f)则呈明显异常星/fork 比(174.5:1),未读源码前仅记为 ★ 级异常线索。
 
-## 新 owner 榜(本期首见、新增 ≥2 条,Top 12)
+## 0009 波雷达新苗子榜(`9dd2d8e54 → edb224dca`,2026-12-19 实测,≥30★ 全 20 仓 Top 16)
 
-| owner | 新增条目 | 主要落点类目 | 形态判读 |
-|-------|---------|--------------|----------|
-| jj55582498-ship-it | **21** | **fun×21** | 单类目刷屏,批量投稿嫌疑最重,待抽样 |
-| leecyno1 | 15 | workflow×13, session×1, ui×1 | `newma-*` 金融分析系列(一套仓拆多卡) |
-| maburykh-gif | 15 | model×9, security×2, memory×1 | 俄区网关模型包系列(polza/gptunnel/bothub…同构) |
-| lukstei | 12 | ui×3, dev×2, workflow×2 | `dsh-client-*` 12 包客户端套件 |
-| 16bh | 11 | workflow×3, fun×3, ui×2 | 多线散投 |
-| skyrocks | 11 | usage×4, notify×2, session×2 | 配额/统计工具群 |
-| maxisoft-git | 10 | dev×2, memory×1, tools×1 | 多线散投 |
-| Aily-DSH | 6 | usage×2, ui×2, workflow×1 | 小套件 |
-| 550AW | 5 | tools×2, session×1, ui×1 | 多线散投 |
-| JYXxXYXxX | 5 | model×5 | 单类目小刷屏 |
-| gpboyer2 / zws20070309 | 各 5 | session×2+workflow×2 / ui+workflow+skill | 多线散投 |
+> `*` 表示建仓早于 `2026-08-13`(多属跨宿主主项目或早于 DSH 目录的既有仓);其余为 `2026-08-13` 及以后建仓的 DSH 原生新仓。npm 月下载为单源 `api.npmjs.org` 30 天窗口。
 
-(完整 25 名 ≥2 条;其余 **946 个**是单条新 owner——长尾仍是单件试水。上期 8 天 819 个新 owner,本期 9 天 971 个,密度持平。)
+| 仓库 | 实测星标 / Fork | 建仓日 | npm 月下载(单源) | 信号判读 / 去向 |
+|------|-----------------|--------|------------------|-----------------|
+| `tencent-connect/dsh-qqbot` | **688★ / 89f** | 2026-08-14 | **32,025** (`@tencent-connect/dsh-qqbot`) | **0009 原生头号新苗**,官方级 QQ 轨道 + 10 家衍生,[已立 ★★★ 卡](../view_personal_agent/im-personal-hubs/04-dsh-qqbot.md) |
+| `oneclickvirt/oneclickvirt` | 391★* / 63f | 2025-09-23 | 1,750 (`dsh-plugin-oneclickvirt`) | 跨宿主虚拟化主仓适配插件 |
+| `lili-luo/dsh-plugin-bundle` | **373★ / 45f** | 2026-11-06 | — | 原生多包合集(`model` 观测池,见 [view_model](../view_model/README.md)) |
+| `Dataojitori/horon` | 288★* / 30f | 2026-06-25 | 1,879 (`horon-harness`) | 既有仓适配,进入 `view_memory` 观测池 |
+| `hermes-labs-ai/lintlang` | 157★* / 23f | 2026-02-28 | — | 语言/静态检查主仓挂 DSH |
+| `angel291592/dsh-myintent` | **121★ / 22f** | 2026-09-22 | 315 (`dsh-myintent`) | 原生会话意图控制,进入 `view_session` 观测池 |
+| `kanghelyu/dsh-deepseek-flow` | **113★ / 8f** | 2026-08-14 | 857 (`deepseek-flow`) | 原生工作流插件 |
+| `theaceteam/aceharness` | 102★* / 0f | 2026-06-11 | — | ⚠ 0 fork 高星比,待观望 |
+| `wdcjx/embedded-programming` | 91★ / 9f | 2026-10-18 | — | 垂直嵌入式领域包 |
+| `wooooooooood/ai-fiction-writer` | 88★* / 15f | 2026-06-28 | 442 (`ai-fiction-writer`) | 垂直写作包 |
+| `hffjjfjfqcxkxjxj-glitch/laowu-pojia` | 74★ / 35f | 2026-12-06 | — | 新仓高 fork 比(非 npm) |
+| `littlechenliya/teamlead` | 74★ / 2f | 2026-11-14 | **4,490** (`@xiangyixie/teamlead`) | 多 Agent 团队编排高下载新苗 |
+| `regrevia/Oxrail` | 74★ / 0f | 2026-09-04 | **3,093** (`oxrail-dsh`) | 高下载浏览器/代理新苗,入 [view_browser](../view_browser/README.md) 观测池 |
+| `beacon-ai-labs/dsh-explore` | 66★ / 1f | 2026-12-15 | **6,653** (`@beacon-ai-labs/dsh-explore`) | 建仓 4 天冲至 6.6k 月下载,待下轮核源 |
+| `persistentjzh/dsh-memory-bond` | 45★ / 1f | 2026-12-04 | **2,539** (`dsh-memory-bond`) | 高下载记忆新苗,入 `view_memory` 观测池 |
+| `Tencent/workrally-for-dsh` | 33★ / 0f | 2026-12-14 | **3,189** (`dsh-workrally`) | 腾讯官方 org 再投新包 |
+
+## 0008 波雷达补采回填(`8f1a1800e → 9dd2d8e54`,2026-12-19 实测 Top 12)
+
+补齐 0008 轻量重建留下的 1,588 仓盲区(覆盖 1,567/1,588 = 98.7%,≥30★ 共 28 仓):
+
+| 仓库 | 实测星标 / Fork | 建仓日 | npm 月下载(单源) | 状态与纠偏 |
+|------|-----------------|--------|------------------|------------|
+| `yikart/AiToEarn` | **30,448★* / 5,184f** | 2025-02-24 | — | **已立 ★★★ 卡**([view_tools/integration-bridge/02](../view_tools/integration-bridge/02-aitoearn.md)) |
+| `Hithink-Tech-Org/Financial-API` | **7,151★* / 664f** | 2026-06-09 | **2,867** (`@hithink-tech/dsh-finance`) | 同花顺金融 API 既有仓入驻 |
+| `meka-im/google-trends-for-agent` | 698★ / **4f** | 2026-11-25 | **7,655** (`google-trends-for-agent`) | ⚠ 星/fork 比 174.5:1 异常高,待核源 |
+| `chenkezhen480/dsh-world` | **667★ / 36f** | 2026-10-24 | **25,859** (`dsh-world`) | **已立 ★★★ 卡**([cross-device-agents/04](../view_personal_agent/cross-device-agents/04-dsh-world.md);0008 入库 `agi`) |
+| `ECNU/EduWork` | **502★ / 66f** | 2026-09-14 | 817 (`@eduwork/dsh-auto-approval`) | **0009 升格 ★★★ 卡**([replace-shell/03](../view_ui/replace-shell/03-eduwork.md),12 子包教育发行版) |
+| `LarryE135/dsh-flash-presets` | **361★ / 19f** | 2026-09-22 | **12,846** (`dsh-flash-presets`) | 高下载原生预设工具,下轮重点候选 |
+| `savinglighting/dsh-sd-bridge-guard` | 284★ / 20f | 2026-10-11 | 1,094 (`dsh-sd-bridge-guard`) | 图像桥接守卫 |
+| `wm-1688/dsh-workbench` | 261★ / 36f | 2026-11-12 | 1,575 (`dsh-moyu-workbench`) | 社区工作台 |
+| `mochi-fish/dsh-fish` | **246★ / 26f** | 2026-10-24 | **22,921** (`@ssamurias/dsh-fish`) | **纠偏**:前文 12-05 误记为 404,实测存活且月下载 2.29 万 |
+| `weiwenhao/dudu` | 219★ / 21f | 2026-11-11 | 3,682 (`dsh-dudu`) | 原生新苗 |
+| `omnimux-ai/omnimux-client` | **183★ / 9f** | 2026-11-13 | 1,208 (`omnimux-clip`) | **0009 升格 ★★★ 卡**([replace-shell/04](../view_ui/replace-shell/04-omnimux.md),电商视频发行版) |
+| `taxueseek/plugin-fast-adapt` | 50★ / 3f | 2026-10-24 | **6,155** (`plugin-fast-adapt`) | 低星高下载适配工具 |
+
+## 新 owner 榜(本期首见、新增 ≥2 条,Top 10 与实时星标反证)
+
+| owner | 新增条目 | 独立仓数 | 主要落点类目 | 实测最高星标 | 形态判读 |
+|-------|---------|----------|--------------|--------------|----------|
+| `miorin-chan` | **48** | 48 | ui×21, session×8, market×5 | **2★** | `dsh-atlas-*` 等单账号 48 仓连投,高度模板化 |
+| `meliodasya` | **36** | 36 | security×13, dev×12, workflow×5 | **0★** | 36 仓全员 0★(`dsh-async-doctor`/`dsh-boundary-fuzzer`…) |
+| `gifts1912` | **20** | 20 | tools×6, dev×5, docs×4 | **0★** | 20 仓全员 0★,超长 SEO 关键词仓名 |
+| `ambulr` | 11 | 11 | skill×3, dev×2, session×2 | **2★** | `dsh-soda-*` 11 包套件 |
+| `changjiang91` | 7 | 5 | agi×2, identity×1, tools×1 | **0★** | `dsh-dfy-*` / `dsh-plugins` |
+| `lingda-ai` | 7 | 7 | usage×3, session×1, ui×1 | **0★** | `dsh-plugin-*` 7 包系列 |
+| `diewehmut` | 6 | 6 | workflow×3, market×1, notify×1 | **0★** | `dsh-*-curator` 内容采集系列 |
+| `hongmaple0820` | 6 | 1 | tools×2, model×1, workflow×1 | **3★** | 单仓 `dsh-plugin-pack` 拆 6 子包 |
+| `5alex52` / `maxfantastic` / `shuifa0422` / `sparkjokerben` / `z3377097916-web` | 各 5 | — | 分散多类 | ≤2★ | 多线试水 |
+
+*(全量统计:本期共有 **147 个**新 owner 达到 ≥2 条、**888 个**单条新 owner,合计 **1,035 个**全新 owner。前 8 名铺量新作者合计 141 条却最高仅 3★,说明注册表零门槛与 AI 辅助发包叠加后,"条目数"已彻底与"真实采用"脱钩。)*
 
 ## 标签增长(34 组中增量 Top 15)
 
-| 标签 | 上期 → 本期 | 增量 |
-|------|------------|------|
-| 浏览器自动化 | 1238 → 1672 | **+434(连续第三期增量第一)** |
-| 文档/写作输出 | 1398 → 1621 | +223 |
-| 任务/项目管理 | 1569 → 1774 | +205 |
-| 安全/权限 | 1684 → 1877 | +193 |
-| 桌面集成 | 1789 → 1975 | +186 |
-| 用量/成本监控 | 1280 → 1410 | +130 |
-| RAG/知识库 | 994 → 1109 | +115 |
-| 上下文/会话工程 | 969 → 1076 | +107 |
-| 主题美化 | 877 → 970 | +93 |
-| 模型聚合/路由 | 765 → 845 | +80 |
-| MCP 协议 | 586 → 666 | +80 |
-| 数据/DB | 450 → 527 | +77 |
-| 终端/命令行 | 685 → 755 | +70 |
-| 视频 | 429 → 495 | +66 |
-| Git/DevOps | 382 → 444 | +62 |
+| 标签 | 上期(0008) → 本期(0009) | 增量 |
+|------|------------------------|------|
+| 安全/权限 | 1,893 → 2,111 | **+218(本期第一)** |
+| 桌面集成 | 1,982 → 2,196 | **+214** |
+| 任务/项目管理 | 1,777 → 1,975 | +198 |
+| 浏览器自动化 | 1,676 → 1,864 | +188(终结连续三期第一,绝对量仍排第 4) |
+| 文档/写作输出 | 1,633 → 1,810 | +177 |
+| 上下文/会话工程 | 1,091 → 1,234 | +143 |
+| 用量/成本监控 | 1,420 → 1,553 | +133 |
+| 主题美化 | 976 → 1,101 | +125 |
+| RAG/知识库 | 1,114 → 1,216 | +102 |
+| 模型聚合/路由 | 851 → 946 | +95 |
+| MCP 协议 | 669 → 747 | +78 |
+| 数据/DB | 528 → 603 | +75 |
+| 终端/命令行 | 760 → 827 | +67 |
+| 视频 | 495 → 550 | +55 |
+| Git/DevOps | 446 → 500 | +54 |
 
-**读法**:浏览器自动化连续第三期是增量最大的标签(+450 → +357 → **+434**),本期还**加速**了;文档/写作输出与任务/项目管理次席互换。全表 34 组命中 **10994/14730(74.6%)**。
-
-**口径提醒**:标签是描述文本的正则命中,不是技术采用的实测;标签表有已知误报史(见 [ecosystem/02](../ecosystem/02-tech-landscape.md) 方法注记),本轮未对 Top 标签做精度抽样。引用"某标签涨了多少"时,把它当"描述里这样写的条目变多了",不要当"采用该技术的插件变多了"。
-
-**本期遗留**:① 0008 波雷达未采,新苗子榜空缺;② 四种批量投稿形态(单类目刷屏/一套仓拆多卡/同构系列/客户端套件)值得下轮做一次账号年龄与脚手架相似度抽样;③ 上期(0007 波)原生新苗子的卡面核实(`dsh-workflow-lite` 等仍无 ★★★ 卡)延续欠账。
-
-## 0008 补充实测(2026-12-05,gh api 定向探 28 仓)
-
-轻量重建不含雷达,但对新 owner 榜头部与机构入场仓做了定向星标/版本实测,得出**三高名单**(型号多 + 版本新 + 评价高):
-
-| 仓 | 实测星标 | 版本/节奏 | 已 action |
-|----|--------|-----------|----------|
-| `yikart/AiToEarn` | **29,096★ / 4,985f** | push 12-04;本轮 packages/→skills/ 形态迁移 | **已立卡 ★★★**([integration-bridge/02](../view_tools/integration-bridge/02-aitoearn.md)) |
-| `ECNU/EduWork` | 476★ / 60f | v0.4.15(12-02)近按日发版;12 子包跨 9 类 | 已立卡 ★★([replace-shell/03](../view_ui/replace-shell/03-eduwork.md),教育发行版) |
-| `omnimux-ai/omnimux-client` | 175★ / 6f | v2.0.29(12-05)按日发版;3 子包 | 已立卡 ★★([replace-shell/04](../view_ui/replace-shell/04-omnimux.md),电商视频发行版) |
-| `liyupi/vibefather` + `liyupi/memecub` | 44★ + 40★ | skill×2,无 release(git 直装) | 知名技术 UP 主带粉入场,候补观察 |
-| `baidu/aiqicha-dsh-mcp-oauth`(+legal/tender 变体) | 0★ | 12-02 建,OAuth 远程 MCP | **百度官方 org 首投**,待孵(integration-bridge README) |
-| `qiniu/dsh-agentapi` | 4★ | 12-02 push | 七牛云 org 入场,观察 |
-
-**反向验证**:新 owner 榜上的量贩家族(leecyno1×15 / maburykh-gif×15 / lukstei×12 / dingchenhui0618-arch×14 / skyrocks×11 / maxisoft-git×10 / yangdw2024×9)实测**全员 ≤1★**——"型号多"与"评价高"在 0008 波完全脱钩,批量投稿形态 ≠ 值得关注的产品。另:`mochi-fish/dsh-fish`(fun,由 ssamurias 改名迁移)上表即 404,死链候选待 decay 抓取。
+**读法与口径提醒**:全表 34 组命中 **12,259/16,390(74.8%)**;标签是描述文本正则命中(注:因 `census.py` 0009 修复英文撇号吞行 bug,上期基数较旧版略有修正,两期均以修后同一解析器重算可比),仅代表「描述里这样写的条目变多」,不等于实测技术采用。另需注意 `安全/权限` 标签的激增部分来自 `data/plugins/*.yml` 事后追加的 HTTP 路由无鉴权披露文本(1,030 / 1,179 条,详见 [FAQ Q03](../../_faq_on_digested/03_unauthenticated-http-routes/answer.md))。

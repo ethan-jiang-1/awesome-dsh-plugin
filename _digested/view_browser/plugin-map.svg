@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="624" viewBox="0 0 1600 624" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<defs><linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity="0.12"/></filter></defs>
+<rect x="0" y="0" width="1600" height="624" fill="#ffffff"/>
+<rect x="0" y="0" width="1600" height="96" fill="url(#hdr)"/>
+<rect x="0" y="93" width="1600" height="3" fill="#f59e0b" fill-opacity="0.85"/>
+<text x="48" y="42" font-size="26" font-weight="800" fill="#f8fafc">browser · 谁说了算,一眼看明白</text>
+<text x="48" y="72" font-size="13" fill="#94a3b8">3 张卡 · 2 个子分类 · 实测快照 2026-12-19 · 边车 2026-08-19 · 生成于 2026-12-19</text>
+<text x="1552" y="52" text-anchor="end" font-size="13" fill="#cbd5e1">头部 Tencent/BrowserSkill</text>
+<text x="1552" y="76" text-anchor="end" font-size="20" font-weight="800" fill="#f59e0b">11,157★</text>
+<a xlink:href="automation-bridge/01-browserskill.md" href="automation-bridge/01-browserskill.md">
+<g><title>Tencent/BrowserSkill — 薄 Skill + PATH 愈合 + 96k Rust 守护 · 跨浏览器接管 (边 — 实 11,157 ↓ 50,792 扩 0)</title>
+<rect x="48" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
+<rect x="48" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
+<text x="516" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★★</text>
+<text x="68" y="168" font-size="30" font-weight="800" fill="#f59e0b">11,157<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="68" y="194" font-size="15" font-weight="700" fill="#f1f5f9">Tencent/BrowserSkill</text>
+<text x="68" y="215" font-size="11.5" fill="#94a3b8">薄 Skill + PATH 愈合 + 96k Rust 守护 · 跨浏览器接管</text>
+<text x="68" y="233" font-size="10.5" fill="#64748b">边 — · 实 11,157 · ↓ 50,792 · 扩 0</text>
+</g></a>
+<a xlink:href="search-web/01-dsh-free-search.md" href="search-web/01-dsh-free-search.md">
+<g><title>DDDMUC/dsh-free-search — 运行时接管 ctx.web · 36 引擎 + 11 扩展 + NAT64 SSRF (边 21 实 2,263 ↓ 187,598 扩 0)</title>
+<rect x="556" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
+<rect x="556" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
+<text x="1024" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★★</text>
+<text x="576" y="168" font-size="30" font-weight="800" fill="#f59e0b">2,263<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="576" y="194" font-size="15" font-weight="700" fill="#f1f5f9">DDDMUC/dsh-free-search</text>
+<text x="576" y="215" font-size="11.5" fill="#94a3b8">运行时接管 ctx.web · 36 引擎 + 11 扩展 + NAT64 SSRF</text>
+<text x="576" y="233" font-size="10.5" fill="#64748b">边 21 · 实 2,263 · ↓ 187,598 · 扩 0</text>
+</g></a>
+<a xlink:href="automation-bridge/02-dsh-browser.md" href="automation-bridge/02-dsh-browser.md">
+<g><title>omdsh-dev/dsh-browser — 27 原生工具(含 9 CDP)+ 发现信标 · 紧钉 0.3.0-rc.1 (边 302 实 1,250 ↓ — 扩 51)</title>
+<rect x="1064" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
+<rect x="1064" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
+<text x="1532" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">02 · ★★★</text>
+<text x="1084" y="168" font-size="30" font-weight="800" fill="#f59e0b">1,250<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="1084" y="194" font-size="15" font-weight="700" fill="#f1f5f9">omdsh-dev/dsh-browser</text>
+<text x="1084" y="215" font-size="11.5" fill="#94a3b8">27 原生工具(含 9 CDP)+ 发现信标 · 紧钉 0.3.0-rc.1</text>
+<text x="1084" y="233" font-size="10.5" fill="#64748b">边 302 · 实 1,250 · ↓ — · 扩 51</text>
+</g></a>
+<a xlink:href="automation-bridge/README.md" href="automation-bridge/README.md">
+<rect x="48" y="264" width="1504" height="32" rx="8" fill="#2563eb" fill-opacity="0.10"/>
+<rect x="48" y="264" width="5" height="32" rx="2.5" fill="#2563eb"/>
+<text x="66" y="286" font-size="15" font-weight="700" fill="#0f172a">automation-bridge</text>
+<text x="238.39999999999998" y="286" font-size="12" fill="#475569">自动化桥接</text>
+<text x="1534" y="286" text-anchor="end" font-size="11" fill="#64748b">2 卡</text>
+</a>
+<g opacity="0.55">
+<rect x="48" y="306" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+<text x="64" y="332" font-size="13.5" font-weight="700" fill="#334155">▲ Tencent/BrowserSkill</text>
+<text x="784" y="332" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · automation-bridge</text>
+<text x="64" y="354" font-size="11.5" fill="#64748b">薄 Skill + PATH 愈合 + 96k Rust 守护 · 跨浏览器接管</text>
+<text x="64" y="372" font-size="10.5" fill="#94a3b8">边 — · 实 11,157 · ↓ 50,792 · 扩 0</text>
+</g>
+<g opacity="0.55">
+<rect x="824" y="306" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+<text x="840" y="332" font-size="13.5" font-weight="700" fill="#334155">▲ omdsh-dev/dsh-browser</text>
+<text x="1560" y="332" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · automation-bridge</text>
+<text x="840" y="354" font-size="11.5" fill="#64748b">27 原生工具(含 9 CDP)+ 发现信标 · 紧钉 0.3.0-rc.1</text>
+<text x="840" y="372" font-size="10.5" fill="#94a3b8">边 302 · 实 1,250 · ↓ — · 扩 51</text>
+</g>
+<a xlink:href="search-web/README.md" href="search-web/README.md">
+<rect x="48" y="416" width="1504" height="32" rx="8" fill="#059669" fill-opacity="0.10"/>
+<rect x="48" y="416" width="5" height="32" rx="2.5" fill="#059669"/>
+<text x="66" y="438" font-size="15" font-weight="700" fill="#0f172a">search-web</text>
+<text x="174.0" y="438" font-size="12" fill="#475569">联网检索与浏览</text>
+<text x="1534" y="438" text-anchor="end" font-size="11" fill="#64748b">1 卡</text>
+</a>
+<g opacity="0.55">
+<rect x="48" y="458" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+<text x="64" y="484" font-size="13.5" font-weight="700" fill="#334155">▲ DDDMUC/dsh-free-search</text>
+<text x="784" y="484" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · search-web</text>
+<text x="64" y="506" font-size="11.5" fill="#64748b">运行时接管 ctx.web · 36 引擎 + 11 扩展 + NAT64 SSRF</text>
+<text x="64" y="524" font-size="10.5" fill="#94a3b8">边 21 · 实 2,263 · ↓ 187,598 · 扩 0</text>
+</g>
+<text x="48" y="588" font-size="11" fill="#64748b">图例:边 = 2026-08-19 冻结边车星标 · 实 = 最新实测快照(live)· ↓ = npm 月下载 · 扩 = 第三方提及(delta ③b 现算)· ★/★★/★★★ = 证据级 · 状态词(需注意/弃用/停更/冻结)只作参考,不建议新装;未标 = 活跃。</text>
+<text x="48" y="610" font-size="11" fill="#94a3b8">本图由 <tspan font-weight="600" fill="#475569">_digested/_view/svggen.py</tspan> 从单卡 frontmatter + live/stars 快照生成,数字以卡内为准;点击卡片进单卡,点击子分类带进该分类 README。返回 <tspan font-weight="600" fill="#475569">view_browser/README.md</tspan>。</text>
+</svg>

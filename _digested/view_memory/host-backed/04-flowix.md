@@ -6,26 +6,47 @@ repo: text2future/flowix
 commit: aad249469246ed180ae41e3fd01110245447fb0b
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # flowix — 宿主自己就是一份 DSH 发行版,这 380 行只是给它的 agent 开一个 memo 抽屉
 
 > 证据等级:★★★(源码级;`text2future/flowix@aad249469246ed180ae41e3fd01110245447fb0b`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 320 为 2026-08-19 历史采样,属**主项目**(桌面应用)而非本适配层;2026-11-18 读数 **518**。下载:边车无记录,且 npm 未发布(404)。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`532★`(**主项目背书**,pushed `2026-12-10`)/ npm 未发布(`—`);⚠ 边车 `320★`(2026-08-19 历史采样),见 [`_data/health.md`](../../_data/health.md)。
 
 ![一图总览](04-flowix.svg)
+
+## 它替谁解决什么问题
+
+**已经把 Flowix 桌面笔记应用当作主工作区、并直接在 Flowix 内置的 DSH 运行时里让 agent 读写笔记、集合和思维导图产物的用户;以及研究「外部桌面应用如何自己发行并嵌入 DSH」的架构评估者。** 如果没有这层内部 MCP 接线,Flowix 里的 agent 只能把笔记当普通工作区文件盲写,既无法按 `<notebook-id>::<path>` 校验笔记本边界,也无法生成可渲染的 `.flowix/plugin/mindmap` 产物与指针笔记。
+
+需要在一开始就泼冷水:这不是给普通 DSH 用户装的通用记忆插件,而是 Flowix 厂商在自己打包发行的 DSH 里留给自家桌面端的一扇内置门。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:Flowix 桌面端用户(随应用内置 profile 自动装配,无需手装),以及想参考「Rust 编译期 `include_str!` 钉死跨语言 MCP JSON Schema + 厂商自发行 DSH」模式的架构师。
+- **不适合**:
+  - **独立使用官方 `dsh` CLI/Web/Desktop 的普通用户**:本包未发 npm(404),且 `cordis.patch.yml` 依赖 Flowix 进程专门注入的 `DSH_PROFILE_DIR` 环境变量,在独立 `dsh` 进程里求值会退化成 `"undefined/node_modules/..."` 而直接失效;
+  - 没有安装 Flowix 桌面端(其 sidecar `flowix-cli`)的机器(缺少 CLI 时 `launcher.mjs` 只返回带安装链接的报错假 server);
+  - 需要按读写细分审批权限或把 agent 严格锁在当前 Git 目录内的用户(17 个 action 复用同一个标为 `destructiveHint: true` 的 `mcp__flowix__memo` 工具,且可访问 `~/.flowix` 下所有已注册笔记本,绕过 DSH 工作区沙箱)。
+- **前置条件**:安装 Flowix 桌面端(AGPL-3.0,自带签名校验的 DSH 发行版与 `flowix-cli` sidecar);若强行源码手工接入,除本地目录安装外还须在 DSH 启动进程环境手动补齐 `DSH_PROFILE_DIR` 并配置至少一个笔记本。
+
+## 业务价值
+
+- **能算清的**:
+  - **剥离星标归属误判**:实时 `532★`(2026-12-10,⚠ 08-19 边车 `320★`)几乎全归 Flowix 桌面应用主仓(采样点仅比首个 DSH 提交晚 1 天,且中文 README 零提 DSH);npm `dsh-flowix-memory` 404,第三方扩散为 **0**(`edb224dca`)。
+  - **可复用的工程样板**:`dsh-flowix-memory/` 仅 380 行(有效 patch 9 行),但用 Rust `include_str!` 把 `memo-tool-schema.json`(1 工具 17 action、24 个白名单参数)钉成跨语言单一事实源,并内置 4 方法兜底假 server 把"CLI 缺失"转成模型可读错误。
+- **只是预期(推断)**:在 Flowix 产品内,把笔记 CRUD、集合查询与思维导图产物统一成单个 `memo` 工具可能减少工具列表膨胀并保证笔记本格式合规;但独立启动路径与 macOS 沙箱权限摩擦均未实跑,不能视作开箱即用的社区记忆方案。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `text2future/flowix#dsh-flowix-memory`([registry](../../../data/plugins/text2future__flowix--dsh-flowix-memory.yml)) |
-| 类目 | [memory](../../ecosystem/census.py)(504 条) |
+| 类目 | [memory](../../ecosystem/census.py)(`667` 条,占比 `4.1%`) |
 | 子分类 | `host-backed`(外部应用适配);本册星标第 4 |
 | 自述 | 「将本地 flowix-cli 注册为 MCP 服务,让 agent 可以搜索、读取、创建和编辑 Flowix 备忘与思维导图产物」 |
-| 星标 ⚠ | **320**(2026-08-19 冻结;2026-11-18 读数 **518**,fork 65)。**属主项目**:桌面应用本身,见"为什么它突出"的时间线 |
-| 下载 ⚠ | **边车无记录**;npm `dsh-flowix-memory` 返回 404,README:35-36 自述"not yet published to npm" |
+| 声量 | 实测 **532★**(2026-12-10,**主项目背书**,属桌面应用)/ npm 未发布(`404`);⚠ 边车 `320★`(2026-08-19 冻结采样) |
 | 扩散 | **0**(口径:`grep -ril 'flowix' data/plugins/` 命中 **1** 条,即本条自身) |
 | 仓库 commit | `aad24946`(2026-11-15,`main`);仓库创建 2026-05-25,`main`,AGPL-3.0,GitHub `size` 94 215 KB |
 | 包形态 | **不是 npm 包,是 monorepo 里的一个目录 bundle**:`dsh.bundle.patch` → 16 行 `cordis.patch.yml`,一行 `insert` 挂 DSH 自带 `@deepseek-ai/dsh-mcp-client` |

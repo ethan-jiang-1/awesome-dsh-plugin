@@ -6,25 +6,44 @@ repo: Laplace-bit/dsh-smooth-stream
 commit: b93579a01c7c646761a360831b46e91f49114622
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-smooth-stream — 它替换的不只是文字节奏:一个字符揭示时钟 + 一个用合成层 transform 表达的跟随弹簧
 
 > 证据等级:★★★(源码级;`Laplace-bit/dsh-smooth-stream@b93579a01c7c646761a360831b46e91f49114622`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 33 为 2026-08-19 历史采样;下载 937 同为该日。
+> 数据截止 `edb224dca`(2026-12-19;源码初查基线 `29b3ed46e`,2026-11-18)。⚠ 边车星标 33 / 下载 937 为 2026-08-19 历史采样;实时快照(2026-12-19):**109★ / 2,945 月下载**(见 [`_data/health.md`](../../_data/health.md))。
 
 ![一图总览](06-smooth-stream.svg)
+
+## 它替谁解决什么问题
+
+**给在 120Hz 高刷屏或长篇流式输出下受不了“整块跳字、滚到底部抖动、快流结束整屏踹一下”的 DSH Web 端重度阅读者,以及研究前端渲染/滚动反压引擎的插件作者。** 原生流式输出按 SSE chunk 到达节奏直接灌进 React/Markdown,遇到网络突波或未闭合代码围栏时屏幕一会儿卡住一会儿猛跳,人想边生成边读时眼睛反复丢行;笨办法是等整段生成完再回头看,或干脆关掉自动滚屏手动拖滚动条。
+
+`dsh-smooth-stream` 通过运行时原地替换 `conversation.chat.node` 的 `assistant-step` 组件,在浏览器端挂入两套独立时钟:一套按三档常量表与压力曲线平滑揭示字符(未闭合代码围栏降频到 30Hz),另一套用半隐式弹簧加合成层 `transform` 吸收滚动滞后,并在用户上滚时立即交出滚动权。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:在现代高刷浏览器使用 DSH Web 壳(`0.1.7`–`0.2.x` 线)、经常阅读长回答与长代码块、重视打字机节奏和防抖滚屏手感的个人开发者;开启系统 `prefers-reduced-motion` 时可自动退回零动效且保留无障碍分块播报。
+- **不适合**:同时装了另一个也原地替换 `conversation.chat.node` 组件的增强插件的环境(原地替换采用 last-writer-wins 无仲裁,可能互相覆盖或抢滚动);老旧低配笔记本或极端超长对话重度用户(字符揭示依赖每帧 `setState` 与按码点拆分数组,长回复中段主线程开销高);希望最小视觉干扰、反感任何平滑动画的人(生态里有反向需求插件专门关平滑滚动)。
+- **前置条件**:DSH Web 壳(提供 `slots` 与 `webServer`,支持 `>=0.1.7-rc.1 <0.2.0 || >=0.2.0-rc.0`),通过 `dsh plugin --profile web add dsh-smooth-stream` 安装;仓库附带 `smooth-stream-off.yml` 可做 A/B 关闭开关。
+
+## 业务价值
+
+- **能算清的**:
+  - **可验证的渲染/滚动契约**:3 档定量预设(`realtime/balanced/silky`)、未闭合代码块 30Hz 节流、安全余量反压(揭示速率最低降至 0.55×)、卸载/关闭后组件身份精确还原,11,482 行源码配 **8,338 行测试(19 个 spec)** 与 5 条几何回归探针(`test:rebound` / `probe:tailbob` 等)。
+  - **原生声量与月下载**:⚠ 边车 33★ / 937 下载(2026-08-19 建仓第 4 天);实时 **109★ / 2,945 月下载**(2026-12-19 live 快照,pushed `2026-11-09`),单插件无母仓借势。
+- **只是预期**(推断):视觉连续性与上滚即松手可能减轻长流式阅读时的丢行疲劳,但不同用户对打字机延迟的体感偏好差异大,无客观可读性实测数据。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `Laplace-bit/dsh-smooth-stream`([registry](../../../data/plugins/Laplace-bit__dsh-smooth-stream.yml)) |
-| 类目 | ui(2351 条;[census](../../ecosystem/census.py));子分类 [enhance-shell](README.md) |
+| 类目 | ui([census](../../ecosystem/census.py),0009 基线 3,274 条);子分类 [enhance-shell](README.md) |
 | 自述 | 「Fluid streaming rendering and smooth scrolling for the DeepSeek Harness Web UI / 流畅流式渲染和丝滑滚动」。源码比自述多三块:markdown 重渲染节流、滚动反压回写揭示速率、无障碍播报与三态动效偏好 |
-| 星标 ⚠ | **33**(2026-08-19 冻结采样,建仓第 4 天);**实时 98**(2026-11-18,GitHub API) |
-| 下载 ⚠ | **937**(2026-08-19;边车 `data/downloads.json`,npm `last-month` 口径;包首版发布日期未核,见「待验证」) |
+| 星标 | ⚠ **33**(2026-08-19 冻结采样,建仓第 4 天);**实时 109★**(2026-12-19 live 快照;11-18 初查 98) |
+| npm 月下载 | ⚠ **937**(2026-08-19 边车);实时 **2,945/月**(2026-12-19 live 快照,`dsh-smooth-stream`) |
 | 扩散 | **0**(命令与逐条人工判定见「为什么它突出」) |
 | 仓库 commit | `b93579a01c7c646761a360831b46e91f49114622`(2026-11-09,`chore: 发布 0.8.0`);建仓 2026-08-15、默认分支 main、API `size` 44.7 MB(编排者 2026-11-18 取数);本地浅克隆含 `.git` 26 MB |
 | 包形态 | npm `dsh-smooth-stream@0.8.0`;`package.json:65-80` 同时声明 `dsh.bundle.patch` 与 `dsh.client`(`platform: 'web'` + 6 个 inject);host 入口 `lib/index.js`、client 入口 `lib/client.js`(`:41-53`) |

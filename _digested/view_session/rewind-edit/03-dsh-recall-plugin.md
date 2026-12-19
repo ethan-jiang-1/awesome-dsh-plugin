@@ -6,25 +6,46 @@ repo: limbo947/dsh-recall-plugin
 commit: d00321ec6322b7eb77fed3a27bff93d80b33803a
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # recall-plugin — 每条用户消息落一个影子 git 标签，撤回 = 还原文件 + 官方 fork 到该消息之前的 turn 边界
 
 > 证据等级:★★★(源码级;`limbo947/dsh-recall-plugin@d00321ec6322b7eb77fed3a27bff93d80b33803a`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 **21** 为 2026-08-19 历史采样(2026-11-18 读数 **55**);⚠ 下载 **1105** 同为该日。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`57★`(纯 DSH 仓,pushed `2026-12-18`)/ npm `5,680/月`(2026-12-19 快照);⚠ 边车 `21★ / 1,105 下载`(2026-08-19 历史采样),见 [`_data/health.md`](../../_data/health.md)。
 
 ![recall-plugin 一图总览](03-dsh-recall-plugin.svg)
+
+## 它替谁解决什么问题
+
+**在 DSH Web 端连续发消息让 agent 改代码、希望像聊天软件「撤回某一条消息」一样把项目文件和对话历史一并精准退回那条消息发出前瞬间,同时绝对不想污染项目自身 `.git` 分支/reflog/暂存区的开发者。** 现在的笨办法是在回退前手动给工作区建临时 `git stash` 或脏 commit(如果目录还不是 git 仓、或者不想动当前分支历史就非常别扭),撤回后还得自己把旧会话归档、新开分支、再把撤回那句重新粘回输入框。
+
+`dsh-recall-plugin` 在 `$DSH_HOME/dsh-recall-snapshots/<sha256>/git/` 为每个工作区维护独立影子 git 仓库,每发一条用户消息落一个 `snap-<messageId>` 孤儿提交标签,点消息旁的撤回按钮先弹窗预览差异、校验 `treeId` 防并发漂移,再还原文件并调官方 `sessions.fork` + `archiveSession` + 草稿回填。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:本机已装 `git`、工作区体量在 256 MiB / 单文件 8 MiB 以内、需要消息级撤回且可能反复回退到同一历史锚点(标签回退后保留)、同时看重跨 POSIX/Windows 换行字节保真(`info/attributes` 强制 `-text`)的 `dsh web` 个人开发者。
+- **不适合**:
+  - **工作区超大(>256 MiB)、高频并发大改盘或不能容忍“拍快照与 agent 起跑之间存在竞争窗口”**的场景(快照回调是 fire-and-forget 入队,若上一次 `add -A` 或 GC 占着队列,本轮 agent 可能在快照落成前就改了文件);
+  - 要求连同 `.gitignore` 文件、>8 MiB 大文件、git submodule、空目录删除或外部网络/命令副作用一并回退的用户(这些均显式排除或不还原);
+  - 没有 `git` 可执行文件、或只用无 Web 界面的 CLI/headless profile 的环境(无 `git` 按钮直接消失,无工具/命令入口)。
+- **前置条件**:系统 `PATH` 可用 `git`;支持 `dsh.bundle.patch` 与 `dsh.client` 的 DSH Web profile(兼容列表手写覆盖 32 个发布版,硬依赖 `shell`/`sessions`/`agents`,可选 `connection` 挂 13 个 `POST /api/recall/*` 端点);运行权限等同当前 OS 用户。
+
+## 业务价值
+
+- **能算清的**:
+  - **高下载/星标比的工具型采用度**:单仓无宿主背书,实时 `57★`(2026-12-18)对应 npm 月下载 **5,680/月**(2026-12-19 快照,下载/星标比接近 100:1),第三方扩散为 **0**(含 710 个单测/客户端用例覆盖 bash+PowerShell 契约、STALE 重验与 fork 失败降级)。
+  - **完全不碰项目自身 `.git` 与原生会话日志**:通过 `--git-dir=<store>/git/.git --work-tree=<root>` 与官方 `sessions.fork` 实现双侧零侵入隔离,并在执行回退前自动打 `snap-pre-rollback-<ms>` 安全快照加两阶段 `recall-intent.json` 崩溃自救。
+- **只是预期(推断)**:消息级撤回加差异预览和草稿自动回填可能降低多轮试错时回退重写的摩擦;但「队列繁忙时的快照竞态窗口宽度」「32 个 DSH 版本的自动兼容实测」及「子会话再撤回的 lineage 闭环」未在本次实跑,无法量化零失误率。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `limbo947/dsh-recall-plugin`([registry](../../../data/plugins/limbo947__dsh-recall-plugin.yml)) |
-| 类目/子分类 | session([census](../../ecosystem/census.py) 914 条 / 全表 11 744 条)· `rewind-edit`(回退与编辑);⚠ 星标属本插件自身,仓库只有一个包 |
+| 类目/子分类 | session([census](../../ecosystem/census.py) `1,293` 条,占比 `7.9%`)· `rewind-edit`(回退与编辑);星标属本插件自身,仓库只有一个包 |
 | 自述 | 「消息撤回:在用户消息旁加撤回按钮,把对话历史(官方会话 fork)与项目文件(逐消息影子 git 快照)一并回退到该消息发送之前,带差异预览确认面板」 |
-| 星标 ⚠ | **21**(2026-08-19 冻结采样,仓库出生第 5 天);2026-11-18 读数 **55** |
-| 下载 ⚠ | **1105**(2026-08-19 采样;边车未记来源,是否 npm 周下载待验证) |
+| 声量 | 实测 **57★**(2026-12-18,纯 DSH 仓)/ npm **5,680/月**(2026-12-19 快照);⚠ 边车 `21★ / 1,105 下载`(2026-08-19 冻结采样) |
 | 扩散 | **0**(口径:`grep -ril 'recall-plugin' data/plugins/` 命中 1 条 = 自身;`dsh-recall` 的另 3 条是别的仓库自己的名字,逐条判断见「为什么它突出」) |
 | 仓库 commit | `d00321ec6322b7eb77fed3a27bff93d80b33803a`,2026-11-17 21:59 +0800,`fix(host): ensureGit 按 store.git 做 in-flight 去重（issue #37）`;首提交 2026-08-15,325 个提交、19 个 tag、最新 `v2.6.8` |
 | 包形态 | npm `dsh-recall-plugin@2.6.8`(裸名);**Profile Bundle + 浏览器半边双面包**:`dsh.bundle.patch` + `dsh.client.platform: "web"`,`cordis.patch.yml` 一条 `insert`,`lib/` 预构建随包提交 |

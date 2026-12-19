@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="650" fill="#ffffff"/>
+
+  <!-- 顶栏 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="18.5" font-weight="800" fill="#f8fafc">dsh-context · 架构总览 —— 三投影双影折叠 + 7 面可选接缝驾驶舱</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @712e87ef · 2026-12-19</text>
+
+  <!-- 左列:DSH 宿主与客户端槽位 -->
+  <rect x="24" y="80" width="218" height="278" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="24" y="80" width="218" height="26" rx="10" fill="#2563eb"/>
+  <text x="133" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">DSH 宿主 &amp; 7 面增强壳入口</text>
+  <text x="38" y="126" font-size="11.5" font-weight="700" fill="#0f172a">cordis.patch.yml (单行 bundle)</text>
+  <text x="38" y="143" font-size="10.5" fill="#475569">id: dsh-context · name: dsh-context</text>
+  <text x="38" y="164" font-size="11" font-weight="700" fill="#1d4ed8">Host 接线 (src/host/index.ts:41)</text>
+  <text x="38" y="180" font-size="10.5" fill="#475569">硬注入: sessionProjections (3 投影)</text>
+  <text x="38" y="195" font-size="10.5" fill="#475569">可选: connection.fetch.register (15 POST)</text>
+  <text x="38" y="210" font-size="10.5" fill="#475569">可选: systemPrompt (Prefix/Suffix)</text>
+  <text x="38" y="225" font-size="10.5" fill="#475569">可选: sessionQuery / credentials / account</text>
+  <text x="38" y="248" font-size="11" font-weight="700" fill="#1d4ed8">Client 7 面 (src/client/index.ts)</text>
+  <text x="38" y="264" font-size="10.5" fill="#475569">Context 页签/右栏 · Fleet 编队页签</text>
+  <text x="38" y="279" font-size="10.5" fill="#475569">Context Insights 页 · 会话面板卡(0.2.3+)</text>
+  <text x="38" y="294" font-size="10.5" fill="#475569">消息跳钮(兼单挂载守卫) · /context 弹窗</text>
+  <text x="38" y="309" font-size="10.5" fill="#475569">plugins.bundle.config (configForms)</text>
+  <text x="38" y="330" font-size="10" font-weight="700" fill="#047857">读宿主 useProjection: Pressure/Breakdown/Usage</text>
+  <text x="38" y="346" font-size="10" fill="#475569">无服务→无能力,不挂 pending fiber</text>
+
+  <!-- 左下:镜像税与兼容边界红框 -->
+  <rect x="24" y="376" width="218" height="216" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="24" y="376" width="218" height="26" rx="10" fill="#dc2626"/>
+  <text x="133" y="394" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">镜子税 &amp; 运行时信任边界</text>
+  <text x="38" y="422" font-size="11" font-weight="700" fill="#991b1b">docs/compatibility.md:46-59</text>
+  <text x="38" y="438" font-size="10.5" fill="#7f1d1d">镜像 7 处官方估算/占用率/压缩公式</text>
+  <text x="38" y="453" font-size="10.5" fill="#7f1d1d">上游移动即需重拟合 (diff-fold.ts)</text>
+  <text x="38" y="468" font-size="10.5" fill="#7f1d1d">headline.ts:23-41 四级回退无来源标</text>
+  <text x="38" y="491" font-size="11" font-weight="700" fill="#991b1b">host/attribution.ts:112-161</text>
+  <text x="38" y="507" font-size="10.5" fill="#7f1d1d">包装原始 tools.register 活捉归属</text>
+  <text x="38" y="529" font-size="11" font-weight="700" fill="#991b1b">host/balance.ts:111-130</text>
+  <text x="38" y="545" font-size="10.5" fill="#7f1d1d">调 credentials.resolve 读 DeepSeek Key</text>
+  <text x="38" y="566" font-size="10" font-weight="700" fill="#b91c1c">成本为列表价估算(非账单 · 无节假日表)</text>
+  <text x="38" y="581" font-size="10" fill="#991b1b">React 19 仅人工门禁,未入自动化测试</text>
+
+  <!-- 中列:插件本地 Host + Client (54,764 行 src/) -->
+  <rect x="278" y="80" width="352" height="512" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="278" y="80" width="352" height="26" rx="10" fill="#475569"/>
+  <text x="454" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">插件本地 · src/ 54,764 行 (293 文件 · 仅依赖 zod)</text>
+
+  <!-- 模块1: 三投影 + 版本门禁 -->
+  <rect x="294" y="118" width="320" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="137" font-size="11.5" font-weight="700" fill="#0f172a">src/host/index.ts:48-84 + timeline.ts:405-425</text>
+  <text x="306" y="154" font-size="10.5" fill="#475569">低于 0.2.0-rc.2 切零数据 fallback(探测失败 fail-open)</text>
+  <text x="306" y="170" font-size="10.5" fill="#475569">contextTimeline (v52, head-only) · Headers · Activity(400d)</text>
+  <text x="306" y="183" font-size="10" fill="#64748b">stepIdentity 回填 dshctx- id · 全函数折叠丢弃畸形事件</text>
+
+  <!-- 模块2: 双 DetailShadow + ColdReadGate -->
+  <rect x="294" y="200" width="320" height="74" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="306" y="219" font-size="11.5" font-weight="700" fill="#065f46">detailShadow.ts:10-60 + coldRead.ts:23-76</text>
+  <text x="306" y="236" font-size="10.5" fill="#047857">双内存影: 64 MiB 全量影 + 8 MiB recent 影 (≤8 会话)</text>
+  <text x="306" y="252" font-size="10.5" fill="#047857">串行冷读队列(前台优先,上限 64)+ V8 堆 2/3 水位熔断</text>
+  <text x="306" y="266" font-size="10" fill="#047857">支持完整分页 history / 增删 delta / 命令与文件活动</text>
+
+  <!-- 模块3: 15 条鉴权 POST 路由 -->
+  <rect x="294" y="284" width="320" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="303" font-size="11.5" font-weight="700" fill="#0f172a">connection.ts:22-37 + postRoute.ts:61-72 (15 路由)</text>
+  <text x="306" y="320" font-size="10.5" fill="#475569">全走 connection.fetch.register 继承 DSH 浏览器登录态</text>
+  <text x="306" y="336" font-size="10.5" fill="#475569">detail/facts/delta/history/overview/fleet/balance/recom 等</text>
+
+  <!-- 模块4: 计费与归因 -->
+  <rect x="294" y="356" width="320" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="375" font-size="11.5" font-weight="700" fill="#0f172a">catalog.ts + cost.ts + shared/pricing.ts:21-85</text>
+  <text x="306" y="392" font-size="10.5" fill="#475569">8 级模型名匹配 · DeepSeek 峰时×2 · 固定 CNY=USD/0.15</text>
+  <text x="306" y="408" font-size="10.5" fill="#475569">attribution.ts:105-175 活捉工具包来源 · 区分 MCP/一方/插件</text>
+  <text x="306" y="422" font-size="10" fill="#64748b">promptInjection.ts:35-54 唯一进模型面(仅 Prefix/Suffix)</text>
+
+  <!-- 模块5: 客户端驾驶舱 -->
+  <rect x="294" y="438" width="320" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="306" y="457" font-size="11.5" font-weight="700" fill="#0f172a">Client 驾驶舱: headline.ts + sessionData.ts + fleetView</text>
+  <text x="306" y="474" font-size="10.5" fill="#475569">官方三分类定段 → anchoredParts 等比锚定 + 估算/实测并列</text>
+  <text x="306" y="490" font-size="10.5" fill="#475569">Fleet 仅按 subagent 溯源建树 · 0.2.2+ 自动合成 Team 名单</text>
+  <text x="306" y="504" font-size="10" fill="#64748b">tab.visible=false 暂停订阅 · /context 弹窗 portal 至 body</text>
+
+  <!-- 本地持久化 -->
+  <rect x="294" y="522" width="320" height="56" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="306" y="541" font-size="11" font-weight="700" fill="#334155">本地持久化 (storage.ts:5-12)</text>
+  <text x="306" y="558" font-size="10" fill="#475569">~/.dsh/storages/dsh-context/{price-book.v1.json, recoms.v1.json}</text>
+  <text x="306" y="571" font-size="10" fill="#475569">+ 宿主 session_projcache head 行与总览缓存</text>
+
+  <!-- 右列:外部服务与数据去向 -->
+  <rect x="664" y="80" width="272" height="512" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <rect x="664" y="80" width="272" height="26" rx="10" fill="#d97706"/>
+  <text x="800" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">外部网络端点 (全由 Host 发起)</text>
+
+  <rect x="680" y="120" width="240" height="84" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="692" y="139" font-size="11.5" font-weight="700" fill="#0f172a">models.dev 价格书 (catalog.ts:19)</text>
+  <text x="692" y="156" font-size="10.5" fill="#475569">GET https://models.dev/api.json</text>
+  <text x="692" y="172" font-size="10.5" fill="#475569">1h TTL · 8s 超时 · 30s 失败退避</text>
+  <text x="692" y="188" font-size="10" fill="#92400e">拿走: 无会话数据 · 返回模型公开列表价</text>
+
+  <rect x="680" y="218" width="240" height="92" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="692" y="237" font-size="11.5" font-weight="700" fill="#dc2626">DeepSeek 余额接口 (balance.ts:220)</text>
+  <text x="692" y="254" font-size="10.5" fill="#991b1b">GET &lt;baseUrl&gt;/user/balance</text>
+  <text x="692" y="270" font-size="10.5" fill="#991b1b">携带 Authorization: Bearer &lt;apiKey&gt;</text>
+  <text x="692" y="286" font-size="10.5" fill="#991b1b">另经 ctx.deepseekAccount.getBalance()</text>
+  <text x="692" y="302" font-size="10" fill="#b91c1c">仅在请求余额路由时调用 · 10s 超时</text>
+
+  <rect x="680" y="324" width="240" height="96" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="692" y="343" font-size="11.5" font-weight="700" fill="#dc2626">远端赞助推荐 (recoms.ts:59-70)</text>
+  <text x="692" y="360" font-size="10" fill="#991b1b">cdn.jsdelivr.net/.../dsh-context@main/</text>
+  <text x="692" y="373" font-size="10" fill="#991b1b">data/recoms.json (+ raw.githubusercontent)</text>
+  <text x="692" y="390" font-size="10.5" fill="#991b1b">启动即 warm: true 预热 · 无签名校验</text>
+  <text x="692" y="406" font-size="10" fill="#b91c1c">仅清洗字段与 https: · 失败回落 DeepSeek 卡片</text>
+
+  <rect x="680" y="434" width="240" height="68" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="692" y="453" font-size="11.5" font-weight="700" fill="#0f172a">npm 版本检查 (catalog.ts:14-17)</text>
+  <text x="692" y="470" font-size="10.5" fill="#475569">registry.npmjs.org &amp; npmmirror</text>
+  <text x="692" y="486" font-size="10" fill="#92400e">只读 dsh-context/latest · 无遥测上报</text>
+
+  <rect x="680" y="514" width="240" height="64" rx="8" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="692" y="533" font-size="11.5" font-weight="700" fill="#065f46">生态与扩散 (70 候选)</text>
+  <text x="692" y="550" font-size="10.5" fill="#047857">67 同名(多词根撞名) + 3 描述显式提及</text>
+  <text x="692" y="566" font-size="10" fill="#047857">支持 4 条 DSH 基线(0.2.0~0.3.0-rc.2)</text>
+
+  <!-- 箭头 -->
+  <line x1="242" y1="184" x2="294" y2="154" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <line x1="242" y1="290" x2="294" y2="314" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="245" y="280" font-size="9.5" fill="#2563eb">15 POST</text>
+  <line x1="294" y1="472" x2="242" y2="318" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="242" y1="496" x2="294" y2="400" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+
+  <line x1="614" y1="382" x2="680" y2="164" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="614" y1="316" x2="680" y2="262" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+  <line x1="614" y1="328" x2="680" y2="370" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+  <line x1="614" y1="396" x2="680" y2="466" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- 底部数字条 -->
+  <rect x="24" y="608" width="912" height="30" rx="8" fill="#0f172a"/>
+  <text x="40" y="627" font-size="11.5" fill="#f8fafc" font-weight="700">5,659★ / 278f (2026-12-19 实时 · usage 第1)</text>
+  <text x="330" y="627" font-size="11" fill="#94a3b8">npm: dsh-context@0.97.0 · Apache-2.0 · 扩散 70 候选</text>
+  <text x="636" y="627" font-size="11" fill="#94a3b8">src 54.8k / tests 79.3k · 8 语言</text>
+  <text x="920" y="627" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

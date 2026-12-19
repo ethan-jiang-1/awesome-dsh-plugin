@@ -1,6 +1,6 @@
 # import-export — 会话导入导出
 
-> 把会话搬进来、带出去:聊天记录导入、会话导出。
+> 把会话搬进来、带出去:聊天记录导入、会话导出。数据截止 `edb224dca`(2026-12-19)。
 
 ## 定义
 
@@ -8,16 +8,16 @@
 
 ## 成员(人工确认)
 
-| 条目 | 星标 ⚠ | 说明 | 单卡 |
+| 条目 | 实时声量(2026-12-19) / ⚠ 08-19 边车 | 说明 | 单卡 |
 |------|--------|------|------|
-| Nwflower/dsh-chat-import | 71 | 38 种来源格式 → 可续聊会话;反向导出 4 格式(registry 自称 13 家,落后代码两代) | [01](01-dsh-chat-import.md) ★★★ |
-| whyihaveyou/dsh-suite#plugin-session-export | 42(仓库级) | 458 行单文件,把 **live** session 日志投影成散文 MD/HTML;按事件类型分组,重启后导不出历史 | [02](02-dsh-session-export.md) ★★★ |
+| Nwflower/dsh-chat-import | `348★` / `18,806/月` · ⚠ `71★` | 38 种来源格式 → 可续聊会话;反向导出 4 格式(registry 自称 13 家,落后代码两代) | [01](01-dsh-chat-import.md) ★★★ |
+| whyihaveyou/dsh-suite#plugin-session-export | `71★`*(目录仓) / `202/月` · ⚠ `42★` | 458 行单文件,把 **live** session 日志投影成散文 MD/HTML;重启后导不出历史,0.2.x 丢系统提示 | [02](02-dsh-session-export.md) ★★★ |
 
 ## 立卡条件
 
 ≥300 星,或被 ≥3 个条目引用其格式。
 
-> 本轮破例:71/42 星、都被 0 个条目引用;按"chat-import 的下载量 session 类第一 + session-export 是类内 ⚠ 第三"立卡。门槛未变。
+> 立卡记录:截至 `2026-12-19`,`dsh-chat-import` 已达 **`348★` / npm `18,806/月`**,自然过 300★ 门槛;`plugin-session-export` 作为"补官方导出空格"的薄投影样本保留对照。门槛未变。
 
 ## 生长
 

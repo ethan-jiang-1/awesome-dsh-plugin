@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrEm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+    <marker id="arrAm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="650" fill="#ffffff"/>
+
+  <!-- 顶部标题栏 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#059669"/>
+  <text x="28" y="37" font-size="18.5" font-weight="800" fill="#f8fafc">superagent-bridge-source · 一图总览 —— 零上游代码注册 SourceKind，业务事件转待审提案</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#34d399" font-weight="700">★★★ @aea7744e · 2026-12-19</text>
+
+  <text x="28" y="76" font-size="10.5" fill="#64748b">左 = DSH 宿主与 dsh-superagent 运行契约 · 中 = 本地插件（2 文件 572 行 JS，零 import 上游）· 右 = 外部 Bridge v1 业务系统 · 红虚线 = 信任与契约边界</text>
+
+  <!-- ① 左列：DSH 宿主 + superagent 契约 -->
+  <rect x="28" y="88" width="252" height="408" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="88" width="252" height="26" rx="10" fill="#2563eb"/>
+  <text x="154" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">DSH 宿主与 superagent 契约</text>
+
+  <rect x="42" y="126" width="224" height="74" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="52" y="144" font-size="11" font-weight="700" fill="#1e3a8a">入口 · cordis.patch.yml:6-8</text>
+  <text x="52" y="160" font-size="9.8" fill="#334155">insert id: superagent-bridge-source</text>
+  <text x="52" y="175" font-size="9.8" fill="#475569">export inject = []（index.js:13）</text>
+  <text x="52" y="190" font-size="9.5" fill="#64748b">无 HTTP 路由 · 无工具 · 不接 dsh-im</text>
+
+  <rect x="42" y="210" width="224" height="126" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="52" y="228" font-size="11" font-weight="700" fill="#1e3a8a">ctx.orchestrator（SourceHost）</text>
+  <text x="52" y="245" font-size="9.8" fill="#334155">sources.register(kind) 注册 bridge</text>
+  <text x="52" y="260" font-size="9.8" fill="#334155">ready / configured() 门控（setup 后）</text>
+  <text x="52" y="275" font-size="9.8" fill="#334155">receive(Trigger) + threads.describe()</text>
+  <text x="52" y="290" font-size="9.8" fill="#334155">Store KV: bridge-cursor:&lt;system&gt;</text>
+  <text x="52" y="305" font-size="9.8" fill="#334155">原生面板绘制 Sources/Eval 表单</text>
+  <text x="52" y="324" font-size="9.5" fill="#059669" font-weight="600">Outbox 退避重试 → channel.send()</text>
+
+  <rect x="42" y="346" width="224" height="66" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="52" y="364" font-size="11" font-weight="700" fill="#1e3a8a">Executor 环境变量（无凭据）</text>
+  <text x="52" y="380" font-size="9.5" fill="#334155">DSH_SUPERAGENT_BRIDGE_SYSTEM</text>
+  <text x="52" y="394" font-size="9.5" fill="#334155">_EVENT_ID / _EVENT_TYPE / _SUBJECT</text>
+  <text x="52" y="406" font-size="9" fill="#64748b">（kind.js:313-330；不含令牌）</text>
+
+  <rect x="42" y="422" width="224" height="62" rx="8" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="52" y="440" font-size="10.8" font-weight="700" fill="#166534">凭据留在 DSH 侧（watchRegistry）</text>
+  <text x="52" y="456" font-size="9.6" fill="#334155">优先 ctx.bridgeApps，缺省 config.applications</text>
+  <text x="52" y="472" font-size="9.4" fill="#475569">serviceTokenEnv 仅进程内存按次读</text>
+
+  <!-- ② 中列：本地插件模块 -->
+  <rect x="316" y="88" width="324" height="408" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="316" y="88" width="324" height="26" rx="10" fill="#475569"/>
+  <text x="478" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">插件本地 · 572 行 JS（零 import dsh-superagent）</text>
+
+  <rect x="330" y="126" width="296" height="82" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="342" y="144" font-size="11" font-weight="700" fill="#0f172a">src/index.js:27-86 · apply &amp; attach</text>
+  <text x="342" y="160" font-size="9.8" fill="#334155">whenServices(ctx, ['orchestrator']) 响应挂载（:54-58）</text>
+  <text x="342" y="175" font-size="9.8" fill="#334155">无服务按 notice(30s) 记一次日志并空闲（:43-52）</text>
+  <text x="342" y="190" font-size="9.8" fill="#475569">watch().catch 转 health error 防炸进程（:78-80）</text>
+  <text x="342" y="203" font-size="9.2" fill="#64748b">卸载：abort → await running → unregister（:81-85）</text>
+
+  <rect x="330" y="218" width="296" height="86" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="342" y="236" font-size="11" font-weight="700" fill="#0f172a">src/index.js:89-180 · watch / pollRound / pollSystem</text>
+  <text x="342" y="252" font-size="9.8" fill="#334155">每 pollSeconds(30s) 轮询；单系统报错不阻断他系统</text>
+  <text x="342" y="267" font-size="9.8" fill="#334155">每轮 ≤ MAX_PAGES_PER_ROUND(10) 页（:17,:156）</text>
+  <text x="342" y="282" font-size="9.8" fill="#059669" font-weight="600">整页 receive 完才推进游标 Math.max(after, nextAfter)</text>
+  <text x="342" y="297" font-size="9.4" fill="#475569">failuresBeforeError(3) 连续失败才标 health error（:106）</text>
+
+  <rect x="330" y="314" width="296" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="342" y="332" font-size="11" font-weight="700" fill="#0f172a">src/kind.js:32-332 · createBridgeKind（鸭子类型）</text>
+  <text x="342" y="348" font-size="9.8" fill="#334155">手写 schemaOf(parse/safeParse) 零 zod 依赖（:38-49）</text>
+  <text x="342" y="363" font-size="9.8" fill="#334155">Trigger id = sha256(['bridge',sys,eid])×32 幂等去重（:32-34）</text>
+  <text x="342" y="378" font-size="9.8" fill="#334155">Thread = &lt;sys&gt;:&lt;aggType&gt;:&lt;aggId&gt; · Actor = &lt;sys&gt;:&lt;uid&gt;</text>
+  <text x="342" y="393" font-size="9.8" fill="#475569">scope 滤 unlisted / internal_event（:272-278）</text>
+
+  <rect x="330" y="416" width="296" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="342" y="434" font-size="11" font-weight="700" fill="#0f172a">src/kind.js:346-372 · sendProposal + dsh-core</text>
+  <text x="342" y="450" font-size="9.8" fill="#334155">截断 MAX_REPLY_CHARS(4000)；注 x-service-token + traceparent</text>
+  <text x="342" y="465" font-size="9.8" fill="#059669" font-weight="600">2xx/409 → sent · 404/410/422 → gone · 其它抛错重试</text>
+  <text x="342" y="478" font-size="9.2" fill="#64748b">api-client.js:176-182 校验响应头 bridge-protocol: 1</text>
+
+  <!-- ③ 右列：外部 Bridge v1 业务系统 -->
+  <rect x="676" y="88" width="256" height="408" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="676" y="88" width="256" height="26" rx="10" fill="#d97706"/>
+  <text x="804" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">外部 Bridge v1 业务系统</text>
+
+  <rect x="690" y="126" width="228" height="100" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="702" y="144" font-size="11" font-weight="700" fill="#92400e">事件读取（只读 · 服务令牌）</text>
+  <text x="702" y="161" font-size="9.8" fill="#0f172a" font-weight="600">GET /bridge/v1/events?after=&amp;limit=</text>
+  <text x="702" y="177" font-size="9.6" fill="#475569">返回严格递增 events[] + nextAfter</text>
+  <text x="702" y="192" font-size="9.6" fill="#475569">payload 仅白名单字段（ID/状态/日期，无 PII）</text>
+  <text x="702" y="208" font-size="9.5" fill="#64748b">可选 GET manifestUrl 取中文名、链接与 internal</text>
+
+  <rect x="690" y="242" width="228" height="114" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="702" y="260" font-size="11" font-weight="700" fill="#92400e">提案写回（唯一写操作）</text>
+  <text x="702" y="277" font-size="9.8" fill="#0f172a" font-weight="600">POST /bridge/v1/proposals</text>
+  <text x="702" y="293" font-size="9.6" fill="#475569">kind: agent_note（可配 replyKind）</text>
+  <text x="702" y="308" font-size="9.6" fill="#475569">含 subjectType/Id、eventId、messageId、text</text>
+  <text x="702" y="324" font-size="9.6" fill="#059669" font-weight="600">重复 messageId 必回 HTTP 409 保证幂等</text>
+  <text x="702" y="340" font-size="9.4" fill="#64748b">从不调用 approve / reject / decide / pay</text>
+
+  <rect x="690" y="372" width="228" height="108" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="702" y="390" font-size="11" font-weight="700" fill="#92400e">人工决策终点（唯一事实源）</text>
+  <text x="702" y="407" font-size="9.8" fill="#334155">提案默认 pending_review 挂在业务对象上</text>
+  <text x="702" y="423" font-size="9.8" fill="#334155">审批人于业务系统界面 accepted / rejected</text>
+  <text x="702" y="439" font-size="9.6" fill="#475569">显式请求会先落一条 acknowledgement 提案</text>
+  <text x="702" y="456" font-size="9.4" fill="#64748b">IM 推人由其它 bridge-notify 插件负责</text>
+
+  <!-- 箭头：左 ↔ 中 -->
+  <line x1="280" y1="245" x2="316" y2="175" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <line x1="316" y1="265" x2="280" y2="275" stroke="#059669" stroke-width="1.6" marker-end="url(#arrEm)"/>
+  <line x1="280" y1="315" x2="316" y2="445" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 箭头：中 ↔ 右 -->
+  <line x1="676" y1="185" x2="640" y2="255" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrAm)"/>
+  <text x="658" y="168" text-anchor="middle" font-size="9" fill="#92400e">GET events</text>
+  <line x1="640" y1="450" x2="676" y2="305" stroke="#059669" stroke-width="1.6" marker-end="url(#arrEm)"/>
+  <text x="658" y="392" text-anchor="middle" font-size="9" fill="#059669">POST</text>
+  <text x="658" y="403" text-anchor="middle" font-size="9" fill="#059669">proposals</text>
+
+  <!-- ④ 红色虚线信任与结构性代价边界 -->
+  <rect x="28" y="510" width="904" height="90" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="44" y="529" font-size="11.5" fill="#dc2626" font-weight="700">信任边界与结构性代价（源码与实测核验）</text>
+  <text x="44" y="547" font-size="10" fill="#7f1d1d">1. 无版本化运行时契约：零 import 上游 → 无编译期类型校验；上游改 SourceKind 字段或 key() 哈希即运行期失效（注册失败仅记日志返回空 disposer，index.js:69-74）。</text>
+  <text x="44" y="564" font-size="10" fill="#7f1d1d">2. Worker OS 完全权限：虽不注入服务令牌，但 worker 以操作者 OS 用户 danger-full-access 运行（实测读取了 cordis.patch.yml 并无令牌调业务服）→ 令牌严禁落盘，需独立 OS 账号。</text>
+  <text x="44" y="581" font-size="10" fill="#7f1d1d">3. 前置与留白：强依赖 POSIX + superagent GitHub setup（否则永停 setupPending）；默认代码仓 prompt 须手改 scope 否则 explicit 也被 ignore；不含 Executor 业务工具与 threadContext。</text>
+
+  <!-- ⑤ 底部深色数字条 -->
+  <rect x="28" y="610" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="630" font-size="11.8" fill="#f8fafc" font-weight="700">3★ / 3 forks / 6 issues（主仓, 12-19 实测）</text>
+  <text x="304" y="630" font-size="11.2" fill="#94a3b8">npm 0.1.0（12-03）· 月下载 429（11-19~12-18）</text>
+  <text x="580" y="630" font-size="11" fill="#94a3b8">Apache-2.0 · 2 文件 572 行 · 615 行测试</text>
+  <text x="916" y="630" text-anchor="end" font-size="11" fill="#34d399" font-weight="700">证据 ★★★</text>
+</svg>

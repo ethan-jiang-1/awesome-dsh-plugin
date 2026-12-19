@@ -6,13 +6,13 @@ repo: omdsh-dev/dsh-genui
 commit: 382a4a6149c0f7c0926104d4e49d1d0805aa9e00
 evidence: 3
 status: active
-asof: 2026-11-27
+asof: 2026-12-19
 ---
 
 # dsh-genui — 模型写 `dsh-ui` JSON 围栏,宿主页面里挂 React 树
 
 > 证据等级:★★★(源码级;`omdsh-dev/dsh-genui@382a4a6149c0f7c0926104d4e49d1d0805aa9e00`,2026-11-18)。
-> 数据截止 `8f1a1800e`(2026-11-25)。⚠ 边车星标 224 为 2026-08-19 历史采样;实时快照见 [`_data/health.md`](../../_data/health.md)。
+> 数据截止 `edb224dca`(2026-12-19)。⚠ 边车星标 224 为 2026-08-19 历史采样;实时快照(2026-12-19):**1,172★ / 60,443 月下载**(见 [`_data/health.md`](../../_data/health.md))。
 
 ![一图总览](01-genui.svg)
 
@@ -32,7 +32,7 @@ asof: 2026-11-27
 
 - **能算清的**:
   - **组件覆盖与容错可核**:内置 **60 个组件类型**、27 种 diagram kind、14 个 ECharts preset;每轮系统提示固定压在 ≤1,600 字符(组件字典走 64 KB skill 按需加载);流式闭合首节点即出图,单个坏组件被 `partialRepairGenuiSpec` 丢弃而不毁整块 UI,根不可修时回退原始代码块。
-  - **纯原生高活跃 + 真实生态伴生**:仓库专为 DSH 创建(2026-08-09 首提交,无母项目分账),822 提交 / 161 份测试 spec / 28,655 行测试;实时星标与月下载见 [`_data/health.md`](../../_data/health.md);全库排除 11 条 `genuine` 假阳性后有 **3 个明确依赖/伴生插件**(`dsh-genui-scope`、`dsh-status-card`、`dsh-learning-mode`)与 4 个互操作提及。
+  - **纯原生高活跃 + 真实生态伴生**:仓库专为 DSH 创建(2026-08-09 首提交,无母项目分账),822 提交 / 161 份测试 spec / 28,655 行测试;实时 **1,172★ / 60,443 月下载**(2026-12-19,见 [`_data/health.md`](../../_data/health.md));0009 `delta.py` ③b 共 **30 个第三方候选**(5 同名 + 25 描述,本轮新增同名 `liuxing7954/dsh-plugin-genui`;11-18 人工逐条核验中 10 条非假阳性含 3 个明确依赖/伴生插件 `dsh-genui-scope`/`dsh-status-card`/`dsh-learning-mode`)。
 - **只是预期(推断)**:本地优先的表单/测验/筛选与回合尾自动修正(`fence-feedback`,每回合硬顶 2 次)可能减少多轮纯文本来回确认,但真实 token 成本增量(“1 次 skill + 1 次验证 + 1 次正文”)与点击转化未做生产量化。
 
 ## 一屏事实
@@ -40,12 +40,12 @@ asof: 2026-11-27
 | 项 | 值 |
 |----|-----|
 | 条目 | `omdsh-dev/dsh-genui`([registry](../../../data/plugins/omdsh-dev__dsh-genui.yml)) |
-| 类目 | ui([census](../../ecosystem/census.py) 2351 条 / 全表 11 744 条) |
-| 子分类 | `inline-genui`([本册](./README.md));成员表里另外两条 ⚠ 180 / 41,本卡按 2026-11-18 读数值是本子分类唯一已知千星 |
+| 类目 | ui([census](../../ecosystem/census.py),0009 基线 3,274 条 / 全表 16,390 条) |
+| 子分类 | `inline-genui`([本册](./README.md)) |
 | 自述 | 回复内联的可交互 UI:布局、图表、表单、测验、mermaid、3D,以及动作回传模型的循环(registry `description`) |
-| 星标 ⚠ | **224**(2026-08-19 冻结采样);**2026-11-18 读数 1014**(编排者当日 GitHub API;本卡复核为 1015,同一日波动) |
-| 下载 ⚠ | 边车无记录(2026-08-19 采样缺口,不写成 0) |
-| 扩散 | **3 个依赖/伴生 + 3 个同类独立实现 + 4 个互操作提及 = 10 个第三方条目**;原始 `grep -ril 'genui' data/plugins/` 22 条,其中 11 条是 `genuine/genuinely` 子串假阳性。逐条分类与命令见「为什么它突出」和末节 |
+| 星标 | ⚠ **224**(2026-08-19 冻结采样);实时 **1,172★**(2026-12-19 live 快照;11-18 初查 1,014) |
+| npm 月下载 | ⚠ 边车无记录(2026-08-19 采样缺口);实时 **60,443/月**(2026-12-19 live 快照,`@changfenhuang/dsh-genui`) |
+| 扩散 | 0009 `delta.py` ③b **30 个第三方候选**(5 同名 + 25 描述,本轮新增同名 `liuxing7954/dsh-plugin-genui`;11-18 初查口径 22 条原始命中排除 11 条 `genuine` 假阳性后得 3 依赖/伴生 + 3 同类独立 + 4 互操作提及 = 10 条) |
 | 仓库 commit | `382a4a6149c0f7c0926104d4e49d1d0805aa9e00`(2026-11-18,`main`,merge PR #451);822 个提交 / 32 个 tag / v0.16.0 |
 | 仓库时间线 | GitHub `created_at` 2026-08-13;最早提交 2026-08-09;首屏采样时仓库只有 6 天 |
 | 包形态 | npm `@changfenhuang/dsh-genui@0.16.0`;`dsh.bundle.patch` → `cordis.patch.yml` + `dsh.client.platform=web`;一份包同时是 node 插件、浏览器渲染器、`SKILL.md` 与懒加载资产宿主 |

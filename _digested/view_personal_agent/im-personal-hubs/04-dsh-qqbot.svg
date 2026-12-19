@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <!-- 顶栏 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#0ea5e9"/>
+  <text x="28" y="37" font-size="18.5" font-weight="800" fill="#f8fafc">tencent-connect/dsh-qqbot · 一图总览 —— 官方扫码绑定 + 12 段中间件 + 跨版适配</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#38bdf8" font-weight="700">★★★ @0f84f1f5 · 2026-12-19</text>
+
+  <!-- 左列: DSH 宿主入口 + 前端 5 席位 -->
+  <rect x="28" y="84" width="222" height="226" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="84" width="222" height="26" rx="10" fill="#2563eb"/>
+  <text x="139" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">DSH 宿主(0.2.0-rc.2→0.3.0-rc.1)</text>
+  <text x="42" y="128" font-size="10.2" fill="#0f172a" font-weight="700">cordis.patch.yml:13-27 → im-qqbot</text>
+  <text x="40" y="144" font-size="9.4" fill="#475569">硬注入: inject=['agents'](index.ts:19)</text>
+  <text x="42" y="159" font-size="9.8" fill="#475569">无凭据时不 await 扫码,不卡宿主启动</text>
+  <text x="42" y="177" font-size="10" fill="#1d4ed8" font-weight="700">共享通道 RPC(rpc-carrier.ts:70-118)</text>
+  <text x="42" y="192" font-size="9.6" fill="#475569">ctx.connection.fetch /api/dsh-qqbot/*</text>
+  <text x="42" y="206" font-size="9.6" fill="#475569">bind / account / config 复用宿主鉴权</text>
+  <text x="42" y="224" font-size="10" fill="#1d4ed8" font-weight="700">前端 5 席位(client/seats.ts:30-97)</text>
+  <text x="42" y="239" font-size="9.6" fill="#475569">settings.section + icon · 右侧绑定 Tab</text>
+  <text x="40" y="253" font-size="9.2" fill="#475569">main · sidebar.panellist · detail 页</text>
+  <text x="42" y="273" font-size="9.6" fill="#0f172a" font-weight="600">事件与工具面(bootstrap.ts:137-212)</text>
+  <text x="42" y="288" font-size="9.5" fill="#475569">session/event · assistant-stream ·</text>
+  <text x="42" y="301" font-size="9.5" fill="#475569">approval/user-questions 瀑布 · 2 工具</text>
+
+  <!-- 左下: 落盘与 HMR 闭环 -->
+  <rect x="28" y="324" width="222" height="102" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="28" y="324" width="222" height="24" rx="10" fill="#16a34a"/>
+  <text x="139" y="340" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">Profile 写盘与 HMR 闭环</text>
+  <text x="42" y="362" font-size="9.8" fill="#166534" font-weight="700">setup/persist.ts:109-197,306-330</text>
+  <text x="40" y="377" font-size="9.2" fill="#475569">yaml AST 改 cordis.patch.yml(保 !!js)</text>
+  <text x="40" y="391" font-size="9.2" fill="#475569">0o600 原子 rename + 读回校验 → HMR</text>
+  <text x="42" y="405" font-size="9.6" fill="#475569">~/.dsh-qqbot/ 存 model-prefs 与配对码</text>
+  <text x="42" y="419" font-size="9.5" fill="#166534">扫码成功自动把 c2cMode 切白名单(:277)</text>
+
+  <!-- 中列: 本地核心模块 -->
+  <rect x="278" y="84" width="380" height="342" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="278" y="84" width="380" height="26" rx="10" fill="#475569"/>
+  <text x="468" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">dsh-qqbot 本地核心(118 文件 · 14,932 行 TS)</text>
+
+  <rect x="292" y="118" width="352" height="62" rx="8" fill="#ffffff" stroke="#0ea5e9"/>
+  <text x="304" y="135" font-size="11" font-weight="700" fill="#0369a1">12 段洋葱中间件 · gateway/middleware-setup.ts:38-148</text>
+  <text x="304" y="150" font-size="9.7" fill="#475569">errorHandler→filter→配对码加白(先于门禁)→accessPolicy→</text>
+  <text x="304" y="164" font-size="9.7" fill="#475569">historyBuffer(先于@门控)→mention→sanitize→限流→命令→</text>
+  <text x="304" y="176" font-size="9.7" fill="#475569">questionAnswer→queue/steer→typing→quote→附件→envelope</text>
+
+  <rect x="292" y="186" width="352" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="302" y="203" font-size="10.2" font-weight="700" fill="#0f172a">SessionManager + HostAdapter · session / adapter.ts</text>
+  <text x="302" y="218" font-size="9.5" fill="#475569">UUID 会话(兼容旧 SHA-256) + singleflight + 写句柄释放等待(≤5s)</text>
+  <text x="302" y="232" font-size="9.5" fill="#475569">HostAdapter(:181-318) 探测 snapshotEvents / buildForkSeed / 归档</text>
+
+  <rect x="292" y="250" width="352" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="302" y="267" font-size="10.2" font-weight="700" fill="#0f172a">审批与提问双瀑布 · approval / question-channel.ts</text>
+  <text x="302" y="282" font-size="9.3" fill="#475569">approval/request: 8 位 nonce 双按钮(无 allow-always),fail-closed</text>
+  <text x="302" y="296" font-size="9.5" fill="#475569">user-questions/request: 与 Web 端竞态先答先赢,逐题推进</text>
+
+  <rect x="292" y="312" width="352" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="302" y="329" font-size="10.3" font-weight="700" fill="#0f172a">安全文件发送与识图 · send-file-tool / send-media.ts</text>
+  <text x="302" y="344" font-size="9.3" fill="#475569">qqbot_send_file 锁当前会话;realishPath realpathSync 防符号链接逃逸</text>
+  <text x="302" y="357" font-size="9.5" fill="#475569">qqbot_describe_image 默认关闭,需另配多模态 llm-pi-ai</text>
+
+  <rect x="292" y="370" width="352" height="46" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="302" y="387" font-size="10" font-weight="700" fill="#92400e">配对邀请与被动限额 · pairing-service.ts / bootstrap.ts:106</text>
+  <text x="302" y="402" font-size="9.2" fill="#92400e">randomBytes(4) 10 分钟配对码 + 撤销围栏;ReplyLimiter(4) 降级主动推</text>
+
+  <!-- 右列: QQ 官方平台与 SDK -->
+  <rect x="686" y="84" width="246" height="342" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="686" y="84" width="246" height="26" rx="10" fill="#d97706"/>
+  <text x="809" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">腾讯 QQ 开放平台(官方直连)</text>
+
+  <rect x="700" y="118" width="218" height="92" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="712" y="135" font-size="10.5" font-weight="700" fill="#0f172a">@tencent-connect/qqbot-connector</text>
+  <text x="712" y="151" font-size="9.7" fill="#475569">binding-service.ts:9,50-154</text>
+  <text x="712" y="166" font-size="9.7" fill="#475569">一次扫码发证:宿主内轮询换取</text>
+  <text x="712" y="180" font-size="9.7" fill="#475569">appId + appSecret + userOpenid</text>
+  <text x="712" y="196" font-size="9.5" fill="#166534">appSecret 解密后不出宿主进程</text>
+
+  <rect x="700" y="218" width="218" height="106" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="712" y="235" font-size="10.5" font-weight="700" fill="#0f172a">@tencent-connect/qqbot-nodejs</text>
+  <text x="712" y="251" font-size="9.7" fill="#475569">WebSocket → api.bot.qq.com</text>
+  <text x="712" y="266" font-size="9.7" fill="#475569">· 私聊(C2C): 流式回复 + 输入态</text>
+  <text x="712" y="280" font-size="9.7" fill="#475569">· 群聊(Group): @触发,永不流式</text>
+  <text x="712" y="294" font-size="9.7" fill="#475569">· 互动事件: 按钮点击先 ack 后处理</text>
+  <text x="712" y="308" font-size="9.7" fill="#475569">· 单条 ≤4,500 字分段;图/视/语/文件</text>
+
+  <rect x="700" y="332" width="218" height="84" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="712" y="349" font-size="10" font-weight="700" fill="#0f172a">社区生态衍生(edb224dca)</text>
+  <text x="712" y="365" font-size="9.6" fill="#475569">16 命中 → 10 条真衍生/依赖:</text>
+  <text x="712" y="379" font-size="9.6" fill="#475569">· 6 伴生/补丁扩展(群闸门/气泡/热搜)</text>
+  <text x="712" y="393" font-size="9.6" fill="#475569">· 3 显式 fork + 1 fork 整合包</text>
+  <text x="712" y="407" font-size="9.3" fill="#64748b">无 ctx.provide,扩展多靠改源码/fork</text>
+
+  <!-- 连接箭头 -->
+  <line x1="250" y1="165" x2="278" y2="165" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <line x1="278" y1="365" x2="250" y2="365" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arrGreen)"/>
+  <line x1="658" y1="180" x2="686" y2="180" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="686" y1="260" x2="658" y2="260" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 底部红框: 信任边界与源码实锤代价 -->
+  <rect x="28" y="440" width="904" height="136" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="44" y="461" font-size="12" font-weight="700" fill="#dc2626">信任边界与源码实锤代价(安全复核必看)</text>
+
+  <text x="44" y="481" font-size="10.2" fill="#7f1d1d" font-weight="600">1. Schema 出厂开放 + 扫码不锁群(config.ts:127-159 · persist.ts:276-286):</text>
+  <text x="58" y="496" font-size="9.8" fill="#7f1d1d">c2cMode / groupMode / commandMode 默认全为 open;扫码绑定仅将 c2cMode 切为扫码者白名单,群聊仍保持 open(仅靠 @bot 门控)。</text>
+
+  <text x="44" y="514" font-size="10.2" fill="#7f1d1d" font-weight="600">2. 审批按钮校验范围(approval-channel.ts:204-209) + 明文凭据写盘(persist.ts:322-323):</text>
+  <text x="58" y="529" font-size="9.8" fill="#7f1d1d">仅当启动期 config.access.c2cMode==='allowlist' 时才校验点击者身份,open 模式下群内任何人可点「允许一次」;appSecret 明文存 cordis.patch.yml(0o600)。</text>
+
+  <text x="44" y="547" font-size="10.2" fill="#7f1d1d" font-weight="600">3. 无 ctx.provide 扩展槽 + 0.3.0-rc.1 席位待运行时验收(package.json:263):</text>
+  <text x="58" y="562" font-size="9.8" fill="#7f1d1d">未暴露跨插件服务接口导致社区扩展被迫打源码补丁或 fork;0.3.0-rc.1 下席位界面与 /compact 解析仍标明待运行时验收。</text>
+
+  <!-- 底部深色数字条 -->
+  <rect x="28" y="592" width="904" height="32" rx="8" fill="#0f172a"/>
+  <text x="44" y="612" font-size="12" fill="#f8fafc" font-weight="700">688★ / 89f(2026-12-19) · npm 32,025/月(Sync 0009 新星 #1)</text>
+  <text x="424" y="612" font-size="11.2" fill="#94a3b8">MIT · v0.5.6 · 腾讯官方 · 16 命中(10 衍生/扩展)</text>
+  <text x="730" y="612" font-size="11" fill="#94a3b8">63 测试 · 1.07 万行</text>
+  <text x="916" y="612" text-anchor="end" font-size="11" fill="#38bdf8" font-weight="700">证据 ★★★</text>
+</svg>

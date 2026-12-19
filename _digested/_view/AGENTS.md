@@ -18,8 +18,8 @@
 
 1. `python3 ../ecosystem/census.py` — 全量分布与标签。
 2. `python3 ../ecosystem/delta.py <old-ref> <new-ref>` — 两期差异:新增/删除、类目热度、锚候选、模仿信号(③b 候选分层)、标签增长(①b)。
-3. `python3 ../ecosystem/live_probe.py --asof YYYY-MM-DD` + `python3 ../ecosystem/radar_probe.py --delta <old-ref> <new-ref> --asof YYYY-MM-DD` — 刷 46+ 卡实时快照与本期新增雷达。
-4. `python3 ../ecosystem/view_data.py` — 把卡片 frontmatter + 最新 live 快照汇成 `_data/`;领域册锚表/健康表从这里取数。
+3. `python3 ../ecosystem/live_probe.py --asof YYYY-MM-DD` + `python3 ../ecosystem/radar_probe.py --delta <old-ref> <new-ref> --asof YYYY-MM-DD` — 刷全量领域册单卡(现 9 册 74 卡)实时快照与本期新增雷达。
+4. `python3 ../ecosystem/view_data.py` + `python3 ./svggen.py` — 把卡片 frontmatter + 最新 live 快照汇成 `_data/` 并同步再生各领域册 `plugin-map.svg`;领域册锚表/健康表从 `_data/` 取数。
 5. 按上表**整页重写** `01/02/03`;`04-leverage.md` 仅在新增重要机制卡或 `_leverage/` 更新时增量刷新;`README.md` 只在立册或规则变化时改。
 6. 领域册的快照数字同步刷新(见各册 `AGENTS.md`)。
 

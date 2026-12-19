@@ -1,6 +1,6 @@
 # external-engine — 挂外部引擎
 
-> 工作流逻辑在外面,插件是配置与桥接:经 MCP 挂载、按预设驱动。
+> 工作流逻辑在外面,插件是配置与桥接:经 MCP 挂载、按预设驱动。数据截止 `edb224dca`(2026-12-19)。
 
 ## 定义
 
@@ -8,20 +8,20 @@
 
 ## 成员(人工确认)
 
-| 条目 | 星标 ⚠ | 说明 | 第三方提及 |
-|------|--------|------|-----------|
-| Q00/ouroboros#integrations/dsh-plugin | 5565 | 纯配置包,MCP 挂载 36 个工具([01-ouroboros](01-ouroboros.md) ★★★) | **0** |
-| tong-io/tongflow#dsh-tongflow | 860 | 影视流水线;1 039 行 dsh 适配 + 内联 Studio,自带会话视图 tab([02-tongflow](02-tongflow.md) ★★★) | 0 |
-| btspoony/mstar-harness#dsh | 49 | 技能驱动的 harness/loop 工程 | 0 |
+| 条目 | 实时声量(2026-12-19) / ⚠ 08-19 边车 | 说明 | 第三方提及(`edb224dca`) | 单卡 |
+|------|--------|------|-----------|------|
+| Q00/ouroboros#integrations/dsh-plugin | `6,450★`*(主仓) / 未发 npm · ⚠ `5,565★` | 纯配置包(有效 24 行 YAML),MCP 挂载 36 个工具 | **0** | [01-ouroboros](01-ouroboros.md) ★★★ |
+| tong-io/tongflow#dsh-tongflow | `976★`*(主仓) / `2,514/月` · ⚠ `860★` | 影视流水线;1,039 行 dsh 适配 + 内联 Studio,自带会话视图 tab | **0** | [02-tongflow](02-tongflow.md) ★★★ |
+| btspoony/mstar-harness#dsh | — · ⚠ `49★` | 技能驱动的 harness/loop 工程 | 0 | — |
 
 ## 立卡条件
 
 ≥3 个第三方衍生,或被 ≥5 个条目点名。
 
-> 本轮破例:两个已立卡样本的第三方提及都是 0;按"类内头部 + 形态样本"立卡,门槛未变。ouroboros 是纯配置,接得最薄;tongflow 有 1 039 行可抄,但执行仍在外部 Python 引擎。
+> 立卡记录:两个已立卡样本的第三方提及都是 0;按"类内头部 + 形态样本"破例立卡,门槛未变。ouroboros 是纯配置,接得最薄;tongflow 有 1,039 行可抄,但执行仍在外部 Python 引擎。
 
 ## 生长
 
 **本分支是"声量高、扩散零"的集中地**:ouroboros 类内星标第一却零衍生,原因是形态特殊(依赖外部引擎,他人复制不了)。写卡必须回答"影响力归谁"。
 
-第二个样本把"薄"拆成两种:**ouroboros 的 DSH 面 0 行可抄,tongflow 的 DSH 面 1 039 行可抄但离开外部引擎即无用**。共同点是影响力应记在主项目名下——前者的星标属于一个支持 15 个 runtime 的引擎,后者属于一个影视生产工具;DSH 适配层都只是最外层。若某天出现第一个衍生,说明外部引擎开始被当作标准。
+第二个样本把"薄"拆成两种:**ouroboros 的 DSH 面 0 行可抄,tongflow 的 DSH 面 1,039 行可抄但离开外部引擎即无用**。共同点是影响力应记在主项目名下——前者的星标属于一个支持 15 个 runtime 的引擎,后者属于一个影视生产工具;DSH 适配层都只是最外层。0009 增量雷达中又有 `TheAceTeam/AceHarness#dsh-aceharness`(`102★` `pre-dsh-host`)等外部项目补齐 DSH 接入;若某天出现第一个衍生,才说明外部引擎开始被当作标准。

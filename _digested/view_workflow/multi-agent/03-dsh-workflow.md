@@ -6,27 +6,48 @@ repo: omdsh-dev/dsh_workflow
 commit: 44b83c182aa02d1be8a0803e8446cb495f93cd8f
 evidence: 3
 status: watch
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh_workflow — workflow 不是 DAG 而是 QuickJS 里的 JS 程序，「可恢复」靠内容寻址的 effect cache 回放
 
 > 证据等级:★★★(源码级;`omdsh-dev/dsh_workflow@44b83c182aa02d1be8a0803e8446cb495f93cd8f`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 82 为 2026-08-19 历史采样;该 URL 在下载边车里无记录(采样缺口,不是零下载)。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`160★`(纯 DSH 仓,pushed `2026-11-22`)/ npm 未发布(`—`,404);⚠ 边车 `82★`(2026-08-19 历史采样,下载无记录),见 [`_data/health.md`](../../_data/health.md)。
 
 ![dsh_workflow 一图总览:QuickJS capsule + 内容寻址 effect cache 回放](03-dsh-workflow.svg)
+
+## 它替谁解决什么问题
+
+**想让模型按需求即时生成可审查、可保存版本、可并发调度多个子代理且在失败重跑时不必重复烧掉已完成步骤 token 的高级开发者,以及研究「代码即工作流 + QuickJS 沙箱 + 内容寻址结果回放」架构范式的编排插件作者。** 现在的笨办法是用静态 JSON/YAML DAG 描述工作流(稍微带点条件分支或动态循环就写不下去),或者让 agent 直接用 Node `eval` 跑生成脚本(既没有独立堆内存/确定性限制,中途失败也只能从第 1 步全量重来)。
+
+`dsh_workflow` 把工作流做成 QuickJS 独立堆里执行的 `async function run(wf, args)` capsule 程序,通过 JSON-only 桥调 DSH 原生 subagent,并用按源/配置/输入哈希寻址的 `results/` effect cache 实现重跑命中回放。**但 `main` 分支停留在 `0.1.2` 且面向旧版宿主 `toolFilter` 能力,当前在 DSH `0.2.x` 上需改造后使用,主要作为恢复与沙箱机制参考样本。**
+
+## 适用面:谁该用、谁别用
+
+- **适合**:正在设计多 Agent 编排引擎或受限脚本沙箱的插件作者(参考其 QuickJS 独立堆、确定性守卫、`resumeFromRunId` 内容寻址缓存与 `ctx.dynamicWorkflows` 三类扩展 adapter),或愿意自行切 tag 并适配 `0.2.x` `SubagentCapabilities` 差异的开发者。
+- **不适合**:
+  - **在当前 DSH `0.2.x` 上寻求开箱即用**的用户(`main` 停在 `0.1.2` 硬编码 `0.0.1-rc.2` peer,npm 未发布 404,且 `0.2.1-rc.5` 的 `SubagentCapabilities` 已移除 `toolFilter`,两个内建 `readOnly: true` workflow 与 `/workflow create` 预期在首个子代理前即 fail-closed 报错);
+  - 要求跨进程断点续跑或严格工作区快照幂等的生产流水线(无程序计数器/堆快照,进程重启后运行中 run 变僵尸只能 `delete --force` 后重开;缓存 key 不含工作区文件指纹,代码改过仍会回放旧结果);
+  - 无法接受 `run.json`/`events.jsonl` 无 `fsync` 与工作区文件落盘(可能误入 git)的团队。
+- **前置条件**:仅支持从 Git 仓库安装(npm `@dsh-external/workflow` 404,README 安装命令含旧组织名 `dsh-external`,会自动 301 到 `omdsh-dev`);硬依赖 `subagents` 与 `tools` 服务(可选 `approval`/`jobs`/`userQuestions`);若要复用外部测试需切至 `v0.1.4` 以上的已发布依赖声明(`main` 含作者本机私有 `link:../test-icetomoyo/*`)。
+
+## 业务价值
+
+- **能算清的**:
+  - **高信息密度的机制样本,但生态尚未采用**:单仓实测 `160★`(2026-11-22,⚠ 08-19 边车 `82★`),npm 未发布(`404`),注册表第三方扩散为 **0**(`edb224dca`)。
+  - **四处可直接借鉴的硬边界设计**:64 MiB 堆 / 1 MiB 栈的 QuickJS 独立沙箱 + 禁用 `Math.random`/`Date.now` 确定性守卫;基于 `sha256(manifest+source+runtime+routing+input)` 且只收「已完成无告警」结果的 effect cache;run 级 + 全局部署级双层信号量防饥饿转交;纯文件 `.dsh/workflow-runs/` 布局与 3 个可注入 adapter(`verification`/`isolation`/`dispatch`)。
+- **只是预期(推断)**:在修复宿主版本适配后,QuickJS capsule + effect cache 可能在多步骤代码审查与并行调研中显著减少重跑耗时与重复模型开销;但因 `main` 依赖私有本地路径未实跑单测且未在 0.2.x 真机验证,不做实际节省量化。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `omdsh-dev/dsh_workflow`([registry](../../../data/plugins/omdsh-dev__dsh_workflow.yml)) |
-| 类目 | workflow([census](../../ecosystem/census.py) 703 条 / 全表 11 744 条) |
+| 类目 | workflow([census](../../ecosystem/census.py) `1,074` 条,占比 `6.6%`) |
 | 子分类 | `multi-agent`(多 agent 编排;本卡回答 workflow 的数据模型、谁执行节点、恢复到底恢复什么) |
-| 状态 | ⚠ **main 停更**:0.1.2,而 tag 到 0.1.4;0.2.x 的只读路径 fail-closed。**需改造后使用**,保留作 workflow 恢复语义参考。 |
+| 状态 | ⚠ **main 停更(`watch`)**:0.1.2,而 tag 到 0.1.4;0.2.x 的只读路径 fail-closed。**需改造后使用**,保留作 workflow 恢复语义参考。 |
 | 自述 | 「把 UltraCode 式多 Agent 调度带给 DSH:可生成、可保存、可治理、可观察、可恢复的 Workflow 层」——五个词在源码里各有落点(见下节表),但"workflow"在实现里**不是图**,是一段受限 JS 程序 + 一份 capsule |
-| 星标 ⚠ | **82**(2026-08-19 采样;2026-11-18 读数 **159**,1.9 倍)。采样点距仓库创建(2026-08-12T16:39Z)**7 天**、距最后一次 main 提交 **6 天**;单仓库,无宿主项目可借星 |
-| 下载 ⚠ | 边车无记录;2026-11-18 查 npm `@dsh-external/workflow` 为 **Not found**(只从 git 装) |
+| 声量 | 实测 **160★**(2026-11-22,纯 DSH 仓)/ npm 未发布(`404`);⚠ 边车 `82★`(2026-08-19 冻结采样,下载无记录) |
 | 扩散 | **0**(口径:`grep -ril 'dsh_workflow' data/plugins/` 命中 **1**,即自身;换包名 token `grep -ril 'dsh-external/workflow' data/plugins/` 命中 **0**)。GitHub 侧另有 **13 fork**(2026-11-18 读数,非 registry 口径) |
 | 仓库 commit | `44b83c182aa02d1be8a0803e8446cb495f93cd8f`,2026-08-13 12:20 +0800,`fix: harden workflow handoff preflight`;仓库创建 2026-08-12,API 报 546 KB,`git rev-list --count HEAD` = **5**,5 个提交全部在 2026-08-13 |
 | 包形态 | Cordis **bundle**:`package.json:79-83` 的 `dsh.bundle.patch` 指 `cordis.patch.yml`,后者只有一条 `insert`、一个插件行(`cordis.patch.yml:4-6`);`lib/` 构建产物已提交,git 源不需要用户侧编译;npm 未发布 |

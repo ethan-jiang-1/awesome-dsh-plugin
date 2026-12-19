@@ -6,13 +6,13 @@ repo: jinghuaihuaxiang-star/dsh-superagent-desktop
 commit: e2cee418f9549f1e006e4d2900c5a3f222946362
 evidence: 3
 status: active
-asof: 2026-11-09
+asof: 2026-12-19
 ---
 
-# dsh-superagent-desktop — 1★ 的薄分叉，把 super-agent 装进你正开着的那个 profile
+# dsh-superagent-desktop — 2★ 的薄分叉，把 super-agent 装进你正开着的那个 profile
 
 > ★★★ 源码级，`jinghuaihuaxiang-star/dsh-superagent-desktop@e2cee41`（2026-11-09 20:12 +0800，`release 0.1.3`）。
-> 星标与 npm 下载为 2026-11-26 实时读数；结构事实截止 2026-11-09。深读材料见 [FAQ 03](../../../_faq_on_digested/02_superagent-dependents/lines/03-desktop-fork.md)。
+> 星标与 npm 下载为 2026-12-19 实时快照（**2★ / 月下载 1,138**，pushed_at `2026-11-09`）；结构事实仍基于 `@e2cee41`。深读材料见 [FAQ 03](../../../_faq_on_digested/02_superagent-dependents/lines/03-desktop-fork.md)。
 
 ![dsh-superagent-desktop 一图总览](04-desktop.svg)
 
@@ -51,10 +51,10 @@ asof: 2026-11-09
 **能算清的**
 - **安装步骤**：从"建 profile + link 安装 + 抄 patch + 填绝对路径 + tmux 起停"降到"填一个包名"或一条 `dsh plugin --profile desktop add` + 重启；`stateDir` 的必填失败面同时消失。
 - **改动面**：7 个 `src` 文件 + `package.json` + `cordis.patch.yml`，合计 +78/−19 行；对照整树 110 个文件 / 15,261 行，升级时要重看的量很小。
-- **分发证据**：npm 月下载 **1,753**、周 380（2026-10-26–11-24），5 个版本一天发完，latest `0.1.3`。
+- **分发证据**：npm 月下载 **1,138**（2026-11-19–12-18 实时快照；前期 2026-10-26–11-24 为 1,753 / 周 380），5 个版本一天发完，latest `0.1.3`。
 
 **只是预期（推断，无实测）**
-- "装进现有 profile 就会有人持续用"：1,753 次含 CI、镜像与重复安装，不是用户数；0 fork、0 issue、5 个版本后再无发布，没有社区信号。
+- "装进现有 profile 就会有人持续用"：月下载 1,138 次含 CI、镜像与重复安装，不是用户数；0 fork、0 issue、5 个版本后再无发布（`pushed_at 2026-11-09`），没有社区信号。
 - "peer 放宽到 `0.2.x` 就能跟宿主升级"：`cordis`/`schemastery` 仍精确钉死，`0.2.2-rc.2+` 未验证。
 - 口径：它省的是**安装摩擦**，不是运行成本（worker 仍以操作者身份无审批执行）；没有用户数或节省人时的数据，本卡不给 ROI。
 
@@ -64,8 +64,8 @@ asof: 2026-11-09
 |----|-----|
 | 条目 / 类目 | `jinghuaihuaxiang-star/dsh-superagent-desktop` / **workflow** |
 | 自述差异 | "desktop-bundle packaging, a default `stateDir`, peer ranges widened to `0.2.x`, Windows compatibility fixes in the host code"（`README.md:70`） |
-| 声量 | **1★ / 0 forks / 0 open issues**（GitHub API 2026-11-26）；created 2026-11-09T05:21Z，pushed 2026-11-09T12:12Z，MIT，`fork: false` |
-| 下载（最硬的采用信号） | npm `dsh-superagent-desktop`：**过去一月 1,753 / 过去一周 380 / 单日 59**（`api.npmjs.org`，2026-10-26–11-24） |
+| 声量 | **2★**（2026-12-19 实时快照；2026-11-26 曾读 1★ / 0 forks / 0 open issues）；created 2026-11-09T05:21Z，pushed 2026-11-09T12:12Z，MIT，`fork: false` |
+| 下载（最硬的采用信号） | npm `dsh-superagent-desktop`：**近一月 1,138**（2026-11-19–12-18 实时快照；前期 2026-10-26–11-24 为 1,753 / 周 380 / 单日 59，`api.npmjs.org`） |
 | 发版节奏 | **5 个版本全在 2026-11-09 一天内发完**（`0.0.0-stage`、`0.1.0`–`0.1.3`，05:57–12:14 UTC）；latest `0.1.3`，unpacked 1.33 MB，maintainer `jinghuaihuaxiang` |
 | repo@commit | `e2cee418f9549f1e006e4d2900c5a3f222946362`，2026-11-09，提交信息 `release 0.1.3` |
 | 包形态 | **`private: false`**、MIT、`dsh.bundle.patch` → `cordis.patch.yml`；23 个 peer |
@@ -122,9 +122,9 @@ asof: 2026-11-09
 
 ## 为什么它突出
 
-- **它验证了一条分发路径。** 上游 24,589★（2026-11-26 读数）却不在 npm、不发包（`dsh-superagent` 在 registry 是 404）；它 1★ 却把安装从"读文档 + 六条命令 + 手抄占位符"降成"填一个包名"。`private: false` + 不撞车的包名 + 保留 entry id，三件事合起来才是"能装进现有 profile"。
-- **星标与下载是两种量纲，这一页正好撞上。** 1★ 说明它没有社区叙事；月下载 1,753 说明确实有人在装。下载含 CI、镜像与重复安装，不能当用户数，但足以否定"1★ = 没人用"。同批的 `dsh-superagent-local` 在 npm 也是 404。
-- **id 兼容层是刻意的。** 换掉的只有"这个 id 指向哪个包"，于是 profile 配置、`docs/` 示例、路由前缀全部不作废。代价是它与上游、与 02-local **在同一个 profile 里互斥**——包名不同可以并存于 `node_modules`，id 相同不行。
+- **它验证了一条分发路径。** 上游 25,612★（2026-12-19 实测）却不在 npm、不发包（`dsh-superagent` 在 registry 是 404）；它仅 2★ 却把安装从"读文档 + 六条命令 + 手抄占位符"降成"填一个包名"。`private: false` + 不撞车的包名 + 保留 entry id，三件事合起来才是"能装进现有 profile"。
+- **星标与下载是两种量纲，这一页正好撞上。** 2★ 说明它没有社区叙事；月下载 1,138（2026-11-19–12-18；前期 1,753）说明确实有人在装。下载含 CI、镜像与重复安装，不能当用户数，但足以否定"2★ = 没人用"。
+- **id 兼容层是刻意的。** 换掉的只有"这个 id 指向哪个包"，于是 profile 配置、`docs/` 示例、路由前缀全部不作废。代价是它与上游（以及任何沿用相同 entry id 的分叉）**在同一个 profile 里互斥**——包名不同可以并存于 `node_modules`，id 相同不行。
 - **一次性打包，不是持续维护。** 5 个版本一天发完，之后无更新、无 CHANGELOG、无 upstream remote；`tests/` 一个文件没动。
 
 ## 代价与边界

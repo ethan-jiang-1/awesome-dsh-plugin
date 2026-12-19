@@ -6,26 +6,47 @@ repo: Chinesezjc/dsh-interconnect
 commit: 59f89789a6ccd23b63953d1092778ead3ea3a56d
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-interconnect — 一条共享密钥的 WebSocket,把文本投进对端 session 的 inbox
 
 > 证据等级:★★★(源码级;`Chinesezjc/dsh-interconnect@59f89789a6ccd23b63953d1092778ead3ea3a56d`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 34 为 2026-08-19 历史采样,2026-11-18 读数 42;下载无记录,属该日采样缺口。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`44★`(纯 DSH 仓,pushed `2026-12-16`)/ npm `1,422/月`(2026-12-19 快照);⚠ 边车 `34★`(2026-08-19 历史采样,下载无记录),见 [`_data/health.md`](../../_data/health.md)。
 
 ![dsh-interconnect 一图总览](01-dsh-interconnect.svg)
+
+## 它替谁解决什么问题
+
+**同时在多台机器(例如本机笔记本 + 远端开发服务器)或同机多个独立 DSH 实例上跑长任务、希望一个实例里的 agent 能直接给另一台实例里的指定会话发消息并唤醒续跑的运维/工程开发者。** 现在的笨办法是人肉充当路由器:在一台机器的终端复制输出,切到另一台机器的 DSH 对话框粘贴发指令,或者通过外部 IM/Webhook 绕一大圈,不仅打断人工节奏,还缺少目标会话枚举(`list`)和原路回复(`reply`)。
+
+`dsh-interconnect` 直接复用每台 DSH 宿主自带的 webserver 挂载 `/interconnect/link` WebSocket 路由,不引入外部中心服务器,把对端发来的文本转成一条原生 `plugin:dsh-interconnect` user 消息投进接收方会话 inbox。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:个人或内部高信任小团队拥有的多台受控机器(经 SSH 隧道或内网 TLS 互联),只需要把文本指令投进对端 DSH 会话且不需要共享完整日志或细粒度权限隔离的场景;以及需要监听 `interconnect/event` 做跨实例联动的插件作者。
+- **不适合**:
+  - **跨组织、多租户或需要按 peer 细分权限/防越权唤醒**的团队(全网共用一把 `DSH_INTERCONNECT_TOKEN`,无 per-peer 密钥、无 ACL、无速率限制和审计;默认 `resume: true` 且 `allowResume: true`,任何持 token 对端一句话就能在接收机拉起带完整工具集的计费回合);
+  - 要求消息不丢、不重、严格保序的生产总线场景(对端离线无持久化队列直接报 `unreachable`,无协议版本字段、无幂等键,10 秒超时重试会造成重复投递);
+  - 只有单台 DSH 实例的普通用户(同实例多任务用 DSH 原生 subagent 即可,跨实例通道价值为零)。
+- **前置条件**:至少两台安装了本包的 DSH 实例(入站方必须带 `webServer` 服务,headless 仅能出站);两端在 credentials 配置同一把 `DSH_INTERCONNECT_TOKEN` 并在 `cordis.patch.yml` 配齐 `peers`(覆盖 `config` 时须整块重述);跨机传输须自行搭 SSH 隧道或给宿主配置 TLS;如需 0.16~0.17 的 `doctor`/`pair` 工具需从源码 `file:` 安装(npm 此前滞留在 `0.15.0`)。
+
+## 业务价值
+
+- **能算清的**:
+  - **唯一公开的 DSH 会话到会话通道,但仍属小众内部件**:单仓无宿主背书,实时 `44★`(2026-12-16)、npm 月下载 **1,422/月**(2026-12-19 快照),第三方扩散 **0**(`edb224dca`);含 208 个自动化测试用例覆盖真实 WS 双向回环、SHA-256 恒时鉴权与 list 双重字节/行数上限。
+  - **免部署额外独立服务**:复用宿主 `webServer.registerUpgrade`,无需额外部署独立守护进程或单独开端口,且不改写对端 session 日志,天然避免跨机双写冲突。
+- **只是预期(推断)**:在自有开发机与构建机之间直投指令与状态通知可能省去部分人工切屏搬运;但双机 SSH/TLS 实跑、高并发乱序与超时重投率均未实测,且协议本身缺少版本号与幂等键,无法量化跨机协作可靠性。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `Chinesezjc/dsh-interconnect`([registry](../../../data/plugins/Chinesezjc__dsh-interconnect.yml)) |
-| 类目 | session([census](../../ecosystem/census.py) 914 条 / 全表 11 744 条) |
+| 类目 | session([census](../../ecosystem/census.py) `1,293` 条,占比 `7.9%`) |
 | 子分类 | `interconnect`(会话互连)——当前唯一成员 |
 | 自述 | 「跨实例互联：经 interconnect 服务在多个 DSH 实例间转发消息与事件」。源码核对:转发的是**文本消息**与 **6 类生命周期事实**;assistant 流、tool call/result、审批都不在协议里 |
-| 星标 ⚠ | **34**(2026-08-19 冻结采样);2026-11-18 读数 **42** |
-| 下载 ⚠ | **边车无记录**(2026-08-19 采样缺口;`data/downloads.json` 无此 URL 键) |
+| 声量 | 实测 **44★**(2026-12-16,纯 DSH 仓)/ npm **1,422/月**(2026-12-19 快照);⚠ 边车 `34★`(2026-08-19 冻结采样,下载无记录) |
 | 扩散 | **0**(口径:`grep -ril 'interconnect' data/plugins/` 命中 **1** 条,即条目自身;`grep -ril 'chinesezjc' data/plugins/` 同为 1 条。对照词 `cross-session` 131 条、`multi-instance` 3 条是共享上下文/外部服务多实例语义,人工判断后不计入) |
 | 仓库 commit | `59f89789a6ccd23b63953d1092778ead3ea3a56d`(2026-11-18,`main`,`Merge pull request #9 from Chinesezjc/docs/federation-protocol`);仓库创建 2026-08-13,124 个提交 |
 | 包形态 | npm `dsh-interconnect`:源码 `0.17.0`,**npm 最新只到 `0.15.0`**(2026-11-06 发布);DSH profile bundle,`package.json:28-32` 的 `dsh.bundle.patch` → `cordis.patch.yml` 3 条 insert 行 |

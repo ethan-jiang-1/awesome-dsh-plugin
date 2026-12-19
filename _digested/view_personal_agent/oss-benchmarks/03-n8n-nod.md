@@ -7,6 +7,7 @@ commit: 591788f66c9b088a19b373b574c3f918d8733a71
 evidence: 2
 status: active
 asof: 2026-11-27
+npm: none
 ---
 
 # n8n-io/nod — 纯 Apache-2.0「自带电脑的个人 Agent」与盲填 Vault / Sentinel 金标准蓝本

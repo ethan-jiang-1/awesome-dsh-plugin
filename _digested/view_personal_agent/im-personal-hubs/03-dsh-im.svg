@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <!-- 顶栏 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#2563eb"/>
+  <text x="28" y="37" font-size="18.5" font-weight="800" fill="#f8fafc">xmanrui/dsh-im · 一图总览 —— 14 渠道 IM 总线与 D2 协议轨</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#60a5fa" font-weight="700">★★★ @608e46cf · 2026-12-19</text>
+
+  <!-- 左列: DSH 宿主入口与 D2 消费方 -->
+  <rect x="28" y="84" width="218" height="202" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="84" width="218" height="26" rx="10" fill="#2563eb"/>
+  <text x="137" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">DSH 宿主入口(web profile)</text>
+  <text x="40" y="128" font-size="10" fill="#0f172a" font-weight="700">cordis.patch.yml → @xmanrui/dsh-im</text>
+  <text x="40" y="145" font-size="9.6" fill="#475569">硬注入: connection · credentials</text>
+  <text x="40" y="159" font-size="9.6" fill="#475569">typertGateway (host/index.mjs:39)</text>
+  <text x="40" y="177" font-size="9.6" fill="#475569">惰性注入: sessionController ·</text>
+  <text x="40" y="191" font-size="9.6" fill="#475569">workspaceController · webServer ·</text>
+  <text x="40" y="205" font-size="9.5" fill="#475569">sessionProjections · tools · prompt</text>
+  <text x="40" y="224" font-size="9.6" fill="#1d4ed8" font-weight="600">客户端(client/index.js:696-723)</text>
+  <text x="42" y="238" font-size="10" fill="#475569">settings.section(order 21) + 侧栏</text>
+  <text x="42" y="252" font-size="10" fill="#475569">提供 dshImClient v1 供伴生 UI 嵌入</text>
+  <text x="42" y="272" font-size="9.5" fill="#64748b">bin/dsh-im.mjs:94 pnpm 大版本硬拦</text>
+
+  <!-- 左下: D2 消费方与 ds-bot -->
+  <rect x="28" y="302" width="218" height="122" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="28" y="302" width="218" height="24" rx="10" fill="#16a34a"/>
+  <text x="137" y="318" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">D2 生态消费方与同机扩展</text>
+  <text x="42" y="342" font-size="10" fill="#166534" font-weight="700">ctx.provide('dshIm', v1) 12 方法</text>
+  <text x="42" y="357" font-size="9.8" fill="#475569">send / sendChecked / deliverCard</text>
+  <text x="42" y="371" font-size="9.8" fill="#475569">consumeInbound / replyChecked</text>
+  <text x="42" y="387" font-size="9.8" fill="#475569">注册表 10 伴生扩展 + 4 分支/衍生</text>
+  <text x="42" y="403" font-size="9.8" fill="#166534" font-weight="600">同机 ds-bot 桥(ds-bot-client.mjs:22)</text>
+  <text x="42" y="416" font-size="9.5" fill="#475569">/api/bot 提问同步 + 飞书秘钥卡回填</text>
+
+  <!-- 中列: 本地核心模块 -->
+  <rect x="274" y="84" width="380" height="340" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="274" y="84" width="380" height="26" rx="10" fill="#475569"/>
+  <text x="464" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">dsh-im 本地核心(504 文件 · 132,576 行 JS)</text>
+
+  <rect x="288" y="118" width="352" height="58" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="300" y="135" font-size="11" font-weight="700" fill="#1d4ed8">DeliveryService · delivery-service.mjs:850-1045</text>
+  <text x="300" y="150" font-size="9.8" fill="#475569">稳定 botId+targetId;sendChecked 双校验 SHA-256 指纹+路由摘要</text>
+  <text x="300" y="164" font-size="9.8" fill="#475569">deliverCard 签发 32B 随机密钥 HMAC 回执;飞书独占收件/历史读</text>
+
+  <rect x="288" y="182" width="352" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="199" font-size="10.3" font-weight="700" fill="#0f172a">语义工具 · artifact.mjs / group-history-access.mjs</text>
+  <text x="300" y="214" font-size="9.6" fill="#475569">dsh_im_return_file: O_NOFOLLOW + stat 身份 + SHA-256 防 TOCTOU</text>
+  <text x="300" y="228" font-size="9.6" fill="#475569">dsh_im_group_history/file: 锁死当轮 rpcId+groupId,混入 Web 即拒</text>
+
+  <rect x="288" y="246" width="352" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="263" font-size="11" font-weight="700" fill="#0f172a">会话同步与上下文拆块 · session-sync / injected-context</text>
+  <text x="300" y="278" font-size="9.8" fill="#475569">im/web/internal 三源分类;读不到设置 fail-closed 停镜像(:72-76)</text>
+  <text x="300" y="292" font-size="9.8" fill="#475569">agent/pre-step 拆引用块;sessionChannelProjection 按 rpcId 标渠道</text>
+
+  <rect x="288" y="308" width="352" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="325" font-size="10.2" font-weight="700" fill="#0f172a">管理 RPC 与凭据 · management-rpc / credential-store</text>
+  <text x="300" y="340" font-size="9.3" fill="#475569">/api/dsh-im/* 走 connection.fetch;凭据入 ctx.credentials 失败回滚</text>
+  <text x="300" y="353" font-size="9.5" fill="#475569">update-service.mjs:24-68 固定源拉包 + sha512 校验(不自重启)</text>
+
+  <rect x="288" y="366" width="352" height="48" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="300" y="383" font-size="10" font-weight="700" fill="#92400e">HTTP 直投入口 · delivery-http.mjs:3,68-132</text>
+  <text x="300" y="398" font-size="9.2" fill="#92400e">webServer.register POST /api/dsh-im/delivery/messages (≤1 MiB)</text>
+  <text x="300" y="409" font-size="9.3" fill="#b45309">仅发送非空文本 · 无历史/无幂等键/无自动重试</text>
+
+  <!-- 右列: 14 个外部平台 -->
+  <rect x="682" y="84" width="250" height="340" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="682" y="84" width="250" height="26" rx="10" fill="#d97706"/>
+  <text x="807" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">外部平台 · 14 渠道适配器</text>
+
+  <rect x="696" y="118" width="222" height="104" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="708" y="135" font-size="10.5" font-weight="700" fill="#0f172a">国内 6 渠道(index.mjs:84-99)</text>
+  <text x="708" y="151" font-size="9.8" fill="#475569">· 飞书/Lark: 长连接+卡片+D2 认证全量</text>
+  <text x="708" y="165" font-size="9.8" fill="#475569">· 微信: 官方 iLink 扫码+长轮询(1800字)</text>
+  <text x="708" y="179" font-size="9.8" fill="#475569">· QQ: 依赖 @tencent-connect/qqbot-*</text>
+  <text x="708" y="193" font-size="9.8" fill="#475569">· 钉钉(Stream) · 企微机器人 · 企微应用</text>
+  <text x="708" y="210" font-size="9.3" fill="#92400e">注: 注册表仍标 9 渠道,源码已扩至 14</text>
+
+  <rect x="696" y="230" width="222" height="106" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="708" y="247" font-size="10.5" font-weight="700" fill="#0f172a">海外与通用 7 渠道 + AI Office</text>
+  <text x="708" y="263" font-size="9.8" fill="#475569">· Telegram · Slack · Discord</text>
+  <text x="706" y="277" font-size="9.4" fill="#475569">· WhatsApp(Baileys) · Matrix(Olm)</text>
+  <text x="708" y="291" font-size="9.8" fill="#475569">· iMessage(仅 macOS 读 chat.db)</text>
+  <text x="708" y="305" font-size="9.8" fill="#475569">· Email(IMAP/SMTP + Agent 邮箱,必白名单)</text>
+  <text x="708" y="319" font-size="9.8" fill="#475569">· AI Office(外部设备网关连接器)</text>
+
+  <rect x="696" y="344" width="222" height="70" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="708" y="361" font-size="10" font-weight="700" fill="#0f172a">外发数据面</text>
+  <text x="708" y="376" font-size="9.6" fill="#475569">消息正文、上传附件、群历史抓取与</text>
+  <text x="708" y="390" font-size="9.6" fill="#475569">凭据换 Token 均直连各 IM 官方/协议</text>
+  <text x="708" y="404" font-size="9.6" fill="#475569">服务器(本地无中继云)</text>
+
+  <!-- 连接箭头 -->
+  <line x1="246" y1="160" x2="274" y2="160" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <line x1="274" y1="355" x2="246" y2="355" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arrGreen)"/>
+  <line x1="654" y1="210" x2="682" y2="210" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="682" y1="230" x2="654" y2="230" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 底部红框: 信任边界与源码实锤代价 -->
+  <rect x="28" y="440" width="904" height="136" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="44" y="461" font-size="12" font-weight="700" fill="#dc2626">信任边界与源码实锤代价(安全复核必看)</text>
+
+  <text x="44" y="481" font-size="10.2" fill="#7f1d1d" font-weight="600">1. HTTP 投递无鉴权(delivery-http.mjs:68-132 · PROACTIVE_DELIVERY.md:419):</text>
+  <text x="58" y="496" font-size="9.8" fill="#7f1d1d">POST /api/dsh-im/delivery/messages 挂在 ctx.webServer 无令牌/Origin 校验;若 webserver 绑 0.0.0.0 暴露非可信网即成开放群发口。</text>
+
+  <text x="44" y="514" font-size="10.2" fill="#7f1d1d" font-weight="600">2. 默认访问策略分化(access-policy-production.mjs:94-119) + rpcAuthority 漂移(rpc-authority.mjs:8-9):</text>
+  <text x="58" y="529" font-size="9.8" fill="#7f1d1d">新建飞书/QQ 及钉钉/企微/Slack/Discord/iMessage/Matrix 默认 open(可跑命令);仅微信/WhatsApp/新 Telegram/Email 默认白名单。文档称 RPC 默认 loopback,源码实为 trusted-host。</text>
+
+  <text x="44" y="547" font-size="10.2" fill="#7f1d1d" font-weight="600">3. D2 高阶能力不均 + 无 OS 沙箱:</text>
+  <text x="58" y="562" font-size="9.8" fill="#7f1d1d">sendChecked / deliverCard / consumeInbound 目前仅飞书实现,其余渠道返回 capability-unavailable;微信主动投递受入站 context_token 与 1,800 字分段约束。</text>
+
+  <!-- 底部深色数字条 -->
+  <rect x="28" y="592" width="904" height="32" rx="8" fill="#0f172a"/>
+  <text x="44" y="612" font-size="12" fill="#f8fafc" font-weight="700">4,146★ / 454f(2026-12-19) · npm 113,516/月(11-19~12-18)</text>
+  <text x="398" y="612" font-size="11.2" fill="#94a3b8">MIT · v5.14.1 · 14 渠道 · 29 候选(14 真采纳/衍生)</text>
+  <text x="720" y="612" font-size="11" fill="#94a3b8">354 测试 · 14.9 万行</text>
+  <text x="916" y="612" text-anchor="end" font-size="11" fill="#60a5fa" font-weight="700">证据 ★★★</text>
+</svg>

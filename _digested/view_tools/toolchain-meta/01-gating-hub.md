@@ -6,26 +6,45 @@ repo: Noob-stupid/dsh-plugin-gating-hub
 commit: 3d25799572058813cb0c9eaceb992e231e142b98
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # gating-hub — 拿 profile 补丁当控制面的升级保险:升级前改别人的源码,起不来就关行
 
 > 证据等级:★★★(源码级;`Noob-stupid/dsh-plugin-gating-hub@3d25799572058813cb0c9eaceb992e231e142b98`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 54、下载无记录,均为 2026-08-19 冻结采样;实时星标 131 为 2026-11-18 另查。
+> 数据截止 `edb224dca`(2026-12-19;源码初查基线 `29b3ed46e`,2026-11-18)。⚠ 边车星标 54 为 2026-08-19 冻结采样;实时快照(2026-12-19):**139★ / 21,968 月下载(`@noob-stupid/dsh-plugin-console`)**(见 [`_data/health.md`](../../_data/health.md))。
 
 ![gating-hub 一图总览](01-gating-hub.svg)
+
+## 它替谁解决什么问题
+
+**给装了一堆社区插件、经常跟随 DSH prerelease 升级却怕“一升级整个 Web 宿主起不来、还要手动翻日志查是哪个插件或旧 preset 炸了”的 Windows 个人重度使用者。** 现在的笨办法是在升级前自己复制配置目录、升级挂掉后逐行读崩溃栈、手动打开 `~/.dsh/profiles/<p>/cordis.patch.yml` 注释插件、或者重装旧版 `@deepseek-ai/dsh` 救火。
+
+`gating-hub`（npm 包名 `@noob-stupid/dsh-plugin-console`）把升级前后的救火流程收进一个零运行时依赖的本地控制面板：升级前扫描已装插件与 `.agent-presets` 中的会话格式不兼容源码并支持带 `.bak` 就地改写、对 `.pnpm` 框架树建 checkpoint、启动失败时最多 3 轮自动分析日志隔离肇事行，并常驻环境指纹监测自动只读预检。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:在 Windows 上通过 CLI + pnpm 管理多个社区插件、经常手动升级 DSH 版本且能接受控制台直接改写本地 profile / preset / 安装树文件的个人开发者；macOS/Linux 用户仅可将其用于契约只读预检、指纹监测、safe-boot 快照与多源插件市场发现。
+- **不适合**:希望在 macOS/Linux 或官方 Electron 桌面端里用“一键升级/回滚”的人(非 `win32` 一律 501 拒绝,Electron 托管端 409 拒绝);不能接受第三方插件绕过官方 API 直接就地改写 `cordis.patch.yml`、改写其他插件源码甚至给 `dsh-app-boot/lib/index.js` 打补丁的团队环境(与官方插件管理器共享同一写目标且无跨进程锁);使用扁平 npm 树(无 `.pnpm`)却指望一键全树回滚的机器(checkpoint 会 `storeSkipped` 导致回滚路由不可用);期待一个可被其他插件 `inject` 复用的真“调用链元层”的架构师(它没有任何 `ctx.provide`,仅暴露本机 HTTP 面板)。
+- **前置条件**:DSH Web 壳(提供 `webServer` / `loader`),通过 `dsh plugin --profile web add @noob-stupid/dsh-plugin-console` 安装并重启宿主;一键升级/回滚需 Windows + pnpm 安装树 + 计划任务/PowerShell 环境。
+
+## 业务价值
+
+- **能算清的**:
+  - **可核对的恢复与离线逃生通道**:零运行时依赖、47,405 行源码配 38,242 行 / 148 份测试(本卡离线实跑 7 份核心门控测试 237 断言全绿);提供 3 个零依赖进程外脚本(`safe-boot.mjs` / `fw-preflight.mjs` / `fw-watchdog.mjs`),确保宿主彻底起不来时仍有离线回滚出路。
+  - **高月下载原生信号**:⚠ 边车 54★(2026-08-19);实时 **139★ / 21,968 月下载**(2026-12-19 live 快照,pushed `2026-12-19`,950 提交 / 126 个 npm 版本),下载量远高于星标基数,第三方扩散为 **0**。
+- **只是预期**(推断):契约预检与自动隔离可能降低频繁跟升 DSH RC 时的排障耗时,但 Windows 实机 PowerShell 回滚链与大规模 profile 自动预检超时率尚未实测。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `Noob-stupid/dsh-plugin-gating-hub`([registry](../../../data/plugins/Noob-stupid__dsh-plugin-gating-hub.yml)) |
-| 类目 | tools(1639 条;全表 11 744,[census](../../ecosystem/census.py)) |
+| 类目 | tools(0009 基线 2,408 条;全表 16,390,[census](../../ecosystem/census.py)) |
 | 子分类 | [`toolchain-meta`](README.md)(工具链元层)——本册当前唯一成员 |
 | 自述 | registry 中文自述:「升级前跑『会话格式契约预检』…升级失败自动回滚、把拖垮过启动的插件自动隔离;另有环境指纹与公开契约规则库…内置多源插件市场只作发现层」;npm 包名却是 `@noob-stupid/dsh-plugin-console`——仓库名、包名、`cordis.patch.yml` 里的行 id(`plugin-console`)三者不同名 |
-| 星标 ⚠ | **54**(2026-08-19 采样);2026-11-18 读数 **131**,forks 7,仓库 `homepage` 仍指向旧名 `dsh-plugin-hub` |
-| 下载 ⚠ | **边车无记录**(`data/downloads.json` 624 条里没有该 URL,属 2026-08-19 采样缺口,不是零下载);可核到的是包本身:126 个 npm 版本,2026-08-21 首发,latest `0.5.110`(2026-11-10 发布,npm registry 于 2026-11-18 查询) |
+| 星标 | ⚠ **54**(2026-08-19 采样);实时 **139★**(2026-12-19 live 快照;11-18 初查 131,forks 7),仓库 `homepage` 仍指向旧名 `dsh-plugin-hub` |
+| npm 月下载 | ⚠ **边车无记录**(2026-08-19 采样缺口);实时 **21,968/月**(2026-12-19 live 快照,`@noob-stupid/dsh-plugin-console`,首发 2026-08-21) |
 | 扩散 | **0**(口径:`grep -ril 'gating-hub' data/plugins/` 命中 1 条,减去自身;命中:仅它自己。另有三个易混 token,见「为什么它突出」) |
 | 仓库 commit | `3d25799572058813cb0c9eaceb992e231e142b98`,2026-11-17 22:51:24 +0000,`chore: refresh marketplace index`;仓库创建 2026-08-14,共 **950** 个提交、**130** 个 tag,主分支 `main` |
 | 包形态 | npm `@noob-stupid/dsh-plugin-console@0.5.110`,**bundle 插件**:`package.json` 的 `dsh.bundle.patch` 指向 5 行 `cordis.patch.yml`,另带 `dsh.client`(web,注入 3 个 client 包);**零运行时依赖**(`package.json` 无 `dependencies`,`pnpm-lock.yaml` 的 `importers` 只有空对象);装法 `dsh plugin --profile web add @noob-stupid/dsh-plugin-console` |

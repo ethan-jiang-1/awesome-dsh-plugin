@@ -6,13 +6,13 @@ repo: Q00/ouroboros
 commit: c0a64b7d1b3fd792a2ffe13aedcb3e65c96fbc8b
 evidence: 3
 status: active
-asof: 2026-11-27
+asof: 2026-12-19
 ---
 
 # ouroboros — 24 行 YAML 的接线器，替一台 39 万行 Python 引擎在 DSH 里开门
 
 > 证据等级:★★★(源码级;`Q00/ouroboros@c0a64b7d1b3fd792a2ffe13aedcb3e65c96fbc8b`,2026-11-18)。
-> 数据截止 `8f1a1800e`(2026-11-25)。⚠ 星标 5565 为 2026-08-19 历史采样;实时快照见 [`_data/health.md`](../../_data/health.md)。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`6,450★`(**主项目仓**,pushed `2026-12-18`)/ npm 未发布(`—`);⚠ 边车 `5,565★`(2026-08-19 历史采样),见 [`_data/health.md`](../../_data/health.md)。
 
 ![ouroboros 一图总览:24 行 YAML 接线器,挂外部 Python 引擎](01-ouroboros.svg)
 
@@ -32,7 +32,7 @@ asof: 2026-11-27
 
 - **能算清的**:
   - **DSH 侧集成维护面极小**:适配层仅 3 个文件 / 253 行(有效 YAML **24 行**,0 行 JS 代码),配 8 个契约测试把安装命令、`env` 转发与“不承诺自动恢复”的文档诚实度锁进 CI。
-  - **明确拆掉星标错配**:⚠ 5,565★(2026-08-19)与实时高星全部属于已运行 7 个月、支持 15 个 runtime 的主项目;本插件在全库 13,136 条中**第三方扩散为 0**,且 npm `dsh-ouroboros` 为 404——判定是**明星而非锚**。
+  - **明确拆掉星标错配**:实测 **6,450★**(2026-12-18,⚠ 08-19 边车 `5,565★`)全部属于已运行数月、支持 15 个 runtime 的主项目;本插件在全库 `16,390` 条(`edb224dca`)中**第三方扩散为 0**,且 npm `dsh-ouroboros` 为 404——判定是**明星而非锚**。
 - **只是预期(推断)**:在 DSH 内直接运行 Ouroboros 访谈与 AC 评估可能减少“需求没说清就盲写代码”的返工,但由于 39 万行 Python 引擎内核未读、也无真实项目吞吐对比数据,不做效果量化。
 
 ## 一屏事实
@@ -40,11 +40,11 @@ asof: 2026-11-27
 | 项 | 值 |
 |----|-----|
 | 条目 | `Q00/ouroboros#integrations/dsh-plugin`（[registry](../../../data/plugins/Q00__ouroboros--integrations-dsh-plugin.yml)） |
-| 类目 | workflow（[census](../../ecosystem/census.py) 703 条 / 全表 11 744 条） |
+| 类目 | workflow（[census](../../ecosystem/census.py) `1,074` 条,占比 `6.6%`） |
 | 子分类 | `external-engine`（挂外部引擎）——本册中该形态最纯的样本 |
 | 自述 | 纯配置包，经 DSH MCP 客户端挂载 Ouroboros，暴露 36 个访谈/Seed/执行/评估/演化工具 |
-| 星标 ⚠ | **5565**（2026-08-19 采样；2026-11-18 读数 6375）；类内第一，第二名 tong-io/tongflow 860（6.5 倍） |
-| 扩散 | **0**（全表 11 744 条中仅 1 条提及 ouroboros，即它自己） |
+| 声量 | 实测 **6,450★**（2026-12-18,**主项目仓**）/ npm 未发布（`404`）；⚠ 边车 `5,565★`（2026-08-19 冻结采样） |
+| 扩散 | **0**（`edb224dca` 全表 `16,390` 条中仅 1 条提及 ouroboros，即它自己） |
 | 仓库 commit | `c0a64b7`，2026-11-18，`chore(release): prepare v0.61.1 (#3038)`；仓库创建于 2026-01-14 |
 | 包形态 | pnpm/Cordis **bundle**：`package.json` 的 `dsh.bundle.patch` 指向 `cordis.patch.yml`，只声明一行 `@deepseek-ai/dsh-mcp-client`。npm 无 `dsh-ouroboros`（404），只能从 GitHub 子目录装 |
 | 适配层代码规模 | **DSH 方向 0 行代码**：`cordis.patch.yml` 97 行（其中有效配置 24 行）+ `package.json` 28 行 + `README.md` 128 行 = 253 行。反向的 DSH 后端另有 ~457 行 Python（`dsh_acp_client.py` 152 + `dsh_llm_adapter.py` 305）+ 370 行测试 |

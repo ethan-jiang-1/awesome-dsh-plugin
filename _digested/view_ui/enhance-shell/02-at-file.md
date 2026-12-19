@@ -6,26 +6,45 @@ repo: FSMargoo/dsh-at-file
 commit: da602d1a8f1b417b8a1d8d4059e0f4cb1c353524
 evidence: 3
 status: deprecated
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # at-file — 输入框里的 `@` 补全只交路径,文件字节从不进上下文
 
 > 证据等级:★★★(源码级;`FSMargoo/dsh-at-file@da602d1a8f1b417b8a1d8d4059e0f4cb1c353524`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 394 为 2026-08-19 冻结采样,下载无记录(同日采样缺口);实时星标 570 为 2026-11-18 GitHub API 查询值,两者不可混用。
+> 数据截止 `edb224dca`(2026-12-19;源码与扩散初查基线 `29b3ed46e`,2026-11-18)。⚠ 边车星标 394 为 2026-08-19 冻结采样;实时快照(2026-12-19):**580★ / 15,341 月下载**(见 [`_data/health.md`](../../_data/health.md))。
 
 ![一图总览](02-at-file.svg)
+
+## 它替谁解决什么问题
+
+**给在早期 DSH Web 壳里高频引用工作区文件的单仓库开发者,以及研究“输入框引用边界与宿主断代兼容”的插件作者。** 在 DSH 0.2.1 内置官方 `@file` 之前,想让模型关注某个源码文件或 PDF,笨办法是切到文件树复制相对路径再手敲进对话框,或整份粘贴全文——前者打断输入节奏,后者会把大文件或二进制直接塞爆上下文。
+
+本插件在输入框注册 `@` 补全源,但刻意只落纯文本 `@相对路径`,并在 `agent/pre-step` 把它转成只含路径与类型的 `<workspace-reference/>`,把“读不读、读多少”完全留给模型手里的工具。如今官方 `@file` 已内置且宿主 `ctx.settings.register` 已移除,本卡的核心读者已转为**评估存量旧插件迁移或参考轻量引用协议的插件作者**。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:仍锁死在旧版 DSH 0.1.x(具备 `ctx.settings.register` 且无官方 `@file`)需要 `@` 路径补全的遗留环境;以及需要参考“不注入文件字节的 pre-step 引用边界”或“宿主 API 断代定位样本”的插件作者。
+- **不适合**:任何运行 DSH 0.2.1+ 的新装用户(官方已内置 `@file` / `@session`,且本插件在 0.2.1-rc.5 疑似因 `ctx.settings.register` 消失导致 Host 半加载失败,作者 README 顶部亦明示优先用官方实现);文件数超过 5,000 且依赖 `.gitignore` 精准排除的大仓(索引达 5,000 静默截断且只认 60 个 basename 目录名);存在指向工作区外符号链接的高敏仓库(Host 直接 `node:fs` 跟随符号链接,词法包含校验可被绕过)。
+- **前置条件**:仅限旧版 DSH Web 宿主(`typert` / 旧版 `settings.register` / `agents` + Web `inputTriggers` / `slots` / `locale`);新环境应直接使用官方内置 `@file`,勿新装本插件。
+
+## 业务价值
+
+- **能算清的**:
+  - **上下文零内容膨胀**:无论目标是大体积二进制、PDF 还是万行源码,wire 与 pre-step 均只传递 `<workspace-reference path="…" kind="file|directory" />`,免去编码判断与截断逻辑。
+  - **存量声量与生命周期信号**:⚠ 边车 394★(2026-08-19 建仓第 6 天);实时 **580★ / 15,341 月下载**(2026-12-19 live 快照,末次提交停在 `2026-09-01`);3 条第三方扩散中 2 条已转向官方 `fileReferences` 或独立工具,提供了“社区插件被宿主收编”的可量化样本。
+- **只是预期**(推断):对于仍停留在 0.1.x 的少量存量环境,路径补全可减少手动复制路径次数;对新装用户无净业务收益(已被官方内置能力覆盖)。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `FSMargoo/dsh-at-file`([registry](../../../data/plugins/FSMargoo__dsh-at-file.yml)) |
-| 类目 | ui(2351 条,全表最大;[census](../../ecosystem/census.py));子分类 [enhance-shell](README.md) |
+| 类目 | ui([census](../../ecosystem/census.py),0009 基线 3,274 条);子分类 [enhance-shell](README.md) |
 | 状态 | ⛔ **已被官方 `@file` 取代**(DSH 0.2.1 内置);0.2.1-rc.5 上 `ctx.settings.register` 消失,Host 半疑似加载失败。**不建议新装**,保留作兼容断代/权限边界参考。 |
 | 自述 | 「Codex 风格的 `@file` 文件引用,输入框里直接搜索并引用工作区文件」——registry 的 en 描述仍是旧口径「attach their contents to prompts」,仓库 `package.json` 描述已改成「without injecting file content」,源码站后者(0.3.0 起只传路径) |
-| 星标 ⚠ | **394**(2026-08-19 冻结采样;仓库 2026-08-13 创建,即发布第 6 天已 394);**实时 570**(2026-11-18,GitHub API) |
-| 下载 ⚠ | 边车无记录(2026-08-19 采样缺口) |
+| 星标 | ⚠ **394**(2026-08-19 冻结采样;仓库 2026-08-13 创建,即发布第 6 天已 394);**实时 580★**(2026-12-19 live 快照;11-18 初查 570) |
+| npm 月下载 | ⚠ 边车无记录(2026-08-19 采样缺口);实时 **15,341/月**(2026-12-19 live 快照,`dsh-at-file`) |
 | 扩散 | **3**(口径:`grep -ril 'at-file' data/plugins/` 命中 5,减去自身 1、减去子串误命中 1(`data/plugins/nico-zhuang__dsh-chat-file-actions.yml` 里 "chat-file" 含 "at-file");3 条中 **1** 条接同一扩展点、2 条只抄交互,见「为什么它突出」) |
 | 仓库 commit | `da602d1a8f1b417b8a1d8d4059e0f4cb1c353524`(2026-09-01,`main`,tag `v0.7.0`;2026-08-13 起 36 个提交) |
 | 包形态 | GitHub tag tarball(`v0.7.0`)+ 提交了 `lib/` 构建产物;host 为 ESM(`lib/index.js`),client 为单文件 CJS bundle,用 `window.__ModuleLoader__.load(...)` 自注册(`build.mjs:78-80`) |

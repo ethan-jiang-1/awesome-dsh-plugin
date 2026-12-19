@@ -6,26 +6,48 @@ repo: Anionex/dsh-turn-rewind
 commit: f357dad58c8f42b705c009a4ff352ec33a034e3c
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # turn-rewind — 每轮开头给整个工作树拍一张内容寻址快照，回退 = 状态还原 + 借宿主 fork 造新会话
 
 > 证据等级:★★★(源码级;`Anionex/dsh-turn-rewind@f357dad58c8f42b705c009a4ff352ec33a034e3c`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 **83** 为 2026-08-19 历史采样(2026-11-18 读数 **150**);⚠ 下载 2373 同为该日。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`161★`(纯 DSH 仓,pushed `2026-12-15`)/ npm `7,442/月`(2026-12-19 快照);⚠ 边车 `83★ / 2,373 下载`(2026-08-19 历史采样),见 [`_data/health.md`](../../_data/health.md)。
 
 ![turn-rewind 一图总览](01-dsh-turn-rewind.svg)
+
+## 它替谁解决什么问题
+
+**在 DSH Web 端让 agent 连续改了几轮代码后、发现方向跑偏却没提前 `git commit`,想把工作区文件和对话上下文同步退回某一轮开始前并重新提问的开发者。** 现在的笨办法是手动 `git diff` / `git checkout` 一堆半成品改动(遇到新建未追踪文件或非 Git 目录更容易漏删或误删),再开一个新会话重新把前几轮背景和原问题粘回去,既费时又容易把工作区搞脏。
+
+`dsh-turn-rewind` 在每轮首个 `step` 前异步拍一份内容寻址整树快照(Git 仓走不碰用户 index/HEAD 的私有 ref,普通目录走 CAS blob),在第一个根工具落盘前卡住同步屏障,回退时通过两步确认 plan + rescue 备份 + 双读校验还原文件,并用宿主 `sessionController.fork` 开新会话把原提示与附件塞回输入框。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:在 `dsh web` 里做高频探索式改码、看重回退工程安全性(预览 diff、确认码、自动 rescue 备份、崩溃 journal 对账、绝不递归 `rm -r` 工作树)且工作区在 20,000 文件 / 512 MiB 以内的个人开发者。
+- **不适合**:
+  - **期望回退能撤回外部副作用**的场景(已发出的网络请求、数据库变更、已执行的 `git commit`/stash/branch、被 `.gitignore` 忽略的文件与 submodule 均不在回退范围内);
+  - 仅用无头 CLI 或追求跨版本免维护的团队(按钮靠 CSS-module 类名 `[class*="actions"]` 与 `data-chat-turn` DOM portal 注入,DSH 改渲染类名就会静默消失,且兼容矩阵需逐版手写维护);
+  - 超大单仓(>20k 文件 / >512 MiB)或频繁并行触发大量 subagent 的高并发工作树(按工作区串行拍快照,可能阻塞排队)。
+- **前置条件**:DSH Web profile(支持 `dsh.bundle.patch` 与 `dsh.client`,包内声明兼容 16 个 DSH 版本直至 `0.2.2-rc.1`);运行权限等同当前 OS 用户;Git 工作树走 v2 私有 ref 需本机可用 `git`(普通目录自动降级 v1 CAS)。
+
+## 业务价值
+
+- **能算清的**:
+  - **session 类回退赛道的工程标杆与稳定消费量**:单仓无宿主稀释,实测 **161★**(2026-12-15)与 npm 月下载 **7,442/月**(2026-12-19 快照,较 08-19 边车 `83★ / 2,373` 稳步增长),第三方扩散为 **0**(另有 1 条模糊提及 `change ledger` 待核)。
+  - **可验证的零窗口与防破坏契约**:`pre-step` 异步开拍、`tools/execute` 仅对根调用等待落定,既不拖慢首 token 又堵住首个写文件工具前的窗口;149 个自动化测试用例钉住 `treeHash` 篡改拒收、`PLAN_STALE`、HEAD 漂移阻断、崩溃对账和 `SYMLINK_PARENT` 防越界。
+  - **不给模型暴露破坏性入口**:零 `ctx.tools` / 斜杠命令注册,所有回退必须人手点弹窗并回传 `RESTORE-XXXXXXXX` 确认码。
+- **只是预期(推断)**:每轮自动留底 + 一键「回退文件并重填草稿」可能减少探索失败后的手工恢复时间与误删风险;但大仓真实快照耗时、subagent 是否占快照配额以及跨 16 个 DSH 版本的真机兼容性均未经 CI 自动实跑,无法量化具体省时。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `Anionex/dsh-turn-rewind`([registry](../../../data/plugins/Anionex__dsh-turn-rewind.yml)) |
-| 类目 | session([census](../../ecosystem/census.py) 914 条 / 全表 11 744 条) |
-| 子分类 | `rewind-edit`(回退与编辑);⚠ 星标为**整个 session 类目第一**,且属本插件自身,不是宿主背书 |
+| 类目 | session([census](../../ecosystem/census.py) `1,293` 条,占比 `7.9%`) |
+| 子分类 | `rewind-edit`(回退与编辑);⚠ 08-19 边车为 session 类最高,且属纯插件自身 |
 | 自述 | 「对话回退：基于持久 Change Ledger 回滚会话与工作区状态」——两个维度在源码里确实是分开的:文件还原走自己的引擎,会话「回退」走宿主的 fork |
-| 星标 ⚠ | **83**(2026-08-19 冻结采样);2026-11-18 读数 **150**、fork 16、开放 issue 5。仓库只有这一个插件,**星标属于本插件,不是宿主背书** |
-| 下载 ⚠ | **2373**(2026-08-19 采样;边车未记录该数的来源,是否 npm 周下载待验证) |
+| 声量 | 实测 **161★**(2026-12-15,纯 DSH 仓)/ npm **7,442/月**(2026-12-19 快照);⚠ 边车 `83★ / 2,373 下载`(2026-08-19 冻结采样) |
 | 扩散 | **0**(口径:`grep -ril 'turn-rewind' data/plugins/` 命中 1 条 = 自身;详见「为什么它突出」) |
 | 仓库 commit | `f357dad58c8f42b705c009a4ff352ec33a034e3c`,2026-11-12,`chore(release): publish v0.3.13 (#37)`;仓库 `created_at` 2026-08-13,最早提交 author date 2026-08-09 |
 | 包形态 | npm `@anionex/dsh-turn-rewind@0.3.13`(21 个版本);**DSH Profile Bundle + `dsh.client` 双面包**:`cordis.patch.yml` 4 行,`lib/` 预构建随包提交 |

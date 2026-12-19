@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#059669"/>
+  <text x="28" y="37" font-size="18.5" font-weight="800" fill="#f8fafc">dsh-connect-workbuddy · 一图总览 —— 双区直连、借壳解密与风控取链</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @94cc69de · 2026-12-19</text>
+
+  <!-- ① 左列：DSH 宿主与本机桌面端 -->
+  <rect x="24" y="82" width="218" height="234" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="24" y="82" width="218" height="26" rx="10" fill="#2563eb"/>
+  <text x="133" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主入口</text>
+  <text x="38" y="128" font-size="11.5" font-weight="700" fill="#0f172a">cordis.patch.yml:4-6</text>
+  <text x="38" y="145" font-size="10.5" fill="#475569">id: dsh-connect-workbuddy</text>
+  <text x="38" y="166" font-size="11.5" font-weight="700" fill="#0f172a">src/index.ts:437,6426-6472</text>
+  <text x="38" y="183" font-size="10.5" fill="#475569">inject=['llm','settings']</text>
+  <text x="38" y="200" font-size="10.5" fill="#475569">注册双区:workbuddy /</text>
+  <text x="38" y="215" font-size="10.5" fill="#475569">workbuddy-global + 发现</text>
+  <text x="38" y="238" font-size="10.5" fill="#475569">dsh.client: 设置卡 + 积分胶囊</text>
+  <text x="38" y="256" font-size="10.5" fill="#475569">可选(默认关):生图/视频/</text>
+  <text x="38" y="271" font-size="10.5" fill="#475569">web_search / codebuddy_ask</text>
+  <text x="38" y="294" font-size="10" fill="#64748b">CLI bin: status/doctor/logout</text>
+
+  <!-- ①b 本机已安装 WorkBuddy 桌面端 -->
+  <rect x="24" y="336" width="218" height="238" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="24" y="336" width="218" height="24" rx="10" fill="#dc2626"/>
+  <text x="133" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">本机 WorkBuddy 桌面端(外部依赖)</text>
+  <text x="38" y="378" font-size="11" font-weight="700" fill="#991b1b">① 加密登录文件(只读)</text>
+  <text x="38" y="394" font-size="10.5" fill="#7f1d1d">workbuddy-desktop*.info</text>
+  <text x="38" y="409" font-size="10" fill="#991b1b">5.6+ $wbEncrypted AES-GCM</text>
+  <text x="38" y="432" font-size="11" font-weight="700" fill="#991b1b">② App 二进制借壳取密钥</text>
+  <text x="38" y="448" font-size="10.5" fill="#7f1d1d">ELECTRON_RUN_AS_NODE=1</text>
+  <text x="38" y="463" font-size="10" fill="#991b1b">调 loggerGet() 内存派生密钥</text>
+  <text x="38" y="486" font-size="11" font-weight="700" fill="#991b1b">③ 原生 Turing SDK(不随包带)</text>
+  <text x="38" y="502" font-size="10.5" fill="#7f1d1d">子进程加载 turing_sdk.node</text>
+  <text x="38" y="517" font-size="10" fill="#991b1b">换 X-Device-Token(TTL 10m)</text>
+  <text x="38" y="544" font-size="10" fill="#b91c1c">自有刷新副本:DSH_HOME/</text>
+  <text x="38" y="558" font-size="10" fill="#b91c1c">.workbuddy-auth.&lt;region&gt;.json</text>
+
+  <!-- ② 中列：插件本地核心 -->
+  <rect x="278" y="82" width="322" height="492" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="278" y="82" width="322" height="26" rx="10" fill="#475569"/>
+  <text x="439" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">插件本地核心 · 79,196 行 TS/TSX (125 文件)</text>
+
+  <rect x="292" y="120" width="294" height="64" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="304" y="140" font-size="11.5" font-weight="700" fill="#0f172a">src/adapter.ts:55-120 · pi-ai 双区适配</text>
+  <text x="304" y="157" font-size="10.5" fill="#475569">CN/Global 各自隔离;共享 WORKBUDDY_MODEL_IDENTITY</text>
+  <text x="304" y="173" font-size="10" fill="#64748b">防跨区切换触发 pi-ai 思考块降级(1.94× 膨胀)</text>
+
+  <rect x="292" y="194" width="294" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="304" y="214" font-size="11.5" font-weight="700" fill="#0f172a">src/shim.ts:1-85 · 每区独立回环 HTTP Shim</text>
+  <text x="304" y="231" font-size="10.5" fill="#475569">127.0.0.1 随机可达端口;Host/Origin/JSON/随机 Bearer 四重验</text>
+  <text x="304" y="247" font-size="10.5" fill="#475569">src/dsml-recovery.ts (2,406 行):流式 DSML 工具调用恢复</text>
+
+  <rect x="292" y="276" width="294" height="68" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="304" y="296" font-size="11.5" font-weight="700" fill="#0f172a">src/account-pool.ts:1-140 · 多账号容错池</text>
+  <text x="304" y="313" font-size="10.5" fill="#475569">6004(账号限流)出池自动换号;14003(模型拥堵)不撞墙</text>
+  <text x="304" y="329" font-size="10" fill="#64748b">倍率缺失绝不当 0;无免费模型绝不静默扣费测试</text>
+
+  <rect x="292" y="354" width="294" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="304" y="374" font-size="11.5" font-weight="700" fill="#0f172a">src/auth.ts:1-33 · src/at-rest.ts:786-838 · turing-sdk.ts</text>
+  <text x="304" y="391" font-size="10.5" fill="#475569">桌面/导入凭据严守只读不轮换;Windows ACL 保护自有副本</text>
+  <text x="304" y="407" font-size="10.5" fill="#475569">Turing 真实头与虚拟 Machine/Session ID 互斥发送</text>
+
+  <rect x="292" y="438" width="294" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="304" y="458" font-size="11.5" font-weight="700" fill="#0f172a">src/web-status.ts:2211-2305 · src/loopback.ts:1-66</text>
+  <text x="304" y="475" font-size="10.5" fill="#475569">/plugins/dsh-connect-workbuddy/* 统一回环/trustedHosts 围栏</text>
+  <text x="304" y="491" font-size="10" fill="#b45309">usage/account-credits 标 auth:anonymous 供宿主读;写路由 required</text>
+
+  <rect x="292" y="520" width="294" height="44" rx="8" fill="#ecfdf5"/>
+  <text x="304" y="539" font-size="11" font-weight="700" fill="#065f46">3 条强耦合伴生/分支(全库 workbuddy 118 条)</text>
+  <text x="304" y="555" font-size="10" fill="#047857">签到按钮调签到路由 · 四协议二次网关 · bili 上下文分支</text>
+
+  <!-- ③ 右列：上游接口与风险边界 -->
+  <rect x="636" y="82" width="300" height="492" rx="10" fill="#fffbeb" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="7 4"/>
+  <rect x="636" y="82" width="300" height="26" rx="10" fill="#dc2626"/>
+  <text x="786" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">WorkBuddy 上游 · 非官方接口边界</text>
+
+  <rect x="650" y="120" width="272" height="106" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="662" y="140" font-size="11.5" font-weight="700" fill="#0f172a">国内区 (CN · src/upstream.ts:536-537)</text>
+  <text x="662" y="158" font-size="10.5" fill="#475569">对话:https://copilot.tencent.com</text>
+  <text x="662" y="174" font-size="10.5" fill="#475569">账单:https://www.codebuddy.cn</text>
+  <text x="662" y="190" font-size="10.5" fill="#475569">目录:/v3/config (降级 /v2/.../models)</text>
+  <text x="662" y="206" font-size="10" fill="#64748b">带 CN 网关回退(应对企业 SNI 拦截)</text>
+
+  <rect x="650" y="238" width="272" height="82" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="662" y="258" font-size="11.5" font-weight="700" fill="#0f172a">国际区 (Global · src/upstream.ts:538)</text>
+  <text x="662" y="276" font-size="10.5" fill="#475569">统一端点:https://www.workbuddy.ai</text>
+  <text x="662" y="292" font-size="10.5" fill="#475569">双区独立凭据/目录/积分,同时在线</text>
+  <text x="662" y="308" font-size="10" fill="#64748b">聊天请求永不带 refreshToken (:9)</text>
+
+  <rect x="650" y="332" width="272" height="84" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="662" y="352" font-size="11.5" font-weight="700" fill="#0f172a">上游回传的实时业务数据</text>
+  <text x="662" y="370" font-size="10.5" fill="#475569">逐模型积分倍率(x0.00~xN)与活动徽标</text>
+  <text x="662" y="386" font-size="10.5" fill="#475569">推理档位/多模态能力/排队位次/繁忙度</text>
+  <text x="662" y="402" font-size="10.5" fill="#475569">按套餐聚合的只读积分余额与到期时间</text>
+
+  <rect x="650" y="428" width="272" height="134" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3"/>
+  <text x="662" y="448" font-size="11.5" font-weight="700" fill="#dc2626">结构性代价与风控红线</text>
+  <text x="662" y="467" font-size="10.5" fill="#991b1b">① 非官方公开 API:上游已开始限制非官方</text>
+  <text x="662" y="482" font-size="10.5" fill="#991b1b">   客户端,存在账号受限/封禁风险(自担)</text>
+  <text x="662" y="500" font-size="10.5" fill="#991b1b">② 真实扣费:按本人账号倍率扣积分;生图/</text>
+  <text x="662" y="515" font-size="10.5" fill="#991b1b">   生视频开启后允许模型自主消费额度</text>
+  <text x="662" y="533" font-size="10.5" fill="#991b1b">③ 重度猫鼠维护:桌面端改加密/风控即需</text>
+  <text x="662" y="548" font-size="10.5" fill="#991b1b">   跟进(4 个月已迭代至 v5.41.1)</text>
+
+  <!-- 箭头 -->
+  <line x1="242" y1="180" x2="292" y2="152" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <line x1="242" y1="440" x2="292" y2="392" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+  <line x1="586" y1="226" x2="650" y2="174" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="586" y1="240" x2="650" y2="278" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="650" y1="365" x2="586" y2="310" stroke="#059669" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+  <!-- 底部深色数字条 -->
+  <rect x="24" y="594" width="912" height="30" rx="8" fill="#0f172a"/>
+  <text x="40" y="614" font-size="12" fill="#f8fafc" font-weight="700">2,745★ / 262f (2026-12-19 实测 · model #2)</text>
+  <text x="348" y="614" font-size="11.5" fill="#94a3b8">v5.41.1 · npm dsh-connect-workbuddy · MIT · DSH 0.1.7–0.3.x</text>
+  <text x="742" y="614" font-size="11.5" fill="#94a3b8">伴生 3 · model 类</text>
+  <text x="920" y="614" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

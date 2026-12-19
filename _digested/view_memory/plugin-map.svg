@@ -4,38 +4,38 @@
 <rect x="0" y="0" width="1600" height="96" fill="url(#hdr)"/>
 <rect x="0" y="93" width="1600" height="3" fill="#f59e0b" fill-opacity="0.85"/>
 <text x="48" y="42" font-size="26" font-weight="800" fill="#f8fafc">memory · 谁说了算,一眼看明白</text>
-<text x="48" y="72" font-size="13" fill="#94a3b8">8 张卡 · 3 个子分类 · 实测快照 2026-12-05 · 边车 2026-08-19 · 生成于 2026-12-08</text>
+<text x="48" y="72" font-size="13" fill="#94a3b8">8 张卡 · 3 个子分类 · 实测快照 2026-12-19 · 边车 2026-08-19 · 生成于 2026-12-19</text>
 <text x="1552" y="52" text-anchor="end" font-size="13" fill="#cbd5e1">头部 vectorize-io/hindsight</text>
-<text x="1552" y="76" text-anchor="end" font-size="20" font-weight="800" fill="#f59e0b">65,384★</text>
+<text x="1552" y="76" text-anchor="end" font-size="20" font-weight="800" fill="#f59e0b">75,000★</text>
 <a xlink:href="host-backed/01-hindsight.md" href="host-backed/01-hindsight.md">
-<g><title>vectorize-io/hindsight — 标准型 · 9 衍生,服务端/配置即接口 (边 20,218 实 65,384 ↓ 126,724 扩 9)</title>
+<g><title>vectorize-io/hindsight — 标准型 · 15 候选 / 4 确认记忆工具,服务端/配置即接口 (边 20,218 实 75,000 ↓ 106,405 扩 15)</title>
 <rect x="48" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="48" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
 <text x="516" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★★</text>
-<text x="68" y="168" font-size="30" font-weight="800" fill="#f59e0b">65,384<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="68" y="168" font-size="30" font-weight="800" fill="#f59e0b">75,000<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
 <text x="68" y="194" font-size="15" font-weight="700" fill="#f1f5f9">vectorize-io/hindsight</text>
-<text x="68" y="215" font-size="11.5" fill="#94a3b8">标准型 · 9 衍生,服务端/配置即接口</text>
-<text x="68" y="233" font-size="10.5" fill="#64748b">边 20,218 · 实 65,384 · ↓ 126,724 · 扩 9</text>
+<text x="68" y="215" font-size="11.5" fill="#94a3b8">标准型 · 15 候选 / 4 确认记忆工具,服务端/配置即接口</text>
+<text x="68" y="233" font-size="10.5" fill="#64748b">边 20,218 · 实 75,000 · ↓ 106,405 · 扩 15</text>
 </g></a>
 <a xlink:href="host-backed/02-openviking.md" href="host-backed/02-openviking.md">
-<g><title>volcengine/OpenViking — 对接基线 · 宿主背书,未成标准 (边 29,567 实 43,325 ↓ 40,864 扩 3)</title>
+<g><title>volcengine/OpenViking — 对接基线 · 1,177 行源码 + 6 候选,未成第三方协议标准 (边 29,567 实 43,854 ↓ 43,981 扩 6)</title>
 <rect x="556" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="556" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
-<text x="1024" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">02 · ★★</text>
-<text x="576" y="168" font-size="30" font-weight="800" fill="#f59e0b">43,325<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="1024" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">02 · ★★★</text>
+<text x="576" y="168" font-size="30" font-weight="800" fill="#f59e0b">43,854<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
 <text x="576" y="194" font-size="15" font-weight="700" fill="#f1f5f9">volcengine/OpenViking</text>
-<text x="576" y="215" font-size="11.5" fill="#94a3b8">对接基线 · 宿主背书,未成标准</text>
-<text x="576" y="233" font-size="10.5" fill="#64748b">边 29,567 · 实 43,325 · ↓ 40,864 · 扩 3</text>
+<text x="576" y="215" font-size="11.5" fill="#94a3b8">对接基线 · 1,177 行源码 + 6 候选,未成第三方协议标准</text>
+<text x="576" y="233" font-size="10.5" fill="#64748b">边 29,567 · 实 43,854 · ↓ 43,981 · 扩 6</text>
 </g></a>
 <a xlink:href="local-store/01-dsh-mnemon.md" href="local-store/01-dsh-mnemon.md">
-<g><title>omdsh-dev/dsh-mnemon — 框架型 · 41k 行 + 4 条硬衍生 (边 109 实 1,213 ↓ 154,148 扩 4)</title>
+<g><title>omdsh-dev/dsh-mnemon — 框架型 · 41k 行 + 7 候选 / 4 硬衍生 (边 109 实 1,288 ↓ 169,218 扩 7)</title>
 <rect x="1064" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="1064" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
 <text x="1532" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★★</text>
-<text x="1084" y="168" font-size="30" font-weight="800" fill="#f59e0b">1,213<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="1084" y="168" font-size="30" font-weight="800" fill="#f59e0b">1,288<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
 <text x="1084" y="194" font-size="15" font-weight="700" fill="#f1f5f9">omdsh-dev/dsh-mnemon</text>
-<text x="1084" y="215" font-size="11.5" fill="#94a3b8">框架型 · 41k 行 + 4 条硬衍生</text>
-<text x="1084" y="233" font-size="10.5" fill="#64748b">边 109 · 实 1,213 · ↓ 154,148 · 扩 4</text>
+<text x="1084" y="215" font-size="11.5" fill="#94a3b8">框架型 · 41k 行 + 7 候选 / 4 硬衍生</text>
+<text x="1084" y="233" font-size="10.5" fill="#64748b">边 109 · 实 1,288 · ↓ 169,218 · 扩 7</text>
 </g></a>
 <a xlink:href="host-backed/README.md" href="host-backed/README.md">
 <rect x="48" y="264" width="1504" height="32" rx="8" fill="#2563eb" fill-opacity="0.10"/>
@@ -48,33 +48,33 @@
 <rect x="48" y="306" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
 <text x="64" y="332" font-size="13.5" font-weight="700" fill="#334155">▲ vectorize-io/hindsight</text>
 <text x="784" y="332" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · host-backed</text>
-<text x="64" y="354" font-size="11.5" fill="#64748b">标准型 · 9 衍生,服务端/配置即接口</text>
-<text x="64" y="372" font-size="10.5" fill="#94a3b8">边 20,218 · 实 65,384 · ↓ 126,724 · 扩 9</text>
+<text x="64" y="354" font-size="11.5" fill="#64748b">标准型 · 15 候选 / 4 确认记忆工具,服务端/配置即接口</text>
+<text x="64" y="372" font-size="10.5" fill="#94a3b8">边 20,218 · 实 75,000 · ↓ 106,405 · 扩 15</text>
 </g>
 <g opacity="0.55">
 <rect x="824" y="306" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
 <text x="840" y="332" font-size="13.5" font-weight="700" fill="#334155">▲ volcengine/OpenViking</text>
 <text x="1560" y="332" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · host-backed</text>
-<text x="840" y="354" font-size="11.5" fill="#64748b">对接基线 · 宿主背书,未成标准</text>
-<text x="840" y="372" font-size="10.5" fill="#94a3b8">边 29,567 · 实 43,325 · ↓ 40,864 · 扩 3</text>
+<text x="840" y="354" font-size="11.5" fill="#64748b">对接基线 · 1,177 行源码 + 6 候选,未成第三方协议标准</text>
+<text x="840" y="372" font-size="10.5" fill="#94a3b8">边 29,567 · 实 43,854 · ↓ 43,981 · 扩 6</text>
 </g>
 <a xlink:href="host-backed/03-misakanet.md" href="host-backed/03-misakanet.md">
-<g><title>Ikalus1988/MisakaNet — 托管端点 + 3k 行面板 · 一行 MCP (边 407 实 569 ↓ 9,856 扩 0)</title>
+<g><title>Ikalus1988/MisakaNet — 托管端点 + 3k 行面板 · 一行 MCP (边 407 实 548 ↓ 7,140 扩 0)</title>
 <rect x="48" y="394" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="394" width="4" height="76" rx="2" fill="#2563eb"/>
 <text x="64" y="420" font-size="14" font-weight="700" fill="#0f172a">Ikalus1988/MisakaNet</text>
 <text x="784" y="420" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">03 · ★★★</text>
 <text x="64" y="442" font-size="11.5" fill="#334155">托管端点 + 3k 行面板 · 一行 MCP</text>
-<text x="64" y="460" font-size="10.5" fill="#64748b">边 407 · 实 569 · ↓ 9,856 · 扩 0</text>
+<text x="64" y="460" font-size="10.5" fill="#64748b">边 407 · 实 548 · ↓ 7,140 · 扩 0</text>
 </g></a>
 <a xlink:href="host-backed/04-flowix.md" href="host-backed/04-flowix.md">
-<g><title>text2future/flowix — 反向 host · 桌面端自己发行 DSH (边 320 实 528 ↓ — 扩 0)</title>
+<g><title>text2future/flowix — 反向 host · 桌面端自己发行 DSH (边 320 实 532 ↓ — 扩 0)</title>
 <rect x="824" y="394" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="824" y="394" width="4" height="76" rx="2" fill="#2563eb"/>
 <text x="840" y="420" font-size="14" font-weight="700" fill="#0f172a">text2future/flowix</text>
 <text x="1560" y="420" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">04 · ★★★</text>
 <text x="840" y="442" font-size="11.5" fill="#334155">反向 host · 桌面端自己发行 DSH</text>
-<text x="840" y="460" font-size="10.5" fill="#64748b">边 320 · 实 528 · ↓ — · 扩 0</text>
+<text x="840" y="460" font-size="10.5" fill="#64748b">边 320 · 实 532 · ↓ — · 扩 0</text>
 </g></a>
 <a xlink:href="local-store/README.md" href="local-store/README.md">
 <rect x="48" y="504" width="1504" height="32" rx="8" fill="#059669" fill-opacity="0.10"/>
@@ -87,26 +87,26 @@
 <rect x="48" y="546" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
 <text x="64" y="572" font-size="13.5" font-weight="700" fill="#334155">▲ omdsh-dev/dsh-mnemon</text>
 <text x="784" y="572" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · local-store</text>
-<text x="64" y="594" font-size="11.5" fill="#64748b">框架型 · 41k 行 + 4 条硬衍生</text>
-<text x="64" y="612" font-size="10.5" fill="#94a3b8">边 109 · 实 1,213 · ↓ 154,148 · 扩 4</text>
+<text x="64" y="594" font-size="11.5" fill="#64748b">框架型 · 41k 行 + 7 候选 / 4 硬衍生</text>
+<text x="64" y="612" font-size="10.5" fill="#94a3b8">边 109 · 实 1,288 · ↓ 169,218 · 扩 7</text>
 </g>
 <a xlink:href="local-store/03-engramory.md" href="local-store/03-engramory.md">
-<g><title>tinqiao-oss/engramory — 约定型 · 纯 markdown + 索引硬上限 (边 160 实 217 ↓ 6,596 扩 1)</title>
+<g><title>tinqiao-oss/engramory — 约定型 · 纯 markdown + 索引硬上限 (边 160 实 223 ↓ 6,470 扩 1)</title>
 <rect x="824" y="546" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="824" y="546" width="4" height="76" rx="2" fill="#059669"/>
 <text x="840" y="572" font-size="14" font-weight="700" fill="#0f172a">tinqiao-oss/engramory</text>
 <text x="1560" y="572" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">03 · ★★★</text>
 <text x="840" y="594" font-size="11.5" fill="#334155">约定型 · 纯 markdown + 索引硬上限</text>
-<text x="840" y="612" font-size="10.5" fill="#64748b">边 160 · 实 217 · ↓ 6,596 · 扩 1</text>
+<text x="840" y="612" font-size="10.5" fill="#64748b">边 160 · 实 223 · ↓ 6,470 · 扩 1</text>
 </g></a>
 <a xlink:href="local-store/02-dsh-memento.md" href="local-store/02-dsh-memento.md">
-<g><title>PerryLink/dsh-memento — 协议样本 · ctx.memory + 22 例套件 (边 58 实 147 ↓ 6,758 扩 0)</title>
+<g><title>PerryLink/dsh-memento — 协议样本 · ctx.memory + 22 例套件 (边 58 实 147 ↓ 8,470 扩 1)</title>
 <rect x="48" y="634" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="634" width="4" height="76" rx="2" fill="#059669"/>
 <text x="64" y="660" font-size="14" font-weight="700" fill="#0f172a">PerryLink/dsh-memento</text>
 <text x="784" y="660" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">02 · ★★★</text>
 <text x="64" y="682" font-size="11.5" fill="#334155">协议样本 · ctx.memory + 22 例套件</text>
-<text x="64" y="700" font-size="10.5" fill="#64748b">边 58 · 实 147 · ↓ 6,758 · 扩 0</text>
+<text x="64" y="700" font-size="10.5" fill="#64748b">边 58 · 实 147 · ↓ 8,470 · 扩 1</text>
 </g></a>
 <a xlink:href="context-shaping/README.md" href="context-shaping/README.md">
 <rect x="48" y="744" width="1504" height="32" rx="8" fill="#d97706" fill-opacity="0.10"/>
@@ -116,13 +116,13 @@
 <text x="1534" y="766" text-anchor="end" font-size="11" fill="#64748b">1 卡</text>
 </a>
 <a xlink:href="context-shaping/01-dsh-auto-memory.md" href="context-shaping/01-dsh-auto-memory.md">
-<g><title>Aik358/dsh-auto-memory — 召回 · 固定边界 + 换窗交接 (边 16 实 216 ↓ 19,759 扩 0)</title>
+<g><title>Aik358/dsh-auto-memory — 召回 · 固定边界 + 换窗交接 (边 16 实 217 ↓ 15,024 扩 0)</title>
 <rect x="48" y="786" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="786" width="4" height="76" rx="2" fill="#d97706"/>
 <text x="64" y="812" font-size="14" font-weight="700" fill="#0f172a">Aik358/dsh-auto-memory</text>
 <text x="784" y="812" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
 <text x="64" y="834" font-size="11.5" fill="#334155">召回 · 固定边界 + 换窗交接</text>
-<text x="64" y="852" font-size="10.5" fill="#64748b">边 16 · 实 216 · ↓ 19,759 · 扩 0</text>
+<text x="64" y="852" font-size="10.5" fill="#64748b">边 16 · 实 217 · ↓ 15,024 · 扩 0</text>
 </g></a>
 <text x="48" y="916" font-size="11" fill="#64748b">图例:边 = 2026-08-19 冻结边车星标 · 实 = 最新实测快照(live)· ↓ = npm 月下载 · 扩 = 第三方提及(delta ③b 现算)· ★/★★/★★★ = 证据级 · 状态词(需注意/弃用/停更/冻结)只作参考,不建议新装;未标 = 活跃。</text>
 <text x="48" y="938" font-size="11" fill="#94a3b8">本图由 <tspan font-weight="600" fill="#475569">_digested/_view/svggen.py</tspan> 从单卡 frontmatter + live/stars 快照生成,数字以卡内为准;点击卡片进单卡,点击子分类带进该分类 README。返回 <tspan font-weight="600" fill="#475569">view_memory/README.md</tspan>。</text>

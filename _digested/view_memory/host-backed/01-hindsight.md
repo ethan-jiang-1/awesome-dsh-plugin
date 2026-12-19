@@ -6,13 +6,13 @@ repo: vectorize-io/hindsight
 commit: 9fb28dbd724dc1ce4da7cb4c49008e601db76c5f
 evidence: 3
 status: active
-asof: 2026-11-27
+asof: 2026-12-19
 ---
 
 # hindsight — 宿主项目的示例插件,却是 memory 领域的接口层标准
 
 > 证据等级:★★★(源码级;`vectorize-io/hindsight@9fb28dbd724dc1ce4da7cb4c49008e601db76c5f`,2026-11-17)。
-> 数据截止 `8f1a1800e`(2026-11-25)。⚠ 星标 20218 为宿主项目背书,且为 2026-08-19 历史采样;实时星标/下载见 [`_data/health.md`](../../_data/health.md)。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`74,993★`(**宿主主仓背书**,现仓名 `hindsightai/hindsight`,pushed `2026-12-19`)/ npm `106,405/月`(2026-12-19 快照);⚠ 边车 `20,218★`(2026-08-19 历史采样),见 [`_data/health.md`](../../_data/health.md)。
 
 ![一图总览](01-hindsight.svg)
 
@@ -33,7 +33,7 @@ asof: 2026-11-27
 - **能算清的**:
   - **零 DSH 版本锁死与跨宿主共享**:`src/dsh.ts` 零 `@deepseek-ai/*` import,且 bank 默认命名 `coding-agent::{gitProject}` 故意保持 harness 中立,使一个仓库在多个工具与 worktree 间复用同一份记忆。
   - **不打断前缀缓存**:召回内容以 `form: 'recall'` 的 user 消息注入(而非动态改写 system prompt),并倒扫 session 历史去重、切掉 fork 继承前缀与跳过 subagent,避免重复召回与重复写入。
-  - **扩散信号**:在 `8f1a1800e` 名单中已有 **10 个第三方条目**(7 个 `dsh-hindsight-*` 同名衍生 + 3 个描述提及,0007 新增 `yb-zhai/agent-memory` 作为可选语义增强后端),其中卡内判定 **4 个**真实现记忆工具,另有 2 个控制台与 1 个 daemon 运维插件。
+  - **扩散信号**:在 `edb224dca`(2026-12-19)名单中已有 **15 个第三方候选**(12 个 `dsh-hindsight-*` 同名衍生 + 3 个描述提及;0009 新增同名 `xinspark/dsh-hindsight-studio`),npm 月下载实测 **106,405/月**(2026-12-19 快照)。此前逐条审计 9 条存量衍生时,卡内判定 **4 个**真实现记忆工具,另有 2 个控制台与 1 个 daemon 运维插件(0008~0009 新增 5 个同名面板/钩子/工作台待逐条源码核验)。
 - **只是预期(推断)**:知识页(`searchPages/getPage`)与 `reflect` 综合可能减少跨会话重复解释架构背景的次数;但由于 Hindsight 服务端抽取引擎未读、召回 token 占用未实测,无法量化召回准确率或工时节省。
 
 ## 一屏事实
@@ -41,10 +41,10 @@ asof: 2026-11-27
 | 项 | 值 |
 |----|-----|
 | 条目 | `vectorize-io/hindsight#coding-agents`([registry](../../../data/plugins/vectorize-io__hindsight--hindsight-integrations-coding-agents.yml)) |
-| 类目 | memory(546 条) |
+| 类目 | memory(`667` 条,占比 `4.1%`) |
 | 自述 | 「会学习的 Agent 长期记忆:自动召回/保存、知识页、深度反思、按仓库隔离的记忆银行」——四项在适配层都能找到落点;但对模型暴露的工具面是**页中心**(搜页/读页/反思/记 initiative),没有 recall/remember 这类读写原语 |
-| 星标 ⚠ | 20218(**宿主项目背书**,非插件热度;2026-08-19 冻结采样;实时快照见 [`_data/health.md`](../../_data/health.md)) |
-| 扩散 | **10 个第三方条目**(其中 **7** 个以 `dsh-hindsight-*` 命名,3 个描述提及——0007 新增 `yb-zhai/agent-memory` 可选语义增强;卡内判定 **4 个**真实现记忆工具,复现命令见末节) |
+| 声量 | 实测 **74,993★**(2026-12-19,**宿主主仓背书**,非插件热度)/ npm **106,405/月**(2026-12-19 快照);⚠ 边车 `20,218★`(2026-08-19 冻结采样) |
+| 扩散 | **15 个第三方候选**(`edb224dca`,12 同名 + 3 描述;0009 新增同名 `xinspark/dsh-hindsight-studio`;存量 9 条中卡内判定 **4 个**真实现记忆工具,新增待逐条复核) |
 | 仓库 commit | `9fb28dbd`(2026-11-17,`main`),单条目目录 `hindsight-integrations/coding-agents/` |
 | 包形态 | npm `@vectorize-io/hindsight-coding-agents@0.8.7`,**一个包覆盖 `hindsight-integrations/` 下 48 个目录**;DSH 的面 = 一条 Cordis plugin row + patch 层 + 一个 companion skill,不走 MCP |
 | 适配层规模 | `src/dsh.ts` 458 行 + `src/core/transcript-dsh.ts` 109 行 = **567 行**;测试 449 行(`src/dsh.test.ts` 322 + `transcript-dsh.test.ts` 127);`cordis.patch.yml` 18 行;e2e 39 行 |

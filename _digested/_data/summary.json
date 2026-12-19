@@ -1,35 +1,34 @@
 {
-  "asof_cards": "2026-12-05",
-  "asof_live": "2026-12-05",
-  "cards": 61,
+  "asof_cards": "2026-12-19",
+  "asof_live": "2026-12-19",
+  "cards": 74,
   "by_domain": {
+    "browser": 3,
     "memory": 8,
-    "personal_agent": 12,
-    "proactive_agent": 6,
-    "session": 7,
-    "tools": 8,
-    "ui": 12,
+    "model": 3,
+    "personal_agent": 14,
+    "proactive_agent": 7,
+    "session": 8,
+    "tools": 10,
+    "ui": 13,
     "workflow": 8
   },
   "by_status": {
-    "active": 56,
-    "stale": 1,
+    "active": 67,
     "deprecated": 1,
-    "watch": 2,
-    "frozen": 1
+    "frozen": 2,
+    "stale": 2,
+    "watch": 2
   },
   "by_evidence": {
-    "3": 55,
-    "2": 6
+    "2": 3,
+    "3": 71
   },
   "live_coverage": {
-    "repos": "126/128",
-    "packages": "51/68",
+    "repos": "136/137",
+    "packages": "57/71",
     "unpublished": [
       "dsh-flowix-memory",
-      "anymodel-bot",
-      "dsh-windows-superagent",
-      "dsh-superagent",
       "dsh-plugin-aitoearn",
       "treg-dsh",
       "@dsh-external/dsh-visualize",
@@ -38,7 +37,6 @@
       "dsh-agent-team-gui",
       "@dsh-external/dsh-client-ui-skin-maid-atelier",
       "@dsh-external/dsh-ads",
-      "@yuxianglin/dsh-bridge-browser",
       "@oh-dsh/desktop",
       "@dsh-external/dsh-client-ui-skin-deep-whale-day-night",
       "forkprobe-dsh",
@@ -47,13 +45,13 @@
     "errors": [
       {
         "kind": "repo",
-        "id": "botharness/deepseekbot",
+        "id": "revolutionla/dsh-dream-skin",
         "error": "gh: Not Found (HTTP 404)"
       },
       {
-        "kind": "repo",
-        "id": "revolutionla/dsh-dream-skin",
-        "error": "gh: Not Found (HTTP 404)"
+        "kind": "npm",
+        "id": "ru-marketplace-mcp-dsh",
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
       }
     ]
   }

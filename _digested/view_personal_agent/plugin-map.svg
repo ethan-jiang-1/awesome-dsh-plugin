@@ -1,41 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1192" viewBox="0 0 1600 1192" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1280" viewBox="0 0 1600 1280" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
 <defs><linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-opacity="0.12"/></filter></defs>
-<rect x="0" y="0" width="1600" height="1192" fill="#ffffff"/>
+<rect x="0" y="0" width="1600" height="1280" fill="#ffffff"/>
 <rect x="0" y="0" width="1600" height="96" fill="url(#hdr)"/>
 <rect x="0" y="93" width="1600" height="3" fill="#f59e0b" fill-opacity="0.85"/>
 <text x="48" y="42" font-size="26" font-weight="800" fill="#f8fafc">personal_agent · 谁说了算,一眼看明白</text>
-<text x="48" y="72" font-size="13" fill="#94a3b8">12 张卡 · 4 个子分类 · 实测快照 2026-12-05 · 边车 2026-08-19 · 生成于 2026-12-08</text>
+<text x="48" y="72" font-size="13" fill="#94a3b8">14 张卡 · 4 个子分类 · 实测快照 2026-12-19 · 边车 2026-08-19 · 生成于 2026-12-19</text>
 <text x="1552" y="52" text-anchor="end" font-size="13" fill="#cbd5e1">头部 ccch1mneyyy/dsh-Go</text>
-<text x="1552" y="76" text-anchor="end" font-size="20" font-weight="800" fill="#f59e0b">40,267★</text>
+<text x="1552" y="76" text-anchor="end" font-size="20" font-weight="800" fill="#f59e0b">65,023★</text>
 <a xlink:href="cross-device-agents/02-dsh-go.md" href="cross-device-agents/02-dsh-go.md">
-<g><title>ccch1mneyyy/dsh-Go — 口袋真 DSH(266 补丁 + Ubuntu/Node/pnpm)+ Kotl… (边 — 实 40,267 ↓ — 扩 0)</title>
+<g><title>ccch1mneyyy/dsh-Go — 口袋真 DSH(266 补丁)+ SafetyGate 硬拒 29 金融 App (边 — 实 65,023 ↓ — 扩 0)</title>
 <rect x="48" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="48" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
 <text x="516" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">02 · ★★★</text>
-<text x="68" y="168" font-size="30" font-weight="800" fill="#f59e0b">40,267<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="68" y="168" font-size="30" font-weight="800" fill="#f59e0b">65,023<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
 <text x="68" y="194" font-size="15" font-weight="700" fill="#f1f5f9">ccch1mneyyy/dsh-Go</text>
-<text x="68" y="215" font-size="11.5" fill="#94a3b8">口袋真 DSH(266 补丁 + Ubuntu/Node/pnpm)+ Kotl…</text>
-<text x="68" y="233" font-size="10.5" fill="#64748b">边 — · 实 40,267 · ↓ — · 扩 0</text>
+<text x="68" y="215" font-size="11.5" fill="#94a3b8">口袋真 DSH(266 补丁)+ SafetyGate 硬拒 29 金融 App</text>
+<text x="68" y="233" font-size="10.5" fill="#64748b">边 — · 实 65,023 · ↓ — · 扩 0</text>
 </g></a>
 <a xlink:href="oss-benchmarks/01-openmausbot.md" href="oss-benchmarks/01-openmausbot.md">
-<g><title>milind-soni/OpenMausBot — GitHub 最高星 Grok Bot/Muse/Dots 复现;原生 cust… (边 — 实 31,241 ↓ 43,612 扩 0)</title>
+<g><title>milind-soni/OpenMausBot — 高星 Grok Bot/Muse 复现 · 原生 customAcp 零代码挂… (边 — 实 32,854 ↓ — 扩 0)</title>
 <rect x="556" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="556" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
 <text x="1024" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">01 · ★★</text>
-<text x="576" y="168" font-size="30" font-weight="800" fill="#f59e0b">31,241<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="576" y="168" font-size="30" font-weight="800" fill="#f59e0b">32,854<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
 <text x="576" y="194" font-size="15" font-weight="700" fill="#f1f5f9">milind-soni/OpenMausBot</text>
-<text x="576" y="215" font-size="11.5" fill="#94a3b8">GitHub 最高星 Grok Bot/Muse/Dots 复现;原生 cust…</text>
-<text x="576" y="233" font-size="10.5" fill="#64748b">边 — · 实 31,241 · ↓ 43,612 · 扩 0</text>
+<text x="576" y="215" font-size="11.5" fill="#94a3b8">高星 Grok Bot/Muse 复现 · 原生 customAcp 零代码挂…</text>
+<text x="576" y="233" font-size="10.5" fill="#64748b">边 — · 实 32,854 · ↓ — · 扩 0</text>
 </g></a>
 <a xlink:href="oss-benchmarks/02-openbot.md" href="oss-benchmarks/02-openbot.md">
-<g><title>CopilotKit/OpenBot — 正式合并 OpenDots+openfuse 为皮肤;fail-closed C… (边 — 实 14,865 ↓ 1,221 扩 0)</title>
+<g><title>CopilotKit/OpenBot — 合并 OpenDots/openfuse · fail-closed CEL 网… (边 — 实 16,421 ↓ — 扩 0)</title>
 <rect x="1064" y="116" width="488" height="124" rx="12" fill="#0f172a" filter="url(#sh)"/>
 <rect x="1064" y="116" width="488" height="4" rx="2" fill="#f59e0b"/>
 <text x="1532" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#f59e0b">02 · ★★</text>
-<text x="1084" y="168" font-size="30" font-weight="800" fill="#f59e0b">14,865<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
+<text x="1084" y="168" font-size="30" font-weight="800" fill="#f59e0b">16,421<tspan font-size="15" fill="#94a3b8">✦</tspan></text>
 <text x="1084" y="194" font-size="15" font-weight="700" fill="#f1f5f9">CopilotKit/OpenBot</text>
-<text x="1084" y="215" font-size="11.5" fill="#94a3b8">正式合并 OpenDots+openfuse 为皮肤;fail-closed C…</text>
-<text x="1084" y="233" font-size="10.5" fill="#64748b">边 — · 实 14,865 · ↓ 1,221 · 扩 0</text>
+<text x="1084" y="215" font-size="11.5" fill="#94a3b8">合并 OpenDots/openfuse · fail-closed CEL 网…</text>
+<text x="1084" y="233" font-size="10.5" fill="#64748b">边 — · 实 16,421 · ↓ — · 扩 0</text>
 </g></a>
 <a xlink:href="bot-teams/README.md" href="bot-teams/README.md">
 <rect x="48" y="264" width="1504" height="32" rx="8" fill="#2563eb" fill-opacity="0.10"/>
@@ -45,31 +45,31 @@
 <text x="1534" y="286" text-anchor="end" font-size="11" fill="#64748b">3 卡</text>
 </a>
 <a xlink:href="bot-teams/01-ds-bot.md" href="bot-teams/01-ds-bot.md">
-<g><title>Fei-Craft/DS-Bot — Fei-Craft/DS-Bot (边 — 实 10,013 ↓ — 扩 0)</title>
+<g><title>Fei-Craft/DS-Bot — 多 Bot 伴生契约环 · 5 第三方候选 + /api/bot 协议面 (边 — 实 10,771 ↓ 95,103 扩 5)</title>
 <rect x="48" y="306" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="306" width="4" height="76" rx="2" fill="#2563eb"/>
 <text x="64" y="332" font-size="14" font-weight="700" fill="#0f172a">Fei-Craft/DS-Bot</text>
 <text x="784" y="332" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
-<text x="64" y="354" font-size="11.5" fill="#334155">Fei-Craft/DS-Bot</text>
-<text x="64" y="372" font-size="10.5" fill="#64748b">边 — · 实 10,013 · ↓ — · 扩 0</text>
+<text x="64" y="354" font-size="11.5" fill="#334155">多 Bot 伴生契约环 · 5 第三方候选 + /api/bot 协议面</text>
+<text x="64" y="372" font-size="10.5" fill="#64748b">边 — · 实 10,771 · ↓ 95,103 · 扩 5</text>
 </g></a>
 <a xlink:href="bot-teams/02-anymodelbot.md" href="bot-teams/02-anymodelbot.md">
-<g><title>modelflare-ai/AnyModelBot — 独立宿主按每 Bot 一独立 DSH 子进程(dsh.asar)运行;Linux… (边 — 实 5,380 ↓ — 扩 0)</title>
+<g><title>modelflare-ai/AnyModelBot — 独立宿主按每 Bot 独立 DSH 子进程运行 · Linux bwrap 读围栏 (边 — 实 5,400 ↓ — 扩 0)</title>
 <rect x="824" y="306" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="824" y="306" width="4" height="76" rx="2" fill="#2563eb"/>
 <text x="840" y="332" font-size="14" font-weight="700" fill="#0f172a">modelflare-ai/AnyModelBot</text>
 <text x="1560" y="332" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">02 · ★★★</text>
-<text x="840" y="354" font-size="11.5" fill="#334155">独立宿主按每 Bot 一独立 DSH 子进程(dsh.asar)运行;Linux…</text>
-<text x="840" y="372" font-size="10.5" fill="#64748b">边 — · 实 5,380 · ↓ — · 扩 0</text>
+<text x="840" y="354" font-size="11.5" fill="#334155">独立宿主按每 Bot 独立 DSH 子进程运行 · Linux bwrap 读围栏</text>
+<text x="840" y="372" font-size="10.5" fill="#64748b">边 — · 实 5,400 · ↓ — · 扩 0</text>
 </g></a>
 <a xlink:href="bot-teams/03-deepseekbot.md" href="bot-teams/03-deepseekbot.md">
-<g><title>BotHarness/DeepSeekBot — BotHarness/DeepSeekBot (Tobs 托布) (边 — 实 — ↓ — 扩 0)</title>
+<g><title>BotHarness/DeepSeekBot — Tobs 托布多 Bot 个人工作台 · 12-19 仓库恢复活跃 (边 — 实 1,117 ↓ — 扩 0)</title>
 <rect x="48" y="394" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="394" width="4" height="76" rx="2" fill="#2563eb"/>
 <text x="64" y="420" font-size="14" font-weight="700" fill="#0f172a">BotHarness/DeepSeekBot</text>
 <text x="784" y="420" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">03 · ★★★</text>
-<text x="64" y="442" font-size="11.5" fill="#334155">BotHarness/DeepSeekBot (Tobs 托布)</text>
-<text x="64" y="460" font-size="10.5" fill="#64748b">边 — · 实 — · ↓ — · 扩 0</text>
+<text x="64" y="442" font-size="11.5" fill="#334155">Tobs 托布多 Bot 个人工作台 · 12-19 仓库恢复活跃</text>
+<text x="64" y="460" font-size="10.5" fill="#64748b">边 — · 实 1,117 · ↓ — · 扩 0</text>
 </g></a>
 <a xlink:href="cross-device-agents/README.md" href="cross-device-agents/README.md">
 <rect x="48" y="504" width="1504" height="32" rx="8" fill="#059669" fill-opacity="0.10"/>
@@ -82,91 +82,109 @@
 <rect x="48" y="546" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
 <text x="64" y="572" font-size="13.5" font-weight="700" fill="#334155">▲ ccch1mneyyy/dsh-Go</text>
 <text x="784" y="572" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · cross-device-agents</text>
-<text x="64" y="594" font-size="11.5" fill="#64748b">口袋真 DSH(266 补丁 + Ubuntu/Node/pnpm)+ Kotl…</text>
-<text x="64" y="612" font-size="10.5" fill="#94a3b8">边 — · 实 40,267 · ↓ — · 扩 0</text>
+<text x="64" y="594" font-size="11.5" fill="#64748b">口袋真 DSH(266 补丁)+ SafetyGate 硬拒 29 金融 App</text>
+<text x="64" y="612" font-size="10.5" fill="#94a3b8">边 — · 实 65,023 · ↓ — · 扩 0</text>
 </g>
 <a xlink:href="cross-device-agents/01-nanomuse.md" href="cross-device-agents/01-nanomuse.md">
-<g><title>nano-muse/nanoMuse — 明牌复刻 Meta Muse;桌面 dsh-nanomuse Cordis 包… (边 — 实 4,141 ↓ — 扩 0)</title>
+<g><title>nano-muse/nanoMuse — 明牌复刻 Muse · HMAC Hands 审批 + 代理注 OAuth (边 — 实 4,698 ↓ — 扩 0)</title>
 <rect x="824" y="546" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="824" y="546" width="4" height="76" rx="2" fill="#059669"/>
 <text x="840" y="572" font-size="14" font-weight="700" fill="#0f172a">nano-muse/nanoMuse</text>
 <text x="1560" y="572" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
-<text x="840" y="594" font-size="11.5" fill="#334155">明牌复刻 Meta Muse;桌面 dsh-nanomuse Cordis 包…</text>
-<text x="840" y="612" font-size="10.5" fill="#64748b">边 — · 实 4,141 · ↓ — · 扩 0</text>
+<text x="840" y="594" font-size="11.5" fill="#334155">明牌复刻 Muse · HMAC Hands 审批 + 代理注 OAuth</text>
+<text x="840" y="612" font-size="10.5" fill="#64748b">边 — · 实 4,698 · ↓ — · 扩 0</text>
 </g></a>
 <a xlink:href="cross-device-agents/03-dsh-android.md" href="cross-device-agents/03-dsh-android.md">
-<g><title>jackwener/DSH-Android — 免 Root 双进程 Bionic Node 24 嵌入未分叉 dsh@0.2.… (边 — 实 1,171 ↓ — 扩 0)</title>
+<g><title>jackwener/DSH-Android — 免 Root 双进程 Bionic Node 24 嵌入未分叉 dsh + 虚拟屏 (边 — 实 1,228 ↓ — 扩 0)</title>
 <rect x="48" y="634" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="634" width="4" height="76" rx="2" fill="#059669"/>
 <text x="64" y="660" font-size="14" font-weight="700" fill="#0f172a">jackwener/DSH-Android</text>
 <text x="784" y="660" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">03 · ★★★</text>
-<text x="64" y="682" font-size="11.5" fill="#334155">免 Root 双进程 Bionic Node 24 嵌入未分叉 dsh@0.2.…</text>
-<text x="64" y="700" font-size="10.5" fill="#64748b">边 — · 实 1,171 · ↓ — · 扩 0</text>
+<text x="64" y="682" font-size="11.5" fill="#334155">免 Root 双进程 Bionic Node 24 嵌入未分叉 dsh + 虚拟屏</text>
+<text x="64" y="700" font-size="10.5" fill="#64748b">边 — · 实 1,228 · ↓ — · 扩 0</text>
 </g></a>
 <a xlink:href="cross-device-agents/04-dsh-world.md" href="cross-device-agents/04-dsh-world.md">
-<g><title>chenkezhen480/dsh-world — 单依赖 ws 纯插件实现自唤醒时间线 + 无工具压缩 + 夜间日记 + Win3… (边 — 实 615 ↓ 19,883 扩 0)</title>
+<g><title>chenkezhen480/dsh-world — 单依赖 ws 纯插件 · 自唤醒时间线 + 夜间日记(已入库 agi) (边 — 实 667 ↓ 25,859 扩 0)</title>
 <rect x="824" y="634" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="824" y="634" width="4" height="76" rx="2" fill="#059669"/>
 <text x="840" y="660" font-size="14" font-weight="700" fill="#0f172a">chenkezhen480/dsh-world</text>
 <text x="1560" y="660" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">04 · ★★★</text>
-<text x="840" y="682" font-size="11.5" fill="#334155">单依赖 ws 纯插件实现自唤醒时间线 + 无工具压缩 + 夜间日记 + Win3…</text>
-<text x="840" y="700" font-size="10.5" fill="#64748b">边 — · 实 615 · ↓ 19,883 · 扩 0</text>
+<text x="840" y="682" font-size="11.5" fill="#334155">单依赖 ws 纯插件 · 自唤醒时间线 + 夜间日记(已入库 agi)</text>
+<text x="840" y="700" font-size="10.5" fill="#64748b">边 — · 实 667 · ↓ 25,859 · 扩 0</text>
 </g></a>
 <a xlink:href="im-personal-hubs/README.md" href="im-personal-hubs/README.md">
 <rect x="48" y="744" width="1504" height="32" rx="8" fill="#d97706" fill-opacity="0.10"/>
 <rect x="48" y="744" width="5" height="32" rx="2.5" fill="#d97706"/>
 <text x="66" y="766" font-size="15" font-weight="700" fill="#0f172a">im-personal-hubs</text>
 <text x="229.2" y="766" font-size="12" fill="#475569">IM 个人枢纽</text>
-<text x="1534" y="766" text-anchor="end" font-size="11" fill="#64748b">2 卡</text>
+<text x="1534" y="766" text-anchor="end" font-size="11" fill="#64748b">4 卡</text>
 </a>
-<a xlink:href="im-personal-hubs/02-dsh-bot-mjcjm.md" href="im-personal-hubs/02-dsh-bot-mjcjm.md">
-<g><title>MJ-CJM/DSH-Bot — 注册表最高星个人工作台;三层信息流控制(IFC)防私密记忆外泄 + 零模型群根… (边 — 实 143 ↓ 3,129 扩 0)</title>
+<a xlink:href="im-personal-hubs/03-dsh-im.md" href="im-personal-hubs/03-dsh-im.md">
+<g><title>xmanrui/dsh-im — 14 通道 IM 轨道 · ctx.provide('dshIm') 14 家实… (边 54 实 4,146 ↓ 113,516 扩 29)</title>
 <rect x="48" y="786" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="48" y="786" width="4" height="76" rx="2" fill="#d97706"/>
-<text x="64" y="812" font-size="14" font-weight="700" fill="#0f172a">MJ-CJM/DSH-Bot</text>
-<text x="784" y="812" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">02 · ★★★</text>
-<text x="64" y="834" font-size="11.5" fill="#334155">注册表最高星个人工作台;三层信息流控制(IFC)防私密记忆外泄 + 零模型群根…</text>
-<text x="64" y="852" font-size="10.5" fill="#64748b">边 — · 实 143 · ↓ 3,129 · 扩 0</text>
+<text x="64" y="812" font-size="14" font-weight="700" fill="#0f172a">xmanrui/dsh-im</text>
+<text x="784" y="812" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">03 · ★★★</text>
+<text x="64" y="834" font-size="11.5" fill="#334155">14 通道 IM 轨道 · ctx.provide('dshIm') 14 家实…</text>
+<text x="64" y="852" font-size="10.5" fill="#64748b">边 54 · 实 4,146 · ↓ 113,516 · 扩 29</text>
 </g></a>
-<a xlink:href="im-personal-hubs/01-dsh-roost.md" href="im-personal-hubs/01-dsh-roost.md">
-<g><title>roost-qq/dsh-roost — 官方 QQ 1:1 持久会话 + 6 级说话人动态工具剪枝 + 零外部 DB 三… (边 — 实 58 ↓ 16,227 扩 0)</title>
+<a xlink:href="im-personal-hubs/04-dsh-qqbot.md" href="im-personal-hubs/04-dsh-qqbot.md">
+<g><title>tencent-connect/dsh-qqbot — 0009 原生头号新苗 · QR AST 热写 + 10 家衍生扩展 (边 — 实 688 ↓ 32,025 扩 16)</title>
 <rect x="824" y="786" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
 <rect x="824" y="786" width="4" height="76" rx="2" fill="#d97706"/>
-<text x="840" y="812" font-size="14" font-weight="700" fill="#0f172a">roost-qq/dsh-roost</text>
-<text x="1560" y="812" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
-<text x="840" y="834" font-size="11.5" fill="#334155">官方 QQ 1:1 持久会话 + 6 级说话人动态工具剪枝 + 零外部 DB 三…</text>
-<text x="840" y="852" font-size="10.5" fill="#64748b">边 — · 实 58 · ↓ 16,227 · 扩 0</text>
+<text x="840" y="812" font-size="14" font-weight="700" fill="#0f172a">tencent-connect/dsh-qqbot</text>
+<text x="1560" y="812" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">04 · ★★★</text>
+<text x="840" y="834" font-size="11.5" fill="#334155">0009 原生头号新苗 · QR AST 热写 + 10 家衍生扩展</text>
+<text x="840" y="852" font-size="10.5" fill="#64748b">边 — · 实 688 · ↓ 32,025 · 扩 16</text>
+</g></a>
+<a xlink:href="im-personal-hubs/02-dsh-bot-mjcjm.md" href="im-personal-hubs/02-dsh-bot-mjcjm.md">
+<g><title>MJ-CJM/DSH-Bot — 三层信息流控制(IFC)防私密外泄 + 零模型群根 + TLA+ (边 — 实 132 ↓ 3,336 扩 0)</title>
+<rect x="48" y="874" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="48" y="874" width="4" height="76" rx="2" fill="#d97706"/>
+<text x="64" y="900" font-size="14" font-weight="700" fill="#0f172a">MJ-CJM/DSH-Bot</text>
+<text x="784" y="900" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">02 · ★★★</text>
+<text x="64" y="922" font-size="11.5" fill="#334155">三层信息流控制(IFC)防私密外泄 + 零模型群根 + TLA+</text>
+<text x="64" y="940" font-size="10.5" fill="#64748b">边 — · 实 132 · ↓ 3,336 · 扩 0</text>
+</g></a>
+<a xlink:href="im-personal-hubs/01-dsh-roost.md" href="im-personal-hubs/01-dsh-roost.md">
+<g><title>roost-qq/dsh-roost — 官方 QQ 1:1 持久会话 + 6 级动态工具剪枝 + 夜间记忆 (边 — 实 60 ↓ 11,984 扩 0)</title>
+<rect x="824" y="874" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="824" y="874" width="4" height="76" rx="2" fill="#d97706"/>
+<text x="840" y="900" font-size="14" font-weight="700" fill="#0f172a">roost-qq/dsh-roost</text>
+<text x="1560" y="900" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">01 · ★★★</text>
+<text x="840" y="922" font-size="11.5" fill="#334155">官方 QQ 1:1 持久会话 + 6 级动态工具剪枝 + 夜间记忆</text>
+<text x="840" y="940" font-size="10.5" fill="#64748b">边 — · 实 60 · ↓ 11,984 · 扩 0</text>
 </g></a>
 <a xlink:href="oss-benchmarks/README.md" href="oss-benchmarks/README.md">
-<rect x="48" y="896" width="1504" height="32" rx="8" fill="#7c3aed" fill-opacity="0.10"/>
-<rect x="48" y="896" width="5" height="32" rx="2.5" fill="#7c3aed"/>
-<text x="66" y="918" font-size="15" font-weight="700" fill="#0f172a">oss-benchmarks</text>
-<text x="210.79999999999998" y="918" font-size="12" fill="#475569">开源标杆</text>
-<text x="1534" y="918" text-anchor="end" font-size="11" fill="#64748b">3 卡</text>
+<rect x="48" y="984" width="1504" height="32" rx="8" fill="#7c3aed" fill-opacity="0.10"/>
+<rect x="48" y="984" width="5" height="32" rx="2.5" fill="#7c3aed"/>
+<text x="66" y="1006" font-size="15" font-weight="700" fill="#0f172a">oss-benchmarks</text>
+<text x="210.79999999999998" y="1006" font-size="12" fill="#475569">开源标杆</text>
+<text x="1534" y="1006" text-anchor="end" font-size="11" fill="#64748b">3 卡</text>
 </a>
 <g opacity="0.55">
-<rect x="48" y="938" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
-<text x="64" y="964" font-size="13.5" font-weight="700" fill="#334155">▲ milind-soni/OpenMausBot</text>
-<text x="784" y="964" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · oss-benchmarks</text>
-<text x="64" y="986" font-size="11.5" fill="#64748b">GitHub 最高星 Grok Bot/Muse/Dots 复现;原生 cust…</text>
-<text x="64" y="1004" font-size="10.5" fill="#94a3b8">边 — · 实 31,241 · ↓ 43,612 · 扩 0</text>
+<rect x="48" y="1026" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+<text x="64" y="1052" font-size="13.5" font-weight="700" fill="#334155">▲ milind-soni/OpenMausBot</text>
+<text x="784" y="1052" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · oss-benchmarks</text>
+<text x="64" y="1074" font-size="11.5" fill="#64748b">高星 Grok Bot/Muse 复现 · 原生 customAcp 零代码挂…</text>
+<text x="64" y="1092" font-size="10.5" fill="#94a3b8">边 — · 实 32,854 · ↓ — · 扩 0</text>
 </g>
 <g opacity="0.55">
-<rect x="824" y="938" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
-<text x="840" y="964" font-size="13.5" font-weight="700" fill="#334155">▲ CopilotKit/OpenBot</text>
-<text x="1560" y="964" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · oss-benchmarks</text>
-<text x="840" y="986" font-size="11.5" fill="#64748b">正式合并 OpenDots+openfuse 为皮肤;fail-closed C…</text>
-<text x="840" y="1004" font-size="10.5" fill="#94a3b8">边 — · 实 14,865 · ↓ 1,221 · 扩 0</text>
+<rect x="824" y="1026" width="752" height="76" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+<text x="840" y="1052" font-size="13.5" font-weight="700" fill="#334155">▲ CopilotKit/OpenBot</text>
+<text x="1560" y="1052" text-anchor="end" font-size="11" fill="#94a3b8">见上方锚行 · oss-benchmarks</text>
+<text x="840" y="1074" font-size="11.5" fill="#64748b">合并 OpenDots/openfuse · fail-closed CEL 网…</text>
+<text x="840" y="1092" font-size="10.5" fill="#94a3b8">边 — · 实 16,421 · ↓ — · 扩 0</text>
 </g>
 <a xlink:href="oss-benchmarks/03-n8n-nod.md" href="oss-benchmarks/03-n8n-nod.md">
-<g><title>n8n-io/nod — 纯 Apache-2.0 自带电脑个人 Agent;上下文隔离 Checker… (边 — 实 7,113 ↓ 166 扩 0)</title>
-<rect x="48" y="1026" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
-<rect x="48" y="1026" width="4" height="76" rx="2" fill="#7c3aed"/>
-<text x="64" y="1052" font-size="14" font-weight="700" fill="#0f172a">n8n-io/nod</text>
-<text x="784" y="1052" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">03 · ★★</text>
-<text x="64" y="1074" font-size="11.5" fill="#334155">纯 Apache-2.0 自带电脑个人 Agent;上下文隔离 Checker…</text>
-<text x="64" y="1092" font-size="10.5" fill="#64748b">边 — · 实 7,113 · ↓ 166 · 扩 0</text>
+<g><title>n8n-io/nod — Apache-2.0 个人 Agent · 隔离 Checker + 盲填 Va… (边 — 实 7,785 ↓ — 扩 0)</title>
+<rect x="48" y="1114" width="752" height="76" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#sh)"/>
+<rect x="48" y="1114" width="4" height="76" rx="2" fill="#7c3aed"/>
+<text x="64" y="1140" font-size="14" font-weight="700" fill="#0f172a">n8n-io/nod</text>
+<text x="784" y="1140" text-anchor="end" font-size="11" font-weight="700" fill="#64748b">03 · ★★</text>
+<text x="64" y="1162" font-size="11.5" fill="#334155">Apache-2.0 个人 Agent · 隔离 Checker + 盲填 Va…</text>
+<text x="64" y="1180" font-size="10.5" fill="#64748b">边 — · 实 7,785 · ↓ — · 扩 0</text>
 </g></a>
-<text x="48" y="1156" font-size="11" fill="#64748b">图例:边 = 2026-08-19 冻结边车星标 · 实 = 最新实测快照(live)· ↓ = npm 月下载 · 扩 = 第三方提及(delta ③b 现算)· ★/★★/★★★ = 证据级 · 状态词(需注意/弃用/停更/冻结)只作参考,不建议新装;未标 = 活跃。</text>
-<text x="48" y="1178" font-size="11" fill="#94a3b8">本图由 <tspan font-weight="600" fill="#475569">_digested/_view/svggen.py</tspan> 从单卡 frontmatter + live/stars 快照生成,数字以卡内为准;点击卡片进单卡,点击子分类带进该分类 README。返回 <tspan font-weight="600" fill="#475569">view_personal_agent/README.md</tspan>。</text>
+<text x="48" y="1244" font-size="11" fill="#64748b">图例:边 = 2026-08-19 冻结边车星标 · 实 = 最新实测快照(live)· ↓ = npm 月下载 · 扩 = 第三方提及(delta ③b 现算)· ★/★★/★★★ = 证据级 · 状态词(需注意/弃用/停更/冻结)只作参考,不建议新装;未标 = 活跃。</text>
+<text x="48" y="1266" font-size="11" fill="#94a3b8">本图由 <tspan font-weight="600" fill="#475569">_digested/_view/svggen.py</tspan> 从单卡 frontmatter + live/stars 快照生成,数字以卡内为准;点击卡片进单卡,点击子分类带进该分类 README。返回 <tspan font-weight="600" fill="#475569">view_personal_agent/README.md</tspan>。</text>
 </svg>

@@ -6,27 +6,48 @@ repo: Moeblack/dsh-message-edit
 commit: b78a167064ca612f1c400060d2bfc1dc9bc46436
 evidence: 3
 status: stale
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-message-edit — 每次编辑都分叉出一个真实会话,版本树是 DSH 谱系的读时投影
 
 > 证据等级:★★★(源码级;`Moeblack/dsh-message-edit@b78a167064ca612f1c400060d2bfc1dc9bc46436`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 32 为 2026-08-19 历史采样;下载 1250 同为该日;2026-11-18 星标读数 56。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`57★`(最后 push `2026-08-16`,**已停更**)/ npm `1,715/月`(2026-12-19 快照);⚠ 边车 `32★ / 1,250 下载`(2026-08-19 历史采样),见 [`_data/health.md`](../../_data/health.md)。
 
 ![dsh-message-edit 一图总览](02-dsh-message-edit.svg)
+
+## 它替谁解决什么问题
+
+**习惯了 ChatGPT / Claude 网页端「原地修改某条历史消息、重新生成(reroll)并左右切换版本树」交互方式、但在 DSH 里发现 append-only 会话日志不让改写历史消息的 Web 端用户,以及研究「如何基于 DSH 原生 `parentSession` 谱系实现会话级版本树」的插件作者。** 没有分支编辑时,想换个问法或重抽一条回复,笨办法只能把历史记录复制到新对话里重来,或者任由原会话被试错分支拉长污染。
+
+`dsh-message-edit` 并不改写源日志,而是把每一次编辑/重试/reroll 都落成 `ctx.agents.create({ seed, meta })` 创建的真实子会话,再在读时通过 `sessionQuery.traceSession` 拼出整棵版本树与撤销/重做栈。**但原仓已停更逾四个月且面向 `0.1.0-rc.6`,本卡保留作机制参考,不建议在当前 0.2.x 宿主直接新装。**
+
+## 适用面:谁该用、谁别用
+
+- **适合**:正在开发消息编辑/分支树衍生插件(如检查其下游活跃 fork)的作者,作为「零私有存储、全凭 `parentSession` + 自定义版本事件构建谱系树」的数据模型参考样本;或仍停留在 `0.1.0-rc.6` 时代旧版 DSH 的历史环境复盘。
+- **不适合**:
+  - **在当前 DSH `0.2.x` 上新装投入日常使用**的读者(源码对照本机 `0.2.1-rc.5` 暴露 3 处疑似不兼容:`meta.seedLength` 被白名单丢弃导致二代目分支 409、自定义 `message-edit/version` 事件缺 `ignorable: true` 重启可能拒载、助手块编辑的 `sourceEventSeqs: []` 撞 surface 校验);
+  - 需要连带回滚工作区文件改动或终端副作用的开发任务(本插件只分叉会话日志,完全不回滚磁盘文件,重试还会再跑一遍工具);
+  - 对测试覆盖、压缩会话兼容或版本清理有要求的团队(0 测试、0 CI、无 `LICENSE` 文件、无删除分支功能且外部删除祖先会直接把时间线弄崩)。
+- **前置条件**:仅支持带 `webServer` 的 DSH Web profile(硬依赖 6 个公开服务,无 CLI/headless 形态);源码按 `@deepseek-ai/*@0.1.0-rc.6` 编译,若要在 0.2.x 上使用需转向已跟进宿主的下游维护分支或自行修补上述 3 处契约差异。
+
+## 业务价值
+
+- **能算清的**:
+  - **数据模型被社区真实继承(3 个第三方引用)**:尽管原仓自 `2026-08-16` 起停更(`57★`,npm 仍有 `1,715/月` 下载,2026-12-19 快照),注册表中已确认 **3 个第三方引用**——2 个明示代码谱系的活跃 fork(`sh1robana/dsh-plugin-message-edit`、`SpookySandwich/dsh-plugin-message-edit`)和 1 个 vendor 打补丁集成(`huhu23333/dsh-reasoning-distill`),证明其基于 `parentSession` 的无后端版本树模型具有真实复用价值。
+  - **零额外数据库、纯 DSH 日志存储**:2,292 行源码不建独立数据库,宿主自己建的外部 fork 也能自动收进同一棵时间线树。
+- **只是预期(推断)**:在兼容的旧宿主或修复后的活跃 fork 上,分支级编辑与 `←`/`→` 切换可能减少重开对话与上下文污染;但由于原仓零测试、未在 0.2.x 实跑验证,对当前宿主的直接可用性判断偏负面。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `Moeblack/dsh-message-edit`([registry](../../../data/plugins/Moeblack__dsh-message-edit.yml)) |
-| 类目 | session([census](../../ecosystem/census.py) 914 条 / 全表 11 744 条) |
+| 类目 | session([census](../../ecosystem/census.py) `1,293` 条,占比 `7.9%`) |
 | 子分类 | `rewind-edit`(回退与编辑) |
 | 状态 | ⚠ **停更**:最后 push 2026-08-16、0 测试;0.2.1-rc.5 上 3 处疑似不兼容。**不建议新装**,保留作"消息级分支"机制参考。 |
 | 自述 | 「基于分支的消息编辑、reroll、重试与版本时间线」;英文原文为 branch-based message editing + reroll + retry + version timeline |
-| 星标 ⚠ | **32**(2026-08-19 边车);2026-11-18 读数 **56**(+24,同日 GitHub API) |
-| 下载 ⚠ | **1250**(2026-08-19 边车;与星标同日采样) |
+| 声量 | 实测 **57★**(2026-08-16 停更)/ npm **1,715/月**(2026-12-19 快照);⚠ 边车 `32★ / 1,250 下载`(2026-08-19 冻结采样) |
 | 扩散 | **3** 个第三方条目引用它:2 个明示代码谱系的 fork + 1 个 vendor 集成;另 1 个同名独立实现不计(口径与命令见「为什么它突出」) |
 | 仓库 commit | `b78a167064ca612f1c400060d2bfc1dc9bc46436`(2026-08-16,`main`,`性能修复: timeline 按需分层读取 + 客户端刷新风暴治理 (v0.2.3)`) |
 | 包形态 | npm `dsh-message-edit@0.2.3`;Cordis **bundle**(`dsh.bundle.patch`)+ Web client bundle(`dsh.client`),单包,无原生依赖、无外部服务 |

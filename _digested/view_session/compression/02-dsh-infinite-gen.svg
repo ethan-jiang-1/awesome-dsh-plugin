@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <!-- 顶栏 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="18.2" font-weight="800" fill="#f8fafc">dsh-infinite-gen-5(IG5) · 一图总览 —— 转型逆向工作台 + 被动无损 LCM 压缩归档</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#fbbf24" font-weight="700">★★★ @4cacb4f4 · 2026-12-19</text>
+
+  <!-- 左列: DSH 宿主入口 -->
+  <rect x="28" y="84" width="222" height="224" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="84" width="222" height="26" rx="10" fill="#2563eb"/>
+  <text x="139" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">DSH 宿主(^0.3.0-rc.2)</text>
+  <text x="42" y="128" font-size="10.2" fill="#0f172a" font-weight="700">cordis.patch.yml:6-11(零提示注入)</text>
+  <text x="42" y="144" font-size="9.7" fill="#475569">toolset: full · approvalMode: auto</text>
+  <text x="42" y="160" font-size="9.7" fill="#475569">inject=['tools','sessionProjections']</text>
+  <text x="42" y="176" font-size="9.7" fill="#1d4ed8" font-weight="700">宿主原生压缩保留不动</text>
+  <text x="42" y="191" font-size="9.6" fill="#475569">hostCompactionReplaced: false</text>
+  <text x="40" y="205" font-size="9.2" fill="#475569">session.log + compaction/summary</text>
+  <text x="42" y="224" font-size="9.8" fill="#1d4ed8" font-weight="700">前端 4 席位(client.js:4540-4592)</text>
+  <text x="42" y="239" font-size="9.6" fill="#475569">input.dock(ig5-badge) · view(ig5)</text>
+  <text x="42" y="253" font-size="9.6" fill="#475569">sidebar.panellist · main(10 标签 IDE)</text>
+  <rect x="40" y="264" width="198" height="36" rx="6" fill="#fef3c7"/>
+  <text x="48" y="279" font-size="9.3" fill="#92400e" font-weight="700">⚠ 注册表 YAML 仍标旧名 gen-4/破甲</text>
+  <text x="48" y="293" font-size="9.2" fill="#92400e">index.js:504 实已转型多宿主逆向台</text>
+
+  <!-- 左下: 4 条 HTTP 路由 + MCP -->
+  <rect x="28" y="322" width="222" height="104" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.3"/>
+  <rect x="28" y="322" width="222" height="24" rx="10" fill="#64748b"/>
+  <text x="139" y="338" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">webServer 4 路由 + 多宿主 MCP</text>
+  <text x="42" y="361" font-size="9.6" fill="#475569">GET /ig5-data: 8 字段快照校验+192 LRU</text>
+  <text x="42" y="375" font-size="9.6" fill="#475569">GET /ig5-jobs · POST/GET /ig5-diag</text>
+  <text x="42" y="389" font-size="9.6" fill="#dc2626" font-weight="700">POST /ig5-action(index.js:226-318)</text>
+  <text x="42" y="403" font-size="9.5" fill="#475569">mcp_server.js: Stdio MCP + SEP-1865</text>
+  <text x="42" y="417" font-size="9.4" fill="#64748b">支持 Claude/Antigravity/Codex 共用内核</text>
+
+  <!-- 中列: 本地核心模块(会话/压缩层 + 治理层) -->
+  <rect x="278" y="84" width="380" height="342" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="278" y="84" width="380" height="26" rx="10" fill="#475569"/>
+  <text x="468" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">IG5 本地会话与压缩工程层(index.js + source/)</text>
+
+  <rect x="292" y="118" width="352" height="62" rx="8" fill="#ffffff" stroke="#16a34a"/>
+  <text x="304" y="135" font-size="11" font-weight="700" fill="#166534">被动 LCM 桥接 · source/lcm_bridge.js:16-162</text>
+  <text x="304" y="150" font-size="9.7" fill="#475569">仅在含 ig5_* 调用的会话惰性激活(:104,上限 8);256条/25ms 游标镜像</text>
+  <text x="304" y="164" font-size="9.7" fill="#475569">order:85 稳定导航提示(不含变动计数保前缀缓存,:61-68,86-90)</text>
+  <text x="304" y="176" font-size="9.5" fill="#166534">ig5_profile(memory=...) 6 动作,明标 semanticVerified:false</text>
+
+  <rect x="292" y="186" width="352" height="58" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="304" y="203" font-size="11" font-weight="700" fill="#0f172a">抗压缩重放投影 · source/dashboard_projection.js:3-35</text>
+  <text x="302" y="218" font-size="9.4" fill="#475569">ig5dash v2 折叠 tool/call 与 tool/result;仅核销 pending 中 callId</text>
+  <text x="304" y="232" font-size="9.7" fill="#475569">防宿主压缩重放旧结果重复扣减(上限 32 条 pending)</text>
+
+  <rect x="292" y="250" width="352" height="56" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="304" y="267" font-size="11" font-weight="700" fill="#1d4ed8">Scoped Core8↔Full44 工具面 · workflow.js:13-157</text>
+  <text x="304" y="282" font-size="9.7" fill="#475569">Core 8 全局常驻;其余 36 工具挂调用者 agentCtx.tools(不污染他会话)</text>
+  <text x="304" y="296" font-size="9.7" fill="#475569">用 service.restrict({deny:[]}) 验真 scoped(:95-97) + 8 原生技能</text>
+
+  <rect x="292" y="312" width="352" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="302" y="329" font-size="10.2" font-weight="700" fill="#0f172a">根目标门禁与委托 · autonomy_host / delegation_control</text>
+  <text x="302" y="344" font-size="9.5" fill="#475569">拦子代理完结根 update_goal · 核查调试/抓包清理归属与共享预算</text>
+  <text x="302" y="357" font-size="9.3" fill="#475569">source/approval_gate.js:7-139 管 14 写工具与 approvals.jsonl 审计</text>
+
+  <rect x="292" y="370" width="352" height="46" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="302" y="387" font-size="10" font-weight="700" fill="#166534">确定性回放基准 · scripts/benchmark_lcm_replay.mjs:16-71</text>
+  <text x="302" y="402" font-size="9.2" fill="#166534">1,024 合成事件 / 16 轮压缩 → 32/32 还原;诚实声明非模型测试(:68)</text>
+
+  <!-- 右列: 本地 SQLite DAG + 多引擎运行时 -->
+  <rect x="686" y="84" width="246" height="176" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="686" y="84" width="246" height="26" rx="10" fill="#16a34a"/>
+  <text x="809" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">本地 SQLite LCM DAG(零 LLM)</text>
+  <text x="700" y="128" font-size="10" fill="#166534" font-weight="700">source/lcm_memory.js:7-199</text>
+  <text x="700" y="144" font-size="9.6" fill="#475569">third_party/lcm/core.mjs(MIT v0.16.0)</text>
+  <text x="700" y="158" font-size="9.6" fill="#475569">启动必验 PROVENANCE.json SHA-256</text>
+  <text x="700" y="174" font-size="9.6" fill="#475569">memory.sqlite(WAL) 按 session+cwd 隔离</text>
+  <text x="700" y="188" font-size="9.6" fill="#475569">链接 shadowedSeqs + replace 替换血缘</text>
+  <text x="700" y="204" font-size="9.6" fill="#475569">读取必验 kind/id/sha256 防篡改(:81)</text>
+  <text x="700" y="220" font-size="9.5" fill="#92400e">硬顶: 16 MiB/事件 · 512 MiB/会话</text>
+  <text x="700" y="234" font-size="9.5" fill="#92400e">最大深度 64 · 超限 fail-stop 不淘汰</text>
+  <text x="700" y="249" font-size="9.4" fill="#64748b">需要 Node 22 内置 node:sqlite(:19)</text>
+
+  <rect x="686" y="274" width="246" height="152" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="686" y="274" width="246" height="26" rx="10" fill="#d97706"/>
+  <text x="809" y="292" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">多引擎逆向运行时(~413 MB)</text>
+  <text x="700" y="317" font-size="9.8" fill="#0f172a" font-weight="700">worker/ + adapters/ + runtimes/</text>
+  <text x="700" y="333" font-size="9.6" fill="#475569">· Ghidra 12.1.4(JDK/Py) 静态 + p-code</text>
+  <text x="700" y="347" font-size="9.6" fill="#475569">· 内置 xdec(AArch64/Mach-O) 只读反编译</text>
+  <text x="700" y="361" font-size="9.6" fill="#475569">· x64dbg 无头 NamedPipe 动调</text>
+  <text x="700" y="375" font-size="9.6" fill="#475569">· Unicorn 仿真脱壳 · 容器/TLS 采集</text>
+  <text x="700" y="393" font-size="9.5" fill="#92400e">Windows x64 便携包 + install.ps1</text>
+  <text x="700" y="407" font-size="9.5" fill="#92400e">Junction 挂载(未发 npm, 404)</text>
+
+  <!-- 连接箭头 -->
+  <line x1="250" y1="150" x2="278" y2="150" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <line x1="278" y1="215" x2="250" y2="215" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="658" y1="150" x2="686" y2="150" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arrGreen)"/>
+  <line x1="658" y1="335" x2="686" y2="335" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- 底部红框: 信任边界与源码实锤代价 -->
+  <rect x="28" y="440" width="904" height="136" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="44" y="461" font-size="12" font-weight="700" fill="#dc2626">信任边界与源码实锤代价(安全与口径复核必看)</text>
+
+  <text x="44" y="481" font-size="10.2" fill="#7f1d1d" font-weight="600">1. 高危文档矛盾 — 默认 approvalMode=auto + POST /ig5-action 无鉴权执行 14 写/调试工具(index.js:226-318 · approval_gate.js:88):</text>
+  <text x="58" y="496" font-size="9.8" fill="#7f1d1d">文档称“HTTP 不构成写入通道 / 14 写工具全部审批”,源码实测 4 条 webServer 路由均无鉴权,且默认 auto 模式借合成 uiAgent 绕过审批门直调调试与脚本工具。</text>
+
+  <text x="44" y="514" font-size="10.2" fill="#7f1d1d" font-weight="600">2. 补丁默认 toolset: full 抵消 Core8 缓存设计(cordis.patch.yml:10) + 注册表元数据严重过时:</text>
+  <text x="58" y="529" font-size="9.8" fill="#7f1d1d">注册表 YAML 仍写旧仓 gen-4 与破甲提示词;cordis.patch.yml 默认展开全量 44 工具,需手动改 core 才生效。</text>
+
+  <text x="44" y="547" font-size="10.2" fill="#7f1d1d" font-weight="600">3. CC-BY-NC-SA-4.0 非商用许可 + 非通用压缩器:</text>
+  <text x="58" y="562" font-size="9.8" fill="#7f1d1d">LCM 仅在调用过 ig5_* 的会话激活且受 Windows x64 413 MB 运行包与 ^0.3.0-rc.2 宿主约束;自有代码禁止商业使用。</text>
+
+  <!-- 底部深色数字条 -->
+  <rect x="28" y="592" width="904" height="32" rx="8" fill="#0f172a"/>
+  <text x="44" y="612" font-size="12" fill="#f8fafc" font-weight="700">5,150★ / 765f(2026-12-19, session 原生 #1) · 未发 npm</text>
+  <text x="412" y="612" font-size="11.2" fill="#94a3b8">CC-BY-NC-SA-4.0 · v1.6.3 · DSH ^0.3.0-rc.2</text>
+  <text x="708" y="612" font-size="11" fill="#94a3b8">8.0 万行核心 · 1 伴生</text>
+  <text x="916" y="612" text-anchor="end" font-size="11" fill="#fbbf24" font-weight="700">证据 ★★★</text>
+</svg>

@@ -6,28 +6,48 @@ repo: ranxianglei/billion-context
 commit: 548e396022b9391e28a3c9061560be297779b8e8
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # billion-context — 夹在宿主与模型 API 之间的本地压缩代理，DSH 侧只用两行 bundle 条目把宿主原生自动压缩顶掉
 
 > 证据等级:★★★(源码级;`ranxianglei/billion-context@548e396022b9391e28a3c9061560be297779b8e8`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标:**边车无记录(2026-08-19 采样缺口)**,不是 0;⚠ 下载同为该日缺口。
-> 实时口径(2026-11-18,GitHub API):星标 7,806(编排者查询)/ 7,808(我 15:0x 复读),属**主项目仓库**;npm `billion-context` 周下载 935,148(2026-11-10~16)。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`9,555★`(**主项目仓**,pushed `2026-12-19`)/ npm `3,076,174/月`(约 `3.08M/月`,2026-12-19 快照);⚠ 边车无记录(2026-08-19 采样缺口,不是 0),见 [`_data/health.md`](../../_data/health.md)。
 
 ![billion-context 一图总览](01-billion-context.svg)
+
+## 它替谁解决什么问题
+
+**在单条超长会话里连续推进数天甚至数周、频繁撞上上下文窗口上限并受够了「宿主原生一刀切压缩把关键细节不可逆糊掉」的重度 coding agent 开发者。** 现在的笨办法要么在窗口快满时手动开新会话再把背景重新粘贴一遍,要么硬着头皮吃宿主默认自动压缩——不仅每次摘要完都丢失历史工具调用细节、无法展开原段落,还会让长会话 token 账单与前缀缓存失效率急剧上升。
+
+`billion-context` 不是单纯写个摘要工具,而是把一台本地 HTTP 压缩代理和 26k 行 `acp-kernel`(三层 LSM 增量块 + 可逆 `decompress` + CCR 超大工具输出落盘)插在宿主与模型 API 之间,在 DSH 侧专门用常驻 gate 顶掉宿主原生自动压缩,防止两套压缩互毁折叠基底。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:单条会话极长(跨天/百轮以上)、希望由模型按需自主调用 `compress`/`decompress`/`search_context` 控制折叠粒度且看重前缀缓存稳定的个人开发者,以及同时在多款 coding agent(共支持 22 个具名宿主)里复用同一套压缩代理的重度用户。
+- **不适合**:
+  - **禁止本地 MITM 代理读取完整 prompt、响应正文与 API 凭据**的合规/企业环境(代理必须重写 `globalThis.fetch` 和 Codex WebSocket 并读取完整请求体才能折叠,脱敏只覆盖日志不改变代理可见凭据);
+  - 不愿承担 DSH 内部私有钩子断裂风险的稳定优先团队(Web profile 靠 Cordis 非公开 `internal/config` waterfall 禁用嵌套 `compaction-basic`,且 patch 的 `inject` 是整体替换而非追加,宿主升级易退化为双层压缩冲突);
+  - 只需短平快单轮任务、不想在 `~/.local/state/billion-context/` 额外维护本地 SQLite 索引与代理子进程的用户。
+- **前置条件**:Node `>=20`;支持 `dsh.bundle.patch` 与 `dsh.client` 的 DSH profile(二选一:`bili dsh` 启动器或 `dsh plugin add billion-context`,注意两者同时装会触发 `id: bili-native` 重复冲突);装过其他接管压缩配置的插件(如 `dsh-strata`)需先卸载避免抢同一行配置。
+
+## 业务价值
+
+- **能算清的**:
+  - **高体量跨宿主底座 + 生态故障模型占位**:主仓实测 **9,555★**(2026-12-19,跨 22 宿主共享,不能记在 DSH 适配层头上),npm `billion-context` 月下载 **3,076,174/月**(2026-12-19 快照,属 `bili` 全平台 CLI 消费量);在 `edb224dca` 注册表中已有 **9 个第三方候选**(2 同名 + 7 描述),包含分叉补丁、委派压缩的预设、互斥卸载声明与 2 个专清它 SQLite 索引/快照的清理插件。
+  - **可核对的防双压与保缓存设计**:将常驻 `bili-compaction-gate` 从 `bili-native` 拆出,确保停用插件时 Web 预设回落到宿主原生压缩而非永远 pending 砖掉新建会话(`#3662`);`apply()` 阻塞最多 2 秒等工具注册落地再放行首轮,避免第 1~2 轮工具清单变化打碎前缀缓存(`#4134`)。
+- **只是预期(推断)**:自述的"100K 窗口跑数月、省 5 倍 token"依赖模型在真实任务里合理调用 `compress`/`decompress` 与业务对话分布;本次未读 `benchmarks/` 亦未跑真模型端到端压测,无法量化实际省费比例或摘要保真度。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `ranxianglei/billion-context`（[registry](../../../data/plugins/ranxianglei__billion-context.yml)） |
-| 类目 | session（[census](../../ecosystem/census.py) 914 条 / 全表 11 744 条） |
+| 类目 | session（[census](../../ecosystem/census.py) `1,293` 条,占比 `7.9%`） |
 | 子分类 | `compression`（上下文压缩代理）——本册新建分型，本卡是它的第一个成员 |
 | 自述 | 上下文压缩插件：小窗口够用（100K）、省 token（5 倍）、数月级单会话（几十亿 token） |
-| 星标 ⚠ | **无记录（2026-08-19 采样缺口）**；2026-11-18 读数 7,806（我复读 7,808）。⚠ 归属主项目，非 DSH 适配层（见"为什么它突出"） |
-| 下载 ⚠ | **边车无记录**（`data/downloads.json` 624 条里没有本仓库）；npm 周下载 935,148（2026-11-18 查 `api.npmjs.org`，区间 11-10~11-16） |
-| 扩散 | **6**（口径：`grep -ril 'billion-context' data/plugins/` 命中 7 条，减去自身；命中逐条见"为什么它突出"） |
+| 声量 | 实测 **9,555★**（2026-12-19,**主项目仓**,非 DSH 适配层）/ npm **3,076,174/月**（2026-12-19 快照）；⚠ 2026-08-19 边车无记录（采样缺口） |
+| 扩散 | `edb224dca` 共 **9 个第三方候选**（2 同名 + 7 描述；卡内逐条核验存量 6 条含 2 派生、1 委派与 3 条冲突/清理工具，见「为什么它突出」） |
 | 仓库 commit | `548e396022b9391e28a3c9061560be297779b8e8`，2026-11-18 14:08 +0800，`Merge pull request #7083 from ranxianglei/design/6884-wire-client-sidecars`；master；仓库创建 2026-08-06 |
 | 包形态 | npm 包 `billion-context` 0.1.216（CLI `bili`/`bili-proxy`）＋ **DSH bundle**（`package.json:122-127` 的 `dsh.bundle.patch` → `dsh.bundle.patch.yml`）＋ 一个由插件自己 spawn 的**本地代理进程**；压缩引擎是同仓 `kernel/`（npm 名 `acp-kernel`，tsup 内联） |
 | 代码规模 | 仓库 85,480 KB（≈83.5 MiB）；`src/**/*.ts` 323 文件 **173,530 行**；`kernel/src/**/*.ts` **26,229 行**；`tests/**/*.ts` 365,167 行。**DSH 专属适配 4,694 行**（`dsh-native.ts` 3171 + `dsh-native-client.ts` 1175 + `dsh-compaction-disable.ts` 223 + `dsh-compaction-gate.ts` 20 + `dsh-acp.ts` 105） |

@@ -6,27 +6,49 @@ repo: omdsh-dev/dsh-mnemon
 commit: 55b8a5cf5829dc39f59738f81cbb2fe5434c8d05
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-mnemon — 41k 行的 DSH 自有记忆框架，native 后端外包给外部 Mnemon CLI 落 SQLite
 
 > 证据等级:★★★(源码级;`omdsh-dev/dsh-mnemon@55b8a5cf5829dc39f59738f81cbb2fe5434c8d05`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 109 为 2026-08-19 历史采样;下载 6799 同为该日。2026-11-18 星标读数 1034。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`1,288★`(纯 DSH 仓,pushed `2026-12-18`)/ npm `169,218/月`(2026-12-19 快照);⚠ 边车 `109★ / 6,799 下载`(2026-08-19 历史采样),见 [`_data/health.md`](../../_data/health.md)。
 
 ![一图总览](01-dsh-mnemon.svg)
+
+## 它替谁解决什么问题
+
+**想在 DSH 里跑一套完整、可插拔的本地优先记忆系统(兼顾常驻用户/项目档案、按需语义空间、知识图谱、侧栏管理与跨机同步),又不想把数据锁死在单一云服务的重度 DSH 开发者,以及希望往统一记忆框架里挂自定义 Provider/Strategy 的插件作者。** 现在的笨办法要么在项目里手工维护零散 Markdown 笔记、跨仓搜不到也无生命周期管理,要么每换一个记忆后端(本地 SQLite、mem0、OpenViking、Hindsight 等)就拆装一整套互相冲突的插件与侧栏 UI。
+
+`dsh-mnemon` 在 DSH 内部立起了一个 41k 行的可组合记忆框架:把数据源(Source)、组合策略(Strategy)与存储引擎(Provider)拆成 18 个独立 Cordis 子包,靠 `ctx.mnemonMemory` 服务键与每轮不可变冻结 View 统一调度。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:使用 DSH `0.2.0-rc.2 ~ 0.2.2` 且以 Web 侧栏为主界面的个人开发者或小团队,需要本地优先落盘但保留将来切远端 Provider 或做 Pack/Git 跨机同步的余地;以及要基于 `provider-sdk` / `ctx.mnemonMemory` 写扩展记忆源的作者。
+- **不适合**:
+  - 追求零外部二进制、极简源码审计的小体量环境(41k 行核心 + 28k 行子包,Memory Spaces 必须另装 Go 二进制 `mnemon`,且默认关闭 embedding,开语义检索还得自配本机 Ollama 或远端模型);
+  - 要求沙箱隔离第三方记忆源的高安全团队(官方明说 Source/Strategy 是进程内受信 JS,无沙箱隔离);
+  - 无法接受 DSH 版本窄区间约束(`engines.dsh` 仅标 `0.2.0-rc.2 ~ 0.2.2`)或后台 `idle review` 额外消耗模型 token 的场景。
+- **前置条件**:DSH `0.2.0-rc.2 ~ 0.2.2`(含 Web 端 8 个 `dsh-client-*` 注入包);若要启用 Memory Spaces 语义召回与图谱,须另行通过 npm/brew/go 安装独立 Go CLI `mnemon`(`@mnemon-dev/mnemon`),开启向量召回还需运行本机 Ollama(`http://localhost:11434` + `nomic-embed-text`)或配置远端 embedding 端点。
+
+## 业务价值
+
+- **能算清的**:
+  - **社区侧真实千星锚与最高月下载**:单宿主纯 DSH 仓无母项目稀释,实时声量 **1,288★**(2026-12-18)、npm 月下载达 **169,218/月**(2026-12-19 快照,较 08-19 边车 `109★ / 6,799` 分别增长约 11.8× 与 24.9×)。
+  - **协议/布局级第三方扩散**:`edb224dca` 下 `delta` 描述候选共 **7 条**(卡内逐条审计存量时已确证 **4 条硬依赖**,分别对接存储布局备份、数据目录同步、`provider-sdk` 扩展与同库读取),证明社区已在复用它的 ABI 与目录约定。
+  - **可验证的上下文与并发控制**:Strategy 经双重执行确定性校验生成冻结 View,快照历史硬限 4 份 / 64 KiB 避免无限膨胀;进程内存储锁 + 跨进程 `.memories.lock` + Documents 乐观锁覆盖多层并发。
+- **只是预期(推断)**:三分层检索预算、跨机 Git/Pack 和解提案与可选语义召回可能改善多项目长期协作的记忆连贯性;但 Go 侧 `mnemon` CLI 的混合检索权重、大库 10 秒图谱超时表现与 `idle review` 实际 token 消耗未实测,无法量化召回精度提升。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `omdsh-dev/dsh-mnemon`([registry](../../../data/plugins/omdsh-dev__dsh-mnemon.yml)) |
-| 类目 | memory([census](../../ecosystem/census.py) 504 条) |
+| 类目 | memory([census](../../ecosystem/census.py) `667` 条,占比 `4.1%`) |
 | 子分类 | `local-store`——**判断:默认形态成立,但它有一个可插拔 Provider 端口**(见下) |
 | 自述 | 「跨 Agent、本地优先的持久记忆;运行时记忆、可检索项目档案、语义召回、知识图谱、Sidebar UI」 |
-| 星标 ⚠ | **109**(2026-08-19 冻结采样);**1034**(2026-11-18 读数,约 9.5 倍) |
-| 下载 ⚠ | **6799**(2026-08-19;边车无 `start/end` 窗口字段,不能读成"周下载"或"总下载") |
-| 扩散 | **5**(口径见末节:`grep -ril 'mnemon' data/plugins/` 命中 7 条 − 自身 1 − 同名词误命中 1) |
+| 声量 | 实测 **1,288★**(2026-12-18,纯 DSH 仓)/ npm **169,218/月**(2026-12-19 快照);⚠ 边车 `109★ / 6,799 下载`(2026-08-19 冻结采样) |
+| 扩散 | `edb224dca` 描述候选 **7 条**(卡内逐条审计存量 7 命中 − 自身 1 − 同名词误命中 1 = **5 条第三方,其中 4 条硬依赖**;详见末节与「为什么它突出」) |
 | 仓库 commit | `55b8a5cf`(2026-11-18 04:29:40 +0800,`Merge pull request #678 … release-v0.5.48-final`),仓库创建 2026-08-10 |
 | 包形态 | npm `dsh-mnemon@0.5.48` + **18 个独立发版的子包**(4 Source / 5 Strategy / 9 Provider);`dsh.bundle.patch` + `dsh.client.platform: web` |
 | 代码规模 | `src/**/*.{ts,tsx}` 214 文件 **41 340 行**(不含测试)+ `plugins/*/src` 159 文件 **28 740 行**;测试 **66 192 行**;`docs/**/*.md` 650 个 |

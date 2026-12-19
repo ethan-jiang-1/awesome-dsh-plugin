@@ -1,69 +1,61 @@
 # view_workflow — 工作流
 
-> 已立册(934 条 / 本期新增 138 / owners 801、单件 91%)。⚠ 星标为历史采样;0008 新增未采声量。数据截止 `9dd2d8e54`(2026-12-04)。
+> 状态:**已立册,8 张单卡(全部 ★★★ 源码级)**。`1,074` 条(占全量 `16,390` 的 `6.6%`,第四大类)/ 0009 `+149 / -9 / 改类 0`(净 `+140`,占比 **`+0.2pp`,与 `ui` 并列本期占比增速最快两类**)/ `916` owners(单件 `91%`)。数据截止 `edb224dca`(2026-12-19);实时星标/下载见 [`_data/health.md`](../_data/health.md)(`2026-12-19` 快照),状态词定义见 [`../AGENTS.md`](../AGENTS.md) §三。
+
 ![view_workflow 插件图谱](plugin-map.svg)
-
-> 健康/衰减:见 [`_data/health.md`](../_data/health.md)(2026-11-27 实时快照)。状态词定义见 [`../AGENTS.md`](../AGENTS.md) §二。
-> 抽样框:本册卡是**目的性抽样**(锚 + 机制例外),不是随机样本;不能用于估计领域内比例。
-
-**状态优先**:`AI-Novel-Writer` 已冻结(0.1.0、6 个 peer 不存在),不建议新装;`dsh_workflow`(main 停更)与 `agent-team-gui`(钉 0.1.5.x)需改造后使用。其余 5 张可用;真正有衍生的仍是 agent-teams。
-
-**怎么读这张图**:8 张卡按子分类排列;颜色是**角色/价值型**,不是质量排名。`边`/`实`/`*`/`↓`/`扩` 见卡内日期;横条只是声量 log 尺度。`AI-Novel-Writer` 标 **冻结**、`dsh_workflow`/`agent-team-gui` 标 **需注意**,都只作参考;`odai` 的治理是 profile 运行时,不是任务编排。未标状态词 = 活跃/可用。
 
 ## 读者与价值
 
-- **谁该读**:想把 agent 从"一次对话"变成"流程/团队"的人;以及做编排、任务板、审批的插件作者。
-- **解决什么**:多 agent 分工靠手写提示词、任务状态散在聊天里、审批没有落点;流程无法复用。
-- **适用面**:单团队/单仓、有维护者、能接受协议未收敛;不适合跨组织、强合规、要求开箱即用的场景。
-- **业务价值**:流程化与可审计;代价是每家一套存储/调度,协议复用尚未发生。最接近锚的是 agent-teams,但它只开放文件格式。
+- **谁该读**:想把 agent 从"单轮问答"升级成"多角色团队、可追踪任务板、受控流程或 profile 级治理"的工程负责人与个人开发者;以及做多 Agent 编排、任务看板、工作流引擎或垂类工作台的插件作者。
+- **解决什么**:多 agent 分工靠手写提示词、任务状态散在聊天记录里、模型自审自过缺乏人工验收闸、以及宿主高星外接引擎与真实插件采用度混为一谈。
+- **适用面**:单团队/单仓、有专人跟进宿主版本、能接受跨插件协议尚未收敛的环境;不适合跨组织多租户、强 OS 级写隔离合规或要求零维护开箱即用的组织。
+- **业务价值**:直接拿走 8 张源码级单卡的四种状态权威、人验收硬闸门、QuickJS effect cache 恢复语义、profile 级证据账本与版本断代避坑清单(显式标清 `AI-Novel-Writer` 已冻结、`dsh_workflow`/`agent-team-gui` 需改造)。当前唯一跑出真实社区衍生的原生锚是 `agent-teams`,但它开放的是磁盘文件与配置行而非调度协议。
+- **状态优先与抽样框**:`AI-Novel-Writer` 已标 **冻结(`frozen`)**(0.1.0、6 个 peer 在 0.2.x 不存在),**不建议新装**;`dsh_workflow`(main 停在 0.1.2、0.2.x 只读路径 fail-closed)与 `agent-team-gui`(21 个 peer 全钉 0.1.5.x)标 **需注意(`watch`)**,须改造后使用;其余 5 张活跃。抽样框为**目的性抽样**(锚 + 机制例外),不能用于估计领域内比例。
+
+> **怎么读上方图谱**:顶部深色锚行展示核心锚卡(`✦` 为实时星标),下方按 4 个子分类分带排列。卡片标 `边` = 2026-08-19 冻结边车星标(⚠ 历史值)、`实` = 最新实测快照星标、`↓` = npm 月下载、`扩` = `delta` ③b 第三方提及候选、`★/★★/★★★` = 证据级;状态词(需注意/冻结)供避坑,未标 = 活跃。点击卡片进单卡,不支持 SVG 内链时从下方卡表与子分类目录进入。
+
+## 卡表(8 张,全部 ★★★)
+
+| 子分类 | 单卡 | 状态 | 一句话 | 声量(2026-12-19 实测 / ⚠ 08-19 边车) | 第三方候选(`edb224dca`) |
+|---|---|---|---|---|---|
+| [external-engine](external-engine/README.md) | [01-ouroboros](external-engine/01-ouroboros.md) ★★★ | active | 24 行纯配置 YAML 挂 39 万行 Python 引擎(36 MCP 工具);零 JS 代码 | `6,450★`*(主仓) / 未发 npm · ⚠ `5,565★` | `0` |
+| [external-engine](external-engine/README.md) | [02-tongflow](external-engine/02-tongflow.md) ★★★ | active | 影视生产流水线;1,039 行 DSH 适配 + 内联 Studio,引擎在 Python 侧 | `976★`*(主仓) / `2,514/月` · ⚠ `860★` | `0` |
+| [multi-agent](multi-agent/README.md) | [01-agent-teams](multi-agent/01-agent-teams.md) ★★★ | active | 队长=当前会话,成员=continuable subagent,任务板=`.agent-teams/team.json` | `3,388★` / `72,237/月` · ⚠ `573★` | 窄词 `2`(宽正则确证 `6` 真衍生) |
+| [multi-agent](multi-agent/README.md) | [02-dsh-taskboard](multi-agent/02-dsh-taskboard.md) ★★★ | active | 本地 SQLite 单一权威 + 8 个窄工具(无 `accept`),验收权锁在人手里 | `301★` / `1,302/月` · ⚠ `40★` | `0`(同词 11 条为祖先/独立同类) |
+| [multi-agent](multi-agent/README.md) | [03-dsh-workflow](multi-agent/03-dsh-workflow.md) ★★★ | **watch** | QuickJS 独立堆 capsule + 内容寻址 effect cache 回放续跑(0.2.x 只读 fail-closed) | `160★` / 未发 npm · ⚠ `82★` | `0` |
+| [multi-agent](multi-agent/README.md) | [04-agent-team-gui](multi-agent/04-agent-team-gui.md) ★★★ | **watch** | Settings 8 表持久小队 + 有界 DAG + Run Center 逐成员 token(钉 `0.1.5.x`) | `265★` / 未发 npm · ⚠ `84★` | `0` |
+| [governance](governance/README.md) | [01-odai](governance/01-odai.md) ★★★ | active | 1.4 万行 profile 治理运行时:五问提示 + 职责状态机 + 独立 JSONL 证据账本 | `131★`*(主仓) / `3,003/月` · ⚠ `89★` | `0` |
+| [vertical-preset](vertical-preset/README.md) | [01-ai-novel-writer](vertical-preset/01-ai-novel-writer.md) ★★★ | **frozen** | 独立重写的小说 preset 工作台(V1 审批直写 / V2 SQLite 提案箱);已冻结勿新装 | `3,416★`*(Pagekin 主仓) / `1,436/月` · ⚠ `393★` | `0` |
+
+> 主动式 agent 已从本册升级为独立前沿专题 [**view_proactive_agent**](../view_proactive_agent/README.md),本册不再重复收编。
 
 ## 快照
 
-第四大类,本期 799 条:上期 703 → 净 +96(新增 98 / 删除 1),占比 +0.1pp 匀速。本轮新 owner 榜没有以 workflow 为主落点的头部新作者。
-
-## 锚(存量头部,⚠ 星标历史采样)
-
-| 条目 | 星标 | 说明 |
-|------|------|------|
-| Q00/ouroboros#integrations/dsh-plugin | 5565 | 全表社区星标第三;纯配置包,零第三方提及([01](external-engine/01-ouroboros.md) ★★★) |
-| tong-io/tongflow | 860 | 第二梯队唯一 500+;1 039 行 DSH 适配 + 内联 Studio,引擎在 Python 侧([02](external-engine/02-tongflow.md) ★★★) |
-| NanmiCoder/dsh-agent-teams | 573 | 多 agent 编排;6 条真衍生接的是配置行/团队文件,不是调度协议([01](multi-agent/01-agent-teams.md) ★★★) |
-| EthanYoQ/AI-Novel-Writer#dsh-ai-novel-writer | 393 | 垂直场景(长文写作);星标属主应用,插件 0.1.0 已冻结([01](vertical-preset/01-ai-novel-writer.md) ★★★) |
-| orziz/odai#odai-dsh-plugin | 89 | profile 级治理:职责状态机 + JSONL 证据账本 + Web Control Center([01](governance/01-odai.md) ★★★) |
+第四大类,Sync 0009 共 **1,074 条**(占全量 `16,390` 的 `6.6%`):上期 934 → 新增 **149** / 删除 **9** / 改类 **0**(净 `+140`),占比 **`+0.2pp`**(**与 `ui` 并列本期全表占比增速最快的两大类目**,明显提速);独立 owners **916**(单件占比 **91%**)。全仓「任务/项目管理」标签本期 `+198`(1,777 → 1,975),居各技术标签增速前三。
 
 ## 子分类(册内目录)
 
-| 子分类 | 定义 | 成员数(已确认) |
-|--------|------|----------------|
-| [external-engine](external-engine/README.md) | 挂外部引擎:配置包 + MCP 桥接 | 3 例,第三方提及全为 0 |
-| [multi-agent](multi-agent/README.md) | 多智能体编排:团队、任务板、角色 | 5 例 |
-| [vertical-preset](vertical-preset/README.md) | 垂直工作台与预设 | 2 例 |
-| [governance](governance/README.md) | profile 级治理与路由:准入、证据、验收 | 1 例 |
+| 子分类 | 定义 | 成员数(已确认) | 已立卡 |
+|--------|------|----------------|---:|
+| [external-engine](external-engine/README.md) | 挂外部引擎:配置包 + MCP 桥接 | 3 例,第三方提及全为 0 | 2 (全部 ★★★) |
+| [multi-agent](multi-agent/README.md) | 多智能体编排:团队、任务板、角色 | 5 例 | 4 (全部 ★★★) |
+| [governance](governance/README.md) | profile 级治理与路由:准入、证据、验收 | 1 例 | 1 (★★★) |
+| [vertical-preset](vertical-preset/README.md) | 垂直工作台与预设 | 2 例 | 1 (★★★) |
 
-单卡落在子分类目录内:`<子分类>/NN-<slug>.md`;本册已有 **8 张单卡**(external-engine 2、multi-agent 4、vertical-preset 1、governance 1),全部 ★★★。**0007 的主动式 agent 已升级为独立前沿专题 [view_proactive_agent](../view_proactive_agent/README.md)**(7 个 workflow 成员 + 跨域 5 个),不再作为本册子分类;workflow 只保留本句指针。
+## 本期动向(Sync 0009,`9dd2d8e54 → edb224dca`)
 
-## 本期动向
+新增 **149 条**,占比 `+0.2pp` 与 `ui` 同步加速;0009 增量雷达(2026-12-19)在 workflow 扫出多条过线新苗子:
 
-新增 **98 条**(0006 窗口 266;本轮 8 天)。三条线同时变粗:
-
-- **团队/角色运行时**:约 20 条描述带 team/role/council/verifier;新面孔如 `0131kikimy/dsh-council`(leader/executor/verifier 三上下文)、`08mamba24/dsh-team-presets`(按角色配模型/工具)、`LaoLiang-agent/HarnessKit`(七角色四流程)、`luokexiaoguo/dsh-team-mode`(产品/研究/架构/前后端/QA/发布分工)。
-- **任务树/队列/画布**:约 46 条带 task/queue/todo/plan/progress;`Oak-liuhj/dsh-taskflow`(持久任务树 + 子会话)、`Wasabi2575/dsh-workflow-canvas`(侧栏画布连线)、`czy t1988/dsh-workflow-orchestrator`(拖拽节点串并行)、`xuexue61/dsh-task-queue`(队列即会话视图)。
-- **主动式 agent**:7 条落在 Source→工单→隔离执行→回原对话,已独立为 [view_proactive_agent](../view_proactive_agent/README.md)。
-
-共同点:**都还没有星标读数**,也都没有被第三方复用为协议;下一轮先看"谁被抄了 schema/存储布局",而不是谁星多。
+- **DSH 原生编排与团队新星**:`kanghelyu/dsh-deepseek-flow`(113★ `dsh-native`,npm `857/月`)、`LittleChenLiya/teamlead`(74★ `dsh-native`,npm `4,490/月`)、`zaki-zeyi/dsh-follow`(21★ `dsh-native`)、`kafuuchino2006/dsh-continuous-mode`(16★ `dsh-native`)、`jfanliu/dsh-orch-mode`(12★ `dsh-native`),以及持续放量的拖拽/画布与队列任务编排(含前期出现的 `czyt1988/dsh-workflow-orchestrator`、`Oak-liuhj/dsh-taskflow`、`Wasabi2575/dsh-workflow-canvas` 等)。
+- **外部已有项目扎堆补 DSH 接入**:`TheAceTeam/AceHarness#dsh-aceharness`(102★ `pre-dsh-host`)、`Wooooooooood/ai-fiction-writer`(88★ `pre-dsh-host`,npm `442/月`,垂直小说方向新入场者)、`Chip-G0202/PaperEcho#dsh-paperecho`(78★ `pre-dsh-host`,学术论文垂类)。
+- **跨类溢出**:`superagent` 描述候选在 0009 新增 `Jon-Gaara/dsh-agent-orchestrator` 落入 `workflow`,说明主动式工单派活与常规工作流编排仍在互相渗透。
 
 ## 稳定性判读
 
-**头部断层最大、但"一超"不是锚**:ouroboros(5565)是第二名的 6.5 倍,读源码后判定为**明星而非锚**——它是纯配置包,24 行有效配置挂在外部引擎上,全表零第三方提及(机制见 [external-engine/01](external-engine/01-ouroboros.md))。所以 workflow 的真实格局是**"明星在前、标准缺位"**:没有谁被同行模仿成惯例。
+**头部断层最大、但"一超"不是锚**:`ouroboros`(`6,450★` 主仓,⚠ 08-19 边车 `5,565★`)读源码后判定为**明星而非锚**——它是 24 行有效 YAML 的纯配置包,挂在 39 万行 Python 外部引擎上,全表零第三方提及。workflow 的真实格局仍是**"外部明星在前、原生真锚初现、调度协议缺位"**:
 
-**八张单卡读完后,这个判断更硬,也更具体**:
+- **三个高星主仓背书都不是插件自身热度**:`ouroboros`(`6,450★`)属于支持 15 个 runtime 的引擎,`Pagekin / AI-Novel-Writer`(`3,416★`)属于桌面写作主应用且插件 `0.1.0` 已冻结,`tongflow`(`976★`)属于影视生产流水线;三者的 DSH 适配层第三方提及全为 0。
+- **唯一原生千星真锚在 `multi-agent`,但扩散仍停在文件/配置层**:`NanmiCoder/dsh-agent-teams` 实测已达 **`3,388★` / npm `72,237/月`**,存量确证 6 条真衍生/硬依赖,但多数只接它的 `cordis.patch.yml` 行 id 或磁盘 `team.json`,无人复用其 `attemptId` 代次、停放或冷恢复调度语义。
+- **四种状态权威并行,尚未收敛成协议**:除 `agent-teams` 的文件板外,`DSH-taskboard`(`301★ / 1,302/月`)用本地 SQLite + 8 窄工具把验收权锁在人手里;`dsh_workflow`(`160★`,watch)把工作流做成 QuickJS 程序 + 内容寻址 effect cache;`agent-team-gui`(`265★`,watch)把小队放进 Settings 8 表持久化;`odai`(`131★ / 3,003/月`)则走 profile 级五问治理 + 独立 JSONL 证据账本。
 
-- **两个最大声量都不是插件自己的**:ouroboros 的星标属于支持 15 个 runtime 的引擎,tongflow 的星标属于影视生产工具(DSH 子包首提交距采样点 ≤1 天);两者的 DSH 适配层都没有第三方提及。
-- **唯一有真衍生的方向是 multi-agent,但衍生接的不是协议**:agent-teams 的多条真衍生里,多数直接读写它的配置行或磁盘 `team.json`,没有一条复用它的 `attemptId` 代次、停放或冷恢复语义;它本身也没有把任务板注册成宿主级 service。
-- **任务板没有收敛成标准**:taskboard 的同 token 条目里没有真衍生,数个互不署名的独立实现在 `taskboard_*` 前缀与"agent 不能做人验收的那一步"上趋同,存储、列数、驱动方式全不同。
-- **"可恢复"也有两种含义**:dsh_workflow 的 workflow 是 QuickJS 程序而不是 DAG,`resume` 靠内容寻址的 effect cache 回放已完成的 task,不是整条 run 的检查点;它的 main 停在 0.1.2(而 tag 到 0.1.4),0.2.x 的只读路径还会在第一个子 agent 前 fail-closed。
-- **团队可以是 UI 资产**:agent-team-gui 的小队存在 Settings 里,派工按有界 DAG、Run Center 展示逐成员 token;它没有把团队暴露成协议,扩散同样为 0,21 个 peer 还全钉在 0.1.5.x。
-- **治理可以是 profile 运行时**:odai 把"事/实/法/成/界"注入 8 个 systemPrompt section,用 `pending→active` 职责状态机和按 session 哈希命名的 JSONL 证据账本约束执行;包内 runtime 13,942 行,`dsh/plugin` 只是壳。⚠89 星属 odai 仓库、1,951 下载才是该包的采用信号;registry 自述的 0.1.5-rc.1 已过期,当前包 pin 0.2.2-rc.1。
-- **垂直预设的声量属于主应用**:AI-Novel-Writer 的 393 ⚠ 星(实时读数更高)属于小说应用,插件 0.1.0 冻结且 20 个 peer 中 6 个在当前 DSH 上已不存在。
-
-**结论**:workflow 仍是"明星在前、标准缺位",但"最接近锚"的位置从星标榜移到了 **agent-teams**——它有真实衍生,却只开放文件格式与配置,不开放调度协议。下一轮若有人复用它的事件/状态机,才谈得上标准。
+**结论**:workflow 供给端在 0009 明显加速(`+0.2pp`,新增 149 条且冒出 `dsh-deepseek-flow`、`teamlead` 等原生新星),但真正的协议级锚仍只有半步成型的 **`agent-teams`**;下一轮重点观察谁的 schema / 事件 / 调度状态机开始被第三方真正复用。

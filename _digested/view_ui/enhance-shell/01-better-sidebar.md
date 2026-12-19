@@ -6,13 +6,13 @@ repo: omdsh-dev/DSH-better-sidebar
 commit: 2811573c9c0bad51d77db6c3c94d78f5aed8d38a
 evidence: 3
 status: active
-asof: 2026-11-27
+asof: 2026-12-19
 ---
 
 # DSH-better-sidebar — 官方右列里的插件注册表:第三方注册 Tab,它翻译成 DSH 原生 Tab
 
 > 证据等级:★★★(源码级;`repo@commit 2811573c9c0bad51d77db6c3c94d78f5aed8d38a`,2026-11-13)。
-> 数据截止 `8f1a1800e`(2026-11-25)。⚠ 边车星标/下载为 2026-08-19 历史采样;实时星标/下载见 [`_data/health.md`](../../_data/health.md)。
+> 数据截止 `edb224dca`(2026-12-19)。⚠ 边车星标/下载为 2026-08-19 历史采样;实时快照(2026-12-19):**5,526★ / 331,403 月下载**(见 [`_data/health.md`](../../_data/health.md))。
 
 ![一图总览](01-better-sidebar.svg)
 
@@ -34,9 +34,9 @@ asof: 2026-11-27
 
 - **能算清的**:
   - **插件接入动作减负**:第三方加一个原生右栏 Tab 只需 3 步(`inject: ['betterSidebar']` → `registerTab` → 交 `ctx.effect` 注销),不必碰 `sidebarRightTabs` 与双 slot 翻译。
-  - **生态采纳信号**:在 `8f1a1800e`(13,136 条)注册表中已有 **66 个第三方条目提及**(1 个同名 fork `All3nCN/dsh-better-sidebar-N23` + 65 个描述提及;0007 较 0006 新增 `kp-z/dsh-plugins#dsh-cove-task` 明确声明依赖与 `KyoMio/dsh-zen-remote` Plugin Bridge 兼容);2026-11-18 抽样 3 家呈 1 硬依赖 / 1 软依赖 / 1 仅提及。
-  - **声量与下载**:⚠ 边车 2,216★ / 39,717 月下载(2026-08-19);实时快照见 [`_data/health.md`](../../_data/health.md)。
-- **只是预期(推断)**:在聊天窗内直接完成文件浏览、编辑与 Git 操作可能减少切窗口次数;作为右栏事实注册表可能降低生态插件各自造轮子的重复维护成本——但缺乏实际工时与 66 条全量代码级接入比例的实测数据。
+  - **生态采纳信号**:在 `edb224dca`(16,390 条)注册表中已有 **74 个第三方候选条目**(1 个同名 fork `All3nCN/dsh-better-sidebar-N23` + 73 个描述提及,`delta-0009` 净增 +4,含 `Slammingbang/dsh-sundry`、`drscrewdriver/dsh-bash-terminal-ts`、`mzzsfy/dsh-plugin#dsh-cron-board`、`nirvana9797/dsh-service-panel`、`theWoodlc/dsh-xmind-viewer`);2026-11-18 抽样 3 家呈 1 硬依赖 / 1 软依赖 / 1 仅提及。
+  - **声量与下载**:⚠ 边车 2,216★ / 39,717 月下载(2026-08-19);实时 **5,526★ / 331,403 月下载**(2026-12-19,见 [`_data/health.md`](../../_data/health.md))。
+- **只是预期(推断)**:在聊天窗内直接完成文件浏览、编辑与 Git 操作可能减少切窗口次数;作为右栏事实注册表可能降低生态插件各自造轮子的重复维护成本——但缺乏实际工时与 74 条全量代码级接入比例的实测数据。
 
 ## 一屏事实
 
@@ -45,9 +45,9 @@ asof: 2026-11-27
 | 条目 | `omdsh-dev/DSH-better-sidebar`([registry](../../../data/plugins/omdsh-dev__DSH-better-sidebar.yml)) |
 | 类目 | ui(全表最大类) |
 | 自述 | 侧边栏完整工作台:文件渲染编辑、终端、Git、子代理;三方插件可注册新 Tab(`data/plugins/omdsh-dev__DSH-better-sidebar.yml`) |
-| 星标 ⚠ | 2216(2026-08-19,`data/stars.json`;边车口径见 [`_method/00-index.md`](../../_method/00-index.md)) |
-| npm 月下载 ⚠ | 39717(2026-08-19,`data/downloads.json`) |
-| 扩散 | **66 个第三方条目**命中(1 个同名 fork `All3nCN/dsh-better-sidebar-N23` + 65 个描述提及;`delta.py` ③b 候选分层,0007 新增 `kp-z/dsh-plugins#dsh-cove-task` 声明依赖与 `KyoMio/dsh-zen-remote` 桥接兼容) |
+| 星标 | ⚠ 2,216(2026-08-19 边车);实时 **5,526★**(2026-12-19 live 快照;边车口径见 [`_method/00-index.md`](../../_method/00-index.md)) |
+| npm 月下载 | ⚠ 39,717(2026-08-19 边车);实时 **331,403/月**(2026-12-19 live 快照,`dsh-better-sidebar`) |
+| 扩散 | 0009 `delta.py` ③b **74 个第三方候选**(1 同名 fork + 73 描述提及,本轮 +4) |
 | 仓库 commit | `2811573c9c0bad51d77db6c3c94d78f5aed8d38a`(2026-11-13,"Merge PR #1188 chore/code-slimming") |
 | 包形态 | npm `dsh-better-sidebar@0.32.1`(MIT,`publishConfig.access: public`);宿主半 ESM `lib/index.js`,客户端半 **CJS 双产物** `lib/client.js`(官方 profile 通道)+ `lib/client-registry.js`(注册表通道)+ 4 个 lazy chunk;无 postinstall |
 | 代码规模 | `src/` 250 个 `.ts/.tsx` / **81,551 行**;`tests/` 328 文件 / 87,823 行;全仓 764 文件、119 篇 markdown |

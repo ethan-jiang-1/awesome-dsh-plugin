@@ -7,6 +7,7 @@ commit: 7963e66a74f40d23daa288a76cdca72b34e39561
 evidence: 3
 status: active
 asof: 2026-11-27
+npm: ds-bot
 ---
 
 # Fei-Craft/DS-Bot — 9,110★ / 7.5 万月下载的 DSH 原生多 Bot 锚点,已长出 7+ 库内第三方伴生契约插件

@@ -6,26 +6,48 @@ repo: whyihaveyou/dsh-suite
 commit: 10152cc3076a199762f7eb5b4b8bd14571a89e4c
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
+npm: @dsh-suite/plugin-session-export
 ---
 
 # plugin-session-export — 458 行单文件,把 live session 日志投影成一份人读文档
 
 > 证据等级:★★★(源码级;`whyihaveyou/dsh-suite@10152cc3076a199762f7eb5b4b8bd14571a89e4c`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 42 为 2026-08-19 历史采样,**且是仓库级**(同仓库四条子目录条目同值);2026-11-18 读数 69。下载:⚠ 边车无记录(2026-08-19 采样缺口);2026-11-18 读数 npm 近 30 天 188。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`71★`(**目录主仓级**,pushed `2026-12-19`)/ npm `@dsh-suite/plugin-session-export` `202/月`(2026-12-19 快照);⚠ 边车 `42★`(2026-08-19 历史采样,同仓 4 条同值,下载无记录),见 [`_data/health.md`](../../_data/health.md)。
 
 ![plugin-session-export 一图总览](02-dsh-session-export.svg)
+
+## 它替谁解决什么问题
+
+**想在对话进行中让模型顺手把当前会话落成一份可直接发给同事或本地离线打开的 Markdown / 自包含 HTML 复盘文档的个人开发者。** DSH 官方自带的 `dsh-session-log-export` 只做浏览器端 ZIP 下载(内含原始 JSONL 与附件),不提供宿主本地路径写入、也没有模型可调用的散文导出工具;现在的笨办法要么在网页里整页复制粘贴(丢掉折叠的思维链和工具参数),要么自己写脚本去解析 JSONL 事件流。
+
+`plugin-session-export` 用 458 行单文件注册了一个 `export_session` 工具,把进程内存中的 live session 投影成共用同一 `Section[]` 的 Markdown 或离线 HTML 文件写到本机路径。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:只需要在当前未重启的 DSH 进程里由模型触发、临时把纯文本为主的 live 会话导出为单文件离线 HTML(内联 CSS、零外链、转义完整)或草稿 Markdown 的个人用户。
+- **不适合**:
+  - **需要导出 DSH 重启后的历史冷会话、或依赖导出系统提示词(在 DSH 0.2.x 上恒为空)**的用户(只调 `ctx.sessions.list/get`,不接 `sessionPersistence`;且读取已废弃的 `header.system`、不处理 `system/message`);
+  - 含有大量截图/附件、需要区分真人输入与插件注入上下文、或要把导出 `.md` 贴进会渲染 HTML 的安全敏感平台(图片附件完全无占位丢失、`user/message.source` 统统标成“用户”、Markdown 正文零转义可注入 `<script>`/`</details>`,且默认无脱敏覆盖写进当前工作区易被 `git add`);
+  - 超大 50MB+ 会话或需要长期版本维护的团队(5 次全量内存遍历、不响应取消信号,功能代码自 2026-08-16 v0.2.0 起停更)。
+- **前置条件**:支持 `dsh.bundle.patch` 的 DSH profile,依赖 `tools`、`sessions` 服务;peer 范围钉在 `@deepseek-ai/dsh-session ^0.1.0-rc.6`、`dsh-tools ^0.1.0-rc.6`(在 0.2.x 上可运行但静默丢系统提示)。
+
+## 业务价值
+
+- **能算清的**:
+  - **剔除目录主仓的星标幻觉**:实测 `71★`(2026-12-19,⚠ 08-19 边车 `42★`)属于 `whyihaveyou/dsh-suite` 这个 743 文件的双语插件目录主仓(同仓 4 个子包共用星标);该包自身 npm 月下载仅 **202/月**(2026-12-19 快照),第三方扩散为 **0**。
+  - **精准补齐一格且零额外依赖**:458 行单文件零第三方 npm 依赖,补上「模型可调 + 写宿主本地路径 + 单文件离线 HTML」这一官方 `dsh-session-log-export` 明确不做的空格,HTML 侧经实测转义完整无外链。
+- **只是预期(推断)**:在纯文本复盘场景下让模型一句调用直接生成带折叠思维链的本地 HTML 可能省去手工整理步骤;但因冷会话不可导、0.2.x 丢系统提示且仅有一份 55 行冒烟脚本,真实生产可用性未闭环。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `whyihaveyou/dsh-suite#plugin-session-export`([registry](../../../data/plugins/whyihaveyou__dsh-suite--packages-plugins-plugin-session-export.yml)) |
-| 类目 | session(914 条,[census](../../ecosystem/census.py)) |
+| 类目 | session(`1,293` 条,占比 `7.9%`,[census](../../ecosystem/census.py)) |
 | 子分类 | `import-export`(数据跨越 DSH 边界:日志 → 磁盘文件) |
 | 自述 | 「把 append-only 会话日志导出为按轨迹来源分组的可读 Markdown 或 HTML」——**"按轨迹来源分组"这个说法在源码里没有对应的字段**,见下节 |
-| 星标 ⚠ | 42(2026-08-19 采样,**仓库级**;2026-11-18 读数 **69**,+27/91 天) |
-| 下载 ⚠ | 边车无记录;实时 npm `@dsh-suite/plugin-session-export` 近 30 天 **188**(2026-10-18~11-16,2026-11-18 查询) |
+| 声量 | 实测 **71★**(2026-12-19,**目录主仓级**)/ npm `@dsh-suite/plugin-session-export` **202/月**(2026-12-19 快照);⚠ 边车 `42★`(2026-08-19,下载无记录) |
 | 扩散 | **0**(口径:`grep -ril 'whyihaveyou' data/plugins/` = 4,全是本仓库四条子目录条目;`export_session` = 0;`session-export` = 6,其中 5 条是别人的同名实现,逐条人工排除,见「为什么它突出」) |
 | 仓库 commit | `10152cc3076a199762f7eb5b4b8bd14571a89e4c`(2026-11-18,`data: hourly refresh [skip ci]`);子目录最后提交 `4312f59b4044eb92ac258c6ef69aeed89eb077a7`(2026-08-30,仅改 README 的皮肤契约声明) |
 | 包形态 | npm `@dsh-suite/plugin-session-export@0.2.0`;`dsh.bundle.patch` → `cordis.patch.yml` 一行 `insert`;tarball 4 个文件 / 24 846 B;无 client 面、无 HTTP 路由 |

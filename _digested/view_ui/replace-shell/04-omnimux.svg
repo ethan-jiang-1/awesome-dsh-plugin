@@ -1,90 +1,141 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
     </marker>
-    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
     </marker>
   </defs>
 
-  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
 
+  <!-- 顶栏 -->
   <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
   <rect x="0" y="55" width="960" height="3" fill="#ec4899"/>
-  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">OmniMux · 一图总览 —— 基于 DSH 的本地 AI 视频工作室(电商/UGC 广告)</text>
-  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★ README 级 · v2.0.29 · 2026-12-05</text>
+  <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">OmniMux · 源码级架构总览 —— DSH 本地 AI 视频工作室发行版</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @9de85441 · 2026-12-19</text>
 
-  <!-- ① 用户 -->
-  <rect x="28" y="86" width="180" height="110" rx="10" fill="#fdf2f8" stroke="#ec4899" stroke-width="1.5"/>
-  <rect x="28" y="86" width="180" height="26" rx="10" fill="#ec4899"/>
-  <text x="118" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">电商 / UGC 广告主</text>
-  <text x="42" y="132" font-size="11" fill="#475569">痛点:真人出镜贵、外包按条</text>
-  <text x="42" y="150" font-size="11" fill="#475569">计费、云工具要传素材</text>
-  <text x="42" y="172" font-size="10.5" fill="#92400e" font-weight="600">要的是:本地跑、可批产、</text>
-  <text x="42" y="189" font-size="10.5" fill="#92400e" font-weight="600">Agent 代剪</text>
+  <!-- ① 入口层:桌面发行版壳 -->
+  <rect x="28" y="82" width="236" height="258" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="28" y="82" width="236" height="26" rx="10" fill="#2563eb"/>
+  <text x="146" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">① 桌面发行版入口(v2.0.36)</text>
 
-  <!-- ② 桌面发行版壳 -->
-  <rect x="248" y="86" width="264" height="196" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <rect x="248" y="86" width="264" height="26" rx="10" fill="#2563eb"/>
-  <text x="380" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">桌面壳:视频工作室(macOS/Win)</text>
-  <text x="264" y="132" font-size="12" font-weight="700" fill="#0f172a">local-first:渲染与素材不出本机</text>
-  <text x="264" y="152" font-size="11" fill="#475569">AI 视频生成 · 数字人资产库 · 多轨剪辑器</text>
-  <text x="264" y="169" font-size="11" fill="#475569">「你与 AI Agent 共剪」(README 自述)</text>
-  <rect x="264" y="184" width="232" height="42" rx="8" fill="#fef3c7"/>
-  <text x="276" y="202" font-size="11" font-weight="700" fill="#92400e">AGPL-3.0 / 商业双许可</text>
-  <text x="276" y="218" font-size="10.5" fill="#92400e">闭源分发需购商业许可(EduWork 是 MulanPSL)</text>
-  <text x="264" y="246" font-size="11" fill="#475569">CI 徽章 · 官网 omnimux.ai · Discord/X/微信社区</text>
-  <text x="264" y="266" font-size="11" fill="#64748b">星/fork 比 29:偏高,交叉核验前只作 ★ 级线索</text>
+  <text x="42" y="128" font-size="11.5" font-weight="700" fill="#0f172a">dsh-desktop-next + 47 补丁</text>
+  <text x="42" y="145" font-size="10" fill="#475569">dsh-version.json:3-15 (0.3.0-alpha.1)</text>
+  <text x="42" y="160" font-size="10" fill="#475569">submodule @741a7ae1 + app/patches/×47</text>
 
-  <!-- ③ DSH 运行时 + 3 子包 -->
-  <rect x="552" y="86" width="380" height="268" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
-  <rect x="552" y="86" width="380" height="26" rx="10" fill="#475569"/>
-  <text x="742" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 运行时 + 3 子包(注册表分计)</text>
+  <rect x="40" y="172" width="212" height="72" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+  <text x="50" y="190" font-size="11" font-weight="700" fill="#1d4ed8">产品身份隔离与签名更新</text>
+  <text x="50" y="206" font-size="10" fill="#475569">product-identity.ts:28-36 (独立 ~/.omnimux)</text>
+  <text x="50" y="220" font-size="10" fill="#475569">product-identity.ts:78-90 (Ed25519 k1)</text>
+  <text x="50" y="234" font-size="10" fill="#475569">不读写原有 ~/.dsh 目录</text>
 
-  <rect x="568" y="124" width="348" height="62" rx="8" fill="#dbeafe"/>
-  <text x="580" y="144" font-size="11.5" font-weight="700" fill="#1d4ed8">omnimux-clip(tools)· 多轨非线性时间轴</text>
-  <text x="580" y="160" font-size="10.5" fill="#475569">实时画面预览 · WebCodecs/WebGPU 本地导出 MP4</text>
-  <text x="580" y="175" font-size="10.5" fill="#475569">Agent 时间轴协同剪辑工具</text>
+  <rect x="40" y="252" width="212" height="76" rx="8" fill="#dbeafe"/>
+  <text x="50" y="270" font-size="11" font-weight="700" fill="#1e40af">组合裁剪(cordis.patch.yml)</text>
+  <text x="50" y="286" font-size="10" fill="#334155">L23-32 关桌面遥测 + session-log 默认关</text>
+  <text x="50" y="300" font-size="10" fill="#334155">L38-40 禁 client-hmr 换 Hub WS HMR</text>
+  <text x="50" y="314" font-size="10" fill="#334155">L50-55 裁 office-kit(省 305MB)</text>
 
-  <rect x="568" y="194" width="348" height="62" rx="8" fill="#dcfce7"/>
-  <text x="580" y="214" font-size="11.5" font-weight="700" fill="#047857">omnimux-market(market)· 第二市场入口</text>
-  <text x="580" y="230" font-size="10.5" fill="#475569">技能/插件/专家/连接器四标签面板</text>
-  <text x="580" y="245" font-size="10.5" fill="#b91c1c" font-weight="600">与 dsh-market(13.6k★)同位竞争,分发轨道赛马</text>
+  <!-- ② 中列:Hub + 15 内建插件(入册 3 子包) -->
+  <rect x="296" y="82" width="352" height="402" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="296" y="82" width="352" height="26" rx="10" fill="#475569"/>
+  <text x="472" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">② 本地组件 · 15 插件(bundle.lock.json, 入册 3)</text>
 
-  <rect x="568" y="264" width="348" height="62" rx="8" fill="#fef9c3"/>
-  <text x="580" y="284" font-size="11.5" font-weight="700" fill="#a16207">omnimux-workflow(workflow)· DAG 画布</text>
-  <text x="580" y="300" font-size="10.5" fill="#475569">React Flow 无限画布 · 拓扑子图调度 · 断点恢复</text>
-  <text x="580" y="315" font-size="10.5" fill="#475569">本地文件存储 · Agent 画布操作工具</text>
+  <rect x="310" y="118" width="324" height="84" rx="8" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="322" y="136" font-size="11.5" font-weight="700" fill="#1d4ed8">omnimux-clip(tools)· OpenReel + 混合本地导出</text>
+  <text x="322" y="152" font-size="10" fill="#334155">clip/src/index.js:42-160 + tools.js:302-558 (10+ clip_* 工具)</text>
+  <text x="322" y="166" font-size="10" fill="#334155">native-export.ts:35,90 + export-engine.ts:188 (WebCodecs+MP4)</text>
+  <text x="322" y="180" font-size="10" fill="#334155">export-jobs.js:109-140 (Host 校验 ftyp/moov/mdat Box)</text>
+  <text x="322" y="194" font-size="10" fill="#b91c1c">video-effects-engine.ts:685 WebGPU 特效回退 CPU · 裁切需 FFmpeg</text>
 
-  <text x="568" y="346" font-size="11" fill="#b91c1c" font-weight="600">主体在注册表外:壳/资产库/云资产全在自家安装包里,</text>
-  <text x="568" y="362" font-size="11" fill="#b91c1c" font-weight="600">3 个子包只是能力面;175★ 量纲属主仓非插件</text>
+  <rect x="310" y="210" width="324" height="80" rx="8" fill="#dcfce7" stroke="#86efac"/>
+  <text x="322" y="228" font-size="11.5" font-weight="700" fill="#047857">omnimux-market(market, MIT)· 多源市场面板</text>
+  <text x="322" y="244" font-size="10" fill="#334155">Fork 自 @cocofhu/skillhub@v0.2.13 (host.ts:125-140)</text>
+  <text x="322" y="258" font-size="10" fill="#334155">plugin-market.ts:271-316 禁 --force + 强验 github#sha 钉死</text>
+  <text x="322" y="272" font-size="10" fill="#334155">dsh-cli.ts:1-18 Host spawn `dsh plugin`(出沙箱串行锁)</text>
+  <text x="322" y="285" font-size="10" fill="#334155">profile-plugin-market.ts:15-26 预配双源(自有 CDN + 社区源)</text>
 
-  <!-- ④ 本地渲染边界 + 云资产 -->
-  <rect x="28" y="316" width="480" height="140" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
-  <rect x="28" y="316" width="480" height="26" rx="10" fill="#059669"/>
-  <text x="268" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">本地渲染边界(核心卖点,README 自述未验证)</text>
-  <text x="44" y="364" font-size="12" font-weight="700" fill="#0f172a">WebCodecs + WebGPU → 本地导出 MP4</text>
-  <text x="44" y="384" font-size="11" fill="#475569">相对云工具每条几十至几百元:量产后差价可算;素材不出本机</text>
-  <text x="44" y="406" font-size="11" fill="#475569">批产变体走 workflow DAG;剪辑决策由 Agent 与人共定</text>
-  <text x="44" y="434" font-size="11" fill="#b91c1c" font-weight="600">待验证:导出管线实现、断点恢复与原生 session 的关系</text>
+  <rect x="310" y="298" width="324" height="78" rx="8" fill="#fef9c3" stroke="#fde047"/>
+  <text x="322" y="316" font-size="11.5" font-weight="700" fill="#a16207">omnimux-workflow(workflow)· 纯文件 DAG 画布</text>
+  <text x="322" y="332" font-size="10" fill="#334155">index.ts:7-39 消费 Hub 媒体 seam(缺失则退回 mock)</text>
+  <text x="322" y="346" font-size="10" fill="#334155">subgraph.ts:5-13 (full/subset/single) · Scheduler.ts:27 (500ms)</text>
+  <text x="322" y="360" font-size="10" fill="#334155">executionStore.ts:1-12 原子写 execution/dag-state.json</text>
+  <text x="322" y="372" font-size="10" fill="#334155">executionRecovery.ts + stepCheckpoint.ts:32 独立于 DSH 会话</text>
 
-  <rect x="528" y="374" width="404" height="82" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <rect x="528" y="374" width="404" height="26" rx="10" fill="#d97706"/>
-  <text x="730" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">云资产 / 模型(README「Cloud Assets」节,未深读)</text>
-  <text x="544" y="418" font-size="11" fill="#475569">数字人资产库 · 模型接入配置</text>
-  <text x="544" y="436" font-size="10.5" fill="#92400e">哪些资产必须在云、哪些纯本地:未验证——local-first 的成色待源码复核</text>
+  <rect x="310" y="384" width="324" height="88" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="322" y="402" font-size="11" font-weight="700" fill="#0f172a">核心 Hub + 其余 11 个电商垂直插件(未入册)</text>
+  <text x="322" y="418" font-size="10" fill="#475569">omnimux/src/config.js:26-41,82-89 (凭据禁入明文设置)</text>
+  <text x="322" y="432" font-size="10" fill="#475569">assets · products · inspiration · tiktok-selection · social</text>
+  <text x="322" y="446" font-size="10" fill="#475569">analytics · bots · browser · influencer · video · viewer</text>
+  <text x="322" y="462" font-size="10" fill="#64748b">全部通过 link:../../plugins/plugins/* 随整包捆绑</text>
+
+  <!-- ③ 右列:外部云与第三方服务 -->
+  <rect x="680" y="82" width="252" height="402" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="680" y="82" width="252" height="26" rx="10" fill="#d97706"/>
+  <text x="806" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">③ 外部云 / 第三方服务</text>
+
+  <rect x="694" y="120" width="224" height="72" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="706" y="138" font-size="11.5" font-weight="700" fill="#0f172a">omnimux.ai 官方网关</text>
+  <text x="706" y="154" font-size="10" fill="#475569">catalog/cloud/config.js:11-21 (/api/pricing)</text>
+  <text x="706" y="168" font-size="10" fill="#475569">Official Route + 云资产目录(可选)</text>
+  <text x="706" y="182" font-size="10" fill="#64748b">拿走:账号 Token、提示词与媒体输入</text>
+
+  <rect x="694" y="202" width="224" height="68" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="706" y="220" font-size="11.5" font-weight="700" fill="#0f172a">dl.omnimux.ai CDN</text>
+  <text x="706" y="236" font-size="10" fill="#475569">update-checker.ts:23 (60s+每 6h 版本检查)</text>
+  <text x="706" y="250" font-size="10" fill="#475569">/plugins/dsh-index.json + /market 资产</text>
+  <text x="706" y="264" font-size="10" fill="#64748b">拿走:随机 Installation-Id / 版本 / 渠道</text>
+
+  <rect x="694" y="280" width="224" height="64" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="706" y="298" font-size="11.5" font-weight="700" fill="#0f172a">SkillHub &amp; 社区插件索引</text>
+  <text x="706" y="314" font-size="10" fill="#475569">api.skillhub.cn · realguan/dsh-plugin-market</text>
+  <text x="706" y="328" font-size="10" fill="#64748b">api.dshfind.com · npm / GitHub 装包</text>
+
+  <rect x="694" y="354" width="224" height="58" rx="8" fill="#ffffff" stroke="#f59e0b"/>
+  <text x="706" y="372" font-size="11.5" font-weight="700" fill="#0f172a">BYOK 模型 &amp; 社媒/电商平台</text>
+  <text x="706" y="388" font-size="10" fill="#475569">用户自配模型端 · TikTok/IG/YT/FB</text>
+  <text x="706" y="402" font-size="10" fill="#64748b">显式配置或授权后直连</text>
+
+  <rect x="694" y="422" width="224" height="50" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="706" y="440" font-size="11" font-weight="700" fill="#334155">本机 FFmpeg / FFprobe</text>
+  <text x="706" y="456" font-size="10" fill="#475569">ffmpegPipe.js:21,78-83 (裁切/响度/动效必需)</text>
+
+  <!-- ④ 红色虚线框:信任边界与结构性代价 -->
+  <rect x="28" y="356" width="236" height="228" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="42" y="379" font-size="12" font-weight="800" fill="#dc2626">④ 信任边界与结构性代价</text>
+  <text x="42" y="401" font-size="10.5" font-weight="700" fill="#991b1b">1. 47 补丁 + alpha 钉版债</text>
+  <text x="42" y="417" font-size="10" fill="#7f1d1d">钉非稳定版 0.3.0-alpha.1 并叠加 47 补丁,</text>
+  <text x="42" y="431" font-size="10" fill="#7f1d1d">跟进上游升级须逐一重放冲突审计。</text>
+  <text x="42" y="454" font-size="10.5" font-weight="700" fill="#991b1b">2. AGPL-3.0 传染性</text>
+  <text x="42" y="470" font-size="10" fill="#7f1d1d">根仓与 clip/workflow 为 AGPL-3.0/商业双许可,</text>
+  <text x="42" y="484" font-size="10" fill="#7f1d1d">闭源二次分发须购商业授权(仅 app/market MIT)。</text>
+  <text x="42" y="507" font-size="10.5" font-weight="700" fill="#991b1b">3. local-first 非零外联</text>
+  <text x="42" y="523" font-size="10" fill="#7f1d1d">默认每 6h 版本探测 + 远程拉 /api/pricing;</text>
+  <text x="42" y="537" font-size="10" fill="#7f1d1d">WebGPU 特效暂退 CPU,高级导出需 FFmpeg;</text>
+  <text x="42" y="551" font-size="10" fill="#7f1d1d">上游 session-telemetry 保留 FEEDBACK_ONLY。</text>
+
+  <!-- 补充红色虚线横框:主体与单装差异 -->
+  <rect x="296" y="498" width="636" height="86" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="312" y="520" font-size="11.5" font-weight="800" fill="#dc2626">主体边界与单装退化(注册表 3 条 vs 发行版 15 插件)</text>
+  <text x="312" y="540" font-size="10.5" fill="#7f1d1d">• 桌面壳、Hub 媒体路由与另 12 个垂直插件均不在 awesome-dsh-plugin 注册表内;183★ 量纲归属主仓发行版。</text>
+  <text x="312" y="558" font-size="10.5" fill="#7f1d1d">• 公版 DSH 单装 omnimux-workflow 缺 Hub 媒体接缝将回落 mock gateway;公版单装 clip 同样缺 asset/products 库。</text>
+  <text x="312" y="575" font-size="10.5" fill="#7f1d1d">• 后端服务与运营策略存私有仓(PROVENANCE.json:25),开源仓仅涵盖客户端与插件侧代码。</text>
 
   <!-- 箭头 -->
-  <line x1="208" y1="140" x2="248" y2="140" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
-  <line x1="512" y1="150" x2="552" y2="150" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
-  <line x1="552" y1="290" x2="512" y2="400" stroke="#059669" stroke-width="1.4" marker-end="url(#arrG)"/>
-  <text x="500" y="300" font-size="10" fill="#059666" transform="rotate(90 500 300)">时间轴数据</text>
+  <line x1="264" y1="162" x2="296" y2="162" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <line x1="648" y1="158" x2="680" y2="446" stroke="#475569" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <line x1="648" y1="250" x2="680" y2="306" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+  <line x1="648" y1="335" x2="680" y2="380" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+  <line x1="648" y1="422" x2="680" y2="156" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
 
-  <!-- 底部数字条 -->
-  <rect x="28" y="556" width="904" height="30" rx="8" fill="#0f172a"/>
-  <text x="44" y="576" font-size="12" fill="#f8fafc" font-weight="700">175★ / 6f(主仓,12-05 实测)</text>
-  <text x="264" y="576" font-size="11.5" fill="#94a3b8">v2.0.29(12-05 发布,版本号按日跳)· AGPL-3.0/商业 · omnimux.ai</text>
-  <text x="700" y="576" font-size="11.5" fill="#94a3b8">3 子包跨 tools/market/workflow · 0008 一轮同上</text>
-  <text x="916" y="576" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★(未读源码)</text>
+  <!-- 底部深色数字条 -->
+  <rect x="28" y="598" width="904" height="30" rx="8" fill="#0f172a"/>
+  <text x="44" y="618" font-size="12" fill="#f8fafc" font-weight="700">183★(主仓,2026-12-19 实测)</text>
+  <text x="248" y="618" font-size="11.5" fill="#94a3b8">v2.0.36 · commit 9de85441 · AGPL-3.0/商业(app/market MIT)</text>
+  <text x="646" y="618" font-size="11.5" fill="#94a3b8">15 插件(入册 3)· 钉 0.3.0-alpha.1</text>
+  <text x="916" y="618" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
 </svg>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="650" viewBox="0 0 960 650" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="650" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#7c3aed"/>
+  <text x="28" y="37" font-size="18.5" font-weight="800" fill="#f8fafc">dsh-model-router · 一图总览 —— DAG 求解路由、预算预占与双版形态</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @141d2ca5 · 2026-12-19</text>
+
+  <!-- ① 左列：DSH 宿主双入口 -->
+  <rect x="24" y="82" width="222" height="252" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="24" y="82" width="222" height="26" rx="10" fill="#2563eb"/>
+  <text x="135" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 宿主入口(同仓双包)</text>
+  <text x="38" y="128" font-size="11.5" font-weight="700" fill="#0f172a">纯路由版:dsh-model-router</text>
+  <text x="38" y="145" font-size="10.5" fill="#475569">.dsh-plugin/router-only.mjs</text>
+  <text x="38" y="160" font-size="10" fill="#059669">不注册 ctx.llm;只读 listModels()</text>
+  <text x="38" y="182" font-size="11.5" font-weight="700" fill="#0f172a">完整版:dsh-model-route-bot</text>
+  <text x="38" y="199" font-size="10.5" fill="#475569">cordis.patch.yml:9-17</text>
+  <text x="38" y="214" font-size="10" fill="#b45309">+web-search-auto 并改写 web 配置</text>
+  <text x="38" y="236" font-size="11" font-weight="700" fill="#0f172a">router-core.mjs:30-31,258-699</text>
+  <text x="38" y="253" font-size="10.5" fill="#475569">ID: model-router-galgame</text>
+  <text x="38" y="269" font-size="10.5" fill="#475569">inject: commands/llm/tools/</text>
+  <text x="38" y="284" font-size="10.5" fill="#475569">typert/sandboxPolicy/sandbox</text>
+  <text x="38" y="304" font-size="10.5" fill="#475569">13 个 model_router_* 工具</text>
+  <text x="38" y="320" font-size="10.5" fill="#475569">+ /router /tools + pre-execute 闸</text>
+
+  <!-- ①b 状态与版本边界 -->
+  <rect x="24" y="352" width="222" height="230" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="38" y="374" font-size="11.5" font-weight="700" fill="#dc2626">状态落盘 · 沙箱与钉版边界</text>
+  <text x="38" y="395" font-size="10.5" font-weight="700" fill="#7f1d1d">shared/router-state.mjs:38-40</text>
+  <text x="38" y="411" font-size="10.5" fill="#991b1b">~/.dsh/model-router/state.json</text>
+  <text x="38" y="426" font-size="10" fill="#991b1b">state.json.lock 排他锁 + 原子写</text>
+  <text x="38" y="450" font-size="10.5" font-weight="700" fill="#7f1d1d">package.json:379,384-391</text>
+  <text x="38" y="466" font-size="10" fill="#991b1b">9 个 @deepseek-ai/* 精确枚举</text>
+  <text x="38" y="481" font-size="10" fill="#991b1b">0.2.0-rc.1..0.3.0-rc.4(逢 rc 须跟版)</text>
+  <text x="38" y="505" font-size="10.5" font-weight="700" fill="#7f1d1d">router-core.mjs:126-138</text>
+  <text x="38" y="521" font-size="10" fill="#991b1b">交互 PTY(@lydell/node-pty)与</text>
+  <text x="38" y="536" font-size="10" fill="#991b1b">cli-native 跑在 Harness 沙箱外</text>
+  <text x="38" y="558" font-size="10" fill="#991b1b">security-boundaries.mjs:9,15-26</text>
+  <text x="38" y="572" font-size="10" fill="#991b1b">Gemini 无沙箱 · Win ACL 部分强制</text>
+
+  <!-- ② 中列：核心求解与编排模块 -->
+  <rect x="282" y="82" width="326" height="500" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="282" y="82" width="326" height="26" rx="10" fill="#475569"/>
+  <text x="445" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">本地路由核(26.9k) + 完整 Bot 扩展(186k)</text>
+
+  <rect x="296" y="120" width="298" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="308" y="140" font-size="11.5" font-weight="700" fill="#0f172a">shared/router.mjs:14-69,137-188</text>
+  <text x="308" y="157" font-size="10.5" fill="#475569">启发式分类(6 类)与复杂度三档(simple/balanced/complex)</text>
+  <text x="308" y="173" font-size="10.5" fill="#475569">固定权重 + 质量底线(0.75/0.78/0.82);确认前 0 次调用</text>
+
+  <rect x="296" y="204" width="298" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="308" y="224" font-size="11.5" font-weight="700" fill="#0f172a">shared/assignment-solver.mjs:52-160</text>
+  <text x="308" y="241" font-size="10.5" fill="#475569">工作包 DAG 分配:≤4096 精确穷举 / 否则 256 束搜索</text>
+  <text x="308" y="257" font-size="10.5" fill="#475569">Pareto 支配裁剪 + 切换惩罚 0.015;有预算必校验已知单价</text>
+
+  <rect x="296" y="288" width="298" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="308" y="308" font-size="11.5" font-weight="700" fill="#0f172a">shared/budget-reservations.mjs:1-120</text>
+  <text x="308" y="325" font-size="10.5" fill="#475569">跨进程事务预占(上限 100 · ownerToken/PID 绑定)</text>
+  <text x="308" y="341" font-size="10.5" fill="#475569">活跃/中断任务实时扣减日/月限额;订阅与 API 分账核算</text>
+
+  <rect x="296" y="370" width="298" height="74" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="308" y="390" font-size="11.5" font-weight="700" fill="#0f172a">shared/official-tool-registry.mjs:1-60</text>
+  <text x="308" y="407" font-size="10.5" fill="#475569">封闭 15 款官方 CLI 白名单;脚本先校验再本地暂存执行</text>
+  <text x="308" y="423" font-size="10.5" fill="#475569">写模式强制干净 Git 仓库 + 独立 Git worktree + 进程沙箱</text>
+
+  <rect x="296" y="454" width="298" height="114" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="308" y="474" font-size="11.5" font-weight="700" fill="#5b21b6">完整版独有层 (.dsh-plugin/bot-product.mjs)</text>
+  <text x="308" y="492" font-size="10.5" fill="#4c1d95">① 内嵌 Fei2411/DS-Bot v0.2.7 (137.6k LOC, Apache-2.0)</text>
+  <text x="308" y="508" font-size="10.5" fill="#4c1d95">② orchestration/ai-providers.mjs:117 &amp; subscription-accounts:112</text>
+  <text x="308" y="523" font-size="10" fill="#6d28d9">   仅在此层注册 ctx.llm.registerAdapter(独立 API/ChatGPT 套餐)</text>
+  <text x="308" y="540" font-size="10.5" fill="#4c1d95">③ remote-computer-agent/src/secure-pairing.ts:5-25</text>
+  <text x="308" y="555" font-size="10" fill="#6d28d9">   LAN/VPN Windows 远程桌面(2min 邀请 · 5 次上限 · 权限封顶)</text>
+
+  <!-- ③ 右列：外部执行通道与上游 -->
+  <rect x="644" y="82" width="292" height="500" rx="10" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="644" y="82" width="292" height="26" rx="10" fill="#0f172a"/>
+  <text x="790" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">外部执行目标与可选数据面</text>
+
+  <rect x="658" y="120" width="264" height="84" rx="8" fill="#ffffff" stroke="#2563eb"/>
+  <text x="670" y="140" font-size="11.5" font-weight="700" fill="#0f172a">已配置正规模型 API (经 ctx.llm)</text>
+  <text x="670" y="158" font-size="10.5" fill="#475569">DeepSeek / OpenAI / Anthropic / Gemini / Ollama</text>
+  <text x="670" y="174" font-size="10.5" fill="#059669">纯路由版不触碰 API Key;按用户自填单价计费</text>
+  <text x="670" y="190" font-size="10" fill="#64748b">完整版另支持官方 Sign in with ChatGPT 订阅</text>
+
+  <rect x="658" y="216" width="264" height="104" rx="8" fill="#ffffff" stroke="#059669"/>
+  <text x="670" y="236" font-size="11.5" font-weight="700" fill="#0f172a">本机 15 款官方厂商 CLI</text>
+  <text x="670" y="254" font-size="10.5" fill="#475569">Claude Code · Codex · Gemini · Qwen Code</text>
+  <text x="670" y="270" font-size="10.5" fill="#475569">CodeBuddy · Kimi · MiniMax · MiMo · Grok</text>
+  <text x="670" y="286" font-size="10.5" fill="#475569">OpenCode · StepCode · Pi · Hermes · ZCode · dsh-TUI</text>
+  <text x="670" y="304" font-size="10" fill="#64748b">各自使用本机官方登录态与独立额度</text>
+
+  <rect x="658" y="332" width="264" height="66" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="670" y="352" font-size="11.5" font-weight="700" fill="#0f172a">可选评测源 (默认关闭)</text>
+  <text x="670" y="370" font-size="10.5" fill="#475569">https://livebench.ai (router-core.mjs:54-56)</text>
+  <text x="670" y="386" font-size="10" fill="#64748b">dynamicDataEnabled=false 时零外联评测站</text>
+
+  <rect x="658" y="410" width="264" height="72" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-dasharray="5 4"/>
+  <text x="670" y="430" font-size="11.5" font-weight="700" fill="#5b21b6">自有 Windows / 云电脑(仅完整版)</text>
+  <text x="670" y="448" font-size="10.5" fill="#4c1d95">LAN/VPN 双向配对 Agent (openmaus-protocol)</text>
+  <text x="670" y="464" font-size="10" fill="#6d28d9">支持文件读写/容器命令/桌面观看与接管</text>
+
+  <rect x="658" y="494" width="264" height="74" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 4"/>
+  <text x="670" y="514" font-size="11" font-weight="700" fill="#dc2626">选型防误判红线</text>
+  <text x="670" y="531" font-size="10.5" fill="#991b1b">① 非透明代理 failover(选路走工作台/工具)</text>
+  <text x="670" y="546" font-size="10.5" fill="#991b1b">② 全库 7 条同名 model-router 均非本仓分支</text>
+  <text x="670" y="561" font-size="10.5" fill="#991b1b">③ 完整版 21 万行偏重,仅需路由选 router 包</text>
+
+  <!-- 箭头 -->
+  <line x1="246" y1="168" x2="296" y2="155" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <line x1="246" y1="406" x2="296" y2="324" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrRed)"/>
+  <line x1="594" y1="240" x2="658" y2="162" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="594" y1="406" x2="658" y2="268" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="594" y1="514" x2="658" y2="446" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+  <!-- 底部深色数字条 -->
+  <rect x="24" y="602" width="912" height="30" rx="8" fill="#0f172a"/>
+  <text x="40" y="622" font-size="12" fill="#f8fafc" font-weight="700">1,038★ / 39f (2026-12-19 实测 · model #3)</text>
+  <text x="336" y="622" font-size="11.5" fill="#94a3b8">v0.87.2 · @ljwei-stak/dsh-model-route-bot &amp; dsh-model-router · MIT</text>
+  <text x="748" y="622" font-size="11.5" fill="#94a3b8">衍生 0 · model 类</text>
+  <text x="920" y="622" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

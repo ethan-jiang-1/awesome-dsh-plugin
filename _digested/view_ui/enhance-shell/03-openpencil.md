@@ -6,27 +6,45 @@ repo: ZSeven-W/dsh-openpencil
 commit: 56650083e8b1ea01c625b73a4a5c15b98ef53965
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-openpencil — 预览是外部二进制导出的 PNG,编辑是 loopback 守护进程里的 iframe;插件自己只留能力令牌与草稿事务
 
 > 证据等级:★★★(源码级;`ZSeven-W/dsh-openpencil@56650083e8b1ea01c625b73a4a5c15b98ef53965`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 119、下载 2562 为 2026-08-19 历史采样。
-> 2026-11-18 星标读数 **263**(GitHub API,非采样值)。
+> 数据截止 `edb224dca`(2026-12-19;源码初查基线 `29b3ed46e`,2026-11-18)。⚠ 边车星标 119 / 下载 2,562 为 2026-08-19 历史采样;实时快照(2026-12-19):**273★ / 3,415 月下载**(见 [`_data/health.md`](../../_data/health.md))。
 
 ![一图总览](03-openpencil.svg)
+
+## 它替谁解决什么问题
+
+**给已经在使用 OpenPencil(`.op` 设计格式)的前端/独立产品设计师与全栈开发者,希望让 Agent 直接在 DSH 对话里生成界面稿、渲染精确预览并打开可拖拽画布微调。** 现在的笨办法是在聊天里让模型吐 HTML/Figma 描述,手动切到桌面设计工具画完、截 PNG 贴回对话、改完再重复导出;模型既看不到真实布局几何,也没法把一次设计产出受控地原子落盘。
+
+`dsh-openpencil` 把 OpenPencil 的原生渲染二进制和 Web/WASM 画布接入 DSH 对话流:模型经两批 QuickJS 脚本在私有草稿上生成 `.op` 文档,过 3,079 行纯 JSON 设计质量门后再一次性 `createIfAbsent` 落盘,人在同一窗口内点开受管 iframe 画布即可直接编辑保存。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:已采用或愿意采用 OpenPencil(`.op`)生态的个人开发者与小团队,运行 glibc Linux / macOS / Windows 且具备 Node `>= 24.11.0`,希望在 DSH Web 壳里完成“生成 → 质检 → PNG 预览 → 交互微调”闭环。
+- **不适合**:重度依赖 Figma/Sketch/SVG 通用设计交换格式的团队(只认私有 `.op` JSON 树);要求所有文件读写严格走 DSH `ctx.fs` 与 `sandboxPolicy` 的高敏合规环境(`openpencil_render` 读侧与编辑器 `save` 均用裸 `node:fs` 绕过 DSH fs 抽象);musl Linux(如 Alpine)或无法拉取原生平台二进制包的受限内网环境。
+- **前置条件**:Node `>= 24.11.0`、DSH Web 壳(`tools`/`sessions`/`fs`/`sandboxPolicy` + `webServer`),并通过 `dsh plugin --profile web add @zseven-w/dsh-openpencil@latest` 安装对应平台原生二进制可选依赖(或本机已装 OpenPencil.app / `jian`)。
+
+## 业务价值
+
+- **能算清的**:
+  - **防覆盖与防幻觉写进代码**:`pipeline_finish` 用 `createIfAbsent` 落盘且保存带 baseline SHA-256 并发冲突检查(409 拒绝覆盖);每次 MCP 工具调用前后核验文档 version 单调性,防止模型“口头宣称改了但文档没变”。
+  - **测试密度与声量下载**:20,875 行源码配 14,165 行 / 约 370 个测试;⚠ 边车 119★ / 2,562 下载(2026-08-19);实时 **273★ / 3,415 月下载**(2026-12-19 live 快照,pushed `2026-12-18`),扩散为 **0**。
+- **只是预期**(推断):内置 3,079 行几何/对比度/触控目标质量门可能减少低质量设计初稿的返工轮次,但未做真实设计团队的产出质量对比实测。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `ZSeven-W/dsh-openpencil`([registry](../../../data/plugins/ZSeven-W__dsh-openpencil.yml)) |
-| 类目 | ui([census](../../ecosystem/census.py) 2351 条 / 全表 11744 条) |
+| 类目 | ui([census](../../ecosystem/census.py),0009 基线 3,274 条 / 全表 16,390 条) |
 | 子分类 | `enhance-shell`(在对话里加一块设计预览/编辑面板,不换壳) |
 | 自述 | 「OpenPencil design preview and editing plugin.」——自述只说了形态;源码里是 **14 个工具 + 4 条 HTTP 路由 + 一个受管原生守护进程** |
-| 星标 ⚠ | 119(2026-08-19 采样);2026-11-18 读数 263(约 +121%) |
-| 下载 ⚠ | 2562(2026-08-19,`data/downloads.json`) |
+| 星标 | ⚠ 119(2026-08-19 采样);实时 **273★**(2026-12-19 live 快照;11-18 初查 263) |
+| npm 月下载 | ⚠ 2,562(2026-08-19,`data/downloads.json`);实时 **3,415/月**(2026-12-19 live 快照,`@zseven-w/dsh-openpencil`) |
 | 扩散 | **0**(口径:`grep -ril 'openpencil' data/plugins/` 命中 1 条,即本条目自身) |
 | 仓库 commit | `56650083e8b1ea01c625b73a4a5c15b98ef53965`(2026-11-11,`fix(runtime): treat workspace-linked npm/<platform> as development package until staged`) |
 | 仓库 | 建仓 2026-08-12(API `created_at`),73 个提交,15 个 `v0.1.0-rc.*` 标签,push 到 2026-11-10;TypeScript,5.7 MB(API `size` 5735);15 forks |

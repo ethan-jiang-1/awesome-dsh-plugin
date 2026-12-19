@@ -6,28 +6,49 @@ repo: EthanYoQ/AI-Novel-Writer
 commit: 3f24e58b9a0eb468fbe115c196654bd9aeaf2af7
 evidence: 3
 status: frozen
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # ai-novel-writer — 不是桌面应用的适配层，而是在 DSH 里重写的第二个小说工作台
 
 > 证据等级:★★★(源码级;`EthanYoQ/Pagekin@3f24e58b9a0eb468fbe115c196654bd9aeaf2af7`,2026-11-18)。
 > 仓库已改名:旧 `EthanYoQ/AI-Novel-Writer` 现 301 到 `EthanYoQ/Pagekin`,registry 里的 URL 已陈旧。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 393 为 2026-08-19 历史采样且属**主应用仓库**;⚠ 下载:边车无记录(2026-08-19 采样缺口)。2026-11-18 读数 2684(GitHub API)。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`3,416★`(**主应用仓级**,pushed `2026-12-19`,插件子目录已冻结)/ npm `@ethanyoq/dsh-ai-novel-writer` `1,436/月`(2026-12-19 快照);⚠ 边车 `393★`(2026-08-19 历史采样,下载无记录),见 [`_data/health.md`](../../_data/health.md)。
 
 ![ai-novel-writer 一图总览:V1 审批直写 vs V2 提案箱,两代互不兼容的数据模型](01-ai-novel-writer.svg)
+
+## 它替谁解决什么问题
+
+**想在 DSH 里写长篇小说时把人物卡、世界观、章节大纲和正文放进受控的本地结构化工作台——并防止模型直接把前文设定或已有章节改乱——的长文创作者,以及正在设计「垂直领域 preset + 写权限隔离 + 非权威提案箱」的 DSH 插件架构师。** 用通用聊天写长篇的笨办法是手工维护一堆散落的 Markdown 文件并在每章前复制设定表,一旦让模型拿通用文件写工具改大纲,很容易一次覆盖多处且回不来。
+
+`dsh-ai-novel-writer` 不是其同名桌面应用(已改名 `Pagekin`)的薄适配层,而是零代码共享的 15,323 行 DSH 原生重写:用 preset 工具掩码把全局 shell/写文件工具全部藏掉,在 V1 里走逐文件 SHA-256 修订 + 原生审批直写,在 V2 里更进一步改用本地 `node:sqlite` + 提案箱让模型彻底失去直接写权威状态的权力。**但插件 `0.1.0` 已官方宣布冻结且 6 个 peer 在当前 DSH `0.2.x` 中已不存在,本卡供架构借鉴,不建议新装。**
+
+## 适用面:谁该用、谁别用
+
+- **适合**:正在开发垂直领域工作台(写作、科研、法律、财务等)的 DSH 插件作者,用于直接复用其「三层工具掩码(`tools.restrict` + `pre-execute` 拒绝 + `assemble` 强校验)」「审批前后双修订号复核」与「V2 非权威提案箱 + 工作区 UUID/realpath 绑定防拷贝误写」四套机制。
+- **不适合**:
+  - **在当前 DSH `0.2.x` 上安装使用的创作者**(20 个 peer 里 17 个钉死 `0.1.0-rc.6`,本机 `0.2.1-rc.5` 核对已有 6 个包不存在、V2 依赖的 `layout.acquireSidebarRail()` 零命中,且官方 README 明示 `0.1.0 preview is frozen`);
+  - 希望打开或同步 Pagekin 桌面应用 `.vela` 项目的用户(两边零代码共享、互不兼容,且 V2 SQLite 明确不支持云同步盘/网络盘、无内置导出功能且被 `.gitignore` 排除);
+  - 需要批量多章生成、自动续写或跨出 `.ai-novel/` 执行通用脚本的自动化流水线(设计为单章交互,禁绝 shell/Code Mode)。
+- **前置条件**:仅在历史基线 DSH `0.1.0-rc.6` + Node `^22.19 || >=24` Web profile 下契约完整;装包后须在工作台显式点击安装 preset 并新建「AI 小说作家」preset 会话(根入口不注册任何工具);切勿把仓库根的 Electron 主应用包当 DSH 插件安装。
+
+## 业务价值
+
+- **能算清的**:
+  - **彻底剥离主应用高星背书**:实测 `3,416★`(2026-12-19,⚠ 08-19 边车 `393★`)全部属于持续迭代至 `1.5.0+` 的 `Pagekin` 桌面主应用(插件子目录仅 8 个提交且自 `2026-10-22` 冻结);npm `@ethanyoq/dsh-ai-novel-writer@0.1.0` 月下载 **1,436/月**(2026-12-19 快照),第三方扩散 **0**(`edb224dca`)。
+  - **高含金量的可抄写安全与一致性契约**:41 个 spec / 13,437 行测试 + 1,255 行真实打包发布资格脚本(`qualify-release.mjs`)把「全局工具彻底隐藏」「审批窗口内文件变更必触发 `STALE_REVISION`」「工作区目录拷贝后自动降级只读」全部做成可执行断言。
+- **只是预期(推断)**:将垂类创作收口为「模型只能提提案、人在抽屉点 apply 落库」可能显著减少长文前后设定冲突与误覆盖;但插件已冻结且未在 0.2.x 上实装,无法在现行宿主上产生直接生产力收益。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `EthanYoQ/AI-Novel-Writer#dsh-ai-novel-writer`([registry](../../../data/plugins/EthanYoQ__AI-Novel-Writer--plugins-dsh-ai-novel-writer.yml));旧 URL `…/AI-Novel-Writer/tree/master/plugins/dsh-ai-novel-writer` → 新 URL `https://github.com/EthanYoQ/Pagekin/tree/master/plugins/dsh-ai-novel-writer` |
-| 类目 | workflow([census](../../ecosystem/census.py) 703 条 / 全表 11 744 条) |
+| 类目 | workflow([census](../../ecosystem/census.py) `1,074` 条,占比 `6.6%`) |
 | 子分类 | `vertical-preset`(整包交付一种工作方式:预设 + 工作台) |
-| 状态 | ⛔ **冻结**:0.1.0 preview 已冻结,20 个 peer 中 6 个在当前 DSH 不存在;仓库已改名 Pagekin。**不建议新装**,保留作垂直预设/写权限机制参考。 |
+| 状态 | ⛔ **冻结(`frozen`)**:0.1.0 preview 已冻结,20 个 peer 中 6 个在当前 DSH 不存在;仓库已改名 Pagekin。**不建议新装**,保留作垂直预设/写权限机制参考。 |
 | 自述 | 「安装专用 AI 小说创作预设与工作台:带修订号的本地项目资产、紧凑侧边工作台、需原生审批的逐文件变更」——三项在源码里都能落地,但自述漏了第四项:V2 的**提案箱**才是主线 |
-| 星标 ⚠ | **393**(2026-08-19 采样,**主应用仓库级星标**,非本插件);2026-11-18 读数 **2684** |
-| 下载 ⚠ | 边车无记录(2026-08-19 采样缺口);npm 实时读数见"为什么它突出" |
+| 声量 | 实测 **3,416★**(2026-12-19,**主应用仓级**,非本插件)/ npm `@ethanyoq/dsh-ai-novel-writer` **1,436/月**(2026-12-19 快照);⚠ 边车 `393★`(2026-08-19 冻结采样,下载无记录) |
 | 扩散 | **0**(口径:`grep -ril 'ai-novel-writer' data/plugins/` 命中 1 条,即自身;`grep -ril 'pagekin' data/plugins/` 0 命中;`grep -ril 'ai.novel'` 同为 1 条) |
 | 仓库 commit | 整仓 `3f24e58b`(2026-11-18);插件子目录最后提交 `364cecbe`(2026-10-22),子目录共 **8** 个提交 |
 | 包形态 | npm `@ethanyoq/dsh-ai-novel-writer@0.1.0`(2026-08-21 发布,仅此一版):`dsh.bundle.patch` + `dsh.client.platform=web`,4 个导出入口 |

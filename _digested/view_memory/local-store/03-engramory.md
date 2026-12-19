@@ -6,27 +6,48 @@ repo: tinqiao-oss/engramory
 commit: 5ea1e2aae537c7f146a6a61f4ac047a39418a15f
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # engramory — 索引上限是这层唯一的硬拒绝,其余全是纯 markdown 约定
 
 > 证据等级:★★★(源码级;`tinqiao-oss/engramory@5ea1e2aae537c7f146a6a61f4ac047a39418a15f`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 160 为 2026-08-19 历史采样;下载 946 同为该日。
-> 160 与 2026-11-18 读数 208 都是**仓库级**星标(主项目 + 4 个宿主适配器共用),拆解见「为什么它突出」。
+> 数据截止 `edb224dca`(2026-12-19,16,390 条)。实时声量:`223★`(仓库级,pushed `2026-12-19`)/ npm `6,470/月`(2026-12-19 快照);⚠ 边车 `160★ / 946 下载`(2026-08-19 历史采样),见 [`_data/health.md`](../../_data/health.md)。
 
 ![一图总览](03-engramory.svg)
+
+## 它替谁解决什么问题
+
+**想把长期记忆存成打开文件管理器就能直接看懂、直接用编辑器修改、还能在 DSH / Claude Code / Codex 间通用的纯 Markdown 文件,却总发现 `MEMORY.md` 越写越长把上下文撑爆的个人开发者。** 现在的笨办法是在提示词里反复叮嘱模型"索引别超过 200 行",但模型经常一边口头答应一边把整段正文直接塞进索引;而改用 SQLite 或外部服务又会让记忆变成黑盒,脱离特定插件就读不了。
+
+`dsh-engramory` 在 DSH 侧故意不注册任何工具、不走 MCP、零第三方依赖,只做两件硬事:把索引按变化节流注入 `agent/pre-step`,并用不可被后续插件改写的 `ctx.tools.guard()` 对 `MEMORY.md` 超过 200 行 / 25 KB 且变大的写入做硬拒绝。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:偏好纯 Markdown「一事一文 + 目录索引」、希望人能随时手改记忆、且在多款支持文件工具的 coding agent 间共享同一目录的个人开发者。
+- **不适合**:
+  - **多 agent 高并发写同一个索引**的场景(设计上刻意不加写锁,只满足「单写者/多读者」,并发更新会丢写);
+  - 需要靠它拦住 shell 重定向、`node -e`、MCP 工具或外部编辑器绕过上限,或把「社交模式」当强安全隔离的团队(上限只拦硬编码的 DSH 文件工具名,且社交模式不能阻止 shell 读盘);
+  - 希望插件自动生成/修复损坏索引、或没时间给项目 `.engramory-memory/` 配 `.gitignore` 的新手(索引全由模型手写,明文落盘无加密)。
+- **前置条件**:支持 `ctx.tools.guard()` 的 DSH 版本(`package.json` 兼容白名单验证至 `0.1.5-rc.3 ~ 0.2.2-rc.3`);零第三方 npm 依赖与零构建,项目库要求工作区为 `.git` 仓库且项目内目录必须加入 `.gitignore`。
+
+## 业务价值
+
+- **能算清的**:
+  - **跨版本真机验证与持续安装**:npm `dsh-engramory` 月下载 **6,470/月**(2026-12-19 快照,仓级星标 `223★`,⚠ 08-19 边车 `160★ / 946 下载` 含多宿主主仓积累);自带 460 次全绿的真 DSH e2e 矩阵(`0.1.5-rc.3 ~ 0.2.2-rc.3`)与 283 个 `node --test` 用例。
+  - **可核对的去重与硬上限**:通过 `sessionProjections` 记录索引 digest,避免 runtime context 重复重发(源码注记实测曾把 13 步 6 份 20 KB 索引压回按变更发送);「既超限又变大才拒」规则确保超限后仍可收缩而不死锁。
+  - **扩散为 1 条同名衍生(`edb224dca`)**:`yffo/dsh-engramory-recall` 照文档重写并改了文件名约定,证实纯文档约定可读性强但接口耦合弱。
+- **只是预期(推断)**:强行把索引压在 200 行 / 25 KB 以内且保持一事一文,可能减少无关记忆噪音并提高跨工具迁移寿命;但 DSH 0.2.2 之后版本的工具名/钩子兼容、以及衍生插件共库写入兼容性未实跑验证。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `tinqiao-oss/engramory#plugin`([registry](../../../data/plugins/tinqiao-oss__engramory--adapters-dsh-plugin.yml))——monorepo 子目录 `adapters/dsh/plugin`(master) |
-| 类目 | memory([census](../../ecosystem/census.py) 504 条) |
+| 类目 | memory([census](../../ecosystem/census.py) `667` 条,占比 `4.1%`) |
 | 子分类 | `local-store`(普通 markdown,本地) |
 | 自述 | 「长期记忆插件;AI 记住的事存成普通 markdown 文件;每次对话带上一份记忆目录;目录有大小上限(默认 200 行 / 25 KB),写超了会被拦下;侧栏有记忆页;同一份记忆 Claude Code、Codex 等也能用」 |
-| 星标 ⚠ | **160**(2026-08-19 冻结采样,仓库级);2026-11-18 读数 **208**(同为仓库级) |
-| 下载 ⚠ | **946**(2026-08-19;npm `dsh-engramory` 的当日累计下载) |
+| 声量 | 实测 **223★**(2026-12-19,仓库级)/ npm **6,470/月**(2026-12-19 快照);⚠ 边车 `160★ / 946 下载`(2026-08-19 冻结采样) |
 | 扩散 | **1**(口径:`grep -ril 'engramory' data/plugins/` 命中 2 条,减去自身 = 1;命中 `yffo__dsh-engramory-recall.yml`,无反例) |
 | 仓库 commit | `5ea1e2aae537c7f146a6a61f4ac047a39418a15f`(2026-11-17,`master`),子目录 `adapters/dsh/plugin` 的最后一次提交(该路径累计 63 个提交) |
 | 包形态 | npm `dsh-engramory@1.5.5`:Cordis **bundle**(`dsh.bundle.patch`)+ 一份运行时注册的 skill + 一个 web 客户端(设置页/记忆页)。**零依赖、零构建、纯 ESM、只 import `node:` 内置**(`adapters/dsh/plugin/index.js:24-34`);**不走 MCP**;**注册 0 个工具**(全文只有一处 `ctx.tools` 用法,是 `guard` 而非 `register`,`index.js:222`) |

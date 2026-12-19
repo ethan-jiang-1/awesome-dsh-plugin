@@ -6,26 +6,45 @@ repo: Anionex/dsh-computer-use
 commit: 90444cf18d994840cd1046ca1ec7b420cf7c4a59
 evidence: 3
 status: active
-asof: 2026-11-18
+asof: 2026-12-19
 ---
 
 # dsh-computer-use — 把 macOS Accessibility 观测做成一次性快照，输入前再用 stateHash 重校验
 
 > 证据等级:★★★(源码级;`Anionex/dsh-computer-use@90444cf18d994840cd1046ca1ec7b420cf7c4a59`,2026-11-18)。
-> 数据截止 `29b3ed46e`(2026-11-18)。⚠ 星标 22 为 2026-08-19 历史采样;下载 360 同为该日(边车无 `start/end`,统计窗口未知)。2026-11-18 星标读数 **106**。
+> 数据截止 `edb224dca`(2026-12-19;源码初查基线 `29b3ed46e`,2026-11-18)。⚠ 边车星标 22 / 下载 360 为 2026-08-19 历史采样;实时快照(2026-12-19):**120★ / 4,591 月下载**(见 [`_data/health.md`](../../_data/health.md))。
 
 ![dsh-computer-use 一图总览](04-dsh-computer-use.svg)
+
+## 它替谁解决什么问题
+
+**给需要让 Agent 在 macOS 后台操控桌面原生应用(填写表单、点按钮、读界面状态),但不能忍受“抢鼠标焦点、屏幕一变就误点错按钮”的 macOS 开发者与桌面自动化使用者。** 常见截图坐标流自动化方案的笨办法是反复全屏截图、移动全局系统鼠标强抢窗口焦点,界面弹窗稍一变化就点到错误按钮,用户在操作期间完全无法正常使用电脑。
+
+`dsh-computer-use` 用随包 universal Swift helper 优先走 macOS Accessibility 树(仅按需截单窗图),给每次观测算一份脱敏 `stateHash`,执行任何输入前由 Service 与 Helper 两次校验策略与 `stateHash` 防过期误点,并通过 SkyLight `pid+CGWindowID` 定向事件保持系统光标和前台焦点不动。
+
+## 适用面:谁该用、谁别用
+
+- **适合**:运行 **macOS 14.0+**、能手动授予 Accessibility(按需加 Screen Recording)TCC 权限、且愿按 DSH prerelease 节奏更新插件的个人开发者;以及研究“如何安全地做桌面 GUI 执行层(快照/租约/双遍策略/定向输入)”的插件作者。
+- **不适合**:Windows / Linux 用户(非 macOS 不注册任何模型工具);把“防高危误发/误删/付款”完全寄托在宿主机硬分类器上的强合规团队(敏感确认仅在模型自愿传 `sensitive: true` 时触发,Host 不做语义高危分类,且无全局 Esc 急停热键);频繁升级 macOS 大版本却不能接受私有 SPI 失效风险的环境(定向指针依赖 SkyLight 私有符号,缺失时指针操作被拒);依赖复杂中日文输入法按键组合的桌面流(无专门 IME 组合处理)。
+- **前置条件**:macOS 14.0+、手动授予系统 Accessibility/Screen Recording TCC 权限、安装与 18 条 `@deepseek-ai/dsh-*` peer 精确匹配的 DSH 宿主;需通过 `dsh plugin --profile web add @anionex/dsh-computer-use`(或 headless)安装并先触发 `/dsh-computer-use` Skill 渐进解锁 11 个工具。
+
+## 业务价值
+
+- **能算清的**:
+  - **可验证的安全与防抖护栏**:零出网、仅 1 个运行时 npm 依赖(`zod`),自带 SHA-256 校验的 universal Swift helper + 182 个测试(含 e2e 验证前台激活计数为 0、源码无 `CGEventPost`/`CGWarpMouseCursorPosition` 符号);未授权应用默认拒绝且支持会话级读租约 / 回合级控制租约 / 一次性敏感 token。
+  - **原生持续使用信号**:⚠ 边车 22★ / 360 下载(2026-08-19 上线 5 天内);实时 **120★ / 4,591 月下载**(2026-12-19 live 快照,pushed `2026-12-15`),独立单插件无母仓背书,扩散为 **0**。
+- **只是预期**(推断):AX 树 diff 观测相比全屏视觉轮询可能显著节省视觉 token 并降低误点击率,但多应用复杂 GUI 任务的端到端成功率与升级后 TCC 重授频率未做真机量化。
 
 ## 一屏事实
 
 | 项 | 值 |
 |----|-----|
 | 条目 | `Anionex/dsh-computer-use`([registry](../../../data/plugins/Anionex__dsh-computer-use.yml)) |
-| 类目 | tools(1639 条,[census](../../ecosystem/census.py)) |
+| 类目 | tools(0009 基线 2,408 条,[census](../../ecosystem/census.py)) |
 | 子分类 | `single-purpose` |
 | 自述 | 「Accessibility-first macOS computer use: fresh observations, stale-state rejection, scoped permissions, and safe input.」前三项在源码里各有落点;"safe input" 的审批是**模型声明式**的,host 不做语义分类(见「代价与边界」) |
-| 星标 ⚠ | **22**(2026-08-19 冻结采样);2026-11-18 读数 **106** |
-| 下载 ⚠ | **360**(2026-08-19 冻结采样)。补充:2026-11-18 查 npm last-month **6,570**(2026-10-18..11-16),只作实时参考,不替换 ⚠ 值 |
+| 星标 | ⚠ **22**(2026-08-19 冻结采样);实时 **120★**(2026-12-19 live 快照;11-18 初查 106) |
+| npm 月下载 | ⚠ **360**(2026-08-19 冻结采样);实时 **4,591/月**(2026-12-19 live 快照,`@anionex/dsh-computer-use`;11-18 初查 6,570) |
 | 扩散 | **0**(口径见「为什么它突出」:`computer-use` 命中 38 条、`dsh-computer-use` 命中 18 条,逐条读 description 后,除自身外无一条引用本仓库或包名) |
 | 仓库 commit | `90444cf`(2026-11-12,`main`);仓库创建 2026-08-13;78 个提交、13 个 tag、npm 13 个版本 |
 | 包形态 | npm `@anionex/dsh-computer-use@0.3.9`;Cordis **bundle**(`dsh.bundle.patch`)+ Web client + 提交进仓库的 universal Swift helper;不走 MCP,无外部服务 |

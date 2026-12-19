@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="640" viewBox="0 0 960 640" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="640" fill="#ffffff"/>
+
+  <!-- 顶部标题 -->
+  <rect x="0" y="0" width="960" height="58" fill="#0f172a"/>
+  <rect x="0" y="55" width="960" height="3" fill="#f59e0b"/>
+  <text x="28" y="37" font-size="18.5" font-weight="800" fill="#f8fafc">dsh-browser · 一图总览 —— 27 原生工具 + 侧栏双向 WS 桥 + 四层浏览器防线</text>
+  <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @f6785b6b · 2026-12-19</text>
+
+  <!-- ① 左列: DSH 0.3.0-rc.1 宿主 -->
+  <rect x="24" y="84" width="210" height="388" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <rect x="24" y="84" width="210" height="26" rx="10" fill="#2563eb"/>
+  <text x="129" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">DSH 0.3.0-rc.1 宿主</text>
+
+  <text x="38" y="130" font-size="11.5" font-weight="700" fill="#0f172a">cordis.patch.yml</text>
+  <text x="38" y="147" font-size="10.5" fill="#475569">id: bridge-browser</text>
+  <text x="38" y="162" font-size="10.5" fill="#475569">index.ts:62 强注入 5 服务:</text>
+  <text x="38" y="177" font-size="10" fill="#1e40af">webServer · typertGateway</text>
+  <text x="38" y="191" font-size="10" fill="#1e40af">connection · tools · agents</text>
+
+  <line x1="36" y1="205" x2="222" y2="205" stroke="#bfdbfe"/>
+  <text x="38" y="224" font-size="11.5" font-weight="700" fill="#0f172a">ctx.tools (27 工具面)</text>
+  <text x="38" y="241" font-size="10.5" fill="#475569">• 17 基础纯文本工具</text>
+  <text x="38" y="256" font-size="10.5" fill="#475569">• 1 截图工具(走附件库)</text>
+  <text x="38" y="271" font-size="10.5" fill="#475569">• 9 CDP 工具(Chrome 动态)</text>
+
+  <line x1="36" y1="285" x2="222" y2="285" stroke="#bfdbfe"/>
+  <text x="38" y="304" font-size="11.5" font-weight="700" fill="#0f172a">会话与附件集成</text>
+  <text x="38" y="321" font-size="10.5" fill="#475569">• dsh-attachment 存截图</text>
+  <text x="38" y="336" font-size="10.5" fill="#475569">• agent.inbox 无唤醒注快照</text>
+  <text x="38" y="351" font-size="10.5" fill="#475569">• 默认 ~/.dsh/browser-sessions</text>
+
+  <line x1="36" y1="366" x2="222" y2="366" stroke="#bfdbfe"/>
+  <text x="38" y="385" font-size="11.5" font-weight="700" fill="#0f172a">Web 设置行(client.js)</text>
+  <text x="38" y="402" font-size="10.5" fill="#475569">展示可复制 WS 桥地址</text>
+  <text x="38" y="422" font-size="10" fill="#64748b">~/.dsh/ext-bridge-token</text>
+  <text x="38" y="437" font-size="10" fill="#64748b">256-bit Hex · 0600 原子落盘</text>
+  <text x="38" y="452" font-size="10" fill="#64748b">(token.ts:25-99)</text>
+
+  <!-- ② 中列: 桥接插件本地模块 -->
+  <rect x="272" y="84" width="318" height="388" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="272" y="84" width="318" height="26" rx="10" fill="#475569"/>
+  <text x="431" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">bridge-browser 插件 · 4,942 行 TS/JS</text>
+
+  <rect x="288" y="120" width="286" height="60" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="139" font-size="11.5" font-weight="700" fill="#0f172a">tools.ts:85-437 · screenshot-tools.ts:82-161</text>
+  <text x="300" y="156" font-size="10.5" fill="#475569">17 文本工具(upload 宿主 statSync 校验)+ 截图存</text>
+  <text x="300" y="170" font-size="10.5" fill="#475569">附件(超限自动 JPEG q80 重试,JSONL 零 base64)</text>
+
+  <rect x="288" y="189" width="286" height="54" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="208" font-size="11.5" font-weight="700" fill="#0f172a">devtools-tools.ts:102-267 · index.ts:285-307</text>
+  <text x="300" y="225" font-size="10.5" fill="#475569">9 个 CDP 工具随 hello.caps.devTools 动态挂卸</text>
+  <text x="300" y="239" font-size="10.5" fill="#475569">(Firefox 或断连时自动 dispose 注销)</text>
+
+  <rect x="288" y="252" width="286" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="271" font-size="11.5" font-weight="700" fill="#0f172a">server.ts:46-57,317-468 · 单槽 WS 传输</text>
+  <text x="300" y="288" font-size="10.5" fill="#475569">/ext/bridge + /ext/bridge/idle(5s hello 超时);</text>
+  <text x="300" y="302" font-size="10.5" fill="#475569">非 loopback 硬拒 10 个特权 RPC(settings/cred);</text>
+  <text x="300" y="316" font-size="10.5" fill="#475569">取消/超时发 tool.cancel 撤回侧栏未点审批卡</text>
+
+  <rect x="288" y="333" width="286" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="352" font-size="11.5" font-weight="700" fill="#0f172a">discovery-beacon.ts:87-146 · 发现信标</text>
+  <text x="300" y="369" font-size="10.5" fill="#475569">绑 127.0.0.1:43189–43198(破 Desktop --port 0);</text>
+  <text x="300" y="383" font-size="10.5" fill="#475569">校 Host 防 DNS rebinding、零 CORS</text>
+
+  <rect x="288" y="398" width="286" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="300" y="417" font-size="11.5" font-weight="700" fill="#0f172a">remote-host-api.ts:133-148 · 会话治理</text>
+  <text x="300" y="434" font-size="10.5" fill="#475569">owner Peer 代理侧栏 RPC;首消息才落盘建会话</text>
+  <text x="300" y="448" font-size="10.5" fill="#475569">(session-deferral);独占持久化锁安全删 JSONL</text>
+
+  <!-- ③ 右列: 浏览器扩展(侧栏 + 四道防线) -->
+  <rect x="628" y="84" width="308" height="388" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="628" y="84" width="308" height="26" rx="10" fill="#d97706"/>
+  <text x="782" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">配套 MV3 扩展 · 21,259 行(未打包加载)</text>
+
+  <rect x="644" y="120" width="276" height="64" rx="8" fill="#ffffff" stroke="#fbbf24"/>
+  <text x="656" y="139" font-size="11.5" font-weight="700" fill="#0f172a">panel/App.tsx (3,495 行) · 浏览器侧边栏</text>
+  <text x="656" y="156" font-size="10.5" fill="#475569">完整 DSH 对话/选区引用/贴图/跟随标签页;</text>
+  <text x="656" y="170" font-size="10.5" fill="#475569">呈现读写/截图/DevTools 实时人工审批卡片</text>
+
+  <rect x="644" y="194" width="276" height="106" rx="8" fill="#ffffff" stroke="#fbbf24"/>
+  <text x="656" y="213" font-size="11.5" font-weight="700" fill="#0f172a">background/authorization.ts:8-160 · 审批边界</text>
+  <text x="656" y="231" font-size="10.5" fill="#475569">• 写操作默认审批,支持 tldts Origin 白名单</text>
+  <text x="656" y="246" font-size="10.5" fill="#475569">• browser_screenshot 始终弹窗(可能含隐私)</text>
+  <text x="656" y="261" font-size="10.5" fill="#475569">• 9 个 DEVTOOLS_TOOLS 绝不走 Origin 白名单</text>
+  <text x="656" y="276" font-size="10.5" fill="#475569">• get_request 默认脱敏 Cookie/Authorization</text>
+  <text x="656" y="291" font-size="10" fill="#b45309">⚠ console_eval 审批卡隐藏 JS 原文只示字数</text>
+
+  <rect x="644" y="310" width="276" height="72" rx="8" fill="#ffffff" stroke="#fbbf24"/>
+  <text x="656" y="329" font-size="11.5" font-weight="700" fill="#0f172a">security/untrusted.ts + content/privacy.ts</text>
+  <text x="656" y="346" font-size="10.5" fill="#475569">• 随机 UUID nonce 围栏防页面提示词逃逸</text>
+  <text x="656" y="361" font-size="10.5" fill="#475569">• 密码/信用卡/secret 表单值页内掩码为 ••••</text>
+  <text x="656" y="375" font-size="10.5" fill="#475569">• content.js 静态注入 http(s) 全帧(all_frames)</text>
+
+  <rect x="644" y="392" width="276" height="68" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="656" y="411" font-size="11.5" font-weight="700" fill="#0f172a">用户当前标签页与登录态(Chrome/Edge/FF)</text>
+  <text x="656" y="428" font-size="10.5" fill="#475569">直接复用登录态/Cookie;Chrome/Edge 用</text>
+  <text x="656" y="443" font-size="10.5" fill="#475569">chrome.debugger 执行真实键鼠/上传与 CDP 抓包</text>
+
+  <!-- ④ 信任边界与结构性代价(红虚线框) -->
+  <rect x="24" y="488" width="912" height="96" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="40" y="509" font-size="12" font-weight="700" fill="#dc2626">信任边界与结构性代价(源码实测)</text>
+  <text x="40" y="529" font-size="10.5" fill="#991b1b">1. 本机 Chrome 零 Token 捷径(server.ts:327-333):loopback + chrome-extension://* 前缀免 Token 且未钉扩展 ID,同机其他恶意扩展理论上可连桥并以 owner 调非特权 RPC。</text>
+  <text x="40" y="547" font-size="10.5" fill="#991b1b">2. 极严版本耦合:精确钉死 DSH 0.3.0-rc.1(15 个 peer)与 Node ^24.22.3||&gt;=26.13.1;private:true 不发 npm(npm 同名 dsh-browser 属无关包)。</text>
+  <text x="40" y="565" font-size="10.5" fill="#991b1b">3. 单槽位 + 高权限面:新连接顶掉旧连接(in-flight 报 bridge-closed);扩展持 &lt;all_urls&gt;+debugger+nativeMessaging;CDP 抓包与用户 Chrome DevTools 互斥。</text>
+
+  <!-- 箭头连线 -->
+  <line x1="272" y1="150" x2="234" y2="235" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrBlue)"/>
+  <text x="236" y="182" font-size="9.5" fill="#2563eb">注工具</text>
+
+  <line x1="272" y1="428" x2="234" y2="330" stroke="#475569" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="235" y="388" font-size="9.5" fill="#475569">Gateway</text>
+
+  <line x1="590" y1="286" x2="628" y2="246" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrAmber)"/>
+  <line x1="628" y1="264" x2="590" y2="304" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="593" y="250" font-size="9.5" fill="#b45309">WS 双向</text>
+
+  <line x1="628" y1="364" x2="590" y2="364" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="591" y="356" font-size="9" fill="#475569">探 43189</text>
+
+  <!-- 底部深色数字条 -->
+  <rect x="24" y="596" width="912" height="32" rx="8" fill="#0f172a"/>
+  <text x="40" y="617" font-size="12" fill="#f8fafc" font-weight="700">1,250★* / 102f(2026-12-19 实测;边 302)</text>
+  <text x="312" y="617" font-size="11" fill="#94a3b8">v0.0.7 · 未发 npm(private) · DSH 0.3.0-rc.1 钉版</text>
+  <text x="642" y="617" font-size="11" fill="#94a3b8">MIT · 扩散候选 51(多为撞名)</text>
+  <text x="920" y="617" text-anchor="end" font-size="11" fill="#f59e0b" font-weight="700">证据 ★★★</text>
+</svg>

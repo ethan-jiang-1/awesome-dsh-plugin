@@ -6,13 +6,13 @@ repo: ccch1mneyyy/dsh-TUI
 commit: 2d6c9a13fc30358913e88129c79640d50ca0c6db
 evidence: 3
 status: active
-asof: 2026-11-27
+asof: 2026-12-19
 ---
 
 # dsh-TUI — 把 DSH 换成终端应用:自带启动器、自带组装根,不是给 web 壳加面板
 
 > 证据等级:★★★(源码级;`repo@commit 2d6c9a13fc30358913e88129c79640d50ca0c6db`,2026-11-17)。
-> 数据截止 `8f1a1800e`(2026-11-25)。⚠ 边车星标/下载为 2026-08-19 历史采样;实时快照见 [`_data/health.md`](../../_data/health.md)。
+> 数据截止 `edb224dca`(2026-12-19)。⚠ 边车星标/下载为 2026-08-19 历史采样;实时快照(2026-12-19):**9,213★ / 72,412 月下载**(见 [`_data/health.md`](../../_data/health.md))。
 
 ![一图总览](01-dsh-tui.svg)
 
@@ -32,8 +32,8 @@ asof: 2026-11-27
 
 - **能算清的**:
   - **独立入口与故障自救**:无需手动配 Web 端口或浏览器,一条 `dsh-tui` / `dst` 命令直接起全屏终端,且自带零 lib 依赖的 `doctor` / `safe`(救援 profile `dsh-tui-safe`)兜底。
-  - **高声量与高回归投入**:251,109 行 TS/TSX 源码配 137 个 `verify:*` 关卡与 21 个宿主版本快照;⚠ 边车 2,009★ / 16,959 月下载(2026-08-19),实时星标与月下载见 [`_data/health.md`](../../_data/health.md)。
-  - **扩散现状**:全库 8 条第三方提及里仅 **2 条真对接**(`dsh-pulse`、`dsh-speed`,且后者明说需 patched `dsh-TUI`),说明声量已达锚级但自有插件 ABI(`tui.dsh/v1alpha1`)尚未稳到免补丁扩散。
+  - **高声量与高回归投入**:251,109 行 TS/TSX 源码配 137 个 `verify:*` 关卡与 21 个宿主版本快照;⚠ 边车 2,009★ / 16,959 月下载(2026-08-19),实时 **9,213★ / 72,412 月下载**(2026-12-19,见 [`_data/health.md`](../../_data/health.md))。
+  - **扩散现状**:0009 全库 `delta.py` ③b 共 **9 条第三方候选**(5 同名 + 4 描述),其中 **3 条面向 dsh-tui 终端面**(含 `dsh-pulse`、`dsh-speed` 与 `GhabiX/spine-plugin#dsh` 的 `dsh-tui` 状态行适配,且 `dsh-speed` 明说需 patched `dsh-TUI`),说明声量已达锚级但自有插件 ABI(`tui.dsh/v1alpha1`)尚未稳到免补丁扩散。
 - **只是预期(推断)**:全屏终端交互可能提升命令行开发者在 SSH/tmux 下的日常顺手度;非 DSH 后端(Claude/Codex)的真实生产成熟度未实测。
 
 ## 一屏事实
@@ -43,9 +43,9 @@ asof: 2026-11-27
 | 条目 | `ccch1mneyyy/dsh-TUI`([registry](../../../data/plugins/ccch1mneyyy__dsh-TUI.yml)) |
 | 类目 | ui(路线:`replace-shell` 换壳,见 [replace-shell/README.md](README.md)) |
 | 自述 | "Claude Code 风格全屏终端 UI:像素鲸鱼顶栏、实时工作状态行、思考流式展开"(registry 一句话;实际体量比这句大一个量级) |
-| 星标 ⚠ | 2009(2026-08-19;ui 内第二,第一是 better-sidebar 2216) |
-| npm 月下载 ⚠ | 16959(2026-08-19) |
-| 扩散 | 8 条第三方提及:**2 条真在对接**(`Enc-hanted/dsh-pulse` 的"dsh-tui 终端面"、`jakehemmerle/dsh-speed` 要求"patched dsh-TUI"),1 条并列提及(`jakehemmerle/dsh-web-search-exa`),5 条同名/同类独立实现(`fan56/dsh-tui-pi`、`kouyichi/dsh-tui-app`、`lk251066/dsh-tui-pro`、`tomowang/dsh-tui`、`xiaoshihou514/dsh-tui`)。复现:`grep -ril "dsh-tui" data/plugins/*.yml \| wc -l` → 9(含自身) |
+| 星标 | ⚠ 2,009(2026-08-19 边车);实时 **9,213★**(2026-12-19 live 快照) |
+| npm 月下载 | ⚠ 16,959(2026-08-19 边车);实时 **72,412/月**(2026-12-19 live 快照) |
+| 扩散 | 0009 `delta.py` ③b 共 **9 条第三方候选**(5 同名 + 4 描述):**3 条真在对接/适配终端面**(`Enc-hanted/dsh-pulse` 的 "dsh-tui 终端面"、`jakehemmerle/dsh-speed` 要求 "patched dsh-TUI"、`GhabiX/spine-plugin#dsh` 渲染 `dsh-tui` 状态行),1 条并列提及(`jakehemmerle/dsh-web-search-exa`),5 条同名/同类独立实现(`fan56/dsh-tui-pi`、`kouyichi/dsh-tui-app`、`lk251066/dsh-tui-pro`、`tomowang/dsh-tui`、`xiaoshihou514/dsh-tui`)。复现:`grep -ril "dsh-tui" data/plugins/*.yml \| wc -l` → 10(含自身) |
 | 仓库 commit | `2d6c9a1`,2026-11-17 17:59 +0800;包版本 `@deepseek-harness-tui/dsh-tui@0.20.1`,MIT |
 | 包形态 | npm 包 + DSH bundle 双角色:`bin` 提供 `dsh-tui` / `dst` 启动器;`package.json:602-605` 的 `dsh.bundle.patch: "./cordis.patch.yml"` 让同一包又是 DSH profile 的一个 bundle 层。**全仓没有 `dsh.plugin.json`**(`find -name 'dsh.plugin.json'` 无结果) |
 | 代码规模 | `src/` 1835 个文件,其中 1833 个 TS/TSX 共 251,109 行(1659 `.ts` + 174 `.tsx`);`bin/dsh-tui.js` 1800 行;`scripts/` 870 个文件、`package.json` 156 个 script(其中 137 个 `verify:*`);`cordis.patch.yml` 48 个行条目 / 499 行 |
@@ -106,18 +106,9 @@ DSH 内核 Agent / Session
 
 ## 为什么它突出
 
-**它突出在"换壳"这条路线的彻底程度**:自己起进程、自己组 profile、自建渲染栈。换壳的代价与增强壳不可比,见子分类 README 的路线对照。
+**它突出在“换壳”这条路线的彻底程度**:自己起进程、自己组 profile、自建渲染栈(与其他路线的横向对照见 [replace-shell/README.md](README.md))。
 
-
-| | [better-sidebar](../enhance-shell/01-better-sidebar.md) | dsh-TUI |
-|---|---|---|
-| 路线 | 增强现有壳(web UI 里加侧栏/Tab) | 换壳(自己起进程、自己组 profile) |
-| 依赖宿主的什么 | 一个注册点(Tab API) | **装载语义**:profile / bundle patch / 行 id / loader 行为 / `session/event` / `Agent.followup` |
-| 失效时的表现 | 少一块面板 | 整个界面起不来 |
-| 兼容成本落在哪 | 跟随 web 客户端 API | 跟随 40 个官方包的版本线(`peerDependencies` 逐版本枚举,最长一条列了 21 个版本) |
-| 扩散形态 | 63 条第三方点名(接入深度待验证) | 8 条提及,其中 2 条真对接 |
-
-比星标更能说明路线代价的是规模:为了"只消费 DSH 公开导出",它养了 137 个 `verify:*` 关卡、一个 `host-replica.snapshot.json`(记录 0.2.2-rc.3 宿主上 8 个被复刻符号的 sha256)、一个 `patch-surface.snapshot.json`(对 21 个版本记录"比 web-app 多关了哪些行",最新一版多关 `tool-ralph` 与 `tool-subagent-list-agents`)。**换壳的成本不在写界面,而在把宿主的每次漂移都变成自己的回归用例。**
+比星标更能说明路线代价的是规模:为了“只消费 DSH 公开导出”,它养了 137 个 `verify:*` 关卡、一个 `host-replica.snapshot.json`(记录 0.2.2-rc.3 宿主上 8 个被复刻符号的 sha256)、一个 `patch-surface.snapshot.json`(对 21 个版本记录“比 web-app 多关了哪些行”,最新一版多关 `tool-ralph` 与 `tool-subagent-list-agents`),并在 `package.json` 里逐版本枚举 40 个 `@deepseek-ai/*` peer(最长一条列 21 个版本)。**换壳的成本不在写界面,而在把宿主的每次漂移都变成自己的回归用例。**
 
 另一面是它在把自己做成第二个平台:`tui-profile/` 是它自己的准入册,`plugin-host`/`extensions`/`scenes`/`panels` 是给第三方的接缝。但扩散还没到锚的量级——`dsh-speed` 的自述是"the terminal controls need a patched dsh-TUI",说明 ABI 还没稳到"免补丁"。**声量是锚级,扩散还只是苗子。**
 
@@ -141,7 +132,7 @@ git -C /tmp/an-tui log -1 --format='%ad %s'                        # 2026-11-17 
 node -e "console.log(require('/tmp/an-tui/package.json').dsh)"      # { bundle: { patch: './cordis.patch.yml' } }
 grep -c 'id:' /tmp/an-tui/cordis.patch.yml                          # 52(含注释里的 id)
 grep -c '^- id:\|^    - id:' /tmp/an-tui/cordis.patch.yml           # 48 个真实行条目
-grep -ril 'dsh-tui' data/plugins/*.yml | wc -l                       # 9(含自身)
+grep -ril 'dsh-tui' data/plugins/ | wc -l                            # 10(含自身,0009 基线)
 ```
 
 - **未读部分**:

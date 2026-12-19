@@ -1,6 +1,6 @@
 # bot-teams — 多 Bot 个人工作台(仿 xAI Grok Bot / OpenAI Dots)
 
-> 本子分类收纳**围绕“多个长期具名 Bot 组成个人团队、各自持有持久记忆/身份/工具并能互聊或进群协作”展开的 DSH 高影响项目**。目前立 **3 张 ★★★ 源码卡**,全部活跃至 2026-11-26/27 且均在千星以上;三者虽尚未收录进 `awesome-dsh-plugin`,但底层均已源码实锤运行在 `@deepseek-ai/dsh` 之上。
+> 本子分类收纳**围绕“多个长期具名 Bot 组成个人团队、各自持有持久记忆/身份/工具并能互聊或进群协作”展开的 DSH 高影响项目**。目前立 **3 张 ★★★ 源码卡**,全部活跃至 2026-12-13~19 且均在千星以上(`BotHarness/DeepSeekBot` 在 2026-12-08 经历瞬时 404 后已恢复公开并持续活跃);三者虽尚未收录进 `awesome-dsh-plugin`(Sync 0009 基线 `main@edb224dca`,16,390 条),但底层均已源码实锤运行在 `@deepseek-ai/dsh` 之上。
 
 ## 定义
 
@@ -12,15 +12,15 @@
 
 ## 成员
 
-| 条目 | 实时星标(11-27) | 注册状态 / 下载 | 形态与一句话 | 卡 |
+| 条目 | 实时星标(12-19) | 注册状态 / 下载 | 形态与一句话 | 卡 |
 |------|----------------:|----------------|--------------|----|
-| `Fei-Craft/DS-Bot` | **9,110★** | 未入库 / npm `ds-bot` **75,869/月** | 1 Bot = 1 原生 DSH 会话;3 形态 + 8 渠道 IM + 浏览器禁支付 + **已长出 7+ 库内 D2 伴生插件** | [01-ds-bot](01-ds-bot.md) |
-| `modelflare-ai/AnyModelBot` | **5,006★** | 未入库 / 桌面+Docker | 独立宿主把 `dsh@0.2.1-rc.4` 打成 `dsh.asar` 按**每 Bot 一子进程**运行;原生 Linux `bwrap` 读围栏 + 4 级应用硬门 | [02-anymodelbot](02-anymodelbot.md) |
-| `BotHarness/DeepSeekBot`(Tobs) | **1,076★** | 未入库 / npm `@botharness/tobs` | 85 万行 DSH 多插件矩阵 + Expo 移动端 + Git 记忆 + Noise XK + `ask_secret`/`secret_http` 凭据代填 | [03-deepseekbot](03-deepseekbot.md) |
-| `kadaliao/dsh-bots` | 65★ | 未入库 | `@kadaliao/dsh-bots` 轻量 Grok-style 多 Bot Cordis 包(观察中) | — |
-| `aibot-fans/dsh-bot` | 48★ | 未入库 | Super-agent + 专家 Bot 群组 monorepo(观察中) | — |
+| `Fei-Craft/DS-Bot` | **10,770★** | 未入库 / npm `ds-bot` **95,103/月** | 1 Bot = 1 原生 DSH 会话;3 形态 + 8 渠道 IM + 浏览器禁支付 + **已长出 7+ 库内 D2 伴生插件** | [01-ds-bot](01-ds-bot.md) |
+| `modelflare-ai/AnyModelBot` | **5,400★** | 未入库 / 桌面+Docker | 独立宿主把 `dsh@0.2.1-rc.4` 打成 `dsh.asar` 按**每 Bot 一子进程**运行;原生 Linux `bwrap` 读围栏 + 4 级应用硬门 | [02-anymodelbot](02-anymodelbot.md) |
+| `BotHarness/DeepSeekBot`(Tobs) | **1,116★** | 未入库(12-08 瞬时 404 后已恢复活跃) / npm `@botharness/tobs` | 85 万行 DSH 多插件矩阵 + Expo 移动端 + Git 记忆 + Noise XK + `ask_secret`/`secret_http` 凭据代填 | [03-deepseekbot](03-deepseekbot.md) |
+| `kadaliao/dsh-bots` | 65★(11-27) | 未入库 | `@kadaliao/dsh-bots` 轻量 Grok-style 多 Bot Cordis 包(观察中) | — |
+| `aibot-fans/dsh-bot` | 48★(11-27) | 未入库 | Super-agent + 专家 Bot 群组 monorepo(观察中) | — |
 
-> 已收录于 `awesome-dsh-plugin` 的多 Bot 个人工作台 `MJ-CJM/DSH-Bot`(100★ / `dsh-botgroup` 1,854 月下载)归入 [im-personal-hubs](../im-personal-hubs/02-dsh-bot-mjcjm.md) 以便与注册表内其他实装管家对照;外部非 DSH 高星复现 `OpenMausBot`(28.4k★)与 `CopilotKit/OpenBot`(13.7k★)见 [oss-benchmarks](../oss-benchmarks/README.md)。
+> 已收录于 `awesome-dsh-plugin` 的多 Bot 个人工作台 `MJ-CJM/DSH-Bot`(132★ / `dsh-botgroup` 3,336 月下载,2026-12-19 实时)归入 [im-personal-hubs](../im-personal-hubs/02-dsh-bot-mjcjm.md) 以便与注册表内其他实装管家对照;外部非 DSH 高星复现 `OpenMausBot`(32,852★)与 `CopilotKit/OpenBot`(16,421★)见 [oss-benchmarks](../oss-benchmarks/README.md)。
 
 ## 读法
 
