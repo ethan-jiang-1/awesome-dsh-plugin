@@ -90,8 +90,32 @@ class ClassifyTest(unittest.TestCase):
         self.assertEqual(tiers["mention"], [])
 
     def test_extended_anchors_present(self):
-        for tok in ("agent-teams", "dsh-tui", "billion-context", "treg", "genui", "superagent"):
+        for tok in ("agent-teams", "dsh-tui", "billion-context", "treg", "genui", "superagent", "dsh-market", "dsh-im"):
             self.assertIn(tok, delta.ANCHORS)
+
+    def test_superagent_matches_hyphen_and_underscore(self):
+        entries = [
+            entry("a/dsh-super-agent-x", "https://github.com/a/dsh-super-agent-x", en="foo"),
+            entry("b/other", "https://github.com/b/other", en="integrates super_agent"),
+        ]
+        tiers = delta.classify_hits(entries, "superagent", "deepseek-ai/dsh-superagent-prototype")
+        self.assertEqual(len(tiers["name"]), 1)
+        self.assertEqual(len(tiers["mention"]), 1)
+
+    def test_emerging_new_owners_not_truncated_by_old_owners(self):
+        old = [{"owner": f"old{i}"} for i in range(50)]
+        added = []
+        # 50 old owners each add 10 entries (would crowd out top-40 if filtered after slicing)
+        for i in range(50):
+            added.extend({"owner": f"old{i}"} for _ in range(10))
+        # 3 brand-new owners each add 2 entries
+        for name in ("newA", "newB", "newC"):
+            added.extend({"owner": name} for _ in range(2))
+        added.append({"owner": "singleNew"})
+        ge2, total_new = delta.emerging_new_owners(old, added)
+        self.assertEqual(total_new, 4)
+        self.assertEqual(len(ge2), 3)
+        self.assertEqual([o for o, _ in ge2], ["newa", "newb", "newc"])
 
 
 if __name__ == "__main__":

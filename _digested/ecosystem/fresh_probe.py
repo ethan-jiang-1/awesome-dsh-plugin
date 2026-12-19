@@ -112,7 +112,7 @@ def raw_npm_name(url, attempts=3):
             if e.code == 404:
                 return None  # 该路径没有 package.json,这是事实不是失败
             last = e
-        except (OSError, ValueError) as e:  # RemoteDisconnected/超时/坏 JSON
+        except (OSError, ValueError, http.client.HTTPException) as e:  # RemoteDisconnected/IncompleteRead/超时/坏 JSON
             last = e
         if attempt < attempts:
             time.sleep(1.5 * attempt)
@@ -167,27 +167,30 @@ def validate_names(names, to_check):
 
         futs = {ex.submit(checked, n): n for n in by_name}
         done = 0
+        pending = set(futs)
         for f in cf.as_completed(futs):
+            pending.discard(f)
             n = futs[f]
             done += 1
             if done % 200 == 0:
                 log(f"  校验 {done}/{len(futs)}")
             if time.monotonic() > budget_end:
-                # 预算用尽:不猜具体归属,但也不无条件丢弃——退回「元数据不可用」
-                # 那一条分支(名字含 dsh 或按 owner 作用域命名则通过)。校验每轮
-                # 重跑,所以下轮会自动补上;宁可这轮保守,也不要空转一小时。
-                skipped += 1
+                skipped += 1 + len(pending)
+                for rem_n in [n] + [futs[pf] for pf in pending]:
+                    for u in by_name[rem_n]:
+                        o = owners[u]
+                        good = rem_n.lower().startswith(f"@{o}/") or ("dsh" in rem_n.lower())
+                        ok_name[u] = rem_n if good else ok_name.get(u)
+                break
+            try:
+                meta_owner = f.result()
+            except Exception as exc:  # 单条校验失败按「无法确认」处理(0002)
+                log(f"⚠ 校验请求失败({n}):{type(exc).__name__},按无法确认归属处理")
                 meta_owner = None
-            else:
-                try:
-                    meta_owner = f.result()
-                except Exception as exc:  # 单条校验失败按「无法确认」处理(0002)
-                    log(f"⚠ 校验请求失败({n}):{type(exc).__name__},按无法确认归属处理")
-                    meta_owner = None
             urls = by_name[n]
-            good = False
             for u in urls:
                 o = owners[u]
+                good = False
                 if meta_owner == o or n.lower().startswith(f"@{o}/"):
                     good = True
                 elif "dsh" in n.lower() and meta_owner is None:
@@ -279,7 +282,7 @@ socket.setdefaulttimeout(30)
 # registry 在 12 并发下会大范围超时(0002 实测),慢总比错好。
 VALIDATE_DEADLINE_S = 60
 VALIDATE_BUDGET_S = 1800
-VALIDATE_WORKERS = 10
+VALIDATE_WORKERS = 6
 
 
 def _call_with_deadline(fn, seconds=CALL_DEADLINE_S):
@@ -345,7 +348,7 @@ def fetch_downloads(names):
     by_name = {}
     for u, n in names.items():
         if n:
-            by_name.setdefault(n, u)
+            by_name.setdefault(n, []).append(u)
     unscoped = sorted(n for n in by_name if not n.startswith("@"))
     scoped = sorted(n for n in by_name if n.startswith("@"))
     out = {}
@@ -353,7 +356,9 @@ def fetch_downloads(names):
     def record(name, val):
         if name in by_name:
             d = None if val is None else (val or {}).get("downloads")
-            out[by_name[name]] = d if isinstance(d, int) else 0
+            if isinstance(d, int):
+                for u in by_name[name]:
+                    out[u] = d
 
     for i in range(0, len(unscoped), NPM_BULK):
         chunk = unscoped[i:i + NPM_BULK]
@@ -404,7 +409,12 @@ def fetch_stars(entries):
     by_repo = {}
     for e in entries:
         by_repo.setdefault(repo_of(e["url"]), []).append(e["url"])
-    repos = sorted(by_repo)
+    valid_ident = re.compile(r"^[A-Za-z0-9_.-]+$")
+    repos = []
+    for r in sorted(by_repo):
+        parts = r.split("/")
+        if len(parts) == 2 and valid_ident.match(parts[0]) and valid_ident.match(parts[1]):
+            repos.append(r)
     out = {}
 
     for i in range(0, len(repos), GH_BATCH):
@@ -479,7 +489,7 @@ def main():
     snap = {
         "date": today, "count": len(entries),
         "entries": {e["url"]: {"npm": names.get(e["url"]),
-                               "dl": dl.get(e["url"], 0),
+                               "dl": dl.get(e["url"]),
                                **(gh.get(e["url"], {}))}
                     for e in entries},
     }

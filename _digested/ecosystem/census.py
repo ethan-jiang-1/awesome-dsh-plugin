@@ -21,32 +21,133 @@ PLUG = ROOT / "data" / "plugins"
 # 「新队列 vs 存量类目漂移」表由同一脚本复现(0001 时该表口径没有落盘,0002 补)。
 COHORT_FROM = "2026-09-12"
 
+HTTP_NO_CHECK_RE = re.compile(
+    r"no dsh access check|没有\s*dsh\s*的访问检查|未做\s*dsh\s*权限校验",
+    re.I,
+)
+
 
 def strip_comment(val):
     """YAML 行内注释:只有「前面是空白、且不在引号内」的 # 才起注释。
 
     url 里的 #sub 片段没有前置空白,描述里的 #tag / #12B7F5 都在引号内,
-    两者都不能被切掉。0002 修复:此前不做剥离,投稿者把 PR 模板的注释一起
-    粘进 category 行时(实测 2 条),# 后面的注释文字被当成类目名,凭空
-    多出两个类目(见 0002 变更记录)。
+    两者都不能被切掉。注意仅当整值以引号开头时才按该引号进入引号状态,
+    避免英文普通标量里的撇号(如 user's / don't)误触发引号状态。
     """
-    out, quote = [], None
-    for i, ch in enumerate(val):
-        if quote:
-            if ch == quote:
-                quote = None
-        elif ch in "'\"":
-            quote = ch
-        elif ch == "#" and (i == 0 or val[i - 1].isspace()):
+    s = val.strip()
+    if not s:
+        return ""
+    if s[0] == '"':
+        out = ['"']
+        esc = False
+        for ch in s[1:]:
+            out.append(ch)
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                break
+        return "".join(out).strip()
+    if s[0] == "'":
+        out = ["'"]
+        i = 1
+        while i < len(s):
+            ch = s[i]
+            out.append(ch)
+            if ch == "'":
+                if i + 1 < len(s) and s[i + 1] == "'":
+                    out.append("'")
+                    i += 2
+                    continue
+                break
+            i += 1
+        return "".join(out).strip()
+    out = []
+    for i, ch in enumerate(s):
+        if ch == "#" and (i == 0 or s[i - 1].isspace()):
             break
         out.append(ch)
     return "".join(out).strip()
 
 
-def parse_yml(path):
-    """字段白名单内的简易解析:url/name/category/tarball/description.en/zh。
+def _quoted_closed(raw, quote):
+    """判断以 quote(' 或 \")开头的 YAML 引号标量是否在本行闭合。
 
-    本仓库条目保证顶层平铺、值单行(contributing 约定);解析失败返回 None。
+    只跟踪起始定界符本身:
+      - 双引号标量处理 \\\" 与 \\\\ 转义,内部撇号(')不影响闭合;
+      - 单引号标量处理 YAML '' 双写转义,内部双引号(\")不影响闭合。
+    """
+    s = raw.strip()
+    if not s or s[0] != quote:
+        return True
+    if quote == '"':
+        esc = False
+        for ch in s[1:]:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                return True
+        return False
+    i = 1
+    while i < len(s):
+        if s[i] == "'":
+            if i + 1 < len(s) and s[i + 1] == "'":
+                i += 2
+                continue
+            return True
+        i += 1
+    return False
+
+
+def _unquote(val, quote=None):
+    s = val.strip()
+    if not s:
+        return ""
+    if quote == '"' or (quote is None and len(s) >= 2 and s[0] == '"' and s[-1] == '"'):
+        inner = s[1:-1] if (len(s) >= 2 and s[0] == '"' and s[-1] == '"') else s.strip('"')
+        return inner.replace('\\"', '"').replace("\\\\", "\\")
+    if quote == "'" or (quote is None and len(s) >= 2 and s[0] == "'" and s[-1] == "'"):
+        inner = s[1:-1] if (len(s) >= 2 and s[0] == "'" and s[-1] == "'") else s.strip("'")
+        return inner.replace("''", "'")
+    return s
+
+
+def _strip_closing_quote(line_s, quote):
+    """在多行引号标量的续行里查找闭合引号,剥离闭合引号及后续注释。"""
+    if quote == '"':
+        esc = False
+        for i, ch in enumerate(line_s):
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                return line_s[:i], True
+        return line_s, False
+    i = 0
+    while i < len(line_s):
+        if line_s[i] == "'":
+            if i + 1 < len(line_s) and line_s[i + 1] == "'":
+                i += 2
+                continue
+            return line_s[:i], True
+        i += 1
+    return line_s, False
+
+
+def parse_yml(path):
+    """字段白名单内的容错 YAML 解析:url/name/category/tarball/icon/description.en/zh。
+
+    支持本仓库真实出现过的全部 js-yaml 合法形态:
+      1) JSON-in-.yml({ 开头);
+      2) 整文件统一前导缩进;
+      3) 行内 # 注释;
+      4) 单/双引号多行折叠标量(按起始定界符判定闭合,不被英文撇号误触发);
+      5) 块标量(> / >- / >+ / | / |- / |+)。
+    解析失败返回 None。
     """
     doc = {}
     in_desc = False
@@ -55,9 +156,6 @@ def parse_yml(path):
     except OSError:
         return None
     if text.lstrip().startswith("{"):
-        # 少数投稿把 JSON 直接写进 .yml:上游用 js-yaml,JSON 是合法 YAML 1.2,
-        # 门禁照收。手写解析器必须同样接受(0005 实测 2 条),否则这两条会
-        # 只留一行 stderr 就从普查里消失,分母悄悄少 2。
         try:
             obj = json.loads(text)
         except ValueError:
@@ -67,43 +165,141 @@ def parse_yml(path):
             for lang, val in obj["description"].items():
                 flat[f"description.{lang}"] = str(val)
         return flat
-    def quote_balanced(s):
-        """引号是否配平:折叠标量(值跨多行)的判断依据,按行统计单双引号奇偶。"""
-        return s.count("'") % 2 == 0 and s.count('"') % 2 == 0
 
-    cont_key = None  # 当前正在续行的字段名:引号未配平的折叠标量(0006 实测 1 条)
-    for raw in text.splitlines():
+    lines = text.splitlines()
+    # 计算整文件最小公共缩进(处理少数整文件统一缩进的投稿)
+    non_empty = [ln.rstrip("\r") for ln in lines if ln.strip() and not ln.lstrip().startswith("#")]
+    base_indent = min((len(ln) - len(ln.lstrip(" ")) for ln in non_empty), default=0)
+
+    cont_key = None       # 正在续行的多行引号标量键名
+    cont_quote = None     # '"' 或 "'"
+    block_key = None      # 正在续行的块标量键名(> / |)
+    block_indent = None   # 块标量所属键的缩进(续行必须严格更深)
+    block_style = None    # '>' 或 '|'
+    block_buf = []
+
+    def flush_block():
+        nonlocal block_key, block_indent, block_style, block_buf
+        if block_key is not None:
+            sep = " " if block_style == ">" else "\n"
+            doc[block_key] = sep.join(block_buf).strip()
+        block_key = None
+        block_indent = None
+        block_style = None
+        block_buf = []
+
+    for raw in lines:
         line = raw.rstrip("\r").rstrip()
-        if not line:
-            continue
-        # 少数投稿整文件带统一前导缩进(js-yaml 照收;0006 实测 1 条),顶层键
-        # 判断前剥掉缩进;en/zh 子键先于通用键匹配,避免被当成顶层键吞掉。
+        if base_indent and len(line) >= base_indent and line[:base_indent].isspace():
+            line = line[base_indent:]
         stripped = line.lstrip()
-        if cont_key:
-            # 续行:拼回上一个未配平的值,以空格连接(近似 YAML 折叠标量语义)。
-            doc[cont_key] = (doc[cont_key] + " " + stripped).strip("'\"")
-            if quote_balanced(stripped):
-                cont_key = None
-            continue
-        m = re.match(r"^\s+(en|zh):\s*(.*)$", line)
-        if m and in_desc:
-            key = f"description.{m.group(1)}"
-            doc[key] = strip_comment(m.group(2)).strip("'\"")
-            if m.group(2) and not quote_balanced(m.group(2)):
-                cont_key = key
-            continue
-        m = re.match(r"^([A-Za-z_]+):\s*(.*)$", stripped)
-        if m:
-            key, val = m.group(1), strip_comment(m.group(2))
-            if key == "description":
-                in_desc = not bool(val)
+        indent = len(line) - len(stripped)
+
+        if cont_key is not None:
+            if not stripped:
                 continue
-            doc[key] = val.strip("'\"")
-            in_desc = False
-            if val and not quote_balanced(val):
-                cont_key = key
+            part, closed = _strip_closing_quote(stripped, cont_quote)
+            if cont_quote == '"':
+                part = part.replace('\\"', '"').replace("\\\\", "\\")
+            else:
+                part = part.replace("''", "'")
+            doc[cont_key] = (doc[cont_key] + " " + part).strip()
+            if closed:
+                cont_key = None
+                cont_quote = None
             continue
+
+        if block_key is not None:
+            if not stripped:
+                if block_buf:
+                    block_buf.append("")
+                continue
+            if indent > block_indent:
+                block_buf.append(stripped)
+                continue
+            flush_block()
+
+        if not stripped or stripped.startswith("#"):
+            continue
+
+        # description 子键(允许 en/zh 任意顺序,要求相对 description 缩进)
+        m_sub = re.match(r"^(en|zh):\s*(.*)$", stripped)
+        if m_sub and in_desc and indent > 0:
+            key = f"description.{m_sub.group(1)}"
+            raw_val = m_sub.group(2).strip()
+            if re.match(r"^[>|][-+]?$", raw_val):
+                block_key = key
+                block_indent = indent
+                block_style = raw_val[0]
+                block_buf = []
+                continue
+            if raw_val and raw_val[0] in ("'", '"'):
+                q = raw_val[0]
+                if _quoted_closed(raw_val, q):
+                    doc[key] = _unquote(strip_comment(raw_val), q)
+                else:
+                    inner = raw_val[1:]
+                    if q == '"':
+                        inner = inner.replace('\\"', '"').replace("\\\\", "\\")
+                    else:
+                        inner = inner.replace("''", "'")
+                    doc[key] = inner.strip()
+                    cont_key = key
+                    cont_quote = q
+                continue
+            doc[key] = strip_comment(raw_val)
+            continue
+
+        m_top = re.match(r"^([A-Za-z_][A-Za-z0-9_-]*):\s*(.*)$", stripped)
+        if m_top and indent == 0:
+            key = m_top.group(1)
+            raw_val = m_top.group(2).strip()
+            if key == "description":
+                in_desc = not bool(raw_val)
+                if raw_val:
+                    doc["description"] = _unquote(strip_comment(raw_val))
+                continue
+            in_desc = False
+            if re.match(r"^[>|][-+]?$", raw_val):
+                block_key = key
+                block_indent = indent
+                block_style = raw_val[0]
+                block_buf = []
+                continue
+            if raw_val and raw_val[0] in ("'", '"'):
+                q = raw_val[0]
+                if _quoted_closed(raw_val, q):
+                    doc[key] = _unquote(strip_comment(raw_val), q)
+                else:
+                    inner = raw_val[1:]
+                    if q == '"':
+                        inner = inner.replace('\\"', '"').replace("\\\\", "\\")
+                    else:
+                        inner = inner.replace("''", "'")
+                    doc[key] = inner.strip()
+                    cont_key = key
+                    cont_quote = q
+                continue
+            doc[key] = strip_comment(raw_val)
+            continue
+
+    flush_block()
     return doc
+
+
+def repo_id(url):
+    """提取小写 owner/repo(剥掉 /tree/... 与 #... 及 .git)。"""
+    s = str(url or "").strip()
+    m = re.search(r"github\.com[/:]([^/\s#?]+)/([^/\s#?]+)", s, re.I)
+    if not m:
+        return None
+    owner, repo = m.group(1), re.sub(r"\.git$", "", m.group(2), flags=re.I)
+    return f"{owner}/{repo}".lower()
+
+
+def is_monorepo_subpath(url):
+    s = str(url or "")
+    return "/tree/" in s or "#" in s
 
 
 def load_entries():
@@ -198,14 +394,15 @@ def main():
     stars = json.loads((ROOT / "data" / "stars.json").read_text())
     downloads = json.loads((ROOT / "data" / "downloads.json").read_text())
     N = len(entries)
-    print(f"== 条目总数 {N}(解析失败见 stderr)==\n")
+    unique_repos = {r for r in (repo_id(e["url"]) for e in entries) if r}
+    print(f"== 条目总数 {N} / 唯一仓库 {len(unique_repos)}(解析失败见 stderr)==\n")
 
     # 1 官方分类普查
     cats = Counter(e.get("category", "?") for e in entries)
     print("── ① 官方分类分布 ──")
     print(fmt_counter(cats, N, len(cats)))
 
-    # 2 作者集中度
+    # 2 作者集中度(统一小写)
     owners = Counter(re.sub(r"^https://github\.com/", "", e["url"]).split("/")[0].lower() for e in entries)
     dist = Counter()
     for v in owners.values():
@@ -268,7 +465,7 @@ def main():
         for i, a in enumerate(hits):
             for b in hits[i + 1:]:
                 co[tuple(sorted((a, b)))] += 1
-    print(f"\n── ④ 技术特征标签 ──(命中至少一个标签:{labeled}/{N})")
+    print(f"\n── ④ 技术特征标签 ──(命中至少一个标签:{labeled}/{N}, {labeled*100/max(1,N):.1f}%)")
     print(fmt_counter(tag_count, N, len(tag_count)))
     print("\n高频共现(Top 15):")
     for (a, b), v in co.most_common(15):
@@ -287,12 +484,12 @@ def main():
     srows = sum(1 for v in stars.values() if isinstance(v, dict))
     dvals_star = sorted(downloads[u]["downloads"] for u in urlset if u in downloads and isinstance(downloads[u], dict))
     drows = sum(1 for v in downloads.values() if isinstance(v, dict))
-    med = svals[len(svals)//2]
+    med = svals[len(svals)//2] if svals else 0
     mean = sum(svals) / max(1, len(svals))
     above = sum(1 for x in svals if x >= 100)
     zeroish = sum(1 for x in svals if x <= 5)
-    print(f"\n── ⑤ 成熟度信号(join 到当前条目) ──")
-    print(f"stars 覆盖 {len(svals)}/{len(entries)} 条目(边车 {srows} 行,{srows-len(svals)} 行孤儿):"
+    print(f"\n── ⑤ 成熟度信号(join 到当前条目,⚠ 历史边车) ──")
+    print(f"stars 覆盖 {len(svals)}/{len(entries)} 条目({len(svals)*100/max(1,N):.1f}%,边车 {srows} 行,{srows-len(svals)} 行孤儿):"
           f"中位 {med},均值 {mean:.0f},≤5 星占 {zeroish*100//max(1,len(svals))}%,≥100 星 {above} 条")
     smap = {u: v["stars"] for u, v in stars.items() if isinstance(v, dict) and u in urlset}
     top_star = sorted(smap.items(), key=lambda kv: -kv[1])[:15]
@@ -305,25 +502,43 @@ def main():
         print(f"  {s:>6}  [{cat:<9}] {nm}")
     if dvals_star:
         dmd = dvals_star[len(dvals_star)//2]
-        print(f"npm 月下载覆盖 {len(dvals_star)}/{len(entries)}(边车 {drows} 行,{drows-len(dvals_star)} 行孤儿):中位 {dmd},top: "
+        joined_dl = [
+            (u, v) for u, v in downloads.items()
+            if u in urlset and isinstance(v, dict)
+        ]
+        joined_dl.sort(key=lambda kv: -(kv[1].get("downloads") or 0))
+        print(f"npm 月下载覆盖 {len(dvals_star)}/{len(entries)}({len(dvals_star)*100/max(1,N):.1f}%,边车 {drows} 行,{drows-len(dvals_star)} 行孤儿):中位 {dmd},top: "
               + ", ".join(f"{ent_by_url.get(u, {}).get('name', u)}={v['downloads']}"
-                          for u, v in sorted(downloads.items(), key=lambda kv: -(kv[1]['downloads'] if isinstance(kv[1], dict) else 0))[:8] if u in urlset))
+                          for u, v in joined_dl[:8]))
 
-    # 6 命名与语言习惯(repo 名以 dsh 开头的占比;文件形如 owner__repo--sub.yml)
+    # 6 命名与语言习惯(repo 名以 dsh 开头的占比;支持 /tree/ 与 # 两种子路径)
     prefixed = sum(
         1 for e in entries
         if re.sub(r"^https://github\.com/", "", e["url"]).split("/")[1].lower().startswith("dsh")
     )
     zh_ok = sum(1 for e in entries if e.get("description.zh"))
-    subpath = sum(1 for e in entries if "/tree/" in e["url"])
+    en_ok = sum(1 for e in entries if e.get("description.en"))
+    subpath = sum(1 for e in entries if is_monorepo_subpath(e["url"]))
     mono_owner = Counter()
     for e in entries:
-        if "/tree/" in e["url"]:
-            rp = re.sub(r"^https://github\.com/", "", e["url"]).split("/tree/")[0]
-            mono_owner[rp.lower()] += 1
+        if is_monorepo_subpath(e["url"]):
+            rp = repo_id(e["url"])
+            if rp:
+                mono_owner[rp] += 1
+    icon_n = sum(1 for e in entries if e.get("icon"))
+    http_warn = sum(
+        1 for e in entries
+        if HTTP_NO_CHECK_RE.search(
+            (e.get("description.en", "") + " " + e.get("description.zh", ""))
+        )
+    )
     print(f"\n── ⑥ 形态习惯 ──")
-    print(f"dsh 前缀命名 {prefixed}/{N};中文描述齐备 {zh_ok}/{N}({zh_ok*100//N}%);"
-          f"monorepo 子包条目 {subpath},来自 {len(mono_owner)} 个仓,Top5: "
+    print(f"dsh 前缀命名 {prefixed}/{N}({prefixed*100/max(1,N):.1f}%);"
+          f"英文描述 {en_ok}/{N}({en_ok*100/max(1,N):.1f}%);"
+          f"中文描述齐备 {zh_ok}/{N}({zh_ok*100/max(1,N):.1f}%);"
+          f"带 icon:{icon_n}({icon_n*100/max(1,N):.1f}%);"
+          f"HTTP无鉴权披露:{http_warn}({http_warn*100/max(1,N):.2f}%)")
+    print(f"monorepo 子包条目 {subpath},来自 {len(mono_owner)} 个仓,Top5: "
           + ", ".join(f"{k}({v})" for k, v in mono_owner.most_common(5)))
 
     # 7 信号沉默度:有多少条目在 stars/downloads 边车里连一条成熟度信号都没有
@@ -336,7 +551,7 @@ def main():
     tarb = sum(1 for e in entries if e.get("tarball"))
     print(f"\n── ⑦ 信号沉默度 ──")
     print(f"star+download 双覆盖:{both};两者皆无(完全沉默):{neither} ({round(neither*100/max(1, N))}%);"
-          f"有 star 但 ==0:{star0};有下载但 ==0:{dl0};带 tarball:{tarb}")
+          f"有 star 但 ==0:{star0};有下载但 ==0:{dl0};带 tarball:{tarb}({tarb*100/max(1,N):.1f}%)")
 
     # 8 新队列 vs 存量的类目漂移(0002 新增;口径见文件头 COHORT_FROM)
     cohort = [e for d, e in dated if d != '?' and d >= COHORT_FROM]

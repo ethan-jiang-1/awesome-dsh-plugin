@@ -8,14 +8,19 @@
 
 口径:
   - 仓库:GitHub REST `repos/{owner}/{repo}`(gh CLI 鉴权),星标/archived/pushed_at;
-  - 下载:npm `downloads/point/last-month/{pkg}`(无鉴权),包名先取
-    `raw-name-cache.json`,缺失时回源 `package.json`;
+  - 下载:npm `downloads/point/last-month/{pkg}`(无鉴权);
+    包名优先级:
+      1) 卡片 frontmatter 显式 `npm:`(`none` 表示明确不绑单包,如多子包发行版);
+      2) `raw-name-cache.json`(仅单条目仓直接采用;多子包 monorepo 需显式匹配子路径或跳过);
+      3) 回源 `package.json`(支持 `#subpath` 与 `/tree/...`、跳过 `private: true` 根包,
+         并经 npmjs registry 核验归属以防 `openbot`/`nod` 类撞名污染);
+  - 日期护栏:默认禁止 `--asof` 早于当前 UTC 日期(杜绝倒填日期导致 `pushed_at > asof`);
   - 单仓/单包失败只记入 coverage.errors,不写 0,不中断整轮;
     404 的 npm 包记入 coverage.unpublished(未发布 ≠ 异常)。
 
 用法:
-  python3 _digested/ecosystem/live_probe.py --asof 2026-11-19
-  python3 _digested/ecosystem/live_probe.py --asof 2026-11-19 --max-repos 60 --max-pkgs 60
+  python3 _digested/ecosystem/live_probe.py --asof 2026-12-19
+  python3 _digested/ecosystem/live_probe.py --asof 2026-12-19 --max-repos 180 --max-pkgs 180
 """
 import argparse
 import base64
@@ -40,27 +45,46 @@ _spec = importlib.util.spec_from_file_location(
 delta = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(delta)
 
+_spec_cm = importlib.util.spec_from_file_location(
+    "cardmeta", Path(__file__).resolve().parent / "cardmeta.py")
+cardmeta = importlib.util.module_from_spec(_spec_cm)
+_spec_cm.loader.exec_module(cardmeta)
+
+
+def card_info(path):
+    """返回 (repo_key, explicit_npm_or_None_sentinel, has_explicit_npm, card_url_hint)。"""
+    text = path.read_text(encoding="utf-8")
+    meta = cardmeta.parse_frontmatter(text)
+    raw_repo = meta.get("repo", "")
+    repo = delta.repo_key(raw_repo) if raw_repo else None
+    if not repo:
+        for line in text.splitlines():
+            if line.startswith("| 条目") or line.startswith("| 官方条目"):
+                m = re.search(r"`([^`]+/[^`]+)`", line)
+                if m:
+                    raw_repo = m.group(1)
+                    repo = delta.repo_key(raw_repo)
+                    break
+    has_npm = "npm" in meta and bool(meta["npm"].strip())
+    explicit_npm = None
+    if has_npm:
+        val = meta["npm"].strip()
+        explicit_npm = None if val.lower() in {"none", "-", "—", "null"} else val
+    return repo, explicit_npm, has_npm, raw_repo
+
 
 def repo_from_card(path):
-    text = path.read_text(encoding="utf-8")
-    if text.startswith("---\n"):
-        for line in text.splitlines()[1:]:
-            if line == "---":
-                break
-            m = re.match(r"repo:\s*(\S+)", line)
-            if m:
-                return delta.repo_key(m.group(1))
-    for line in text.splitlines():
-        if line.startswith("| 条目") or line.startswith("| 官方条目"):
-            m = re.search(r"`([^`]+/[^`]+)`", line)
-            if m:
-                return delta.repo_key(m.group(1))
-    return None
+    return card_info(path)[0]
 
 
 def load_index():
-    """返回 (entries, repo->npm, repo->urls, stars_top, downloads_top)。"""
-    name_cache = json.loads((SNAP_DIR / "raw-name-cache.json").read_text())
+    """返回 (entries, repo->npm, repo->urls, stars_top, downloads_top)。
+
+    注意:如果一个仓库在 `data/plugins/` 里有多个不同子路径条目(monorepo),
+    不把某一个字母序子包的 npm 名错误地挂到整仓 repo_npm 上。
+    """
+    cache_path = SNAP_DIR / "raw-name-cache.json"
+    name_cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
     entries = []
     for p in sorted((ROOT / "data" / "plugins").glob("*.yml")):
         d = delta.census.parse_yml(p)
@@ -68,14 +92,23 @@ def load_index():
             d["repo"] = delta.repo_key(d["url"])
             entries.append(d)
 
-    repo_npm = {}
     repo_urls = {}
+    url_npm = {}
     for e in entries:
-        npm = name_cache.get(e["url"])
         if e["repo"]:
             repo_urls.setdefault(e["repo"], []).append(e["url"])
-        if npm and e["repo"] and e["repo"] not in repo_npm:
-            repo_npm[e["repo"]] = npm
+        npm = name_cache.get(e["url"])
+        if npm:
+            url_npm[e["url"]] = npm
+
+    repo_npm = {}
+    for repo, urls in repo_urls.items():
+        # 仅当单条目仓或所有条目都指向同一 npm 包时,才归因到 repo 级
+        pkgs = {url_npm[u] for u in urls if u in url_npm}
+        if len(urls) == 1 and len(pkgs) == 1:
+            repo_npm[repo] = next(iter(pkgs))
+        elif len(pkgs) == 1 and all(not ("/tree/" in u or "#" in u) for u in urls):
+            repo_npm[repo] = next(iter(pkgs))
 
     def top_from(path, n):
         try:
@@ -84,6 +117,8 @@ def load_index():
             return []
         rows = []
         for url, meta in data.items():
+            if not isinstance(meta, dict):
+                continue
             repo = delta.repo_key(url)
             if not repo:
                 continue
@@ -92,7 +127,7 @@ def load_index():
                 rows.append((repo, val))
         rows.sort(key=lambda kv: -kv[1])
         seen, out = set(), []
-        for repo, val in rows:
+        for repo, _val in rows:
             if repo in seen:
                 continue
             seen.add(repo)
@@ -106,14 +141,56 @@ def load_index():
             top_from(ROOT / "data" / "downloads.json", 40))
 
 
-def resolve_pkg(repo, urls):
-    """从 package.json 回源 npm 名。只对卡片仓库做,控制配额。"""
+def _npm_registry_owner_matches(pkg, repo):
+    """核验 npm 包是否真的归属该 GitHub repo/owner,防 openbot/nod 撞名。"""
+    owner = repo.split("/")[0].lower()
+    if pkg.lower().startswith(f"@{owner}/"):
+        return True
+    url = "https://registry.npmjs.org/" + urllib.parse.quote(pkg, safe="")
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "dsh-digest-live-probe"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            meta = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            return True  # 未发布包交由后续 npm_json 记为 unpublished
+        return "dsh" in pkg.lower()
+    except Exception:  # noqa: BLE001
+        return "dsh" in pkg.lower()
+
+    rep = meta.get("repository")
+    if isinstance(rep, str):
+        rep_url = rep
+    elif isinstance(rep, dict):
+        rep_url = rep.get("url") or ""
+    else:
+        rep_url = ""
+    m = re.search(r"github\.com[/:]([^/\s#?]+)/([^/\s#?]+)", rep_url, re.I)
+    if m:
+        reg_owner = m.group(1).lower()
+        return reg_owner == owner
+    # registry 没写 repository 时,仅当包名包含 dsh 才放行(避免 nod/openbot 等通用词撞名)
+    return "dsh" in pkg.lower()
+
+
+def _subpath_from_url(url):
+    s = str(url or "")
+    if "#" in s:
+        return s.split("#", 1)[1].strip("/")
+    m = re.search(r"/tree/[^/]+/(.+)$", s)
+    return m.group(1).strip("/") if m else ""
+
+
+def resolve_pkg(repo, urls, verify_owner=True):
+    """从 package.json 回源 npm 名。跳过 private: true,支持 # 与 /tree/ 子路径并核验归属。"""
     paths = []
     for url in urls:
-        m = re.search(r"/tree/[^/]+/(.+)$", url)
-        if m:
-            paths.append(m.group(1).strip("/") + "/package.json")
-    paths.append("package.json")
+        sp = _subpath_from_url(url)
+        if sp:
+            paths.append(sp + "/package.json")
+    # 仅在没有多子路径或子路径均无结果时回退根 package.json
+    if len(paths) <= 1:
+        paths.append("package.json")
     seen = set()
     for path in paths:
         if path in seen:
@@ -126,9 +203,14 @@ def resolve_pkg(repo, urls):
             payload = json.loads(base64.b64decode(data["content"]).decode("utf-8"))
         except Exception:  # noqa: BLE001 - 包清单坏掉就换下一个候选
             continue
+        if payload.get("private") is True:
+            continue
         name = payload.get("name")
         if isinstance(name, str) and name.strip():
-            return name.strip()
+            cand = name.strip()
+            if verify_owner and not _npm_registry_owner_matches(cand, repo):
+                continue
+            return cand
     return None
 
 
@@ -165,23 +247,54 @@ def npm_json(pkg):
         return None, f"{type(exc).__name__}: {exc}"
 
 
+def validate_asof_not_backdated(asof, allow_backdate=False):
+    today_utc = datetime.now(timezone.utc).date().isoformat()
+    if not allow_backdate and asof < today_utc:
+        raise ValueError(
+            f"--asof {asof} 早于当前 UTC 日期 {today_utc},会造成 pushed_at 晚于 asof 的时间倒挂;"
+            "请使用当日日期(或显式传 --allow-backdate)"
+        )
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--asof", default=datetime.now(timezone.utc).date().isoformat())
     ap.add_argument("--out", default=None)
-    ap.add_argument("--max-repos", type=int, default=180)
-    ap.add_argument("--max-pkgs", type=int, default=180)
+    ap.add_argument("--max-repos", type=int, default=200)
+    ap.add_argument("--max-pkgs", type=int, default=200)
     ap.add_argument("--skip-npm", action="store_true")
     ap.add_argument("--no-resolve", action="store_true",
                     help="不从 package.json 回源 npm 名(省配额)")
+    ap.add_argument("--allow-backdate", action="store_true",
+                    help="允许 --asof 早于当前 UTC 日期(默认禁止)")
     args = ap.parse_args()
+
+    try:
+        validate_asof_not_backdated(args.asof, allow_backdate=args.allow_backdate)
+    except ValueError as exc:
+        print(f"✗ {exc}", file=sys.stderr)
+        return 2
 
     entries, repo_npm, repo_urls, stars_top, downloads_top = load_index()
     cards = []
+    card_explicit_npm = {}   # repo -> pkg or None (when frontmatter sets npm:)
+    card_subpaths = {}       # repo -> [raw_repo_hint]
     for p in sorted(ROOT.glob(CARD_GLOB)):
-        repo = repo_from_card(p)
-        if repo:
-            cards.append(repo)
+        repo, exp_npm, has_npm, raw_hint = card_info(p)
+        if not repo:
+            continue
+        cards.append(repo)
+        if has_npm:
+            card_explicit_npm[repo] = exp_npm
+        if "#" in raw_hint or "/tree/" in raw_hint:
+            card_subpaths.setdefault(repo, []).append(raw_hint)
+
+    # 卡片 frontmatter 显式 npm: 具有最高优先级
+    for repo, exp_npm in card_explicit_npm.items():
+        if exp_npm is None:
+            repo_npm.pop(repo, None)
+        else:
+            repo_npm[repo] = exp_npm
 
     repos = []
     seen = set()
@@ -213,9 +326,15 @@ def main():
     if not args.skip_npm:
         if not args.no_resolve:
             for repo in cards:
+                if repo in card_explicit_npm:
+                    continue
                 if repo in repo_npm:
                     continue
-                pkg = resolve_pkg(repo, repo_urls.get(repo, []))
+                urls_for_repo = card_subpaths.get(repo) or repo_urls.get(repo, [])
+                # 多子包 monorepo 未显式指定 npm: 时不乱猜单包
+                if len(urls_for_repo) > 1:
+                    continue
+                pkg = resolve_pkg(repo, urls_for_repo)
                 if pkg:
                     repo_npm[repo] = pkg
         seen_pkg = set()
@@ -249,7 +368,8 @@ def main():
         "asof": args.asof,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "method": ("gh api repos/{repo}; api.npmjs.org downloads/point/last-month/{pkg}; "
-                   "repo set = cards + top80 stars sidecar + top40 downloads sidecar"),
+                   "repo set = cards + top80 stars sidecar + top40 downloads sidecar; "
+                   "skips private:true and validates npm repository ownership"),
         "repos": repo_rows,
         "packages": pkg_rows,
         "repo_packages": {repo: repo_npm[repo] for repo in repos if repo in repo_npm},

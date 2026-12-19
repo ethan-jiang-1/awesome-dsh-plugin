@@ -17,7 +17,7 @@ verify.mjs 契约(不可破坏):每张卡在所属册 SVG 里恰好出现一次 
   扩  = map-metrics.json(首次运行从旧 SVG 引导;此后人工/脚本随 delta ③b 更新)
   短语 = map-metrics.json(旧 SVG 人工打磨的一句话;新卡回退到 H1 截断)
 
-用法:python3 _digested/_view/svggen.py            # 全部 7 册
+用法:python3 _digested/_view/svggen.py            # 全部领域册
      python3 _digested/_view/svggen.py view_tools  # 单册
 """
 import json
@@ -46,10 +46,13 @@ LANE_ZH = {
     'enhance-shell': '增强壳', 'replace-shell': '换壳与发行版', 'inline-genui': '内联生成式 UI',
     'host-backed': '宿主背书', 'local-store': '本地存储', 'context-shaping': '上下文塑形',
     'rewind-edit': '回退编辑', 'import-export': '导入导出', 'compression': '压缩',
+    'interconnect': '跨实例互联',
     'multi-agent': '多 Agent', 'external-engine': '外部引擎', 'governance': '治理',
     'vertical-preset': '垂直预设', 'runtime-forks': '运行时分叉', 'design-derivatives': '设计衍生',
     'contract-extensions': '契约扩展', 'bot-teams': '多 Bot', 'cross-device-agents': '跨设备',
     'im-personal-hubs': 'IM 个人枢纽', 'oss-benchmarks': '开源标杆',
+    'automation-bridge': '自动化桥接', 'search-web': '联网检索与浏览', 'browser-runtime': '浏览器运行时',
+    'free-providers': '免费/订阅聚合', 'routing-gateway': '路由与网关', 'provider-connect': '模型平台直连',
 }
 
 
@@ -119,7 +122,7 @@ def bootstrap_metrics():
             svg = svg_path.read_text(encoding='utf-8')
         except OSError:
             continue
-        lanes = re.findall(r'font-weight="700" fill="#0f172a">([a-z-]+)</text>', svg)
+        lanes = re.findall(r'<a[^>]*href="([a-z0-9-]+)/README\.md"[^>]*>', svg)
         out['lanes'][domain] = list(dict.fromkeys(lanes))
         for m in re.finditer(r'<a[^>]*href="([^"]+\.md)"[^>]*>([\s\S]*?)</a>', svg):
             href, block = m.group(1), m.group(2)
@@ -159,11 +162,12 @@ def load_sidecar():
 
 
 def sidecar_stars(sidecar, repo):
-    base = f'https://github.com/{repo}'
-    if base in sidecar:
-        return sidecar[base].get('stars', 0)
+    base = f'https://github.com/{repo}'.lower()
     for k, v in sidecar.items():
-        if k.startswith(base) and len(k) > len(base) and k[len(base)] in '#/':
+        if not isinstance(v, dict):
+            continue
+        kl = k.lower()
+        if kl == base or (kl.startswith(base) and len(kl) > len(base) and kl[len(base)] in '#/'):
             return v.get('stars', 0)
     return None
 
@@ -194,7 +198,7 @@ def collect(domain, cards, live, sidecar, metrics):
         npm = repo_pkgs.get(key)
         pkg = pkgs.get(npm) if npm else None
         c['dl'] = pkg.get('downloads') if isinstance(pkg, dict) else None
-        c['rank_score'] = c['shi'] if c['shi'] else (c['bian'] or 0)
+        c['rank_score'] = c['shi'] if c['shi'] is not None else (c['bian'] or 0)
     return cards
 
 
@@ -209,7 +213,7 @@ def build(domain):
     metrics = load_metrics()
     if metrics is None:
         metrics = bootstrap_metrics()
-        METRICS_FILE.write_text(json.dumps(metrics, ensure_ascii=False, indent=1), encoding='utf-8')
+        METRICS_FILE.write_text(json.dumps(metrics, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     live, live_asof = newest_live()
     sidecar = load_sidecar()
     cards = collect(domain, cards, live, sidecar, metrics)
@@ -256,7 +260,7 @@ def build(domain):
 
     # ① 头部
     top = heroes[0]
-    top_star = fmt(top['shi'] if top['shi'] else top['bian'])
+    top_star = fmt(top['shi'] if top['shi'] is not None else top['bian'])
     today = datetime.now(UTC).date().isoformat()
     parts.append(f'<rect x="0" y="0" width="{W}" height="{head_h}" fill="url(#hdr)"/>')
     parts.append(f'<rect x="0" y="{head_h - 3}" width="{W}" height="3" fill="#f59e0b" fill-opacity="0.85"/>')
@@ -268,15 +272,16 @@ def build(domain):
     parts.append(f'<text x="{W - M}" y="52" text-anchor="end" font-size="13" fill="#cbd5e1">'
                  f'头部 {esc(top["slug"])}</text>')
     parts.append(f'<text x="{W - M}" y="76" text-anchor="end" font-size="20" font-weight="800" '
-                 f'fill="#f59e0b">{top_star}★{"*" if not top["shi"] else ""}</text>')
+                 f'fill="#f59e0b">{top_star}★{"*" if top["shi"] is None else ""}</text>')
 
     # ② 锚行(Top3,<a> 链接)
     hw = (IW - 2 * 20) // 3
     for i, c in enumerate(heroes):
         x = M + i * (hw + 20)
-        stars = c['shi'] if c['shi'] else c['bian']
+        stars = c['shi'] if c['shi'] is not None else c['bian']
+        safe_phrase = c['phrase'].replace('★', '✦')
         parts.append(f'<a xlink:href="{c["href"]}" href="{c["href"]}">')
-        parts.append(f'<g><title>{esc(c["slug"])} — {esc(c["phrase"])} (边 {fmt(c["bian"])} 实 {fmt(c["shi"])} '
+        parts.append(f'<g><title>{esc(c["slug"])} — {esc(safe_phrase)} (边 {fmt(c["bian"])} 实 {fmt(c["shi"])} '
                      f'↓ {fmt(c["dl"])} 扩 {c["kuo"]})</title>')
         parts.append(f'<rect x="{x}" y="{hero_y}" width="{hw}" height="{hero_h}" rx="12" fill="#0f172a" filter="url(#sh)"/>')
         parts.append(f'<rect x="{x}" y="{hero_y}" width="{hw}" height="4" rx="2" fill="#f59e0b"/>')
@@ -287,7 +292,7 @@ def build(domain):
             parts.append(f'<text x="{x + hw - 20}" y="{hero_y + 54}" text-anchor="end" '
                          f'font-size="11" font-weight="600" fill="{STATUS_COLOR[c["status"]]}">{STATUS_ZH[c["status"]]}</text>')
         parts.append(f'<text x="{x + 20}" y="{hero_y + 52}" font-size="30" font-weight="800" '
-                     f'fill="#f59e0b">{fmt(stars)}<tspan font-size="15" fill="#94a3b8">✦{"*" if not c["shi"] else ""}</tspan></text>')
+                     f'fill="#f59e0b">{fmt(stars)}<tspan font-size="15" fill="#94a3b8">✦{"*" if c["shi"] is None else ""}</tspan></text>')
         parts.append(f'<text x="{x + 20}" y="{hero_y + 78}" font-size="15" font-weight="700" '
                      f'fill="#f1f5f9">{esc(c["slug"])}</text>')
         parts.append(f'<text x="{x + 20}" y="{hero_y + 99}" font-size="11.5" fill="#94a3b8">'
@@ -329,8 +334,9 @@ def build(domain):
                              f'边 {fmt(c["bian"])} · 实 {fmt(c["shi"])} · ↓ {fmt(c["dl"])} · 扩 {c["kuo"]}</text>')
                 parts.append('</g>')
                 continue
+            safe_phrase = c['phrase'].replace('★', '✦')
             parts.append(f'<a xlink:href="{c["href"]}" href="{c["href"]}">')
-            parts.append(f'<g><title>{esc(c["slug"])} — {esc(c["phrase"])} (边 {fmt(c["bian"])} 实 {fmt(c["shi"])} '
+            parts.append(f'<g><title>{esc(c["slug"])} — {esc(safe_phrase)} (边 {fmt(c["bian"])} 实 {fmt(c["shi"])} '
                          f'↓ {fmt(c["dl"])} 扩 {c["kuo"]})</title>')
             parts.append(f'<rect x="{cx}" y="{cy}" width="752" height="{card_h}" rx="10" fill="#ffffff" '
                          f'stroke="#e2e8f0" filter="url(#sh)"/>')
@@ -363,13 +369,13 @@ def build(domain):
                  f'本图由 <tspan font-weight="600" fill="#475569">_digested/_view/svggen.py</tspan> '
                  f'从单卡 frontmatter + live/stars 快照生成,数字以卡内为准;点击卡片进单卡,点击子分类带进该分类 README。'
                  f'返回 <tspan font-weight="600" fill="#475569">view_{domain}/README.md</tspan>。</text>')
-    parts.append('</svg>')
+    parts.append('</svg>\n')
     return '\n'.join(parts), height
 
 
 def main():
     targets = sys.argv[1:]
-    books = sorted({p.parent.name.replace('view_', '') for p in DIGESTED.glob('view_*/plugin-map.svg')})
+    books = sorted({p.parent.name.replace('view_', '') for p in DIGESTED.glob('view_*/README.md')})
     if targets:
         bad = [t for t in targets if not DOMAIN_RE.match(t.replace('view_', ''))]
         if bad:

@@ -1,0 +1,1486 @@
+{
+  "asof": "2026-12-19",
+  "generated_at": "2026-12-19T15:24:39+00:00",
+  "method": "gh api repos/{repo}; api.npmjs.org downloads/point/last-month/{pkg}; repo set = cards + top80 stars sidecar + top40 downloads sidecar; skips private:true and validates npm repository ownership",
+  "repos": {
+    "tencent/browserskill": {
+      "full_name": "Tencent/BrowserSkill",
+      "stars": 11157,
+      "pushed_at": "2026-12-18T13:17:54Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Tencent/BrowserSkill"
+    },
+    "omdsh-dev/dsh-browser": {
+      "full_name": "omdsh-dev/dsh-browser",
+      "stars": 1250,
+      "pushed_at": "2026-12-15T15:33:43Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/omdsh-dev/dsh-browser"
+    },
+    "dddmuc/dsh-free-search": {
+      "full_name": "DDDMUC/dsh-free-search",
+      "stars": 2263,
+      "pushed_at": "2026-12-19T12:54:21Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/DDDMUC/dsh-free-search"
+    },
+    "aik358/dsh-auto-memory": {
+      "full_name": "Aik358/dsh-auto-memory",
+      "stars": 217,
+      "pushed_at": "2026-12-19T13:52:01Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Aik358/dsh-auto-memory"
+    },
+    "vectorize-io/hindsight": {
+      "full_name": "hindsightai/hindsight",
+      "stars": 75000,
+      "pushed_at": "2026-12-19T00:54:58Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/hindsightai/hindsight"
+    },
+    "volcengine/openviking": {
+      "full_name": "volcengine/OpenViking",
+      "stars": 43854,
+      "pushed_at": "2026-12-19T14:53:09Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/volcengine/OpenViking"
+    },
+    "ikalus1988/misakanet": {
+      "full_name": "Ikalus1988/MisakaNet",
+      "stars": 548,
+      "pushed_at": "2026-12-19T12:45:42Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Ikalus1988/MisakaNet"
+    },
+    "text2future/flowix": {
+      "full_name": "text2future/flowix",
+      "stars": 532,
+      "pushed_at": "2026-12-10T11:08:57Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/text2future/flowix"
+    },
+    "omdsh-dev/dsh-mnemon": {
+      "full_name": "omdsh-dev/dsh-mnemon",
+      "stars": 1288,
+      "pushed_at": "2026-12-18T18:35:15Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/omdsh-dev/dsh-mnemon"
+    },
+    "perrylink/dsh-memento": {
+      "full_name": "PerryLink/dsh-memento",
+      "stars": 147,
+      "pushed_at": "2026-12-19T03:38:01Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/PerryLink/dsh-memento"
+    },
+    "tinqiao-oss/engramory": {
+      "full_name": "tinqiao-oss/engramory",
+      "stars": 223,
+      "pushed_at": "2026-12-19T11:50:43Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/tinqiao-oss/engramory"
+    },
+    "ebony-vinyl/dsh-our-free-model": {
+      "full_name": "Ebony-Vinyl/dsh-our-free-model",
+      "stars": 99895,
+      "pushed_at": "2026-12-19T14:45:02Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
+    },
+    "dingminhua/dsh-connect-workbuddy": {
+      "full_name": "dingminhua/dsh-connect-workbuddy",
+      "stars": 2746,
+      "pushed_at": "2026-12-18T16:52:15Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/dingminhua/dsh-connect-workbuddy"
+    },
+    "alice-marx/dsh-model-router": {
+      "full_name": "Alice-Marx/dsh-model-router",
+      "stars": 1038,
+      "pushed_at": "2026-12-18T11:18:17Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Alice-Marx/dsh-model-router"
+    },
+    "fei-craft/ds-bot": {
+      "full_name": "Fei-Craft/DS-Bot",
+      "stars": 10771,
+      "pushed_at": "2026-12-19T15:14:19Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Fei-Craft/DS-Bot"
+    },
+    "modelflare-ai/anymodelbot": {
+      "full_name": "modelflare-ai/AnyModelBot",
+      "stars": 5400,
+      "pushed_at": "2026-12-13T06:31:14Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/modelflare-ai/AnyModelBot"
+    },
+    "botharness/deepseekbot": {
+      "full_name": "BotHarness/DeepSeekBot",
+      "stars": 1117,
+      "pushed_at": "2026-12-19T12:20:12Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/BotHarness/DeepSeekBot"
+    },
+    "nano-muse/nanomuse": {
+      "full_name": "nano-muse/nanoMuse",
+      "stars": 4698,
+      "pushed_at": "2026-12-19T03:21:33Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/nano-muse/nanoMuse"
+    },
+    "ccch1mneyyy/dsh-go": {
+      "full_name": "ccch1mneyyy/dsh-Go",
+      "stars": 65023,
+      "pushed_at": "2026-12-19T00:58:30Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/ccch1mneyyy/dsh-Go"
+    },
+    "jackwener/dsh-android": {
+      "full_name": "jackwener/DSH-Android",
+      "stars": 1228,
+      "pushed_at": "2026-12-19T02:14:25Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/jackwener/DSH-Android"
+    },
+    "chenkezhen480/dsh-world": {
+      "full_name": "chenkezhen480/dsh-world",
+      "stars": 667,
+      "pushed_at": "2026-12-19T12:31:52Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/chenkezhen480/dsh-world"
+    },
+    "roost-qq/dsh-roost": {
+      "full_name": "roost-qq/dsh-roost",
+      "stars": 60,
+      "pushed_at": "2026-12-19T10:52:04Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/roost-qq/dsh-roost"
+    },
+    "mj-cjm/dsh-bot": {
+      "full_name": "MJ-CJM/DSH-Bot",
+      "stars": 132,
+      "pushed_at": "2026-12-19T13:20:39Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/MJ-CJM/DSH-Bot"
+    },
+    "xmanrui/dsh-im": {
+      "full_name": "xmanrui/dsh-im",
+      "stars": 4146,
+      "pushed_at": "2026-12-14T18:32:26Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/xmanrui/dsh-im"
+    },
+    "tencent-connect/dsh-qqbot": {
+      "full_name": "tencent-connect/dsh-qqbot",
+      "stars": 688,
+      "pushed_at": "2026-12-18T14:45:56Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/tencent-connect/dsh-qqbot"
+    },
+    "milind-soni/openmausbot": {
+      "full_name": "milind-soni/OpenMausBot",
+      "stars": 32854,
+      "pushed_at": "2026-12-19T14:25:39Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/milind-soni/OpenMausBot"
+    },
+    "copilotkit/openbot": {
+      "full_name": "CopilotKit/OpenBot",
+      "stars": 16421,
+      "pushed_at": "2026-12-19T15:14:31Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/CopilotKit/OpenBot"
+    },
+    "n8n-io/nod": {
+      "full_name": "n8n-io/nod",
+      "stars": 7785,
+      "pushed_at": "2026-12-19T10:59:11Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/n8n-io/nod"
+    },
+    "luckyxiang6688/dsh-superagent-trace": {
+      "full_name": "luckyxiang6688/dsh-superagent-trace",
+      "stars": 0,
+      "pushed_at": "2026-11-13T14:07:41Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/luckyxiang6688/dsh-superagent-trace"
+    },
+    "itc-cloud-soft/biz-ai": {
+      "full_name": "ITC-cloud-soft/biz-ai",
+      "stars": 3,
+      "pushed_at": "2026-12-18T02:16:24Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/ITC-cloud-soft/biz-ai"
+    },
+    "mycf711/dsh-session-superagent": {
+      "full_name": "MYCF711/dsh-session-superagent",
+      "stars": 60,
+      "pushed_at": "2026-12-14T17:54:19Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/MYCF711/dsh-session-superagent"
+    },
+    "hiseax/dsh-windows-superagent": {
+      "full_name": "HiSeax/dsh-windows-superagent",
+      "stars": 143,
+      "pushed_at": "2026-12-08T06:42:02Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/HiSeax/dsh-windows-superagent"
+    },
+    "mengzhongjie/dsh-superagent-local": {
+      "full_name": "mengzhongjie/dsh-superagent-local",
+      "stars": 12,
+      "pushed_at": "2026-11-08T11:12:39Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/mengzhongjie/dsh-superagent-local"
+    },
+    "nelsonlongxiang/dsh-open-a2a-net": {
+      "full_name": "NelsonLongxiang/dsh-open-a2a-net",
+      "stars": 11,
+      "pushed_at": "2026-12-19T14:56:31Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/NelsonLongxiang/dsh-open-a2a-net"
+    },
+    "jinghuaihuaxiang-star/dsh-superagent-desktop": {
+      "full_name": "jinghuaihuaxiang-star/dsh-superagent-desktop",
+      "stars": 2,
+      "pushed_at": "2026-11-09T12:12:26Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/jinghuaihuaxiang-star/dsh-superagent-desktop"
+    },
+    "ranxianglei/billion-context": {
+      "full_name": "ranxianglei/billion-context",
+      "stars": 9556,
+      "pushed_at": "2026-12-19T14:27:30Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/ranxianglei/billion-context"
+    },
+    "minglink/dsh-infinite-gen-5": {
+      "full_name": "Minglink/dsh-infinite-gen-5",
+      "stars": 5150,
+      "pushed_at": "2026-12-16T18:11:17Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/Minglink/dsh-infinite-gen-5"
+    },
+    "nwflower/dsh-chat-import": {
+      "full_name": "Nwflower/dsh-chat-import",
+      "stars": 348,
+      "pushed_at": "2026-12-09T16:00:10Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Nwflower/dsh-chat-import"
+    },
+    "whyihaveyou/dsh-suite": {
+      "full_name": "whyihaveyou/dsh-suite",
+      "stars": 71,
+      "pushed_at": "2026-12-19T14:13:19Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/whyihaveyou/dsh-suite"
+    },
+    "chinesezjc/dsh-interconnect": {
+      "full_name": "Chinesezjc/dsh-interconnect",
+      "stars": 44,
+      "pushed_at": "2026-12-16T10:08:01Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Chinesezjc/dsh-interconnect"
+    },
+    "anionex/dsh-turn-rewind": {
+      "full_name": "Anionex/dsh-turn-rewind",
+      "stars": 161,
+      "pushed_at": "2026-12-19T14:55:45Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Anionex/dsh-turn-rewind"
+    },
+    "moeblack/dsh-message-edit": {
+      "full_name": "Moeblack/dsh-message-edit",
+      "stars": 57,
+      "pushed_at": "2026-08-16T11:33:37Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Moeblack/dsh-message-edit"
+    },
+    "limbo947/dsh-recall-plugin": {
+      "full_name": "limbo947/dsh-recall-plugin",
+      "stars": 57,
+      "pushed_at": "2026-12-18T10:58:18Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/limbo947/dsh-recall-plugin"
+    },
+    "omdsh-dev/dsh-data-agent": {
+      "full_name": "omdsh-dev/dsh-data-agent",
+      "stars": 145,
+      "pushed_at": "2026-11-01T04:18:28Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/omdsh-dev/dsh-data-agent"
+    },
+    "yikart/aitoearn": {
+      "full_name": "yikart/AiToEarn",
+      "stars": 30459,
+      "pushed_at": "2026-12-18T06:05:24Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/yikart/AiToEarn"
+    },
+    "superdesigndev/treg": {
+      "full_name": "superdesigndev/treg",
+      "stars": 11110,
+      "pushed_at": "2026-12-19T13:59:57Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/superdesigndev/treg"
+    },
+    "taxueseek/argo": {
+      "full_name": "taxueseek/argo",
+      "stars": 295,
+      "pushed_at": "2026-12-19T14:25:55Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/taxueseek/argo"
+    },
+    "zhaoolee/notes": {
+      "full_name": "zhaoolee/notes",
+      "stars": 360,
+      "pushed_at": "2026-12-07T08:38:31Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/zhaoolee/notes"
+    },
+    "anionex/dsh-computer-use": {
+      "full_name": "Anionex/dsh-computer-use",
+      "stars": 120,
+      "pushed_at": "2026-12-19T15:08:08Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Anionex/dsh-computer-use"
+    },
+    "xiehuan123/dsh-deepread": {
+      "full_name": "xiehuan123/dsh-deepread",
+      "stars": 75,
+      "pushed_at": "2026-09-11T13:13:19Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/xiehuan123/dsh-deepread"
+    },
+    "t-auto/dsh-ops": {
+      "full_name": "T-Auto/dsh-ops",
+      "stars": 6456,
+      "pushed_at": "2026-12-19T04:33:04Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/T-Auto/dsh-ops"
+    },
+    "noob-stupid/dsh-plugin-gating-hub": {
+      "full_name": "Noob-stupid/dsh-plugin-gating-hub",
+      "stars": 139,
+      "pushed_at": "2026-12-19T09:03:24Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Noob-stupid/dsh-plugin-gating-hub"
+    },
+    "dsh-market/dsh-market": {
+      "full_name": "dsh-market/dsh-market",
+      "stars": 15093,
+      "pushed_at": "2026-12-19T03:08:32Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/dsh-market/dsh-market"
+    },
+    "omdsh-dev/dsh-better-sidebar": {
+      "full_name": "omdsh-dev/DSH-better-sidebar",
+      "stars": 5526,
+      "pushed_at": "2026-12-19T13:59:46Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/omdsh-dev/DSH-better-sidebar"
+    },
+    "fsmargoo/dsh-at-file": {
+      "full_name": "FSMargoo/dsh-at-file",
+      "stars": 580,
+      "pushed_at": "2026-09-01T01:00:35Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/FSMargoo/dsh-at-file"
+    },
+    "zseven-w/dsh-openpencil": {
+      "full_name": "ZSeven-W/dsh-openpencil",
+      "stars": 273,
+      "pushed_at": "2026-12-18T19:33:15Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/ZSeven-W/dsh-openpencil"
+    },
+    "omdsh-dev/dsh-annotation": {
+      "full_name": "omdsh-dev/dsh-annotation",
+      "stars": 175,
+      "pushed_at": "2026-11-03T02:22:17Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/omdsh-dev/dsh-annotation"
+    },
+    "hsiangnianian/dsh-auto-continue": {
+      "full_name": "HsiangNianian/dsh-auto-continue",
+      "stars": 225,
+      "pushed_at": "2026-12-18T05:14:48Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/HsiangNianian/dsh-auto-continue"
+    },
+    "laplace-bit/dsh-smooth-stream": {
+      "full_name": "Laplace-bit/dsh-smooth-stream",
+      "stars": 109,
+      "pushed_at": "2026-11-09T02:14:15Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Laplace-bit/dsh-smooth-stream"
+    },
+    "bowenliang123/dsh-context": {
+      "full_name": "bowenliang123/dsh-context",
+      "stars": 5660,
+      "pushed_at": "2026-12-19T06:23:14Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/bowenliang123/dsh-context"
+    },
+    "omdsh-dev/dsh-genui": {
+      "full_name": "omdsh-dev/dsh-genui",
+      "stars": 1172,
+      "pushed_at": "2026-12-19T06:34:17Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/omdsh-dev/dsh-genui"
+    },
+    "nagi-ovo/dsh-visualize": {
+      "full_name": "Nagi-ovo/dsh-visualize",
+      "stars": 360,
+      "pushed_at": "2026-12-11T14:58:46Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Nagi-ovo/dsh-visualize"
+    },
+    "ccch1mneyyy/dsh-tui": {
+      "full_name": "ccch1mneyyy/dsh-TUI",
+      "stars": 9213,
+      "pushed_at": "2026-12-19T14:51:42Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/ccch1mneyyy/dsh-TUI"
+    },
+    "huiliyi37/dsh-tianshu-tui": {
+      "full_name": "Primordial-Order/dsh-tianshu-tui",
+      "stars": 324,
+      "pushed_at": "2026-11-22T08:26:27Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Primordial-Order/dsh-tianshu-tui"
+    },
+    "ecnu/eduwork": {
+      "full_name": "ECNU/EduWork",
+      "stars": 502,
+      "pushed_at": "2026-12-19T15:13:06Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/ECNU/EduWork"
+    },
+    "omnimux-ai/omnimux-client": {
+      "full_name": "omnimux-ai/omnimux-client",
+      "stars": 183,
+      "pushed_at": "2026-12-19T12:44:44Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/omnimux-ai/omnimux-client"
+    },
+    "q00/ouroboros": {
+      "full_name": "Q00/ouroboros",
+      "stars": 6450,
+      "pushed_at": "2026-12-18T08:14:42Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Q00/ouroboros"
+    },
+    "tong-io/tongflow": {
+      "full_name": "tong-io/tongflow",
+      "stars": 976,
+      "pushed_at": "2026-12-17T06:40:37Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/tong-io/tongflow"
+    },
+    "orziz/odai": {
+      "full_name": "orziz/odai",
+      "stars": 131,
+      "pushed_at": "2026-12-15T10:00:35Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/orziz/odai"
+    },
+    "nanmicoder/dsh-agent-teams": {
+      "full_name": "NanmiCoder/dsh-agent-teams",
+      "stars": 3390,
+      "pushed_at": "2026-12-13T18:41:35Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/NanmiCoder/dsh-agent-teams"
+    },
+    "shengsheng90/dsh-taskboard": {
+      "full_name": "shengsheng90/DSH-taskboard",
+      "stars": 301,
+      "pushed_at": "2026-11-02T01:50:15Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/shengsheng90/DSH-taskboard"
+    },
+    "omdsh-dev/dsh_workflow": {
+      "full_name": "omdsh-dev/dsh_workflow",
+      "stars": 160,
+      "pushed_at": "2026-11-22T02:39:37Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/omdsh-dev/dsh_workflow"
+    },
+    "toolclub/dsh-agent-team-gui": {
+      "full_name": "toolclub/dsh-agent-team-gui",
+      "stars": 265,
+      "pushed_at": "2026-11-01T06:26:39Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/toolclub/dsh-agent-team-gui"
+    },
+    "ethanyoq/ai-novel-writer": {
+      "full_name": "EthanYoQ/Pagekin",
+      "stars": 3418,
+      "pushed_at": "2026-12-19T14:59:20Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/EthanYoQ/Pagekin"
+    },
+    "tt-a1i/archify": {
+      "full_name": "tt-a1i/archify",
+      "stars": 112295,
+      "pushed_at": "2026-12-19T15:14:59Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/tt-a1i/archify"
+    },
+    "zhu1090093659/dsh-web-ui": {
+      "full_name": "zhu1090093659/dsh-web",
+      "stars": 10862,
+      "pushed_at": "2026-12-19T14:24:52Z",
+      "archived": false,
+      "default_branch": "dev",
+      "html_url": "https://github.com/zhu1090093659/dsh-web"
+    },
+    "strukto-ai/mirage": {
+      "full_name": "strukto-ai/mirage",
+      "stars": 4062,
+      "pushed_at": "2026-12-19T12:12:02Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/strukto-ai/mirage"
+    },
+    "liustack/modlens": {
+      "full_name": "liustack/modlens",
+      "stars": 5200,
+      "pushed_at": "2026-12-08T10:03:11Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/liustack/modlens"
+    },
+    "small-tailqwq/dsh-deep-whale": {
+      "full_name": "Small-tailqwq/dsh-deep-whale",
+      "stars": 3210,
+      "pushed_at": "2026-12-17T11:56:54Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Small-tailqwq/dsh-deep-whale"
+    },
+    "liguobao/ds-harness-remote": {
+      "full_name": "liguobao/ds-harness-remote",
+      "stars": 4883,
+      "pushed_at": "2026-12-19T15:01:07Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/liguobao/ds-harness-remote"
+    },
+    "openpetshq/openpets": {
+      "full_name": "OpenPetsHQ/openpets",
+      "stars": 1463,
+      "pushed_at": "2026-12-19T10:00:28Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/OpenPetsHQ/openpets"
+    },
+    "ganyuanran/aegis": {
+      "full_name": "GanyuanRan/Aegis",
+      "stars": 1464,
+      "pushed_at": "2026-12-17T02:09:34Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/GanyuanRan/Aegis"
+    },
+    "toby-bridges/api-relay-audit": {
+      "full_name": "toby-bridges/api-relay-audit",
+      "stars": 943,
+      "pushed_at": "2026-12-18T20:15:23Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/toby-bridges/api-relay-audit"
+    },
+    "ysr666/dsh-vision-router": {
+      "full_name": "ysr666/dsh-vision-router",
+      "stars": 1330,
+      "pushed_at": "2026-12-19T14:52:14Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/ysr666/dsh-vision-router"
+    },
+    "anionex/dsh-vision-toolkit": {
+      "full_name": "Anionex/dsh-vision-toolkit",
+      "stars": 959,
+      "pushed_at": "2026-12-19T15:14:04Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Anionex/dsh-vision-toolkit"
+    },
+    "nagi-ovo/dsh-ads": {
+      "full_name": "Nagi-ovo/dsh-ads",
+      "stars": 755,
+      "pushed_at": "2026-12-11T14:58:44Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Nagi-ovo/dsh-ads"
+    },
+    "superdesigndev/superdesign-skill": {
+      "full_name": "superdesigndev/superdesign-skill",
+      "stars": 1178,
+      "pushed_at": "2026-08-21T05:23:23Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/superdesigndev/superdesign-skill"
+    },
+    "linhay/harmony-next.skills": {
+      "full_name": "linhay/harmony-next.skills",
+      "stars": 382,
+      "pushed_at": "2026-12-09T03:37:43Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/linhay/harmony-next.skills"
+    },
+    "hust-open-atom-club/oh-dsh": {
+      "full_name": "hust-open-atom-club/oh-dsh",
+      "stars": 324,
+      "pushed_at": "2026-09-12T13:58:15Z",
+      "archived": true,
+      "default_branch": "main",
+      "html_url": "https://github.com/hust-open-atom-club/oh-dsh"
+    },
+    "vlln/whale-girl": {
+      "full_name": "vlln/whale-girl",
+      "stars": 423,
+      "pushed_at": "2026-10-30T13:15:27Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/vlln/whale-girl"
+    },
+    "shaobeichen/dsh-pocket": {
+      "full_name": "shaobeichen/dsh-pocket",
+      "stars": 3370,
+      "pushed_at": "2026-12-16T08:40:44Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/shaobeichen/dsh-pocket"
+    },
+    "d-dev0101/open-sea-skin": {
+      "full_name": "d-dev0101/open-sea-skin",
+      "stars": 403,
+      "pushed_at": "2026-12-19T10:07:35Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/d-dev0101/open-sea-skin"
+    },
+    "pc2005-cloud/dsh-pet": {
+      "full_name": "PC2005-cloud/dsh-pet",
+      "stars": 7322,
+      "pushed_at": "2026-12-12T04:45:15Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/PC2005-cloud/dsh-pet"
+    },
+    "liustack/modsearch": {
+      "full_name": "liustack/modsearch",
+      "stars": 1116,
+      "pushed_at": "2026-11-25T19:12:24Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/liustack/modsearch"
+    },
+    "ningbainb/deepseek-harness-desktop": {
+      "full_name": "ningbainb/deepseek-harness-desktop",
+      "stars": 1003,
+      "pushed_at": "2026-12-19T00:36:18Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/ningbainb/deepseek-harness-desktop"
+    },
+    "bradegithub/dsh-plugins-marketplace": {
+      "full_name": "bradeGithub/DSH-Plugins-Marketplace",
+      "stars": 210,
+      "pushed_at": "2026-12-19T14:16:46Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/bradeGithub/DSH-Plugins-Marketplace"
+    },
+    "kingofsoysauce/dsh-liang-skin": {
+      "full_name": "kingOfSoySauce/dsh-liang-skin",
+      "stars": 431,
+      "pushed_at": "2026-12-07T09:49:08Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/kingOfSoySauce/dsh-liang-skin"
+    },
+    "zh667/tokenledger": {
+      "full_name": "zh667/TokenLedger",
+      "stars": 205,
+      "pushed_at": "2026-09-15T06:42:08Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/zh667/TokenLedger"
+    },
+    "han-1413141/dsh-cost-meter": {
+      "full_name": "Han-1413141/dsh-cost-meter",
+      "stars": 862,
+      "pushed_at": "2026-12-17T12:44:00Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/Han-1413141/dsh-cost-meter"
+    },
+    "ggbond2424648901/deep-whale-day-night-theme": {
+      "full_name": "GGBond2424648901/deep-whale-day-night-theme",
+      "stars": 131,
+      "pushed_at": "2026-08-19T10:14:58Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/GGBond2424648901/deep-whale-day-night-theme"
+    },
+    "sanqi-normal/dsh-webui-market-plugin": {
+      "full_name": "Sanqi-normal/dsh-webui-market-plugin",
+      "stars": 105,
+      "pushed_at": "2026-08-22T05:36:20Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/Sanqi-normal/dsh-webui-market-plugin"
+    },
+    "lire1131/dsh-undo-savepoint": {
+      "full_name": "lire1131/dsh-undo-savepoint",
+      "stars": 214,
+      "pushed_at": "2026-12-19T05:14:22Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/lire1131/dsh-undo-savepoint"
+    },
+    "elysia395/dsh-wallpaper-engine": {
+      "full_name": "elysia395/dsh-wallpaper-engine",
+      "stars": 10220,
+      "pushed_at": "2026-12-19T15:07:45Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/elysia395/dsh-wallpaper-engine"
+    },
+    "ychris12138/dsh-usage-stats": {
+      "full_name": "Ychris12138/dsh-usage-stats",
+      "stars": 202,
+      "pushed_at": "2026-12-12T00:54:34Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Ychris12138/dsh-usage-stats"
+    },
+    "jayden-x-l/forkprobe": {
+      "full_name": "Jayden-X-L/forkprobe",
+      "stars": 75,
+      "pushed_at": "2026-11-14T16:01:35Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Jayden-X-L/forkprobe"
+    },
+    "vladimir-human/ru-marketplace-mcp": {
+      "full_name": "Vladimir-Human/ru-marketplace-mcp",
+      "stars": 245,
+      "pushed_at": "2026-12-16T06:24:16Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Vladimir-Human/ru-marketplace-mcp"
+    },
+    "mars-sea/dsh-commandcode-provider": {
+      "full_name": "Mars-Sea/dsh-commandcode-provider",
+      "stars": 522,
+      "pushed_at": "2026-12-18T02:33:32Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Mars-Sea/dsh-commandcode-provider"
+    },
+    "omdsh-dev/dsh-notification": {
+      "full_name": "omdsh-dev/dsh-notification",
+      "stars": 96,
+      "pushed_at": "2026-09-01T01:00:44Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/omdsh-dev/dsh-notification"
+    },
+    "awesome-dsh-plugin/dsh-find-plugin": {
+      "full_name": "awesome-dsh-plugin/dsh-find-plugin",
+      "stars": 247,
+      "pushed_at": "2026-09-25T14:58:33Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/awesome-dsh-plugin/dsh-find-plugin"
+    },
+    "titanwings/dsh-automation": {
+      "full_name": "titanwings/dsh-automation",
+      "stars": 103,
+      "pushed_at": "2026-09-08T12:09:08Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/titanwings/dsh-automation"
+    },
+    "heartleo/hn-cli": {
+      "full_name": "heartleo/hn-cli",
+      "stars": 55,
+      "pushed_at": "2026-08-27T04:39:46Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/heartleo/hn-cli"
+    },
+    "omdsh-dev/dsh-open-in-vscode": {
+      "full_name": "omdsh-dev/dsh-open-in-vscode",
+      "stars": 53,
+      "pushed_at": "2026-08-16T05:24:58Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/omdsh-dev/dsh-open-in-vscode"
+    },
+    "awu12277/dsh-stock-watch": {
+      "full_name": "Awu12277/dsh-stock-watch",
+      "stars": 88,
+      "pushed_at": "2026-09-07T09:44:49Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Awu12277/dsh-stock-watch"
+    },
+    "btspoony/mstar-harness": {
+      "full_name": "btspoony/mstar-harness",
+      "stars": 74,
+      "pushed_at": "2026-12-19T14:24:50Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/btspoony/mstar-harness"
+    },
+    "multica-ai/dsh-multica-runtime": {
+      "full_name": "multica-ai/dsh-multica-runtime",
+      "stars": 94,
+      "pushed_at": "2026-12-09T01:31:26Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/multica-ai/dsh-multica-runtime"
+    },
+    "whiteguo233/dsh-openbiliclaw": {
+      "full_name": "whiteguo233/dsh-openbiliclaw",
+      "stars": 79,
+      "pushed_at": "2026-11-02T14:21:54Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/whiteguo233/dsh-openbiliclaw"
+    },
+    "feibi-mochi/deepseek-harness-control-center": {
+      "full_name": "feibi-mochi/deepseek-harness-control-center",
+      "stars": 76,
+      "pushed_at": "2026-09-09T03:04:50Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/feibi-mochi/deepseek-harness-control-center"
+    },
+    "thewolfwalker/dsh-notifier": {
+      "full_name": "THEWOLFWALKER/dsh-notifier",
+      "stars": 63,
+      "pushed_at": "2026-10-31T10:10:16Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/THEWOLFWALKER/dsh-notifier"
+    },
+    "openma-ai/deepseek-harness-tui": {
+      "full_name": "openma-ai/Martty",
+      "stars": 88,
+      "pushed_at": "2026-11-18T03:35:33Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/openma-ai/Martty"
+    },
+    "micromilo/upstream-radar": {
+      "full_name": "MicroMilo/upstream-radar",
+      "stars": 10,
+      "pushed_at": "2026-11-06T08:54:28Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/MicroMilo/upstream-radar"
+    },
+    "plutokeating/dsh-lark-bot": {
+      "full_name": "PlutoKeating/dsh-lark-bot",
+      "stars": 45,
+      "pushed_at": "2026-08-25T15:57:37Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/PlutoKeating/dsh-lark-bot"
+    },
+    "sjh9714/dsh-win32": {
+      "full_name": "sjh9714/dsh-win32",
+      "stars": 178,
+      "pushed_at": "2026-12-13T18:12:14Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/sjh9714/dsh-win32"
+    },
+    "saya-ch/dsh-mobile": {
+      "full_name": "saya-ch/dsh-mobile",
+      "stars": 1126,
+      "pushed_at": "2026-12-19T13:41:07Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/saya-ch/dsh-mobile"
+    },
+    "fuzzysoul/dsh-free-vision": {
+      "full_name": "FuzzySoul/dsh-free-vision",
+      "stars": 8,
+      "pushed_at": "2026-08-19T14:55:17Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/FuzzySoul/dsh-free-vision"
+    },
+    "xiajiajun516/dsh-config-manager": {
+      "full_name": "xiajiajun516/dsh-config-manager",
+      "stars": 453,
+      "pushed_at": "2026-12-19T09:06:04Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/xiajiajun516/dsh-config-manager"
+    },
+    "xmutfyh/dsh-plugin-writing-guard": {
+      "full_name": "xmutfyh/dsh-plugin-writing-guard",
+      "stars": 51,
+      "pushed_at": "2026-10-05T06:24:25Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/xmutfyh/dsh-plugin-writing-guard"
+    },
+    "michengai/dsh-skills-manager": {
+      "full_name": "MichengAI/dsh-skills-manager",
+      "stars": 689,
+      "pushed_at": "2026-12-19T01:04:19Z",
+      "archived": false,
+      "default_branch": "master",
+      "html_url": "https://github.com/MichengAI/dsh-skills-manager"
+    },
+    "chenproton/dsh-history": {
+      "full_name": "chenproton/dsh-history",
+      "stars": 14,
+      "pushed_at": "2026-09-20T03:55:45Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/chenproton/dsh-history"
+    },
+    "relistencode/dsh-extension-hub": {
+      "full_name": "Relistencode/dsh-extension-hub",
+      "stars": 8,
+      "pushed_at": "2026-08-21T11:47:18Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Relistencode/dsh-extension-hub"
+    },
+    "trench-xinxin/dsh-tool-lens": {
+      "full_name": "trench-xinxin/dsh-tool-lens",
+      "stars": 4,
+      "pushed_at": "2026-12-18T04:02:07Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/trench-xinxin/dsh-tool-lens"
+    },
+    "openma-ai/deepseek-harness-acp": {
+      "full_name": "openma-ai/deepseek-harness-acp",
+      "stars": 79,
+      "pushed_at": "2026-12-18T12:43:21Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/openma-ai/deepseek-harness-acp"
+    },
+    "1e0zj/dsh-plugin-mall": {
+      "full_name": "1e0zj/dsh-plugin-mall",
+      "stars": 6,
+      "pushed_at": "2026-08-27T15:53:03Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/1e0zj/dsh-plugin-mall"
+    },
+    "michengai/dsh-agency-agents": {
+      "full_name": "MichengAI/dsh-agency-agents",
+      "stars": 316,
+      "pushed_at": "2026-12-19T12:20:25Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/MichengAI/dsh-agency-agents"
+    },
+    "airmetro/dsh-update-checker": {
+      "full_name": "Airmetro/dsh-update-checker",
+      "stars": 25,
+      "pushed_at": "2026-12-08T01:39:53Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Airmetro/dsh-update-checker"
+    },
+    "nonamelego/dsh-catppuccin-theme": {
+      "full_name": "NoNameLeGo/dsh-catppuccin-theme",
+      "stars": 90,
+      "pushed_at": "2026-12-17T06:22:39Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/NoNameLeGo/dsh-catppuccin-theme"
+    },
+    "blank-not-black/dsh-remote": {
+      "full_name": "Blank-not-black/dsh-Remote",
+      "stars": 95,
+      "pushed_at": "2026-12-16T01:48:09Z",
+      "archived": false,
+      "default_branch": "main",
+      "html_url": "https://github.com/Blank-not-black/dsh-Remote"
+    }
+  },
+  "packages": {
+    "@wxg-prc-cpg/browser-skill-dsh-plugin": {
+      "downloads": 50792,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-free-search": {
+      "downloads": 187598,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@a9i5k4/dsh-auto-memory": {
+      "downloads": 15024,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@vectorize-io/hindsight-coding-agents": {
+      "downloads": 106405,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@openviking/dsh-memory-plugin": {
+      "downloads": 43981,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "misakanet": {
+      "downloads": 7140,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-mnemon": {
+      "downloads": 169218,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-memento": {
+      "downloads": 8470,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-engramory": {
+      "downloads": 6470,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@ebony-vinyl/dsh-our-free-model": {
+      "downloads": 55738,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-connect-workbuddy": {
+      "downloads": 190344,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@ljwei-stak/dsh-model-route-bot": {
+      "downloads": 8790,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "ds-bot": {
+      "downloads": 95103,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-world": {
+      "downloads": 25859,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-roost": {
+      "downloads": 11984,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-botgroup": {
+      "downloads": 3336,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@xmanrui/dsh-im": {
+      "downloads": 113516,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@tencent-connect/dsh-qqbot": {
+      "downloads": 32025,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-superagent-trace": {
+      "downloads": 787,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@dsh-bridge/plugin-superagent-source": {
+      "downloads": 429,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-session-superagent": {
+      "downloads": 36514,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@nelsonlongxiang/dsh-open-a2a-net": {
+      "downloads": 9832,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-superagent-desktop": {
+      "downloads": 1138,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "billion-context": {
+      "downloads": 3076174,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-chat-import": {
+      "downloads": 18806,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@dsh-suite/plugin-session-export": {
+      "downloads": 202,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-interconnect": {
+      "downloads": 1422,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@anionex/dsh-turn-rewind": {
+      "downloads": 7442,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-message-edit": {
+      "downloads": 1715,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-recall-plugin": {
+      "downloads": 5680,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@yejiming/dsh-data-agent": {
+      "downloads": 2613,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@taxueseek/argo-dsh": {
+      "downloads": 7031,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@zhaoolee/dsh-notes": {
+      "downloads": 779,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@anionex/dsh-computer-use": {
+      "downloads": 4591,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-deepread": {
+      "downloads": 2222,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-ops": {
+      "downloads": 152503,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@noob-stupid/dsh-plugin-console": {
+      "downloads": 21968,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dshmarket": {
+      "downloads": 1171321,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-better-sidebar": {
+      "downloads": 331403,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-at-file": {
+      "downloads": 15341,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@zseven-w/dsh-openpencil": {
+      "downloads": 3415,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@changfenhuang/dsh-annotation": {
+      "downloads": 13509,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-client-auto-continue": {
+      "downloads": 15082,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-smooth-stream": {
+      "downloads": 2945,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-context": {
+      "downloads": 545197,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@changfenhuang/dsh-genui": {
+      "downloads": 60443,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@deepseek-harness-tui/dsh-tui": {
+      "downloads": 72412,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@huiliyi37/dsh-tianshu-tui": {
+      "downloads": 3090,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-tongflow": {
+      "downloads": 2514,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "odai-dsh-plugin": {
+      "downloads": 3003,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@nanmicoder/dsh-agent-teams": {
+      "downloads": 72237,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@shengsheng/dsh-taskboard": {
+      "downloads": 1302,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "@ethanyoq/dsh-ai-novel-writer": {
+      "downloads": 1436,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "ds-harness-remote": {
+      "downloads": 154642,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "aegis": {
+      "downloads": 151,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-plugin-marketplace": {
+      "downloads": 5179,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    },
+    "dsh-stock-watch": {
+      "downloads": 1048,
+      "start": "2026-11-19",
+      "end": "2026-12-18"
+    }
+  },
+  "repo_packages": {
+    "tencent/browserskill": "@wxg-prc-cpg/browser-skill-dsh-plugin",
+    "dddmuc/dsh-free-search": "dsh-free-search",
+    "aik358/dsh-auto-memory": "@a9i5k4/dsh-auto-memory",
+    "vectorize-io/hindsight": "@vectorize-io/hindsight-coding-agents",
+    "volcengine/openviking": "@openviking/dsh-memory-plugin",
+    "ikalus1988/misakanet": "misakanet",
+    "text2future/flowix": "dsh-flowix-memory",
+    "omdsh-dev/dsh-mnemon": "dsh-mnemon",
+    "perrylink/dsh-memento": "dsh-memento",
+    "tinqiao-oss/engramory": "dsh-engramory",
+    "ebony-vinyl/dsh-our-free-model": "@ebony-vinyl/dsh-our-free-model",
+    "dingminhua/dsh-connect-workbuddy": "dsh-connect-workbuddy",
+    "alice-marx/dsh-model-router": "@ljwei-stak/dsh-model-route-bot",
+    "fei-craft/ds-bot": "ds-bot",
+    "chenkezhen480/dsh-world": "dsh-world",
+    "roost-qq/dsh-roost": "dsh-roost",
+    "mj-cjm/dsh-bot": "dsh-botgroup",
+    "xmanrui/dsh-im": "@xmanrui/dsh-im",
+    "tencent-connect/dsh-qqbot": "@tencent-connect/dsh-qqbot",
+    "luckyxiang6688/dsh-superagent-trace": "dsh-superagent-trace",
+    "itc-cloud-soft/biz-ai": "@dsh-bridge/plugin-superagent-source",
+    "mycf711/dsh-session-superagent": "dsh-session-superagent",
+    "nelsonlongxiang/dsh-open-a2a-net": "@nelsonlongxiang/dsh-open-a2a-net",
+    "jinghuaihuaxiang-star/dsh-superagent-desktop": "dsh-superagent-desktop",
+    "ranxianglei/billion-context": "billion-context",
+    "nwflower/dsh-chat-import": "dsh-chat-import",
+    "whyihaveyou/dsh-suite": "@dsh-suite/plugin-session-export",
+    "chinesezjc/dsh-interconnect": "dsh-interconnect",
+    "anionex/dsh-turn-rewind": "@anionex/dsh-turn-rewind",
+    "moeblack/dsh-message-edit": "dsh-message-edit",
+    "limbo947/dsh-recall-plugin": "dsh-recall-plugin",
+    "omdsh-dev/dsh-data-agent": "@yejiming/dsh-data-agent",
+    "yikart/aitoearn": "dsh-plugin-aitoearn",
+    "superdesigndev/treg": "treg-dsh",
+    "taxueseek/argo": "@taxueseek/argo-dsh",
+    "zhaoolee/notes": "@zhaoolee/dsh-notes",
+    "anionex/dsh-computer-use": "@anionex/dsh-computer-use",
+    "xiehuan123/dsh-deepread": "dsh-deepread",
+    "t-auto/dsh-ops": "dsh-ops",
+    "noob-stupid/dsh-plugin-gating-hub": "@noob-stupid/dsh-plugin-console",
+    "dsh-market/dsh-market": "dshmarket",
+    "omdsh-dev/dsh-better-sidebar": "dsh-better-sidebar",
+    "fsmargoo/dsh-at-file": "dsh-at-file",
+    "zseven-w/dsh-openpencil": "@zseven-w/dsh-openpencil",
+    "omdsh-dev/dsh-annotation": "@changfenhuang/dsh-annotation",
+    "hsiangnianian/dsh-auto-continue": "dsh-client-auto-continue",
+    "laplace-bit/dsh-smooth-stream": "dsh-smooth-stream",
+    "bowenliang123/dsh-context": "dsh-context",
+    "omdsh-dev/dsh-genui": "@changfenhuang/dsh-genui",
+    "nagi-ovo/dsh-visualize": "@dsh-external/dsh-visualize",
+    "ccch1mneyyy/dsh-tui": "@deepseek-harness-tui/dsh-tui",
+    "huiliyi37/dsh-tianshu-tui": "@huiliyi37/dsh-tianshu-tui",
+    "q00/ouroboros": "dsh-ouroboros",
+    "tong-io/tongflow": "dsh-tongflow",
+    "orziz/odai": "odai-dsh-plugin",
+    "nanmicoder/dsh-agent-teams": "@nanmicoder/dsh-agent-teams",
+    "shengsheng90/dsh-taskboard": "@shengsheng/dsh-taskboard",
+    "omdsh-dev/dsh_workflow": "@dsh-external/workflow",
+    "toolclub/dsh-agent-team-gui": "dsh-agent-team-gui",
+    "ethanyoq/ai-novel-writer": "@ethanyoq/dsh-ai-novel-writer",
+    "small-tailqwq/dsh-deep-whale": "@dsh-external/dsh-client-ui-skin-maid-atelier",
+    "liguobao/ds-harness-remote": "ds-harness-remote",
+    "ganyuanran/aegis": "aegis",
+    "nagi-ovo/dsh-ads": "@dsh-external/dsh-ads",
+    "hust-open-atom-club/oh-dsh": "@oh-dsh/desktop",
+    "bradegithub/dsh-plugins-marketplace": "dsh-plugin-marketplace",
+    "ggbond2424648901/deep-whale-day-night-theme": "@dsh-external/dsh-client-ui-skin-deep-whale-day-night",
+    "jayden-x-l/forkprobe": "forkprobe-dsh",
+    "vladimir-human/ru-marketplace-mcp": "ru-marketplace-mcp-dsh",
+    "awu12277/dsh-stock-watch": "dsh-stock-watch",
+    "multica-ai/dsh-multica-runtime": "@multica-ai/dsh-runtime"
+  },
+  "coverage": {
+    "repos": "136/137",
+    "packages": "57/71",
+    "unpublished": [
+      "dsh-flowix-memory",
+      "dsh-plugin-aitoearn",
+      "treg-dsh",
+      "@dsh-external/dsh-visualize",
+      "dsh-ouroboros",
+      "@dsh-external/workflow",
+      "dsh-agent-team-gui",
+      "@dsh-external/dsh-client-ui-skin-maid-atelier",
+      "@dsh-external/dsh-ads",
+      "@oh-dsh/desktop",
+      "@dsh-external/dsh-client-ui-skin-deep-whale-day-night",
+      "forkprobe-dsh",
+      "@multica-ai/dsh-runtime"
+    ],
+    "errors": [
+      {
+        "kind": "repo",
+        "id": "revolutionla/dsh-dream-skin",
+        "error": "gh: Not Found (HTTP 404)"
+      },
+      {
+        "kind": "npm",
+        "id": "ru-marketplace-mcp-dsh",
+        "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      }
+    ]
+  }
+}

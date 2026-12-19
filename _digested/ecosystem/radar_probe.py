@@ -336,7 +336,15 @@ def main(argv=None):
     ap.add_argument("--star-threshold", type=int, default=30,
                     help="Tier 3 补查 npm 的最低星标门槛(默认 30)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--allow-backdate", action="store_true",
+                    help="允许 --asof 早于当前 UTC 日期(默认禁止)")
     args = ap.parse_args(argv)
+
+    try:
+        live_probe.validate_asof_not_backdated(args.asof, allow_backdate=args.allow_backdate)
+    except ValueError as exc:
+        print(f"✗ {exc}", file=sys.stderr)
+        return 2
 
     if bool(args.delta) == bool(args.full):
         ap.error("请二选一指定 --delta <old> <new> 或 --full")

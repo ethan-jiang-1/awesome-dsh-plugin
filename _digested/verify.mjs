@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // `_digested/` 与 `_faq_on_digested/` 自校验：严格 UTF-8、LF 换行与单个结尾换行、
-// Markdown 相对链接与锚点存在性。
+// Markdown 相对链接与锚点（含同文件 #锚点）、卡片 frontmatter / 八段 / 读者优先三节、
+// `_data/{cards,summary}.json` 完整同步与时间一致性、子分类 README 全卡覆盖、
+// SVG 证据级一致性，以及未说明 `no-live-repo` 拦截。
 // `_leverage/` 有自己独立的校验器（`node _leverage/verify.mjs`），本文件不覆盖它。
 // 用法：node _digested/verify.mjs   （在仓库根执行）
 
@@ -39,13 +41,20 @@ function githubSlug(text) {
   return text
     .trim()
     .toLowerCase()
-    .replace(/[\p{P}\p{S}]/gu, '') // 去标点/符号（保留文字、数字、空格、连字符）
+    .replace(/[^\p{L}\p{N}\s-]/gu, '') // 保留文字、数字、空格与连字符（匹配 GitHub slug）
+    .replace(/ /g, '-');
+}
+
+function legacySlug(text) {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/[\p{P}\p{S}]/gu, '')
     .replace(/ /g, '-');
 }
 
 for (const rel of mdFiles) {
   const raw = readFileSync(join(repoRoot, rel));
-  // 严格 UTF-8
   let text;
   try {
     text = new TextDecoder('utf-8', { fatal: true }).decode(raw);
@@ -53,25 +62,22 @@ for (const rel of mdFiles) {
     fail(rel, null, '不是严格 UTF-8');
     continue;
   }
-  // LF 换行
-  const crLine = text.split('\n').findIndex((l, i) => l.endsWith('\r')) + 1;
+  const crLine = text.split('\n').findIndex((l) => l.endsWith('\r')) + 1;
   if (crLine > 0) fail(rel, crLine, '含 CR，应为 LF');
-  // 单个结尾换行
   if (!text.endsWith('\n')) fail(rel, null, '缺结尾换行');
   else if (text.endsWith('\n\n')) fail(rel, null, '结尾多余空行');
 
   const slugs = new Set();
   let inFence = false;
-  text.split('\n').forEach((line, i) => {
+  text.split('\n').forEach((line) => {
     if (/^(```|~~~)/.test(line.trim())) {
       inFence = !inFence;
       return;
     }
-    if (!inFence && /^#{1,6} /.test(line)) slugs.add(githubSlug(line.slice(line.indexOf(' ') + 1)));
-    if (!inFence) {
-      for (const m of line.matchAll(/\[[^\]]*\]\(([^)\s]+)(?: "[^"]*")?\)/g)) {
-        checkLink(rel, i + 1, m[1]);
-      }
+    if (!inFence && /^#{1,6} /.test(line)) {
+      const title = line.slice(line.indexOf(' ') + 1);
+      slugs.add(githubSlug(title));
+      slugs.add(legacySlug(title));
     }
   });
   headingsByFile.set(rel, slugs);
@@ -79,31 +85,53 @@ for (const rel of mdFiles) {
 }
 
 function checkLink(fromRel, line, target) {
-  if (/^(https?:|mailto:|#|$)/.test(target)) return; // 外链与页内锚点另行处理
+  if (/^(https?:|mailto:|$)/.test(target)) return;
   let pathPart = target;
   let anchor = '';
   const hash = target.indexOf('#');
   if (hash >= 0) {
-    anchor = target.slice(hash + 1);
+    anchor = decodeURIComponent(target.slice(hash + 1));
     pathPart = target.slice(0, hash);
   }
-  if (!pathPart) return; // 纯 # 锚点指向本文件
+  if (!pathPart) {
+    if (anchor) {
+      const slugs = headingsByFile.get(fromRel);
+      if (slugs && !slugs.has(anchor)) fail(fromRel, line, `页内锚点不存在：#${anchor}`);
+    }
+    return;
+  }
   const abs = resolve(dirname(join(repoRoot, fromRel)), decodeURIComponent(pathPart));
   if (!abs.startsWith(repoRoot)) return fail(fromRel, line, `链接逃出仓库：${target}`);
-  let fsPath = abs;
   try {
-    readFileSync(fsPath);
+    readFileSync(abs);
   } catch {
     return fail(fromRel, line, `链接目标不存在：${target}`);
   }
-  if (anchor && fsPath.endsWith('.md')) {
-    const key = fsPath.startsWith(repoRoot + '/') ? fsPath.slice(repoRoot.length + 1) : fsPath;
+  if (anchor && abs.endsWith('.md')) {
+    const key = abs.startsWith(repoRoot + '/') ? abs.slice(repoRoot.length + 1) : abs;
     const slugs = headingsByFile.get(key);
     if (slugs && !slugs.has(anchor)) fail(fromRel, line, `锚点不存在：${target}`);
   }
 }
 
-// ---------- 卡片契约：frontmatter / 八段 / 证据等级 ----------
+for (const rel of mdFiles) {
+  const text = textsByFile.get(rel);
+  if (!text) continue;
+  let inFence = false;
+  text.split('\n').forEach((line, i) => {
+    if (/^(```|~~~)/.test(line.trim())) {
+      inFence = !inFence;
+      return;
+    }
+    if (!inFence) {
+      for (const m of line.matchAll(/\[[^\]]*\]\(([^)\s]+)(?: "[^"]*")?\)/g)) {
+        checkLink(rel, i + 1, m[1]);
+      }
+    }
+  });
+}
+
+// ---------- 卡片契约：frontmatter / 八段 / 读者优先三节 / 证据等级 ----------
 const CARD_RE = /^_digested\/view_([^/]+)\/([^/]+)\/([0-9]{2}-[^/]+\.md)$/;
 const ALLOWED_STATUS = new Set(['active', 'watch', 'stale', 'deprecated', 'frozen', 'archived']);
 const REQUIRED_H2 = [
@@ -114,6 +142,7 @@ const WRITING_TOP3_H2 = [
   '它替谁解决什么问题', '适用面', '业务价值',
 ];
 const WRITING_ENFORCE_SINCE = '2026-11-25';
+const COMMIT_RE = /^[0-9a-f]{7,40}$/i;
 const cards = new Map(); // rel -> meta
 
 function parseFrontmatter(text) {
@@ -148,8 +177,11 @@ for (const rel of mdFiles) {
   if (meta.subcategory !== m[2]) fail(rel, 1, `subcategory=${meta.subcategory} 与路径 ${m[2]} 不一致`);
   if (!/^[^\s/]+\/[^\s/]+$/.test(meta.repo || '')) fail(rel, 1, `repo 非法：${meta.repo}`);
   if (!/^[1-3]$/.test(meta.evidence || '')) fail(rel, 1, `evidence 非法：${meta.evidence}`);
-  if (meta.evidence === '3' && !/^[0-9a-f]{7,40}$/i.test(meta.commit || '')) {
+  if (meta.evidence === '3' && !COMMIT_RE.test(meta.commit || '')) {
     fail(rel, 1, '★★★ 卡缺合法 commit');
+  }
+  if (meta.kind === 'card' && meta.evidence !== '3' && !COMMIT_RE.test(meta.commit || '')) {
+    fail(rel, 1, 'kind=card 且非 ★★★ 缺参考 commit（或改标 kind: reference）');
   }
   if (!ALLOWED_STATUS.has(meta.status)) fail(rel, 1, `status 非法：${meta.status}`);
   if (!/^20\d{2}-\d{2}-\d{2}$/.test(meta.asof || '')) fail(rel, 1, `asof 非法：${meta.asof}`);
@@ -171,7 +203,7 @@ for (const rel of mdFiles) {
   }
 }
 
-// ---------- `_data/cards.json` 与 `summary.json` 必须与 frontmatter 同步 ----------
+// ---------- `_data/cards.json` 与 `summary.json` 必须与 frontmatter 完整同步 ----------
 let dataCards = [];
 try {
   dataCards = JSON.parse(readFileSync(join(repoRoot, '_digested/_data/cards.json'), 'utf8'));
@@ -197,6 +229,18 @@ for (const data of dataCards) {
   if (!cards.has(`_digested/${data.path}`)) {
     fail('_digested/_data/cards.json', null, `多出非卡片：${data.path}`);
   }
+  if (Array.isArray(data.flags)) {
+    for (const fl of data.flags) {
+      if (fl.startsWith('future-pushed-at')) {
+        fail('_digested/_data/cards.json', null, `${data.path} 存在时间倒挂标记 ${fl}（快照 asof 早于 pushed_at）`);
+      }
+    }
+    if (data.flags.includes('no-live-repo')) {
+      if (!['archived', 'frozen'].includes(data.status)) {
+        fail(`_digested/${data.path}`, null, '缺实时快照(no-live-repo)且状态非 archived/frozen；请核实 404/更名并更新状态或重跑 live_probe.py');
+      }
+    }
+  }
 }
 
 try {
@@ -205,13 +249,30 @@ try {
     fail('_digested/_data/summary.json', null, `cards=${summary.cards} 与实际卡片数 ${cards.size} 不一致；跑 view_data.py`);
   }
   const actualByDomain = {};
+  const actualByStatus = {};
+  const actualByEvidence = {};
+  let maxAsof = '';
   for (const meta of cards.values()) {
     actualByDomain[meta.domain] = (actualByDomain[meta.domain] || 0) + 1;
+    actualByStatus[meta.status] = (actualByStatus[meta.status] || 0) + 1;
+    actualByEvidence[meta.evidence] = (actualByEvidence[meta.evidence] || 0) + 1;
+    if ((meta.asof || '') > maxAsof) maxAsof = meta.asof;
   }
-  for (const [d, n] of Object.entries(actualByDomain)) {
-    if ((summary.by_domain || {})[d] !== n) {
-      fail('_digested/_data/summary.json', null, `by_domain.${d}=${(summary.by_domain || {})[d]} 与实际 ${n} 不一致；跑 view_data.py`);
+  for (const [field, actual] of [
+    ['by_domain', actualByDomain],
+    ['by_status', actualByStatus],
+    ['by_evidence', actualByEvidence],
+  ]) {
+    const obj = summary[field] || {};
+    const keys = new Set([...Object.keys(obj), ...Object.keys(actual)]);
+    for (const k of keys) {
+      if (obj[k] !== actual[k]) {
+        fail('_digested/_data/summary.json', null, `${field}.${k}=${obj[k]} 与实际 ${actual[k]} 不一致；跑 view_data.py`);
+      }
     }
+  }
+  if (summary.asof_cards !== maxAsof) {
+    fail('_digested/_data/summary.json', null, `asof_cards=${summary.asof_cards} 与卡片最大 asof=${maxAsof} 不一致；跑 view_data.py`);
   }
 } catch (err) {
   fail('_digested/_data/summary.json', null, `读不到或不是 JSON：${err.message}`);
@@ -250,16 +311,29 @@ for (const domain of domains) {
   if (!rootIndexText.includes(`view_${domain}/`)) {
     fail('_digested/00-index.md', null, `领域册 view_${domain} 未登记到 _digested/00-index.md`);
   }
-}
 
-for (const data of dataCards) {
-  if (Array.isArray(data.flags) && data.flags.includes('no-live-repo')) {
-    warnings.push(`${data.path} 缺实时快照(no-live-repo)，建议重跑 live_probe.py && view_data.py`);
+  // 子分类 README 必须链接本子分类下的全部卡片
+  const domainDir = join(repoRoot, '_digested', `view_${domain}`);
+  for (const sub of readdirSync(domainDir, { withFileTypes: true })) {
+    if (!sub.isDirectory()) continue;
+    const subReadmeRel = `_digested/view_${domain}/${sub.name}/README.md`;
+    const subText = textsByFile.get(subReadmeRel);
+    if (!subText) {
+      fail(subReadmeRel, null, `子分类缺 README.md`);
+      continue;
+    }
+    const subCards = [...cards.keys()].filter((rel) =>
+      rel.startsWith(`_digested/view_${domain}/${sub.name}/`));
+    for (const cardRel of subCards) {
+      const fileName = cardRel.split('/').pop();
+      if (!subText.includes(fileName)) {
+        fail(subReadmeRel, null, `子分类 README 未链接成员卡：${fileName}`);
+      }
+    }
   }
 }
 
 // ---------- SVG 契约：每个卡必须上图谱，且证据级一致 ----------
-const domainMaps = new Map();
 for (const domain of domains) {
   const mapRel = `_digested/view_${domain}/plugin-map.svg`;
   let svg;
@@ -288,7 +362,6 @@ for (const domain of domains) {
     if (links.has(key)) fail(mapRel, null, `SVG 重复链接：${href}`);
     links.set(key, ev[0].length);
   }
-  domainMaps.set(domain, links);
   for (const [rel, meta] of cards) {
     if (!rel.startsWith(`_digested/view_${domain}/`)) continue;
     if (!links.has(rel)) {
@@ -302,15 +375,15 @@ for (const domain of domains) {
   }
 }
 
-// ---------- 领域册的“全部 ★★★”必须真的全 3 星 ----------
+// ---------- 领域册的“全部 ★★★ / 均为 ★★★”必须真的全 3 星 ----------
 for (const domain of domains) {
   const readme = `_digested/view_${domain}/README.md`;
   const text = textsByFile.get(readme) || '';
-  if (!text.includes('全部 ★★★')) continue;
+  if (!/(全部|均为)\s*★★★/.test(text)) continue;
   const weak = [...cards].filter(([rel, meta]) =>
     rel.startsWith(`_digested/view_${domain}/`) && meta.evidence !== '3');
   for (const [rel] of weak) {
-    fail(readme, null, `写了“全部 ★★★”，但 ${rel} 是 ★★ 参考卡`);
+    fail(readme, null, `写了“全部/均为 ★★★”，但 ${rel} 是非 ★★★ 卡`);
   }
 }
 

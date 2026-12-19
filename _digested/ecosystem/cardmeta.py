@@ -2,7 +2,12 @@
 """cardmeta.py:卡片 frontmatter 的迁移 / 抽取 / 校验辅助。
 
 frontmatter 是卡片元数据的单一源:
-  kind / domain / subcategory / repo / commit / evidence / status / asof
+  kind / domain / subcategory / repo / commit / evidence / status / asof (+ 可选 npm)
+
+校验规则与 `_digested/verify.mjs` 保持完全一致:
+  - 必填:kind / domain / subcategory / repo / evidence / status / asof
+  - evidence == 3(★★★)必须有合法 commit(7–40 位 hex)
+  - evidence == 2(★★)若为 kind: card 亦须提供参考 commit,或改标 kind: reference
 
 用法:
   python3 _digested/ecosystem/cardmeta.py --check     # 只报告缺失/不一致
@@ -27,6 +32,7 @@ STATUS_BY_PATH = {
 }
 REFERENCE = {"view_memory/host-backed/02-openviking.md"}
 ALLOWED_STATUS = {"active", "watch", "stale", "deprecated", "frozen", "archived"}
+COMMIT_RE = re.compile(r"^[0-9a-f]{7,40}$", re.I)
 
 
 def parse_frontmatter(text):
@@ -83,11 +89,8 @@ def infer(path):
     parts = rel.split("/")
     domain = parts[0].replace("view_", "", 1)
     subcategory = parts[1]
-    if rel in REFERENCE:
-        kind = "reference"
-    else:
-        kind = "card"
-    meta = {
+    kind = "reference" if rel in REFERENCE else "card"
+    return {
         "kind": kind,
         "domain": domain,
         "subcategory": subcategory,
@@ -97,17 +100,36 @@ def infer(path):
         "status": STATUS_BY_PATH.get(rel, "active"),
         "asof": asof,
     }
-    return meta
 
 
 def render(meta):
     order = ["kind", "domain", "subcategory", "repo", "commit",
              "evidence", "status", "asof"]
+    if meta.get("npm"):
+        order.append("npm")
     lines = ["---"]
     for key in order:
         lines.append(f"{key}: {meta.get(key, '')}")
     lines.append("---")
     return "\n".join(lines) + "\n\n"
+
+
+def validate_meta(rel, meta):
+    problems = []
+    for key in ("kind", "domain", "subcategory", "repo", "evidence", "status", "asof"):
+        if not meta.get(key):
+            problems.append(f"{rel}: 缺 {key}")
+    ev = str(meta.get("evidence", ""))
+    commit = str(meta.get("commit", ""))
+    if ev not in {"1", "2", "3"}:
+        problems.append(f"{rel}: evidence 非法 {ev!r}")
+    if ev == "3" and not COMMIT_RE.match(commit):
+        problems.append(f"{rel}: ★★★ 卡缺合法 commit")
+    if meta.get("kind") == "card" and ev != "3" and not COMMIT_RE.match(commit):
+        problems.append(f"{rel}: kind=card 且非 ★★★ 仍须标参考 commit(或改 kind=reference)")
+    if meta.get("status") not in ALLOWED_STATUS:
+        problems.append(f"{rel}: status 非法 {meta.get('status')!r}")
+    return problems
 
 
 def main():
@@ -123,13 +145,7 @@ def main():
         rel = p.relative_to(ROOT / "_digested").as_posix()
         meta = infer(p)
         rows.append({"path": rel, **meta})
-        for key in ("kind", "domain", "subcategory", "repo", "evidence", "status", "asof"):
-            if not meta.get(key):
-                problems.append(f"{rel}: 缺 {key}")
-        if meta.get("kind") == "card" and not meta.get("commit"):
-            problems.append(f"{rel}: ★★★ 卡缺 commit")
-        if meta.get("status") not in ALLOWED_STATUS:
-            problems.append(f"{rel}: status 非法 {meta.get('status')!r}")
+        problems.extend(validate_meta(rel, meta))
         if args.write and not p.read_text(encoding="utf-8").startswith("---\n"):
             p.write_text(render(meta) + p.read_text(encoding="utf-8"), encoding="utf-8")
             print(f"prefixed {rel}")

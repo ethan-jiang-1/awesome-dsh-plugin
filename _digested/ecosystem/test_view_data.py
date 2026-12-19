@@ -38,6 +38,12 @@ class ViewDataTest(unittest.TestCase):
         self.assertEqual(view_data.parse_ref_date("2026-11-27T08:00:00Z"), date(2026, 11, 27))
         self.assertIsNone(view_data.days_since("bad-date", ref_date=date(2026, 11, 27)))
 
+    def test_resolve_card_npm_respects_override_and_none(self):
+        repo_npm = {"foo/bar": "wrong-pkg"}
+        self.assertEqual(view_data.resolve_card_npm({"npm": "right-pkg"}, "foo/bar", repo_npm), "right-pkg")
+        self.assertIsNone(view_data.resolve_card_npm({"npm": "none"}, "foo/bar", repo_npm))
+        self.assertEqual(view_data.resolve_card_npm({}, "foo/bar", repo_npm), "wrong-pkg")
+
 
 if __name__ == "__main__":
     unittest.main()

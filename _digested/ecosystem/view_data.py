@@ -8,7 +8,7 @@
 
 用法:
   python3 _digested/ecosystem/view_data.py
-  python3 _digested/ecosystem/view_data.py --snap _digested/ecosystem/_snapshots/live-2026-11-27.json
+  python3 _digested/ecosystem/view_data.py --snap _digested/ecosystem/_snapshots/live-2026-12-19.json
 """
 import argparse
 import importlib.util
@@ -66,6 +66,14 @@ def days_since(iso, ref_date=None):
     return (base - d).days
 
 
+def resolve_card_npm(meta, repo, repo_npm):
+    """优先使用卡片 frontmatter 显式 npm:(none 表示明确不绑定单一 npm 包)。"""
+    raw = str(meta.get("npm") or "").strip()
+    if raw:
+        return None if raw.lower() in {"none", "-", "—", "null"} else raw
+    return repo_npm.get(repo)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--snap", default=None, help="显式指定 live-*.json 快照路径")
@@ -80,12 +88,14 @@ def main(argv=None):
         meta = cardmeta.infer(p)
         repo = live_probe.repo_from_card(p) or meta.get("repo", "").lower()
         live = snap.get("repos", {}).get(repo, {})
-        pkg = repo_npm.get(repo)
+        pkg = resolve_card_npm(meta, repo, repo_npm)
         dl = snap.get("packages", {}).get(pkg, {}) if pkg else {}
         flags = []
         if live.get("archived"):
             flags.append("archived")
         age = days_since(live.get("pushed_at"), ref_date=ref_date)
+        if age is not None and age < 0:
+            flags.append(f"future-pushed-at({age}d)")
         if age is not None and age > 90 and meta.get("status") in {"active", "watch"}:
             flags.append(f"stale-candidate({age}d)")
         if age is not None and age <= 90 and meta.get("status") == "stale":
@@ -115,9 +125,9 @@ def main(argv=None):
         "asof_cards": max((c["asof"] for c in cards), default=None),
         "asof_live": snap.get("asof"),
         "cards": len(cards),
-        "by_domain": dict(by_domain),
-        "by_status": dict(by_status),
-        "by_evidence": dict(by_evidence),
+        "by_domain": dict(sorted(by_domain.items())),
+        "by_status": dict(sorted(by_status.items())),
+        "by_evidence": dict(sorted(by_evidence.items())),
         "live_coverage": snap.get("coverage", {}),
     }
     (DATA / "summary.json").write_text(
