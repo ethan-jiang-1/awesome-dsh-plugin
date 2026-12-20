@@ -12,6 +12,8 @@ budget: 130
 
 > 本家族篇固定四段：**原生怎么做 → 样本怎么偏离 → 三条判据 → 失效与开放问题**。样本细节在卡，证据在 memo。
 
+![流水线三条路线对照图](./figures/pipeline-patterns.svg)
+
 ## 1. 原生怎么做（`@deepseek-ai/dsh@0.3.0-rc.4`）
 
 **原生编排仍只有一个形态：模型写 JavaScript，脚本里扇出 subagent。** `workflow` 工具（`dsh-tool-workflow`）经 `ctx.workflowEngine`（`dsh-workflow` + `dsh-workflow-ptc`）执行脚本并返回最终 JSON 值：前台等待全部工作结束，取消或异常完成返回错误，**部分输出绝不会被报告为成功** `[SRC-DSH]` `dsh-tool-workflow/README.md:12,32`；后台模式 `run_in_background: true` 注册为自有 `ctx.jobs` 任务（`:42`）。结果渲染受 `maxResultChars` 限制，默认 `5e4` `[SRC-DSH]` `dsh-tool-workflow/lib/index.js:69`。

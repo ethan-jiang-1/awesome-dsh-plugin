@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="500" viewBox="0 0 1120 500" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="500" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="468" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="44" y="44" width="6" height="44" rx="3" fill="#d97706"/>
+  <text x="64" y="64" font-size="22" font-weight="800" fill="#0f172a">能 dsh plugin add 不等于它是“插件”：两问定出产品单位</text>
+  <text x="64" y="86" font-size="13" fill="#64748b">同样不改上游，差别不在插件数量，而在「用户为了用它必须启动什么、默认值和故障归谁负责」</text>
+
+  <!-- Left: 2-Step Decision Flow -->
+  <text x="44" y="128" font-size="13" font-weight="800" fill="#334155">一、三步归属判定（Q1 → Q2）</text>
+
+  <!-- Q1 -->
+  <rect x="44" y="148" width="230" height="72" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="159" y="176" text-anchor="middle" font-size="12.5" font-weight="800" fill="#92400e">Q1 · 用户必须启动什么？</text>
+  <text x="159" y="198" text-anchor="middle" font-size="11" fill="#b45309">看表层和运行时入口，不看安装命令</text>
+
+  <!-- Q1 -> Shell -->
+  <path d="M274,174 L434,174" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#arrAmber)"/>
+  <text x="354" y="166" text-anchor="middle" font-size="10.5" fill="#b45309" font-weight="600">终端 / 桌面壳 / 自带运行时</text>
+
+  <!-- Q1 -> Q2 -->
+  <path d="M159,220 L159,288" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="170" y="258" font-size="10.5" fill="#475569">仍在浏览器 dsh web 里</text>
+
+  <!-- Q2 -->
+  <rect x="44" y="292" width="230" height="72" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="159" y="320" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">Q2 · 交付的是什么单位？</text>
+  <text x="159" y="342" text-anchor="middle" font-size="11" fill="#1d4ed8">看谁定义默认体验、首启与分发</text>
+
+  <!-- Q2 -> Profile -->
+  <path d="M274,316 L360,316 L360,290 L434,290" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="354" y="280" text-anchor="middle" font-size="10.5" fill="#475569">一整套产品形态</text>
+
+  <!-- Q2 -> Plugin -->
+  <path d="M274,344 L360,344 L360,398 L434,398" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="354" y="416" text-anchor="middle" font-size="10.5" fill="#475569">单块能力</text>
+
+  <!-- Right: 3 Escalating Product Shapes -->
+  <text x="438" y="128" font-size="13" font-weight="800" fill="#334155">二、三条路线对照（越高层杠杆越大，维护债也越重）</text>
+
+  <!-- Shell -->
+  <g transform="translate(438, 140)">
+    <rect x="0" y="0" width="638" height="92" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+    <rect x="0" y="0" width="8" height="92" rx="4" fill="#d97706"/>
+    <text x="26" y="30" font-size="15" font-weight="800" fill="#92400e">shell/ · 换壳与独立宿主</text>
+    <rect x="240" y="14" width="112" height="22" rx="11" fill="#fffbeb"/>
+    <text x="296" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">改第 2 层起</text>
+    <text x="26" y="54" font-size="12" fill="#334155">交付物：桌面/终端/手机应用 · 典型：dsh-TUI · dsh-desktop · EduWork · dsh-Go</text>
+    <text x="26" y="74" font-size="11.5" fill="#b45309">代价：独自扛宿主升级、补丁债与平台打包（坏了全归你）</text>
+  </g>
+
+  <!-- Profile -->
+  <g transform="translate(438, 248)">
+    <rect x="0" y="0" width="638" height="92" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+    <rect x="0" y="0" width="8" height="92" rx="4" fill="#7c3aed"/>
+    <text x="26" y="30" font-size="15" font-weight="800" fill="#5b21b6">profile/ · 策展组合与整套体验</text>
+    <rect x="276" y="14" width="118" height="22" rx="11" fill="#f5f3ff"/>
+    <text x="335" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">改 2/3/5/6/7 层</text>
+    <text x="26" y="54" font-size="12" fill="#334155">交付物：bundle / profile 发行版 · 典型：codex-ui · dsh-web · dsh-suite</text>
+    <text x="26" y="74" font-size="11.5" fill="#6d28d9">卖点：策展 + 固定版本 + 共享默认值（只是打包堆一起不算）</text>
+  </g>
+
+  <!-- Plugin -->
+  <g transform="translate(438, 356)">
+    <rect x="0" y="0" width="638" height="92" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="0" y="0" width="8" height="92" rx="4" fill="#2563eb"/>
+    <text x="26" y="30" font-size="15" font-weight="800" fill="#1e3a8a">plugin/ · 单块增强能力</text>
+    <rect x="228" y="14" width="112" height="22" rx="11" fill="#eff6ff"/>
+    <text x="284" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">第 3 层槽位为主</text>
+    <text x="26" y="54" font-size="12" fill="#334155">交付物：单个 npm 包 · 典型：dsh-context · dsh-genui · dsh-visualize · dsh-market</text>
+    <text x="26" y="74" font-size="11.5" fill="#1d4ed8">特点：默认值 / 首启 / 分发仍归宿主，最轻也最容易随宿主进化</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="44" y="468" font-size="11" fill="#64748b">容易判错提醒：dsh-TUI 虽然能 dsh plugin add，但表层是终端 → 归 shell；codex-ui 是单包但重定义整套默认体验 → 归 profile。</text>
+  <text x="1076" y="468" text-anchor="end" font-size="11" fill="#94a3b8">DSH 0.3.0-rc.4 · 2026-12-20</text>
+</svg>

@@ -1,6 +1,12 @@
 # A02 · 16 个名字,9 个真依赖:superagent 插件的四种接法
 
-> **归档边界声明（单源维护）**：本目录是 `main@8f1a1800e`（2026-11-25，13,136 条）的一次性深读快照归档；上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`（2026-11-25 实时 24,565★ / 3,081 forks），16 个候选浅克隆至下表 HEAD，星标为 2026-11-25 实时 API 值，**不引用冻结边车**。**所有后续追踪、Sync 0008/0009 新成员（`chenkai2/dsh-superagent-dingtalk` D1、`ITC-cloud-soft/biz-ai#superagent-source` D2、`BioAIEvolu/dsh-superagent-ptc` / `geyonder/dsh-superagent-fleet#package` / `Jon-Gaara/dsh-agent-orchestrator` D3）与最新实时数据，一律以 [`_digested/view_proactive_agent/`](../../_digested/view_proactive_agent/README.md) 为唯一权威源。** 方法见 [question.md](question.md)。
+> 归档快照：`main@8f1a1800e`（2026-11-25，13,136 条）· 实时追踪单源维护见 [`_digested/view_proactive_agent/`](../../_digested/view_proactive_agent/README.md)
+
+搜一圈注册表，你会看到 16 个名字带 `superagent` 的插件。**但拆开源码后会发现两个反常识真相：官方原型自己根本不在注册表里（`private: true`，不发 npm），而注册表里星标最高的两个社区条目，反而都不是它的真依赖。** 下面这张谱系图把四种接法一次切干净。
+
+![superagent 依赖谱系图](./figures/superagent-lineage.svg)
+
+> **归档边界声明（单源维护）**：上游 `deepseek-ai/dsh-superagent-prototype@8c32a9dc`（2026-11-25 实时 24,565★ / 3,081 forks），16 个候选浅克隆至下表 HEAD，星标为 2026-11-25 实时 API 值，**不引用冻结边车**。**所有后续追踪、Sync 0008/0009 新成员（`chenkai2/dsh-superagent-dingtalk` D1、`ITC-cloud-soft/biz-ai#superagent-source` D2、`BioAIEvolu/dsh-superagent-ptc` / `geyonder/dsh-superagent-fleet#package` / `Jon-Gaara/dsh-agent-orchestrator` D3）与最新实时数据，一律以 [`_digested/view_proactive_agent/`](../../_digested/view_proactive_agent/README.md) 为唯一权威源。** 方法见 [question.md](question.md)。
 
 ## 一句话答案
 

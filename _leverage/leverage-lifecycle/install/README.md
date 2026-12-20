@@ -11,6 +11,8 @@ budget: 200
 ---
 # 阶段① · 装
 
+![装阶段三个成功漏斗与 pnpm 11 暗礁](./figures/three-successes-funnel.svg)
+
 ## 1. 原生怎么做
 
 **三条通道，只有一条跨面。**

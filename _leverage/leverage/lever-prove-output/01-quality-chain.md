@@ -10,11 +10,13 @@ updated: 2026-12-19
 ---
 # 01 · 质量链：六环里只有两环是硬的
 
-> **状态**:`observed` · **基线**:DSH `0.3.0-rc.4`(388 包) · 名单 @ `edb224dca`(Sync 0009, 16,390 条, 2026-12-19) · **样本**:主 12 样本 + `odai` / 主动式 Agent 源码对照
-> **修订(2026-12-19)**:对齐 `@deepseek-ai/dsh@0.3.0-rc.4`（`dsh-goal` 256 轮持久化目标、`dsh-atomic-write` `withFileLock` 仍无 `fsync`、`dsh-fs-observation-policy` 补 `fs/delete-intent` 但仍不跨 resume）；引入 `orziz/odai@8bd12891`（`0o600`/`fsyncSync` 独立 JSONL 账本 + 不可变评审快照 + 0.2.2+ `tools.register({when})`）与主动式 Agent `observe→auto` / `grill` / `ack`；`## 证据与边界` 与 [`00`](./00-sample-lineage.md) 锁定 commit 对齐。
-> **一句话**:DSH 原生的质量保证仍集中在**动作前持久化检查点**与**文件版本新鲜度**（`0.3.0-rc.4` 新增 `dsh-goal` 持久化与 `withFileLock` 跨进程锁，但仍无 `fsync` 与原生验收环）；生态把绝大部分力气花在最后那环（验收）上。
+> 基线：DSH `0.3.0-rc.4`（388 包）· 名单 @ `edb224dca`（Sync 0009，16,390 条，2026-12-19）· 主 12 样本 + `odai` / 主动式 Agent 对照
 
-> **本卡是本域的底盘,不是结论。** 六环骨架在这里;[02](./02-goal-gate-hard-floor.md)–[09](./09-discipline-loop.md) 是九个样本的逐卡深挖,[10](./10-quality-control-playbook.md) 是横向结论。**只读这张卡会得到两个错误印象**:以为「验收整环缺席」等于「没人做」;以为四个做法穷尽了生态——⑥ 环至少有五种判官位置,其中最硬的一种(`llm/stream`)全库只有 **不少** 条。
+写过 Agent 的人都遇到过同一件事：你在 system prompt 里把“务必自检、改完验证、不要谎报完成”写得再狠，模型还是会跳过检查直接收工。**不是模型不听话，是六环质量链里，宿主真正焊死的只有 ③ 动作前检查点 和 ④ 证据留痕这两环**——最硬的位置没人做，最软的验收环反而挤满了插件。
+
+![质量链六环与硬度倒挂图](./figures/quality-chain-overview.svg)
+
+> **本卡定位**：这是本域底盘，不是全部结论。[02](./02-goal-gate-hard-floor.md)–[09](./09-discipline-loop.md) 是九个样本深挖，[10](./10-quality-control-playbook.md) 是横向结论。**修订（2026-12-19）**：已对齐 `dsh-goal`（256 轮持久化）、`dsh-atomic-write` `withFileLock`（仍无 `fsync`）、`dsh-fs-observation-policy`（补 `fs/delete-intent`，不跨 resume），并引入 `orziz/odai@8bd12891` 与主动式 Agent 对照；样本 commit 锁定见 [`00`](./00-sample-lineage.md)。
 
 ## 1. 命题
 

@@ -7,7 +7,7 @@
 | [question.md](question.md) | 问题 + 四代基线演化表（`2,286 → 3,552 → 4,392 → 16,390`）+ 完整方法与正则口径 |
 | [answer.md](answer.md) | 三视角答案（技术造桥 / 业务修渠 / 体验装窗）+ 4,392 以来的 **6 项定性反转** |
 | [data-notes.md](data-notes.md) | 数据质量与口径深挖：全量实采星标、双语 100.0% 核验、交付跃升与头尾反转、能力扫描塌缩与 HTTP 路由披露 |
-| [distribution-map.svg](distribution-map.svg) | Sync 0009 一图流（23 官方类 → 11 场景带 → 两大阵营与关键反转） |
+| [distribution-map.svg](figures/distribution-map.svg) | Sync 0009 一图流（23 官方类 → 11 场景带 → 两大阵营与关键反转） |
 
 三条结论一句话（Sync 0009 / 16,390 条核验）：
 

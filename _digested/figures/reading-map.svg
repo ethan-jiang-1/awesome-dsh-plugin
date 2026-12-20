@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="500" viewBox="0 0 1120 500" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="500" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="468" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="44" y="44" width="6" height="44" rx="3" fill="#2563eb"/>
+  <text x="64" y="64" font-size="22" font-weight="800" fill="#0f172a">16,390 个插件别硬翻：按你的目的，挑一条最短路线进门</text>
+  <text x="64" y="86" font-size="13" fill="#64748b">三棵研究树分工清晰：_digested/ 看生态与单卡 · _leverage/ 抄架构与门禁 · _faq_on_digested/ 查跨领域深挖</text>
+
+  <!-- Lane 1: Quick Look / Evaluator -->
+  <g transform="translate(44, 128)">
+    <rect x="0" y="0" width="184" height="84" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="92" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">我是评估者 / 选型</text>
+    <text x="92" y="56" text-anchor="middle" font-size="11" fill="#1d4ed8">5 分钟抓重点与趋势</text>
+  </g>
+  <line x1="228" y1="170" x2="262" y2="170" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrB)"/>
+
+  <g transform="translate(266, 128)">
+    <rect x="0" y="0" width="246" height="84" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="16" y="28" font-size="13" font-weight="800" fill="#0f172a">_view/01~04 四块板</text>
+    <text x="16" y="48" font-size="11.5" fill="#475569">冒出什么 · 哪里热闹 · 谁是锚</text>
+    <text x="16" y="66" font-size="11" fill="#2563eb" font-weight="600">→ 04-leverage 直接拿走干货</text>
+  </g>
+  <line x1="512" y1="170" x2="546" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <g transform="translate(550, 128)">
+    <rect x="0" y="0" width="246" height="84" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="16" y="28" font-size="13" font-weight="800" fill="#0f172a">9 册 view_* · 74 张卡</text>
+    <text x="16" y="48" font-size="11.5" fill="#475569">每卡含 30 秒前三节 + 源码架构图</text>
+    <text x="16" y="66" font-size="11" fill="#059669" font-weight="600">→ plugin-map.svg 可点击导航</text>
+  </g>
+  <line x1="796" y1="170" x2="830" y2="170" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <g transform="translate(834, 128)">
+    <rect x="0" y="0" width="242" height="84" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="16" y="28" font-size="13" font-weight="800" fill="#0f172a">ecosystem/ 全景</text>
+    <text x="16" y="48" font-size="11.5" fill="#475569">场景带 · 技术标签 · 星标极化</text>
+    <text x="16" y="66" font-size="11" fill="#64748b">16,390 条可复现普查</text>
+  </g>
+
+  <!-- Lane 2: Builder / Architect -->
+  <g transform="translate(44, 232)">
+    <rect x="0" y="0" width="184" height="84" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="92" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#064e3b">我是架构师 / 写插件</text>
+    <text x="92" y="56" text-anchor="middle" font-size="11" fill="#047857">直接抄经过验证的机制</text>
+  </g>
+  <line x1="228" y1="274" x2="262" y2="274" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <g transform="translate(266, 232)">
+    <rect x="0" y="0" width="380" height="84" rx="10" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.4"/>
+    <text x="16" y="28" font-size="13" font-weight="800" fill="#047857">../_leverage/ 四册（232 篇 · 独立校验）</text>
+    <text x="16" y="49" font-size="11.5" fill="#475569">门禁权限 · 多 Agent 协作 · 产品形态 · 分发首启</text>
+    <text x="16" y="67" font-size="11" fill="#059669" font-weight="600">→ 直奔各册 BORROW.md 与发布 24 项自检</text>
+  </g>
+  <line x1="646" y1="274" x2="680" y2="274" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <g transform="translate(684, 232)">
+    <rect x="0" y="0" width="392" height="84" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="16" y="28" font-size="13" font-weight="800" fill="#0f172a">反模式清单（04-leverage §二）</text>
+    <text x="16" y="49" font-size="11.5" fill="#475569">Top 12 一票否决坑：裸 HTTP 路由 / peer 写死上界 / 假安全扫描</text>
+    <text x="16" y="67" font-size="11" fill="#dc2626" font-weight="600">→ 评审方案前先过一遍</text>
+  </g>
+
+  <!-- Lane 3: Auditor / Deep Question -->
+  <g transform="translate(44, 336)">
+    <rect x="0" y="0" width="184" height="84" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="92" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#4c1d95">我要复核数据与风险</text>
+    <text x="92" y="56" text-anchor="middle" font-size="11" fill="#6d28d9">验证口径与深挖专题</text>
+  </g>
+  <line x1="228" y1="378" x2="262" y2="378" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <g transform="translate(266, 336)">
+    <rect x="0" y="0" width="246" height="84" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="16" y="28" font-size="13" font-weight="800" fill="#0f172a">mechanics/00-map.md</text>
+    <text x="16" y="48" font-size="11.5" fill="#475569">数据可信吗？名单会不会烂？</text>
+    <text x="16" y="66" font-size="11" fill="#64748b">默认读到速览页为止</text>
+  </g>
+  <line x1="512" y1="378" x2="546" y2="378" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <g transform="translate(550, 336)">
+    <rect x="0" y="0" width="246" height="84" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="16" y="28" font-size="13" font-weight="800" fill="#0f172a">../_faq_on_digested/</text>
+    <text x="16" y="48" font-size="11.5" fill="#475569">Q01 分布反转 · Q02 依赖谱系</text>
+    <text x="16" y="66" font-size="11" fill="#7c3aed" font-weight="600">Q03 无鉴权 HTTP 路由风险</text>
+  </g>
+  <line x1="796" y1="378" x2="830" y2="378" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <g transform="translate(834, 336)">
+    <rect x="0" y="0" width="242" height="84" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="16" y="28" font-size="13" font-weight="800" fill="#0f172a">_method/ · _change_log/</text>
+    <text x="16" y="48" font-size="11.5" fill="#475569">三层探针口径 + 逐轮同步记录</text>
+    <text x="16" y="66" font-size="11" fill="#64748b">数字必须先对分母与日期</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="44" y="458" font-size="11" fill="#64748b">门禁保护：node _digested/verify.mjs · node _digested/check-alignment.mjs · node _leverage/verify.mjs</text>
+  <text x="1076" y="458" text-anchor="end" font-size="11" fill="#94a3b8">main@edb224dca · Sync 0009 · 2026-12-20</text>
+</svg>

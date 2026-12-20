@@ -56,7 +56,7 @@
   <text x="322" y="228" font-size="11.5" font-weight="700" fill="#047857">omnimux-market(market, MIT)· 多源市场面板</text>
   <text x="322" y="244" font-size="10" fill="#334155">Fork 自 @cocofhu/skillhub@v0.2.13 (host.ts:125-140)</text>
   <text x="322" y="258" font-size="10" fill="#334155">plugin-market.ts:271-316 禁 --force + 强验 github#sha 钉死</text>
-  <text x="322" y="272" font-size="10" fill="#334155">dsh-cli.ts:1-18 Host spawn `dsh plugin`(出沙箱串行锁)</text>
+  <text x="322" y="272" font-size="10" fill="#334155">dsh-cli.ts:1-18 Host spawn dsh plugin(出沙箱串行锁)</text>
   <text x="322" y="285" font-size="10" fill="#334155">profile-plugin-market.ts:15-26 预配双源(自有 CDN + 社区源)</text>
 
   <rect x="310" y="298" width="324" height="78" rx="8" fill="#fef9c3" stroke="#fde047"/>

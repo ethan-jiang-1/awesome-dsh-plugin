@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="540" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="508" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="44" y="44" width="6" height="44" rx="3" fill="#dc2626"/>
+  <text x="64" y="64" font-size="22" font-weight="800" fill="#0f172a">你以为“未扫描”就是安全？两把尺子几乎彼此看不见</text>
+  <text x="64" y="86" font-size="13" fill="#64748b">1,179 条人工无鉴权 HTTP 路由披露中，98.22% 落在静态扫描盲区之外；DSH 0.2.2 还会静默忽略 WebRoute.auth</text>
+
+  <!-- LEFT PANEL: Orthogonal Blindspot Venn Diagram -->
+  <g transform="translate(44, 118)">
+    <rect x="0" y="0" width="500" height="360" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="24" y="32" font-size="14.5" font-weight="800" fill="#0f172a">左图 · 16,390 条里的正交盲区（重叠仅 21 条）</text>
+    <text x="24" y="52" font-size="11.5" fill="#64748b">时间断层（冻结于 09-24）+ 模型断层（静态出站 ≠ 本机入站）</text>
+
+    <!-- Full universe outline -->
+    <rect x="24" y="72" width="452" height="222" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+    <text x="36" y="92" font-size="11" fill="#64748b">全库 16,390 条（其余 ~11,504 条两者皆未覆盖）</text>
+
+    <!-- Left circle: capabilities.json -->
+    <circle cx="176" cy="186" r="88" fill="#dbeafe" fill-opacity="0.72" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="148" y="160" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">capabilities.json</text>
+    <text x="148" y="182" text-anchor="middle" font-size="22" font-weight="800" fill="#1d4ed8">3,728</text>
+    <text x="148" y="201" text-anchor="middle" font-size="11.5" fill="#1e40af">覆盖率 22.7%</text>
+    <text x="148" y="220" text-anchor="middle" font-size="10.5" fill="#3b82f6">停在 2026-09-24</text>
+
+    <!-- Right circle: manual HTTP disclosure -->
+    <circle cx="330" cy="186" r="76" fill="#fee2e2" fill-opacity="0.78" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="342" y="160" text-anchor="middle" font-size="12.5" font-weight="800" fill="#991b1b">人工路由披露</text>
+    <text x="342" y="182" text-anchor="middle" font-size="22" font-weight="800" fill="#dc2626">1,179</text>
+    <text x="342" y="201" text-anchor="middle" font-size="11" fill="#b91c1c">98.22% 在扫描外</text>
+    <text x="342" y="219" text-anchor="middle" font-size="10.2" fill="#dc2626">含 3 个千/万星插件</text>
+
+    <!-- Overlap callout -->
+    <line x1="258" y1="186" x2="258" y2="270" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="3 2"/>
+    <rect x="192" y="262" width="132" height="24" rx="12" fill="#7c3aed"/>
+    <text x="258" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">交集仅 21 条 (1.78%)</text>
+
+    <!-- Bottom takeaway -->
+    <rect x="24" y="308" width="452" height="36" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="250" y="330" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">即便被扫到的 21 条里，95% 也未触发 redLine — 静态审计看不出路由裸奔</text>
+  </g>
+
+  <!-- RIGHT PANEL: Loopback Attack & 0.2.2 vs 0.2.3+ -->
+  <g transform="translate(566, 118)">
+    <rect x="0" y="0" width="510" height="360" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="24" y="32" font-size="14.5" font-weight="800" fill="#0f172a">右图 · 只绑 127.0.0.1 拦不住什么？版本分水岭在哪？</text>
+    <text x="24" y="52" font-size="11.5" fill="#64748b">浏览器任意标签页均可向本机回环发起简单请求或 DNS rebinding</text>
+
+    <!-- Attack chain -->
+    <rect x="24" y="76" width="126" height="68" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.4"/>
+    <text x="87" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">任意第三方网页</text>
+    <text x="87" y="121" text-anchor="middle" font-size="10.5" fill="#7f1d1d">用户浏览器中打开</text>
+
+    <line x1="150" y1="110" x2="188" y2="110" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrRed)"/>
+    <text x="169" y="100" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">CSRF</text>
+
+    <rect x="192" y="76" width="144" height="68" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    <text x="264" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">127.0.0.1 路由</text>
+    <text x="264" y="119" text-anchor="middle" font-size="10.5" fill="#b45309">ctx.webServer</text>
+    <text x="264" y="135" text-anchor="middle" font-size="10" fill="#b45309">未接准入校验</text>
+
+    <line x1="336" y1="110" x2="366" y2="110" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrRed)"/>
+
+    <rect x="370" y="76" width="116" height="68" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 3" stroke-width="1.4"/>
+    <text x="428" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">本地副作用</text>
+    <text x="428" y="121" text-anchor="middle" font-size="10.5" fill="#7f1d1d">读会话 / 写文件</text>
+    <text x="428" y="136" text-anchor="middle" font-size="10.5" fill="#7f1d1d">执行 Shell 命令</text>
+
+    <!-- Version Trap Comparison -->
+    <text x="24" y="182" font-size="12.5" font-weight="800" fill="#334155">版本陷阱：同样写 auth: 'required'，结果截然相反</text>
+
+    <!-- 0.2.2 box -->
+    <rect x="24" y="198" width="462" height="64" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+    <rect x="38" y="212" width="100" height="22" rx="11" fill="#dc2626"/>
+    <text x="88" y="227" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">DSH ≤ 0.2.2</text>
+    <text x="154" y="227" font-size="12.5" font-weight="800" fill="#991b1b">静默忽略 WebRoute.auth 字段 → 依然零鉴权！</text>
+    <text x="38" y="250" font-size="11" fill="#7f1d1d">若 engines.dsh 仍允许 &lt;0.2.3，审核会强制保留无鉴权风险披露</text>
+
+    <!-- 0.2.3+ / 0.3.0 box -->
+    <rect x="24" y="274" width="462" height="70" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.4"/>
+    <rect x="38" y="288" width="122" height="22" rx="11" fill="#059669"/>
+    <text x="99" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">DSH 0.2.3+ / 0.3.0</text>
+    <text x="176" y="303" font-size="12.5" font-weight="800" fill="#065f46">默认 auth: 'required' → 翻转为 fail-closed</text>
+    <text x="38" y="328" font-size="11" fill="#047857">合规做法：改走 ctx.connection.fetch.register，或显式调用 connection.admit</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="44" y="505" font-size="11" fill="#64748b">口径：旧措辞 1,030 条 + 0009 新措辞 151 条 − 重叠 2 条 = 并集 1,179 条（7.19%）；capabilities.json 原始 3,789 行（61 孤儿）。</text>
+  <text x="1076" y="505" text-anchor="end" font-size="11" fill="#94a3b8">main@edb224dca · 2026-12-20</text>
+</svg>

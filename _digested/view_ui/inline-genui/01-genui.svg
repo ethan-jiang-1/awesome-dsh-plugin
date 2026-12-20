@@ -18,7 +18,7 @@
   <text x="28" y="37" font-size="19" font-weight="800" fill="#f8fafc">genui · 一图总览 —— 模型写 dsh-ui JSON 围栏,guard 分级修复,一份协议喂四个表面</text>
   <text x="932" y="37" text-anchor="end" font-size="12" fill="#f59e0b" font-weight="700">★★★ @382a4a61 · 2026-11-27</text>
 
-  <text x="28" y="80" font-size="10.5" fill="#64748b">模型只产出文本:正文里一段 ```dsh-ui JSON。主通道不需要任何工具调用——没有 tools 服务的宿主照样渲染(plugin/index.ts:186-191)</text>
+  <text x="28" y="80" font-size="10.5" fill="#64748b">模型只产出文本:正文里一段 dsh-ui JSON 围栏。主通道不需要任何工具调用——没有 tools 服务的宿主照样渲染(plugin/index.ts:186-191)</text>
 
   <!-- 左:模型侧 -->
   <rect x="28" y="88" width="200" height="280" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>

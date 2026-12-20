@@ -1,6 +1,6 @@
 # A01 · 分布的三视角答案：技术上造桥，业务上修渠，体验上装窗（Sync 0009 重算）
 
-> **当前基线**：已全量重算至 Sync 0009 **`main@edb224dca`（2026-12-19，16,390 条 / 15,788 唯一仓库）**，星标升级为当日全量实采 [`stars-2026-12-19.json`](../../_digested/ecosystem/_snapshots/stars-2026-12-19.json)（15,652/15,788 仓 = **99.1%**，对应 16,254 条 = 99.2%）。历史基线链 `2,286（08-27）→ 3,552（09-12）→ 4,392（09-30）→ 16,390（12-19）` 完整保留于 [question.md](question.md)。**npm 月下载仍停在 `snap-2026-09-12`（3,552 条口径）**，仅作历史结构参照，凡引用处均显式标注。一图流见 [distribution-map.svg](distribution-map.svg)，口径细节见 [data-notes.md](data-notes.md)。
+> **当前基线**：已全量重算至 Sync 0009 **`main@edb224dca`（2026-12-19，16,390 条 / 15,788 唯一仓库）**，星标升级为当日全量实采 [`stars-2026-12-19.json`](../../_digested/ecosystem/_snapshots/stars-2026-12-19.json)（15,652/15,788 仓 = **99.1%**，对应 16,254 条 = 99.2%）。历史基线链 `2,286（08-27）→ 3,552（09-12）→ 4,392（09-30）→ 16,390（12-19）` 完整保留于 [question.md](question.md)。**npm 月下载仍停在 `snap-2026-09-12`（3,552 条口径）**，仅作历史结构参照，凡引用处均显式标注。一图流见 [distribution-map.svg](figures/distribution-map.svg)，口径细节见 [data-notes.md](data-notes.md)。
 
 ## 一句话总答案
 
@@ -27,7 +27,7 @@
 
 ## 先看分类：23 官方类 → 11 场景带 → 两大阵营
 
-按“用户拿它干什么”把官方 23 类重聚成 11 个场景带（与 [`ecosystem/01`](../../_digested/ecosystem/01-scenario-taxonomy.md) 和 [distribution-map.svg](distribution-map.svg) 同口径；右列保留 `snap-2026-09-12` 历史月下载仅作结构参照）：
+按“用户拿它干什么”把官方 23 类重聚成 11 个场景带（与 [`ecosystem/01`](../../_digested/ecosystem/01-scenario-taxonomy.md) 和 [distribution-map.svg](figures/distribution-map.svg) 同口径；右列保留 `snap-2026-09-12` 历史月下载仅作结构参照）：
 
 | 场景带（阵营） | 构成（0009 实测） | 0009 条目 | 0009 占比 | 0002 占比 | 历史月下载（`snap-09-12`） |
 |---|---|---:|---:|---:|---:|

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1120" height="540" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="508" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Editorial Header -->
+  <rect x="44" y="44" width="6" height="44" rx="3" fill="#2563eb"/>
+  <text x="64" y="64" font-size="22" font-weight="800" fill="#0f172a">同样不改上游，你卡在哪一环，就进哪一册</text>
+  <text x="64" y="86" font-size="13" fill="#64748b">_leverage/ 四册平级同源，区别只在「分析单位」不同 · 不用从目录树通读，按你的问题对号入座</text>
+
+  <!-- Subtle eyebrow labels -->
+  <rect x="866" y="48" width="210" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="971" y="67" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">DSH 0.3.0-rc.4 · Sync 0009</text>
+
+  <!-- Progression arrow bar -->
+  <line x1="60" y1="126" x2="1058" y2="126" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="44" y="114" width="176" height="24" rx="12" fill="#e2e8f0"/>
+  <text x="132" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">从「能装上」到「敢上生产」</text>
+
+  <!-- Column 1: Lifecycle -->
+  <g transform="translate(44, 156)">
+    <rect x="0" y="0" width="242" height="244" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="0" y="0" width="242" height="6" rx="3" fill="#7c3aed"/>
+    <rect x="16" y="20" width="76" height="22" rx="11" fill="#f5f3ff" stroke="#ddd6fe"/>
+    <text x="54" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9">第四册 · 阶段</text>
+    <text x="16" y="68" font-size="17" font-weight="800" fill="#0f172a">分发与首启</text>
+    <text x="16" y="88" font-size="11.5" font-weight="600" fill="#7c3aed">leverage-lifecycle/</text>
+    <line x1="16" y1="102" x2="226" y2="102" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="16" y="124" font-size="12.5" font-weight="700" fill="#1e293b">先问自己：</text>
+    <text x="16" y="144" font-size="12" fill="#475569">同一条安装说明，Web 和</text>
+    <text x="16" y="162" font-size="12" fill="#475569">Desktop 都能一次成功吗？</text>
+    <rect x="16" y="180" width="210" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="26" y="199" font-size="11" font-weight="700" fill="#334155">装 → 起 → 配 → 首启</text>
+    <text x="26" y="216" font-size="11" fill="#64748b">含 E0–E31 实测 · 24 项自检</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="286" y1="278" x2="306" y2="278" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+
+  <!-- Column 2: Reshape Product -->
+  <g transform="translate(308, 156)">
+    <rect x="0" y="0" width="242" height="244" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="0" y="0" width="242" height="6" rx="3" fill="#d97706"/>
+    <rect x="16" y="20" width="76" height="22" rx="11" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="54" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">第三册 · 形态</text>
+    <text x="16" y="68" font-size="17" font-weight="800" fill="#0f172a">产品形态重塑</text>
+    <text x="16" y="88" font-size="11.5" font-weight="600" fill="#d97706">leverage-reshape-product/</text>
+    <line x1="16" y1="102" x2="226" y2="102" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="16" y="124" font-size="12.5" font-weight="700" fill="#1e293b">先问自己：</text>
+    <text x="16" y="144" font-size="12" fill="#475569">我该发一个插件、一套</text>
+    <text x="16" y="162" font-size="12" fill="#475569">bundle，还是自带宿主应用？</text>
+    <rect x="16" y="180" width="210" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="26" y="199" font-size="11" font-weight="700" fill="#334155">plugin → profile → shell</text>
+    <text x="26" y="216" font-size="11" fill="#64748b">产品七层 · 28 张样本卡</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="550" y1="278" x2="570" y2="278" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+
+  <!-- Column 3: Agent Collaboration -->
+  <g transform="translate(572, 156)">
+    <rect x="0" y="0" width="242" height="244" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="0" y="0" width="242" height="6" rx="3" fill="#2563eb"/>
+    <rect x="16" y="20" width="76" height="22" rx="11" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="54" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">第二册 · 家族</text>
+    <text x="16" y="68" font-size="17" font-weight="800" fill="#0f172a">多 Agent 协作</text>
+    <text x="16" y="88" font-size="11.5" font-weight="600" fill="#2563eb">leverage-agent-collaboration/</text>
+    <line x1="16" y1="102" x2="226" y2="102" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="16" y="124" font-size="12.5" font-weight="700" fill="#1e293b">先问自己：</text>
+    <text x="16" y="144" font-size="12" fill="#475569">谁拥有权威状态、冲突谁</text>
+    <text x="16" y="162" font-size="12" fill="#475569">裁决、崩了谁负责收敛？</text>
+    <rect x="16" y="180" width="210" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="26" y="199" font-size="11" font-weight="700" fill="#334155">委派 · 团队 · 流水线 · 跨界</text>
+    <text x="26" y="216" font-size="11" fill="#64748b">四家族 18 样本 · 三笔税</text>
+  </g>
+
+  <!-- Connector 3 -> 4 -->
+  <line x1="814" y1="278" x2="834" y2="278" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrSlate)"/>
+
+  <!-- Column 4: Gate & Limit -->
+  <g transform="translate(836, 156)">
+    <rect x="0" y="0" width="242" height="244" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="0" y="0" width="242" height="6" rx="3" fill="#059669"/>
+    <rect x="16" y="20" width="76" height="22" rx="11" fill="#ecfdf5" stroke="#a7f3d0"/>
+    <text x="54" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">第一册 · 接缝</text>
+    <text x="16" y="68" font-size="17" font-weight="800" fill="#0f172a">门禁与权限</text>
+    <text x="16" y="88" font-size="11.5" font-weight="600" fill="#059669">leverage/</text>
+    <line x1="16" y1="102" x2="226" y2="102" stroke="#f1f5f9" stroke-width="1"/>
+    <text x="16" y="124" font-size="12.5" font-weight="700" fill="#1e293b">先问自己：</text>
+    <text x="16" y="144" font-size="12" fill="#475569">产物凭什么算完成？谁能</text>
+    <text x="16" y="162" font-size="12" fill="#475569">碰什么、由哪一层硬强制？</text>
+    <rect x="16" y="180" width="210" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="26" y="199" font-size="11" font-weight="700" fill="#334155">PROVE 六环 · LIMIT 三层</text>
+    <text x="26" y="216" font-size="11" fill="#64748b">含读围栏缺口与路由准入</text>
+  </g>
+
+  <!-- Shared substrate bar -->
+  <rect x="44" y="424" width="1034" height="54" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="64" y="447" font-size="12.5" font-weight="700" fill="#1e3a8a">共同底座：@deepseek-ai/dsh@0.3.0-rc.4（388 包）+ 同一套证据标签 [DSH] / [RUN] / [SRC-TARGET] / [OBS]</text>
+  <text x="64" y="466" font-size="11.5" fill="#3b82f6">快捷读法：每册都有 BORROW.md（直接抄做法）与 catalog.md（全量索引）· 物理自包含，独立运行 node _leverage/verify.mjs</text>
+
+  <!-- Footer -->
+  <text x="44" y="504" font-size="11" fill="#64748b">图例说明：分析单位互不替代，同一插件可能同时出现在多册；不建议从目录树开始通读。</text>
+  <text x="1078" y="504" text-anchor="end" font-size="11" fill="#94a3b8">2026-12-20 · _leverage/ 总览图</text>
+</svg>

@@ -10,8 +10,8 @@
 >
 > **0005 记录(历史)**:10 条 workflow 与两个校验脚本**零 diff**(行数同 0004:pr-check 244、pr-gate 375、entries.mjs 281、regate 369、held-rescan 258、pr-guard 212、check-submission 584、check-bleed 94);本轮唯一变化在**合同文本**:`contributing.md` 新增「After review」一节(+20/−1,现 :216-232),把 `held: author` 的语义、tracking issue 自查与 gate 列 `—` 的含义写清楚。最近核验:`efe602e7b`,2026-10-31。(0003 对本专题是零 diff 同步,故"已复核"从 0002 直接接到 0004。)
 
-![submission-gates 复核后结构图(0001)](./gates-overview.svg)
-*0001 复核产物:三道准入门 + 两条保鲜线 + 一条监督线;绿=未变 / 橙=本轮变更 / 蓝=新增。行号级细节见四篇笔记。0002 未重绘此图(结构不变,变的是门禁内部的判据与例外);0004 同样未重绘——准入层仍是三道,变的是 pr-check 从十步变十一步、共享校验器多了一条字段判据。**0007 依然未重绘**:3+2+1 的层次没动,变的是这张图上四条线在本仓不再自动点亮——准入层在本 fork 实际只剩两条(见 §0007)。**0008 亦未重绘**:层次与 fork 门都没动,变的是 pr-check 的测试步数(十二→十四)与合同文本。**0009 亦未重绘**:门禁代码与测试步全零 diff,仅 `contributing.md` 新增发版后安装行为实测一节。*
+![submission-gates 结构图(Sync 0009)](./figures/gates-overview.svg)
+*已于 2026-12-20 重绘至 Sync 0009（`edb224dca`）：三道准入门 + 两条保鲜线 + 持续监督线 + `repository_owner` fork 安全门（本 fork 仅 PR 路径两条自动跑）。*
 
 ## 定位
 

@@ -1,9 +1,18 @@
 # `_digested` — awesome-dsh-plugin 消化
 
-> 站位声明:我是**评估者**,不是贡献者。关心的是这东西有什么用、生态长什么样、数据可不可信——不学怎么投稿、不复刻它的门禁。本目录的结构就按这个视角组织。
+> 基线：`main@edb224dca`（2026-12-19，Sync 0009）· **16,390 条 / 15,788 唯一仓** · 实时星标覆盖 **99.1%** · 站位：**评估者**，不是贡献者
 
-**产品**:DSH = DeepSeek Harness(`deepseek-ai/deepseek-harness`,官方开源 agent 框架,"一切皆插件");本仓库是它的社区插件目录,`dsh plugin add` 安装制。
-**审计基线**:`main@edb224dca`(2026-12-19;**Sync 0009** 同步记录见 [`_change_log/`](./_change_log/00-index.md))。生态结构统计已按 **16390 条 / 15788 个唯一仓库**重算(`census.py` 修复英文撇号与块标量解析后 0 失败,中英文描述实为 **100.0%**);本轮上游源码有大规模实质 diff——**双源 30 天下载合并**(`probe-downloads.mjs` + `download-window.mjs` 合并 `npmjs.org` + `npmmirror`)、**站点原创编辑与 SEO/AdSense 治理大改版**(`build-site.mjs` 1325→1795 行,`site/` 顶层 7→11 文件,新增 10 篇双语原创指南、8 个旗舰分类导语、`isIndexablePlugin` `stars>=15 || dl>=5000` 门控、AdSense 收窄至原创页且 `/p/` 零广告、`/p/` 第一方能力审计面板与 `?stack=` 装机单、`check-site-health.mjs` 改读 `/catalog.json`)、`build-site.yml` 补 `screenshots-v1-` 独立缓存(`#22117`)、`contributing.md` 补 24h 冷却期与 `allowBuilds`(`#21964`,门禁判据连续第四轮零改动),以及 `#2976` decay 清退 −64 条失效条目。七个专题全部复核完毕(六个已核验,`readme-pipeline` 无对应 diff);**2026-12-19 三层实时探针已全量刷新**(`live-2026-12-19`、`radar-0008` 补采、`radar-0009`、`stars-2026-12-19` 覆盖 **15652/15788 = 99.1%**),口径见 [`_method/02`](./_method/02-anchor-metrics.md)。
+面对一万六千多个社区插件，直接翻列表只会让人眼花。**这套消化库按你的身份拆成三条最短路径**——想快速选型、想直接抄架构、还是想复核数据与风险，先看下面这张地图，5 秒钟选对入口，别从底层档案开始啃。
+
+![三类读者阅读路线图](./figures/reading-map.svg)
+
+## 本轮基线速记（Sync 0009 · 2026-12-19）
+
+**产品**：DSH = DeepSeek Harness（`deepseek-ai/deepseek-harness`，官方开源 agent 框架，"一切皆插件"）；本仓库是社区插件目录，`dsh plugin add` 安装制。详细同步判定见 [`_change_log/`](./_change_log/00-index.md)，实时口径见 [`_method/02`](./_method/02-anchor-metrics.md)。
+
+- **结构基线**：`16390` 条 / `15788` 唯一仓（`census.py` 修复英文撇号与块标量解析后 0 失败，中英文描述 **100.0%**）。
+- **核心上游 diff**：双源 30 天下载合并（`npmjs.org` + `npmmirror`）；站点大改版（10 篇双语原创指南、8 个旗舰分类导语、`stars>=15 || dl>=5000` SEO 门控、AdSense 收窄至原创页且 `/p/` 零广告、`/p/` 能力审计卡与 `?stack=` 装机单、`check-site-health.mjs` 改读 `/catalog.json`）；`screenshots-v1-` 独立缓存（`#22117`）；`contributing.md` 补 24h 冷却期与 `allowBuilds`（`#21964`）；`#2976` decay 清退 −64 条死链。
+- **实时探针**：七个机制专题全部复核（6 个已核验，`readme-pipeline` 无对应 diff）；`live-2026-12-19`、`radar-0008` 补采、`radar-0009`、`stars-2026-12-19`（**15652/15788 = 99.1%**）已全量刷新。
 
 ## 读法(三站)
 

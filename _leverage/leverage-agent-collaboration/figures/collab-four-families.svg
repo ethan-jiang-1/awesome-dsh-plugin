@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="540" viewBox="0 0 1120 540" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="540" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="508" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="44" y="44" width="6" height="44" rx="3" fill="#2563eb"/>
+  <text x="64" y="64" font-size="22" font-weight="800" fill="#0f172a">多 Agent 协作分水岭：不在“能开几个”，而在“跨哪道界、付哪笔税”</text>
+  <text x="64" y="86" font-size="13" fill="#64748b">四家族判定（18 个样本）+ 横向协调三笔税 · 原生 DSH 0.3.0-rc.4 的 dsh-agent-team 已毕业，但仍无写互斥锁</text>
+
+  <!-- Left: Decision Tree into 4 Families -->
+  <text x="44" y="124" font-size="13" font-weight="800" fill="#334155">一、选型：你的协作方案属于哪个家族？</text>
+
+  <!-- Root node -->
+  <rect x="44" y="256" width="128" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="108" y="282" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1e3a8a">单 Agent</text>
+  <text x="108" y="300" text-anchor="middle" font-size="11.5" fill="#1d4ed8">不够用了吗？</text>
+
+  <!-- Branches -->
+  <path d="M172,272 L222,272 L222,172 L248,172" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <path d="M172,282 L248,252" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <path d="M172,292 L248,332" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrB)"/>
+  <path d="M172,302 L222,302 L222,412 L248,412" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrB)"/>
+
+  <!-- Family 1: delegation -->
+  <g transform="translate(252, 138)">
+    <rect x="0" y="0" width="430" height="68" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="0" y="0" width="6" height="68" rx="3" fill="#059669"/>
+    <text x="20" y="26" font-size="14" font-weight="800" fill="#0f172a">delegation · 主-子委派</text>
+    <text x="218" y="26" font-size="11" font-weight="600" fill="#059669">样本 15/16/17</text>
+    <text x="20" y="49" font-size="11.5" fill="#475569">一次派生、能否续跑、结果如何回传父会话（最轻、首选）</text>
+  </g>
+
+  <!-- Family 2: teams -->
+  <g transform="translate(252, 218)">
+    <rect x="0" y="0" width="430" height="68" rx="10" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.4"/>
+    <rect x="0" y="0" width="6" height="68" rx="3" fill="#2563eb"/>
+    <text x="20" y="26" font-size="14" font-weight="800" fill="#0f172a">teams · 编队与任务板</text>
+    <text x="218" y="26" font-size="11" font-weight="600" fill="#2563eb">样本 01/02/04/05/10/12</text>
+    <text x="20" y="49" font-size="11.5" fill="#475569">多成员常驻、共享 roster 与任务板（0.3.0 原生 dsh-agent-team）</text>
+  </g>
+
+  <!-- Family 3: pipelines -->
+  <g transform="translate(252, 298)">
+    <rect x="0" y="0" width="430" height="68" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="0" y="0" width="6" height="68" rx="3" fill="#d97706"/>
+    <text x="20" y="26" font-size="14" font-weight="800" fill="#0f172a">pipelines · 流水线 / DAG</text>
+    <text x="218" y="26" font-size="11" font-weight="600" fill="#d97706">样本 03/11/18</text>
+    <text x="20" y="49" font-size="11.5" fill="#475569">显式控制流、worktree 并行 lane、checkpoint 与幂等重放</text>
+  </g>
+
+  <!-- Family 4: crossing -->
+  <g transform="translate(252, 378)">
+    <rect x="0" y="0" width="430" height="68" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="0" y="0" width="6" height="68" rx="3" fill="#7c3aed"/>
+    <text x="20" y="26" font-size="14" font-weight="800" fill="#0f172a">crossing · 跨会话 / 跨机</text>
+    <text x="218" y="26" font-size="11" font-weight="600" fill="#7c3aed">样本 06/08/09/13/14</text>
+    <text x="20" y="49" font-size="11.5" fill="#475569">handoff、broker、远端 worker 与房间（先分清换会话还是换进程）</text>
+  </g>
+
+  <!-- Tax arrow connecting families to right panel -->
+  <line x1="686" y1="292" x2="722" y2="292" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrB)"/>
+
+  <!-- Right Panel: 3 Taxes + Red warning -->
+  <text x="728" y="124" font-size="13" font-weight="800" fill="#334155">二、每跨一界，必须付清的「三笔税」</text>
+
+  <g transform="translate(728, 138)">
+    <rect x="0" y="0" width="348" height="228" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <!-- Tax 1 -->
+    <circle cx="28" cy="36" r="13" fill="#eff6ff"/>
+    <text x="28" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">1</text>
+    <text x="52" y="34" font-size="13.5" font-weight="700" fill="#0f172a">状态归属税</text>
+    <text x="52" y="52" font-size="11.5" fill="#64748b">权威状态只能有一个（日志 vs 磁盘 JSON）</text>
+    <line x1="20" y1="70" x2="328" y2="70" stroke="#f1f5f9"/>
+
+    <!-- Tax 2 -->
+    <circle cx="28" cy="100" r="13" fill="#eff6ff"/>
+    <text x="28" y="104" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">2</text>
+    <text x="52" y="98" font-size="13.5" font-weight="700" fill="#0f172a">冲突裁决税</text>
+    <text x="52" y="116" font-size="11.5" fill="#64748b">多写者必须有 CAS / 文件锁 / worktree 隔离</text>
+    <line x1="20" y1="134" x2="328" y2="134" stroke="#f1f5f9"/>
+
+    <!-- Tax 3 -->
+    <circle cx="28" cy="164" r="13" fill="#eff6ff"/>
+    <text x="28" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">3</text>
+    <text x="52" y="162" font-size="13.5" font-weight="700" fill="#0f172a">失败收敛税</text>
+    <text x="52" y="180" font-size="11.5" fill="#64748b">崩了谁释放 owner？超时重试有没有幂等键？</text>
+    <text x="52" y="206" font-size="11" font-weight="600" fill="#2563eb">→ 对应横向卷 coordination/（样本 07 + 对照）</text>
+  </g>
+
+  <!-- Red Warning Card -->
+  <g transform="translate(728, 374)">
+    <rect x="0" y="0" width="348" height="76" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="6 4"/>
+    <text x="16" y="24" font-size="12.5" font-weight="800" fill="#b91c1c">⚠ 最容易误读的一条</text>
+    <text x="16" y="45" font-size="11.2" fill="#7f1d1d">原生 writeScopes 只发警告、不拦任何写入；</text>
+    <text x="16" y="63" font-size="11.2" fill="#7f1d1d">真拦写冲突只能靠 deny 拦截或 worktree 隔离。</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="44" y="492" font-size="11" fill="#64748b">延伸对照：外部事件源驱动（Proactive Agent / Superagent）属于另一条轨道，单源维护见 _digested/view_proactive_agent/。</text>
+  <text x="1076" y="492" text-anchor="end" font-size="11" fill="#94a3b8">DSH 0.3.0-rc.4 · 2026-12-20</text>
+</svg>

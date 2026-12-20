@@ -115,3 +115,48 @@
 - 2026-11-27:第一批 **8 张核心锚卡**回填完成(`better-sidebar`、`hindsight`、`openviking`、`ouroboros`、`treg`、`agent-teams`、`dsh-tui`、`genui`),`asof` 升至 `2026-11-27` 并纳入 `verify.mjs` 自动化顺序校验;剩余 **32 张**旧卡待按变更顺手回填。
 - 2026-12-05:新增 §六 卡片配图规范;首三个样板 `02-aitoearn.svg`(源码级)、`03-eduwork.svg` / `04-omnimux.svg`(初版 README 级);存量卡配图回填队列开立,锚卡优先。
 - 2026-12-19(Sync 0009):剩余 32 张旧卡全部完成 1–3 节回填;`OpenViking` / `EduWork` / `omnimux` 升格为 ★★★ 源码级卡并重绘源码级配图;新增 `view_browser`(3 卡)、`view_model`(3 卡)两册及 7 张新锚/轨卡(`biz-ai-bridge-source`、`dsh-im`、`dsh-qqbot`、`dsh-infinite-gen`、`dsh-market`、`dsh-ops`、`dsh-context`),全量 9 册 74 卡均过 `verify.mjs` 与 `cardmeta.py --check`。
+- 2026-12-20:新增 §八 跨三树「三层阅读坡道」与概览/数据 SVG 视觉规范,完成 Wave 1 核心入口/FAQ/`_leverage` 精绘概念图与 Wave 2 `_digested/ecosystem/chartgen.py` 数据驱动 SVG。
+
+## 八、概览 / 专题 / 杠杆页：三层阅读坡道与 SVG 规范(跨三树通用)
+
+单卡(74 张)已经由 §一 和 §六 管住了。但 `_digested/` 的入口与全景页、`_faq_on_digested/` 的二次研究页、`_leverage/` 四册的入口与 Playbook,面对的读者往往是**第一次走进这个主题的专业人员**——直接堆基线 hash、行号和千字大段会造成极差的阅读体验。
+
+### 1. 三层阅读坡道(不降智,只改排序与载体)
+
+1. **第一层 · 共鸣钩子(10 秒,≤5 行)**:页眉只留一行瘦基线摘要(`基线 · 截止日 · DSH 版本`),完整口径与复现命令沉到文末「基线与复现」;正文开头直接抛出一个**专业人员踩过的痛点或反常识结论**。
+2. **第二层 · 一图建立心智模型(30 秒,1 张定制 SVG)**:紧跟钩子嵌入 SVG;**文字占画布克制留白,绝不把正文段落塞进框里**。行号、40 位 commit 与例外说明留在第三层。
+3. **第三层 · 硬核契约与证据(按需深读)**:原有 `[DSH]` / `[RUN]` / `[SRC-TARGET]` 标签、行号、边界表、反例清单与复现命令**原封不动保留**;千字长段拆成短句要点或小表,不使用重度 `<details>` 隐藏主干契约(保证跨阅读器、grep 与页内锚点均可用)。
+
+> **豁免范围**:`_证据/`、`_change_log/`、`catalog.md`、`BACKLOG.md` 属于账本与原始档案,保持冷静克制,**不强求配图,不写钩子**。
+
+### 2. SVG 双轨制(防失真)与编辑风视觉 Token
+
+- **概念 / 架构 / 决策树 SVG(手工精绘)**:随 DSH 架构演进更新,页脚标明基准版本与日期(如 `DSH 0.3.0-rc.4 · 2026-12-20`)。
+- **数据 / 分布 / 热度 SVG(脚本生成)**:由 [`../ecosystem/chartgen.py`](../ecosystem/chartgen.py) 从 `census.py`、`delta.py` 与 `_snapshots/stars-*.json` 实时生成,禁止手写过期数字坐标。
+- **概览图视觉 Token(轻盈杂志风,与 74 张深顶栏单卡区分开)**:
+  - 画布:白底 `#ffffff`,卡片 `#f8fafc`,细描边 `#e2e8f0`,圆角 `10–12px`,留白充足;**概览图不用厚重深色标题栏**。
+  - 字体:`'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif`。
+  - 语义色(浅底 + 同色系深字/描边):
+    - **宿主 / 核心 / 增强**:蓝 `#2563eb` / `#eff6ff`
+    - **硬门禁 / 真锚 / 已验证**:绿 `#059669` / `#ecfdf5`
+    - **软建议 / 壳 / 需注意**:琥珀 `#d97706` / `#fffbeb`
+    - **缺口 / 风险边界 / 失效**:红 `#dc2626` / `#fef2f2`(边界框统一用 `stroke-dasharray="6 4"`)
+    - **横切 / 产品层 / 渠道**:紫 `#7c3aed` / `#f5f3ff`
+    - **中性 / 注释 / 次要文字**:石板 `#0f172a`(主标题)、`#475569`(正文)、`#64748b`(脚注/基线)
+- **验收底线**:每张新 SVG 必须通过 XML 合法性检查,并用 `rsvg-convert` 导出 PNG 肉眼检查无中文截断、重叠或溢出画布。
+
+### 3. SVG 放置规范(`figures/` 三档规则)
+
+所有“某篇 MD 的配图”一律归入**该 MD 所在目录下的 `figures/` 子目录**,避免 `.md` 与 `.svg` 混堆;仅目录级可点击导航图保留在册根:
+
+| 档位 | 对象 | 目录位置 | 状态 |
+|---|---|---|---|
+| **A · 标准约定** | 所有新增正文/概览/FAQ/杠杆/手册/数据配图 SVG,及两张存量散图(`gates-overview.svg`、`distribution-map.svg`) | `<md 所在目录>/figures/<slug>.svg`,文内引用 `./figures/<slug>.svg` | **已执行(15 张)**;`chartgen.py` 已直写 `figures/` |
+| **B · 历史单卡** | 9 册 74 张单卡源码架构图(受 §六 同名契约约束) | 当前仍在 `<子分类>/NN-<slug>.svg` | 暂留原位(如需全仓彻底统一,单独开纯 rename PR 迁入 `<子分类>/figures/`) |
+| **C · 目录导航图** | 9 张 `view_<domain>/plugin-map.svg`(内含相对 `<a href>` 与 `svggen.py`/`verify.mjs` 强契约) | `view_<domain>/plugin-map.svg` | **永久原位例外**(属于册骨架导航,不是单篇 MD 的插图) |
+
+### 4. 配图取舍(尽量覆盖,但不凑数)
+
+- **必配(有图才好读)**:三棵树总入口、领域/专题/家族 `README`、Playbook、`ecosystem/` 全景与关键数据页、`mechanics/00-map.md`、`faq` 综合 `answer.md`。
+- **视复杂度配(候选)**:`_leverage/` 样本卡与核心机制卡、Q02 分线深读——如果只有三五条清单或已在 `_digested/view_*` 有源码图,直接交叉链接,不重复画图。
+- **明确不配(豁免)**:`_证据/`(原始摘录/源码复核)、`_change_log/`(同步账本)、`catalog.md` / `BACKLOG.md` / `AGENTS.md` / `AUDIT.md` / `EVIDENCE.md` / `RESEARCH.md`、子分类成员表 `README.md`、`question.md` / `data-notes.md` / `health.md`。

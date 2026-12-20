@@ -12,6 +12,8 @@ budget: 130
 
 > 本家族篇固定四段：**原生怎么做 → 样本怎么偏离 → 三条判据 → 失效与开放问题**。样本细节在卡，证据在 memo。
 
+![原生 Team 状态归属与六样本偏离对照](./figures/team-state-and-conflict.svg)
+
 ## 1. 原生怎么做（`@deepseek-ai/dsh@0.3.0-rc.4`）
 
 **`@deepseek-ai/dsh-experimental-agent-team` 已毕业为 `@deepseek-ai/dsh-agent-team`**（配 `dsh-tool-agent-team`、`dsh-client-ui-agent-team`，随 `dsh-base` / `dsh-web-app` 默认加载，新会话默认 `defaultEnabled: false`，在模型菜单开关并持久化 `team/mode`）。权威状态仍在 Lead 的会话日志里，但**不再维护独立 roster 与邮箱投影**：投影直接忽略历史 `team/member`、`team/message/queued`、`team/message/delivered` 记录且不保留负载，只存任务板、模式与恢复元数据 `[SRC-DSH]` `dsh-agent-team/README.md:28-30,142,150`。成员发现、按名通信、等待与中断全部合流到 `dsh-subagent` + `dsh-tool-subagent-control`（`send_message` / `list_agents` / `wait_agent` / `interrupt_agent`，内置配置 `interrupt: false`，`dsh-base/cordis.patch.yml:407-410`）。

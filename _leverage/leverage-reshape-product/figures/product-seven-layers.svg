@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="530" viewBox="0 0 1120 530" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="1120" height="530" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="498" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="44" y="42" width="6" height="44" rx="3" fill="#d97706"/>
+  <text x="64" y="62" font-size="22" font-weight="800" fill="#0f172a">产品栈七层：改得越靠下越独立，必须自己补齐的层也越多</text>
+  <text x="64" y="84" font-size="13" fill="#64748b">C2 分界线：纯加一个工具不算产品化，改变「人怎么用它」的交互契约才算（命中 2–7 层之一）</text>
+
+  <!-- 7 Horizontal Stacked Layers (Top = 7 Distribution, Bottom = 1 Runtime) -->
+  <g transform="translate(44, 114)">
+    <!-- Layer 7 -->
+    <rect x="0" y="0" width="690" height="48" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+    <rect x="0" y="0" width="54" height="48" rx="8" fill="#7c3aed"/>
+    <text x="27" y="29" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">L7</text>
+    <text x="72" y="29" font-size="13" font-weight="800" fill="#5b21b6">分发层</text>
+    <text x="150" y="29" font-size="11.5" fill="#475569">怎么装、从哪装、坏了怎么回 · 51 dsh-market / 61 dsh-mobile</text>
+
+    <!-- Layer 6 -->
+    <rect x="0" y="54" width="690" height="48" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+    <rect x="0" y="54" width="54" height="48" rx="8" fill="#8b5cf6"/>
+    <text x="27" y="83" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">L6</text>
+    <text x="72" y="83" font-size="13" font-weight="800" fill="#5b21b6">首启层</text>
+    <text x="150" y="83" font-size="11.5" fill="#475569">第一次打开看到什么、几步能干活 · 41 bootstrap / 14 dsh-TUI</text>
+
+    <!-- Layer 5 -->
+    <rect x="0" y="108" width="690" height="48" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+    <rect x="0" y="108" width="54" height="48" rx="8" fill="#3b82f6"/>
+    <text x="27" y="137" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">L5</text>
+    <text x="72" y="137" font-size="13" font-weight="800" fill="#1e3a8a">默认值层</text>
+    <text x="150" y="137" font-size="11.5" fill="#475569">不配置时是什么（主题 / 字号 / 权限档 / 语言）</text>
+
+    <!-- Layer 4 -->
+    <rect x="0" y="162" width="690" height="48" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+    <rect x="0" y="162" width="54" height="48" rx="8" fill="#2563eb"/>
+    <text x="27" y="191" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">L4</text>
+    <text x="72" y="191" font-size="13" font-weight="800" fill="#1e3a8a">身份/协议</text>
+    <text x="150" y="191" font-size="11.5" fill="#475569">预设、路由、模型侧感知 · 71 modlens / 81 agent-teams / 21-22 genui</text>
+
+    <!-- Layer 3 -->
+    <rect x="0" y="216" width="690" height="48" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+    <rect x="0" y="216" width="54" height="48" rx="8" fill="#1d4ed8"/>
+    <text x="27" y="245" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">L3</text>
+    <text x="72" y="245" font-size="13" font-weight="800" fill="#1e3a8a">槽位层</text>
+    <text x="150" y="245" font-size="11.5" fill="#1d4ed8">侧栏 / 面板 / 内联块 · 12 better-sidebar / 31 dsh-context (plugin 主战场)</text>
+
+    <!-- Layer 2 -->
+    <rect x="0" y="270" width="690" height="48" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+    <rect x="0" y="270" width="54" height="48" rx="8" fill="#d97706"/>
+    <text x="27" y="299" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">L2</text>
+    <text x="72" y="299" font-size="13" font-weight="800" fill="#92400e">表层</text>
+    <text x="150" y="299" font-size="11.5" fill="#92400e">从哪进来（终端 / 桌面 / 手机）· 14 TUI / 16 EduWork / 17 dsh-Go (shell)</text>
+
+    <!-- Layer 1 -->
+    <rect x="0" y="324" width="690" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <rect x="0" y="324" width="54" height="44" rx="8" fill="#64748b"/>
+    <text x="27" y="351" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">L1</text>
+    <text x="72" y="351" font-size="13" font-weight="800" fill="#334155">运行时</text>
+    <text x="150" y="351" font-size="11.5" fill="#64748b">Agent 循环与工具调用 · 上游 DSH 0.3.0-rc.4（一般不作为产品面）</text>
+  </g>
+
+  <!-- Right Panel: 2 Cross-Layer Laws -->
+  <g transform="translate(756, 114)">
+    <rect x="0" y="0" width="320" height="174" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+    <text x="20" y="30" font-size="14" font-weight="800" fill="#92400e">规律 A · 改 L2 ⇒ 必补 L5/L6</text>
+    <text x="20" y="58" font-size="11.5" fill="#78350f">只要换了“应用”，就没有人替你</text>
+    <text x="20" y="78" font-size="11.5" fill="#78350f">回答默认值与“第一次打开看什么”。</text>
+    <rect x="20" y="98" width="280" height="56" rx="8" fill="#ffffff" stroke="#fde68a"/>
+    <text x="32" y="120" font-size="11" fill="#92400e">• dsh-TUI 因此自带四步首启向导</text>
+    <text x="32" y="140" font-size="11" fill="#92400e">• 桌面壳必须自带安装器与更新器</text>
+  </g>
+
+  <g transform="translate(756, 306)">
+    <rect x="0" y="0" width="320" height="176" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="20" y="30" font-size="14" font-weight="800" fill="#1e3a8a">规律 B · 改 L3 只在人这一侧</text>
+    <text x="20" y="58" font-size="11.5" fill="#1e40af">槽位做得再厚，模型也感知不到。</text>
+    <text x="20" y="78" font-size="11.5" fill="#1e40af">唯一例外是「输出协议」改动：</text>
+    <rect x="20" y="98" width="280" height="56" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="32" y="120" font-size="11" fill="#1d4ed8">• dsh-genui / dsh-visualize 改变</text>
+    <text x="32" y="140" font-size="11" fill="#1d4ed8">  回答交付形态 → 同时动了 L3 + L4</text>
+  </g>
+
+  <text x="44" y="502" font-size="10.5" fill="#64748b">准入四关：C1 兼容 0.2+ · C2 改变交互契约 · C3 有明确首启路径 · C4 可复核影响力证据。</text>
+  <text x="1076" y="502" text-anchor="end" font-size="10.5" fill="#94a3b8">DSH 0.3.0-rc.4 · 2026-12-20</text>
+</svg>

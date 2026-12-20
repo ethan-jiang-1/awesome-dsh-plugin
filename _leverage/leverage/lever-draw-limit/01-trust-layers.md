@@ -10,9 +10,13 @@ updated: 2026-12-19
 ---
 # 01 · 信任三层：只有文件那一环是硬的
 
-> **状态**:`observed` · **基线**:DSH `0.3.0-rc.4`(388 个 `@deepseek-ai/*` 包) · 名单 @ `edb224dca`(Sync 0009, 16,390 条, 2026-12-19)
-> **坐标**:官方 `@deepseek-ai/dsh-sandbox-policy` / `dsh-sandbox-policy-git` / `dsh-sandbox-windows-acl` / `dsh-sandbox-local` / `dsh-host-webserver` / `dsh-client-connection` / `dsh-tools` / `dsh-user-approval` / `dsh-permission-presets`(`0.3.0-rc.4`)+ 11 仓固定 commit 见域 README「样本坐标」表
-> **一句话**:DSH 的安全边界是**一条链，不是一道墙**。`0.3.0-rc.4` 已补齐**多可写根**与 **HTTP 路由默认鉴权**，但文件沙箱仍**只拦写不拦读**（跨平台读围栏断层）、**网络与进程依旧无策略词汇**，安装面仍靠自觉。
+> 基线：DSH `0.3.0-rc.4`（388 包）· 名单 @ `edb224dca`（Sync 0009，16,390 条，2026-12-19）· 11 仓固定 commit 见域 README
+
+把 Agent 关进 `workspace-write` 沙箱，很多人就放心让它跑脚本了。**其实在 macOS、Windows 和 Docker Landlock 下，这个沙箱只拦写、不拦读**——Agent 依然能读你的 `~/.ssh`、依然能 `curl` 把东西发出去，而装进来的插件代码压根就跑在沙箱外面。先看这张边界矩阵，再对照官方强制点。
+
+![信任三层与读围栏断层图](./figures/trust-layers-overview.svg)
+
+> **核验坐标**：官方 `@deepseek-ai/dsh-sandbox-policy` / `dsh-sandbox-policy-git` / `dsh-sandbox-windows-acl` / `dsh-sandbox-local` / `dsh-host-webserver` / `dsh-client-connection` / `dsh-tools` / `dsh-user-approval` / `dsh-permission-presets`（`0.3.0-rc.4`）+ 11 仓固定 commit 见域 README「样本坐标」表。
 
 ## 1. 命题
 

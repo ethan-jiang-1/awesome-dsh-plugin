@@ -75,7 +75,7 @@
   <text x="222" y="418" font-size="9.8" fill="#475569">变更只投不撤(002:111-)</text>
   <rect x="218" y="428" width="152" height="30" rx="6" fill="#dc2626"/>
   <text x="294" y="441" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">人工验收权①</text>
-  <text x="294" y="454" text-anchor="middle" font-size="8.8" fill="#fee2e2">observe 先行,看过再切 auto</text>
+  <text x="294" y="454" text-anchor="middle" font-size="10" fill="#fee2e2">observe 先行,看过再切</text>
 
   <!-- ③ Ticket -->
   <rect x="410" y="252" width="186" height="212" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
@@ -127,7 +127,7 @@
   <text x="820" y="390" font-size="9.8" fill="#64748b">(runtime.ts:194)</text>
   <rect x="816" y="428" width="110" height="30" rx="6" fill="#dc2626"/>
   <text x="871" y="441" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">人工验收权③</text>
-  <text x="871" y="454" text-anchor="middle" font-size="8.8" fill="#fee2e2">结果待审/失败才叫人</text>
+  <text x="871" y="454" text-anchor="middle" font-size="10" fill="#fee2e2">结果待审/失败才叫人</text>
 
   <!-- 管线箭头 -->
   <line x1="180" y1="352" x2="206" y2="352" stroke="#475569" stroke-width="1.6" marker-end="url(#arr)"/>

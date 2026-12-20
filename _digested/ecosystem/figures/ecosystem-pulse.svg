@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="572" viewBox="0 0 1120 572" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="1120" height="572" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="540" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="44" y="44" width="6" height="44" rx="3" fill="#2563eb"/>
+  <text x="64" y="64" font-size="22" font-weight="800" fill="#0f172a">一眼看懂这个 16,390 条插件生态的底色</text>
+  <text x="64" y="86" font-size="13" fill="#64748b">不是“精品商店”，而是一个低复制成本、极度长尾、头部集中且安全扫描严重滞后的开源市场</text>
+  <rect x="860" y="48" width="216" height="28" rx="14" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="968" y="67" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d4ed8">自动生成 · 2026-12-19 · 0 解析失败</text>
+
+  <!-- 4 KPI Cards -->
+  <g transform="translate(44, 112)">
+    <rect x="0" y="0" width="246" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="18" y="26" font-size="11.5" font-weight="700" fill="#64748b">总规模（唯一仓库）</text>
+    <text x="18" y="62" font-size="30" font-weight="800" fill="#0f172a">16,390</text>
+    <text x="18" y="82" font-size="11" fill="#2563eb" font-weight="600">15,788 个唯一仓 · 10,414 位作者</text>
+  </g>
+  <g transform="translate(306, 112)">
+    <rect x="0" y="0" width="246" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="18" y="26" font-size="11.5" font-weight="700" fill="#64748b">单件作者占比</text>
+    <text x="18" y="62" font-size="30" font-weight="800" fill="#d97706">75.4%</text>
+    <text x="18" y="82" font-size="11" fill="#64748b">7,853 人只投过 1 件作品</text>
+  </g>
+  <g transform="translate(568, 112)">
+    <rect x="0" y="0" width="246" height="96" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="18" y="26" font-size="11.5" font-weight="700" fill="#64748b">0★ 仓库占比（实采 99.1%）</text>
+    <text x="18" y="62" font-size="30" font-weight="800" fill="#dc2626">41.7%</text>
+    <text x="18" y="82" font-size="11" fill="#64748b">6,522 / 15,652 仓当前为 0 星</text>
+  </g>
+  <g transform="translate(830, 112)">
+    <rect x="0" y="0" width="246" height="96" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="5 3"/>
+    <text x="18" y="26" font-size="11.5" font-weight="700" fill="#b91c1c">静态能力扫描覆盖率</text>
+    <text x="18" y="62" font-size="30" font-weight="800" fill="#b91c1c">22.7%</text>
+    <text x="18" y="82" font-size="11" fill="#991b1b">人工 HTTP 披露 1,179 条</text>
+  </g>
+
+  <!-- Main Bar Chart Panel -->
+  <rect x="44" y="226" width="1032" height="306" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="64" y="252" font-size="13.5" font-weight="800" fill="#0f172a">官方 23 类分布：Top 10 vs 其余 13 类</text>
+  <g transform="translate(760, 240)">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#d97706"/><text x="15" y="9" font-size="11" fill="#475569">壳</text>
+    <rect x="44" y="0" width="10" height="10" rx="2" fill="#2563eb"/><text x="59" y="9" font-size="11" fill="#475569">增强</text>
+    <rect x="98" y="0" width="10" height="10" rx="2" fill="#7c3aed"/><text x="113" y="9" font-size="11" fill="#475569">渠</text>
+    <rect x="142" y="0" width="10" height="10" rx="2" fill="#94a3b8"/><text x="157" y="9" font-size="11" fill="#475569">长尾</text>
+  </g>
+  <text x="174" y="279" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">ui</text>
+  <rect x="186" y="268" width="520" height="15" rx="4" fill="#d97706" fill-opacity="0.88"/>
+  <text x="714" y="279" font-size="11" fill="#475569">3,274 (20.0%) · 壳</text>
+  <text x="174" y="303" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">tools</text>
+  <rect x="186" y="292" width="382" height="15" rx="4" fill="#2563eb" fill-opacity="0.88"/>
+  <text x="576" y="303" font-size="11" fill="#475569">2,408 (14.7%) · 增强</text>
+  <text x="174" y="327" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">session</text>
+  <rect x="186" y="316" width="205" height="15" rx="4" fill="#2563eb" fill-opacity="0.88"/>
+  <text x="399" y="327" font-size="11" fill="#475569">1,293 (7.9%) · 增强</text>
+  <text x="174" y="351" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">workflow</text>
+  <rect x="186" y="340" width="171" height="15" rx="4" fill="#2563eb" fill-opacity="0.88"/>
+  <text x="365" y="351" font-size="11" fill="#475569">1,074 (6.6%) · 增强</text>
+  <text x="174" y="375" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">dev</text>
+  <rect x="186" y="364" width="141" height="15" rx="4" fill="#2563eb" fill-opacity="0.88"/>
+  <text x="335" y="375" font-size="11" fill="#475569">886 (5.4%) · 增强</text>
+  <text x="174" y="399" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">usage</text>
+  <rect x="186" y="388" width="136" height="15" rx="4" fill="#2563eb" fill-opacity="0.88"/>
+  <text x="330" y="399" font-size="11" fill="#475569">854 (5.2%) · 增强</text>
+  <text x="174" y="423" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">model</text>
+  <rect x="186" y="412" width="132" height="15" rx="4" fill="#2563eb" fill-opacity="0.88"/>
+  <text x="326" y="423" font-size="11" fill="#475569">829 (5.1%) · 增强</text>
+  <text x="174" y="447" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">memory</text>
+  <rect x="186" y="436" width="106" height="15" rx="4" fill="#2563eb" fill-opacity="0.88"/>
+  <text x="300" y="447" font-size="11" fill="#475569">667 (4.1%) · 增强</text>
+  <text x="174" y="471" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">skill</text>
+  <rect x="186" y="460" width="95" height="15" rx="4" fill="#2563eb" fill-opacity="0.88"/>
+  <text x="289" y="471" font-size="11" fill="#475569">596 (3.6%) · 增强</text>
+  <text x="174" y="495" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">theme</text>
+  <rect x="186" y="484" width="93" height="15" rx="4" fill="#d97706" fill-opacity="0.88"/>
+  <text x="287" y="495" font-size="11" fill="#475569">586 (3.6%) · 壳</text>
+  <text x="174" y="519" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">其余 13 类合计</text>
+  <rect x="186" y="508" width="520" height="15" rx="4" fill="#94a3b8" fill-opacity="0.88"/>
+  <text x="714" y="519" font-size="11" fill="#475569">3,923 (23.9%) · 长尾</text>
+
+  <!-- Right side note inside panel -->
+  <rect x="826" y="274" width="230" height="236" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="842" y="300" font-size="12.5" font-weight="800" fill="#0f172a">三条读法</text>
+  <text x="842" y="326" font-size="11.5" font-weight="700" fill="#d97706">1. 做壳是最大单品</text>
+  <text x="842" y="344" font-size="11" fill="#475569">ui 一类吃掉全库五分之一，</text>
+  <text x="842" y="360" font-size="11" fill="#475569">用户在给纯文本驾驶舱装窗。</text>
+  <text x="842" y="392" font-size="11.5" font-weight="700" fill="#2563eb">2. 增强层高度分散</text>
+  <text x="842" y="410" font-size="11" fill="#475569">tools/session/workflow/dev</text>
+  <text x="842" y="426" font-size="11" fill="#475569">围绕工具桥与上下文治理展开。</text>
+  <text x="842" y="458" font-size="11.5" font-weight="700" fill="#b91c1c">3. 未扫描 ≠ 安全</text>
+  <text x="842" y="476" font-size="11" fill="#475569">capabilities.json 停在 09-24，</text>
+  <text x="842" y="492" font-size="11" fill="#475569">选型必核路由准入与源码。</text>
+
+  <!-- Footer -->
+  <text x="44" y="546" font-size="10.5" fill="#64748b">数据源：census.load_entries() + data/capabilities.json + stars-2026-12-19.json · 由 _digested/ecosystem/chartgen.py 自动生成</text>
+  <text x="1076" y="546" text-anchor="end" font-size="10.5" fill="#94a3b8">Sync 0009 · 2026-12-19</text>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="510" viewBox="0 0 1120 510" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="1120" height="510" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="478" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="44" y="42" width="6" height="44" rx="3" fill="#059669"/>
+  <text x="64" y="62" font-size="22" font-weight="800" fill="#0f172a">控制预算：安全能力不是叠加的，而是在四个预算之间置换</text>
+  <text x="64" y="84" font-size="13" fill="#64748b">七组互不引用的实现独立收敛到三个动词：allow / ask / deny · 防灾难的最小充分集只要三件事</text>
+
+  <!-- Left: Minimum Sufficient Set (3 Core Pillars) -->
+  <g transform="translate(44, 114)">
+    <rect x="0" y="0" width="388" height="316" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+    <text x="22" y="34" font-size="15" font-weight="800" fill="#065f46">防灾难的「最小充分三件套」</text>
+    <text x="22" y="54" font-size="11.5" fill="#047857">不靠写满 100 条正则，只守三条底线</text>
+
+    <rect x="22" y="74" width="344" height="66" rx="9" fill="#ffffff" stroke="#a7f3d0"/>
+    <text x="38" y="100" font-size="13.5" font-weight="800" fill="#0f172a">1. 不可绕过的沙箱</text>
+    <text x="38" y="121" font-size="11" fill="#475569">物理限制作用半径（写隔离 + Linux bwrap 读隔离）</text>
+
+    <rect x="22" y="152" width="344" height="66" rx="9" fill="#ffffff" stroke="#a7f3d0"/>
+    <text x="38" y="178" font-size="13.5" font-weight="800" fill="#0f172a">2. 至少一处不可推翻的硬否决</text>
+    <text x="38" y="199" font-size="11" fill="#475569">同步 ctx.tools.guard 单调拒绝，模型无权说情</text>
+
+    <rect x="22" y="230" width="344" height="66" rx="9" fill="#ffffff" stroke="#a7f3d0"/>
+    <text x="38" y="256" font-size="13.5" font-weight="800" fill="#0f172a">3. 判不了就拒绝 (fail-closed)</text>
+    <text x="38" y="277" font-size="11" fill="#475569">配置缺失 / 文件损坏 / 版本不可解析一律拒</text>
+  </g>
+
+  <!-- Right: 4 Tradeoff Budgets -->
+  <g transform="translate(454, 114)">
+    <rect x="0" y="0" width="622" height="316" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="22" y="34" font-size="15" font-weight="800" fill="#0f172a">七个样本各自在花哪一笔预算？（超支即翻车）</text>
+
+    <!-- 2x2 Budget Cards -->
+    <g transform="translate(22, 56)">
+      <rect x="0" y="0" width="280" height="112" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+      <text x="16" y="26" font-size="13" font-weight="800" fill="#1e3a8a">判断预算（每次算力）</text>
+      <text x="16" y="49" font-size="11" fill="#334155">• dsh-auto-review：二模判官（偏高）</text>
+      <text x="16" y="69" font-size="11" fill="#334155">• dsh-danger-guard：同步守卫（近零）</text>
+      <text x="16" y="94" font-size="10.2" fill="#1d4ed8">超支后果：延迟暴涨 / 规则膨胀</text>
+    </g>
+
+    <g transform="translate(318, 56)">
+      <rect x="0" y="0" width="280" height="112" rx="10" fill="#fffbeb" stroke="#fde68a"/>
+      <text x="16" y="26" font-size="13" font-weight="800" fill="#92400e">打断预算（问人几次）</text>
+      <text x="16" y="49" font-size="11" fill="#334155">• dsh-approval-gate：确认折算成额度</text>
+      <text x="16" y="69" font-size="11" fill="#334155">• dsh-workspace-only：无应答即拒</text>
+      <text x="16" y="94" font-size="10.2" fill="#b45309">超支后果：审批疲劳 → 盲点放行</text>
+    </g>
+
+    <g transform="translate(22, 182)">
+      <rect x="0" y="0" width="280" height="112" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+      <text x="16" y="26" font-size="13" font-weight="800" fill="#5b21b6">状态与解释预算</text>
+      <text x="16" y="49" font-size="11" fill="#334155">• dsh-permission-rules：有序 YAML</text>
+      <text x="16" y="69" font-size="11" fill="#334155">• dsh-defend：文本进模型前拦截</text>
+      <text x="16" y="94" font-size="10.2" fill="#6d28d9">超支后果：策略进分支难维护</text>
+    </g>
+
+    <g transform="translate(318, 182)">
+      <rect x="0" y="0" width="280" height="112" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-dasharray="5 3"/>
+      <text x="16" y="26" font-size="13" font-weight="800" fill="#991b1b">可逆性 vs 权限膨胀</text>
+      <text x="16" y="49" font-size="11" fill="#7f1d1d">• sentinel：装前看形状</text>
+      <text x="16" y="69" font-size="11" fill="#7f1d1d">• gating-hub：原地改宿主代价过大</text>
+      <text x="16" y="94" font-size="10.2" fill="#b91c1c">红线：自救工具不能自破边界</text>
+    </g>
+  </g>
+
+  <!-- Bottom note -->
+  <rect x="44" y="444" width="1032" height="32" rx="7" fill="#eff6ff"/>
+  <text x="560" y="464" text-anchor="middle" font-size="11.2" font-weight="600" fill="#1e3a8a">默认方向由错误相对代价决定：不可逆动作上，漏拦（假阴性）比误拦（假阳性）贵一个数量级。</text>
+
+  <text x="44" y="496" font-size="10.5" fill="#64748b">完整八条设计律（L1–L8）与 11 仓对照表见正文 LIMIT-09。</text>
+  <text x="1076" y="496" text-anchor="end" font-size="10.5" fill="#94a3b8">DSH 0.3.0-rc.4 · 2026-12-20</text>
+</svg>

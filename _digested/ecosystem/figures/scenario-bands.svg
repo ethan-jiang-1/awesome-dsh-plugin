@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="1120" height="560" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="528" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="44" y="42" width="6" height="44" rx="3" fill="#d97706"/>
+  <text x="64" y="62" font-size="22" font-weight="800" fill="#0f172a">23 个官方货架 → 11 个场景带：壳吃四分之一，增强占六成五</text>
+  <text x="64" y="84" font-size="13" fill="#64748b">按“用户拿它干什么”重组 16,390 条条目（security 单独横切列示，合计严格等于全量）</text>
+
+  <!-- Camp proportion strip -->
+  <g transform="translate(44, 102)">
+    <rect x="0" y="0" width="277" height="24" rx="5" fill="#d97706"/>
+    <rect x="279" y="0" width="668" height="24" rx="5" fill="#2563eb"/>
+    <rect x="949" y="0" width="33" height="24" rx="5" fill="#7c3aed"/>
+    <rect x="985" y="0" width="27" height="24" rx="5" fill="#dc2626"/>
+    <text x="12" y="16" font-size="11" font-weight="700" fill="#ffffff">做壳 26.9%</text>
+    <text x="293" y="16" font-size="11" font-weight="700" fill="#ffffff">做增强 64.7%</text>
+  </g>
+
+  <rect x="44" y="136" width="1032" height="378" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="188" y="161" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">界面与外观</text>
+  <rect x="200" y="149" width="560" height="17" rx="4" fill="#d97706" fill-opacity="0.86"/>
+  <text x="768" y="161" font-size="11" fill="#475569">4,403 (26.9%) · ui+theme+fun</text>
+  <text x="188" y="191" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">Agent 能力扩展</text>
+  <rect x="200" y="179" width="382" height="17" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="590" y="191" font-size="11" fill="#475569">3,004 (18.3%) · tools+skill</text>
+  <text x="188" y="221" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">会话与记忆</text>
+  <rect x="200" y="209" width="249" height="17" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="457" y="221" font-size="11" fill="#475569">1,960 (12.0%) · session+memory</text>
+  <text x="188" y="251" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">成本与模型控制</text>
+  <rect x="200" y="239" width="214" height="17" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="422" y="251" font-size="11" fill="#475569">1,683 (10.3%) · usage+model</text>
+  <text x="188" y="281" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">渠道与触达</text>
+  <rect x="200" y="269" width="159" height="17" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="367" y="281" font-size="11" fill="#475569">1,247 (7.6%) · notify+remote+browser</text>
+  <text x="188" y="311" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">开发者工作流</text>
+  <rect x="200" y="299" width="144" height="17" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="352" y="311" font-size="11" fill="#475569">1,129 (6.9%) · dev+git</text>
+  <text x="188" y="341" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">流程自动化</text>
+  <rect x="200" y="329" width="137" height="17" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="345" y="341" font-size="11" fill="#475569">1,074 (6.6%) · workflow</text>
+  <text x="188" y="371" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">市场与文档</text>
+  <rect x="200" y="359" width="67" height="17" rx="4" fill="#7c3aed" fill-opacity="0.86"/>
+  <text x="275" y="371" font-size="11" fill="#475569">528 (3.2%) · market+docs</text>
+  <text x="188" y="401" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">多模态外挂</text>
+  <rect x="200" y="389" width="66" height="17" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="274" y="401" font-size="11" fill="#475569">515 (3.1%) · vision+voice</text>
+  <text x="188" y="431" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">其他 (identity/agi)</text>
+  <rect x="200" y="419" width="42" height="17" rx="4" fill="#64748b" fill-opacity="0.86"/>
+  <text x="250" y="431" font-size="11" fill="#475569">331 (2.0%) · identity+agi</text>
+  <text x="188" y="461" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">环境桥 (wsl)</text>
+  <rect x="200" y="449" width="12" height="17" rx="4" fill="#64748b" fill-opacity="0.86"/>
+  <text x="220" y="461" font-size="11" fill="#475569">91 (0.6%) · wsl</text>
+  <text x="188" y="491" text-anchor="end" font-size="11.5" font-weight="600" fill="#1e293b">security (横切)</text>
+  <rect x="200" y="479" width="54" height="17" rx="4" fill="#dc2626" fill-opacity="0.86"/>
+  <text x="262" y="491" font-size="11" fill="#475569">425 (2.6%) · security</text>
+
+  <text x="44" y="530" font-size="10.5" fill="#64748b">数据源：census.load_entries() · 由 chartgen.py 自动生成（口径与 ecosystem/01-scenario-taxonomy.md 一致）</text>
+  <text x="1076" y="530" text-anchor="end" font-size="10.5" fill="#94a3b8">Sync 0009 · 2026-12-19</text>
+</svg>

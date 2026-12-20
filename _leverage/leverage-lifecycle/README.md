@@ -13,6 +13,8 @@ budget: 195
 > **标语**:*Ship a bundle; install where you already are.* —— 发一个 bundle，在"你正在跑的那个界面"里装。
 > **和前三册平级**：`leverage/` 问接缝，`leverage-agent-collaboration/` 问协作，`leverage-reshape-product/` 问产品形态；本册只问一件事——**从拿到它到第一次成功，中间那几步走哪条路才不会被用户当成"奇怪"。**
 
+![分发与首启四阶段闭环图](./figures/lifecycle-four-stages.svg)
+
 ## 0. 一句话结论
 
 > **定调（宪章 §0）**：分发、安装、启动**一律走 DSH 给出的那条路**；需要特别的东西，用 bundle 里的插件、流程和配置去实现，**不靠改宿主、也不靠另造一套分发**。本册每条判据都是这条的推论。

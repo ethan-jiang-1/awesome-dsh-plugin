@@ -9,9 +9,11 @@ updated: 2026-12-19
 ---
 # Agent 协作册
 
-> **标语**：*Who collaborates with whom, who owns the state, who converges?*
-> **基线**：`edb224dca`（Sync 0009，16,390 条，2026-12-19）/ **`@deepseek-ai/dsh@0.3.0-rc.4`**（388 包，`dsh-agent-team` 已毕业并合流 `dsh-tool-subagent-control`，另内置 `dsh-atomic-write` `withFileLock`、`dsh-goal`、`dsh-schedule`）。
-> 同样是不改上游，协作方案的分水岭不在“能开几个 agent”，而在**状态寄生在哪、冲突谁裁决、崩了谁收敛**。
+> 基线：`edb224dca`（Sync 0009，16,390 条）· `@deepseek-ai/dsh@0.3.0-rc.4`（`dsh-agent-team` 已毕业并合流 `dsh-tool-subagent-control`）
+
+多 Agent 方案真正难的，从来不是“能同时开几个 Agent”，而是**状态寄生在哪、两个写者撞车谁裁决、半路崩了谁收拾残局**。哪怕在 `0.3.0-rc.4` 原生 `dsh-agent-team` 里，`writeScopes` 依然只是提示词级的礼貌提醒——不拦任何一次并发写入。先用下图选对家族、看清三笔税，再进对应卷。
+
+![协作四家族判定树与三笔税](./figures/collab-four-families.svg)
 
 ## 0. 六个入口
 

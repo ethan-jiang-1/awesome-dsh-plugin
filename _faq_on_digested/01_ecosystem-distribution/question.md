@@ -66,4 +66,4 @@
 
 ## 答案
 
-见 [answer.md](answer.md)；数据质量与口径边界见 [data-notes.md](data-notes.md)；一图流见 [distribution-map.svg](distribution-map.svg)。
+见 [answer.md](answer.md)；数据质量与口径边界见 [data-notes.md](data-notes.md)；一图流见 [distribution-map.svg](figures/distribution-map.svg)。

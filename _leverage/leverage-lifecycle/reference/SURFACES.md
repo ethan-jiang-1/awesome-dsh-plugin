@@ -10,8 +10,13 @@ budget: 185
 ---
 # web 与 Desktop
 
-> **页头证据级别**：web 面 `[RUN]` + `[DSH]`；**社区桌面壳**（`dataelement/dsh-desktop@1a6212e`）`[SRC-TARGET]`，只读源码、未装未跑；**保留名 carrier**（上游代码里那个匿名的 "the Electron application"）只有 `[DSH]` 契约，没有公开应用/源码。任何“Desktop 上会怎样”的句子都要先问是哪一种。
-> 社区壳的来源核对见产品册 [`shell/11`](../../leverage-reshape-product/shell/11_桌面应用-dsh-desktop.md) 与 [`04 源码复核`](../../leverage-reshape-product/shell/_证据/04_桌面应用-dsh-desktop-源码复核.md)；本册只引用其 home / profile / 插件开关事实。
+> 基线：DSH `0.3.0-rc.4`（web `[RUN]`+`[DSH]`；社区桌面壳 `dataelement/dsh-desktop@1a6212e` `[SRC-TARGET]`；官方保留名 carrier `[DSH]` 契约）
+
+你辛辛苦苦在 README 里写好一行 `dsh plugin --profile web add your-pkg`，结果桌面端用户照抄后不是直接报错，就是重启后死活找不到插件。**因为 CLI `--profile` 天生是“面绑定”的——对两种 Desktop 都会翻车，只是死法不同。** 先看一眼这张分叉图，你就知道为什么文档里只能写“在应用内 Plugins 页安装”。
+
+![web 与两种 Desktop 分叉图](./figures/surfaces-fork.svg)
+
+> 社区壳核对见产品册 [`shell/11`](../../leverage-reshape-product/shell/11_桌面应用-dsh-desktop.md) 与 [`04 源码复核`](../../leverage-reshape-product/shell/_证据/04_桌面应用-dsh-desktop-源码复核.md)；本册只引用其 home / profile / 插件开关事实。
 
 ## 1. 先分清两个“Desktop”
 

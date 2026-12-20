@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="580" viewBox="0 0 1120 580" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1 L9,5 L1,9 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="580" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="548" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="44" y="44" width="6" height="44" rx="3" fill="#dc2626"/>
+  <text x="64" y="64" font-size="22" font-weight="800" fill="#0f172a">信任是一条链，不是一道墙：只有“文件写”真的焊死了</text>
+  <text x="64" y="86" font-size="13" fill="#64748b">DSH 0.3.0-rc.4 补了多可写根与 HTTP 默认鉴权，但「文件读 / 网络 / 进程」在大多数平台依然没有原生围栏</text>
+
+  <!-- 3 Trust Layers Chain -->
+  <text x="44" y="124" font-size="13" font-weight="800" fill="#334155">一、三层监管链（披露 ≠ 策略 ≠ 强制 ≠ 判决）</text>
+
+  <!-- Layer 1: Install -->
+  <g transform="translate(44, 140)">
+    <rect x="0" y="0" width="318" height="132" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.3" stroke-dasharray="6 4"/>
+    <rect x="16" y="16" width="90" height="22" rx="11" fill="#fee2e2"/>
+    <text x="61" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">安装面 · 最软</text>
+    <text x="16" y="62" font-size="15.5" font-weight="800" fill="#0f172a">装进来就跑在沙箱外</text>
+    <text x="16" y="84" font-size="12" fill="#475569">Host 代码在宿主进程内执行，不受工作区</text>
+    <text x="16" y="102" font-size="12" fill="#475569">沙箱限制；静态能力扫描覆盖仅 22.7%</text>
+    <text x="16" y="120" font-size="10.5" fill="#b91c1c" font-weight="600">→ 靠人工审核与披露，不靠运行时拦截</text>
+  </g>
+  <line x1="362" y1="206" x2="394" y2="206" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Layer 2: Runtime -->
+  <g transform="translate(398, 140)">
+    <rect x="0" y="0" width="324" height="132" rx="12" fill="#ffffff" stroke="#059669" stroke-width="1.6"/>
+    <rect x="16" y="16" width="102" height="22" rx="11" fill="#ecfdf5"/>
+    <text x="67" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">运行面 · 局部硬</text>
+    <text x="16" y="62" font-size="15.5" font-weight="800" fill="#0f172a">只有文件写效果有策略词汇</text>
+    <text x="16" y="84" font-size="12" fill="#475569">0.3.0 新增多可写根与 HTTP 默认 auth</text>
+    <text x="16" y="102" font-size="12" fill="#475569">但网络与进程仍无策略；自动审查属实验层</text>
+    <text x="16" y="120" font-size="10.5" fill="#047857" font-weight="600">→ 权限预设 = 沙箱 × 审批两个旋钮</text>
+  </g>
+  <line x1="722" y1="206" x2="754" y2="206" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Layer 3: Data -->
+  <g transform="translate(758, 140)">
+    <rect x="0" y="0" width="318" height="132" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+    <rect x="16" y="16" width="102" height="22" rx="11" fill="#fffbeb"/>
+    <text x="67" y="31" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">数据面 · 靠外置</text>
+    <text x="16" y="62" font-size="15.5" font-weight="800" fill="#0f172a">凭据隔离与出站防越权</text>
+    <text x="16" y="84" font-size="12" fill="#475569">ctx.credentials / 代理盲填 / HMAC 票据</text>
+    <text x="16" y="102" font-size="12" fill="#475569">须防止密钥进上下文或经 Shell 被直读</text>
+    <text x="16" y="120" font-size="10.5" fill="#b45309" font-weight="600">→ 读围栏断层迫使生态另建 Vault</text>
+  </g>
+
+  <!-- Matrix: Read / Write / Net / Process Gap -->
+  <text x="44" y="310" font-size="13" font-weight="800" fill="#334155">二、workspace-write 沙箱的真实边界矩阵（为什么“读围栏断层”最容易被误判）</text>
+
+  <g transform="translate(44, 326)">
+    <rect x="0" y="0" width="1032" height="186" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <!-- Header Row -->
+    <rect x="0" y="0" width="1032" height="38" rx="12" fill="#f1f5f9"/>
+    <rect x="0" y="24" width="1032" height="14" fill="#f1f5f9"/>
+    <text x="24" y="24" font-size="12" font-weight="700" fill="#334155">运行环境</text>
+    <text x="310" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">写隔离 (file write)</text>
+    <text x="515" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">读隔离 (file read)</text>
+    <text x="720" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">网络策略 (curl/http)</text>
+    <text x="920" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">进程策略 (spawn)</text>
+
+    <!-- Row 1: macOS Seatbelt -->
+    <line x1="0" y1="38" x2="1032" y2="38" stroke="#e2e8f0"/>
+    <text x="24" y="64" font-size="12.5" font-weight="700" fill="#0f172a">macOS Seatbelt</text>
+    <rect x="242" y="48" width="136" height="22" rx="11" fill="#ecfdf5"/>
+    <text x="310" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">✓ deny file-write*</text>
+    <rect x="442" y="48" width="146" height="22" rx="11" fill="#fef2f2"/>
+    <text x="515" y="63" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">✗ allow-default 放行</text>
+    <text x="720" y="63" text-anchor="middle" font-size="11.5" fill="#94a3b8">✗ 无词汇</text>
+    <text x="920" y="63" text-anchor="middle" font-size="11.5" fill="#94a3b8">✗ 无词汇</text>
+
+    <!-- Row 2: Windows ACL -->
+    <line x1="0" y1="76" x2="1032" y2="76" stroke="#f1f5f9"/>
+    <text x="24" y="102" font-size="12.5" font-weight="700" fill="#0f172a">Windows ACL (0.3.0)</text>
+    <rect x="226" y="86" width="168" height="22" rx="11" fill="#fffbeb"/>
+    <text x="310" y="101" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">△ 子进程忽略多可写根</text>
+    <rect x="442" y="86" width="146" height="22" rx="11" fill="#fef2f2"/>
+    <text x="515" y="101" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">✗ reads unconfined</text>
+    <text x="720" y="101" text-anchor="middle" font-size="11.5" fill="#94a3b8">✗ 无词汇</text>
+    <text x="920" y="101" text-anchor="middle" font-size="11.5" fill="#94a3b8">✗ 无词汇</text>
+
+    <!-- Row 3: Docker Landlock -->
+    <line x1="0" y1="114" x2="1032" y2="114" stroke="#f1f5f9"/>
+    <text x="24" y="140" font-size="12.5" font-weight="700" fill="#0f172a">Docker (Landlock 退化)</text>
+    <rect x="242" y="124" width="136" height="22" rx="11" fill="#ecfdf5"/>
+    <text x="310" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">✓ 文件写受限</text>
+    <rect x="442" y="124" width="146" height="22" rx="11" fill="#fef2f2"/>
+    <text x="515" y="139" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">✗ 不隔离宿主读</text>
+    <text x="720" y="139" text-anchor="middle" font-size="11.5" fill="#94a3b8">✗ 无词汇</text>
+    <text x="920" y="139" text-anchor="middle" font-size="11.5" fill="#94a3b8">✗ 无词汇</text>
+
+    <!-- Row 4: Linux bwrap -->
+    <line x1="0" y1="152" x2="1032" y2="152" stroke="#f1f5f9"/>
+    <text x="24" y="176" font-size="12.5" font-weight="700" fill="#047857">原生 Linux bwrap</text>
+    <rect x="242" y="160" width="136" height="22" rx="11" fill="#ecfdf5"/>
+    <text x="310" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">✓ 挂载级写隔离</text>
+    <rect x="434" y="160" width="162" height="22" rx="11" fill="#ecfdf5"/>
+    <text x="515" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">✓ 可 --tmpfs 藏密钥</text>
+    <text x="720" y="175" text-anchor="middle" font-size="11.5" fill="#94a3b8">✗ 无词汇</text>
+    <text x="920" y="175" text-anchor="middle" font-size="11.5" fill="#94a3b8">✗ 无词汇</text>
+
+    <!-- Vertical dashed highlight on Read column -->
+    <rect x="418" y="2" width="194" height="182" rx="8" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.55"/>
+  </g>
+
+  <!-- Footer -->
+  <text x="44" y="542" font-size="11" fill="#64748b">结论：不能指望沙箱拦 curl 外传或跨平台读 ~/.ssh；真正硬隔离须配 Linux bwrap、能力句柄（dsh-ops）或宿主外代理。</text>
+  <text x="1076" y="542" text-anchor="end" font-size="11" fill="#94a3b8">DSH 0.3.0-rc.4 · 2026-12-20</text>
+</svg>

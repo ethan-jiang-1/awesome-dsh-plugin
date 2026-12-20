@@ -2,6 +2,8 @@
 
 > **结构数据已刷新**:`census.py` 输出于 0009 上游同步后的 `edb224dca`,2026-12-19(**16390 条 / 15788 个唯一仓库**;0008 的 14730 条及更早为历史口径)。分类定义层面另见 [`mechanics/registry-data/00-map.md`](../mechanics/registry-data/00-map.md)(schema/CAT_IDS);本页数量描述的是各类条目与文本场景,全量下载转化仍仅保留 2026-09-12 历史口径,不作当前使用量判断(各类代表仓的 2026-12-19 实时星标见 [03 §3](03-growth-maturity.md))。
 
+![23 官方类重组为 11 个场景带](./figures/scenario-bands.svg)
+
 ## 官方 23 类当前分布
 
 | # | category | 条目 | 占比 | 场景解读 |

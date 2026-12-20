@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="530" viewBox="0 0 1120 530" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+  <rect x="0" y="0" width="1120" height="530" fill="#ffffff"/>
+  <rect x="16" y="16" width="1088" height="498" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <rect x="44" y="42" width="6" height="44" rx="3" fill="#dc2626"/>
+  <text x="64" y="62" font-size="22" font-weight="800" fill="#0f172a">技术栈重心与风险渗透率：管身份、文档、模型最易裸奔路由</text>
+  <text x="64" y="84" font-size="13" fill="#64748b">左：34 组正则技术标签 Top 12 · 右：人工披露“无鉴权 HTTP 路由”的类内渗透率 Top 10（全库均值 7.19%）</text>
+
+  <!-- Left Panel -->
+  <rect x="44" y="112" width="490" height="368" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="64" y="138" font-size="13.5" font-weight="800" fill="#0f172a">左图 · 描述技术标签命中 Top 12（多标）</text>
+  <text x="158" y="165" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">桌面集成</text>
+  <rect x="166" y="155" width="260" height="15" rx="4" fill="#d97706" fill-opacity="0.86"/>
+  <text x="432" y="166" font-size="10.5" fill="#475569">2,196</text>
+  <text x="158" y="191" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">安全/权限</text>
+  <rect x="166" y="181" width="250" height="15" rx="4" fill="#dc2626" fill-opacity="0.86"/>
+  <text x="422" y="192" font-size="10.5" fill="#475569">2,111</text>
+  <text x="158" y="217" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">任务/项目管理</text>
+  <rect x="166" y="207" width="234" height="15" rx="4" fill="#d97706" fill-opacity="0.86"/>
+  <text x="406" y="218" font-size="10.5" fill="#475569">1,975</text>
+  <text x="158" y="243" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">浏览器自动化</text>
+  <rect x="166" y="233" width="221" height="15" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="393" y="244" font-size="10.5" fill="#475569">1,864</text>
+  <text x="158" y="269" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">文档/写作输出</text>
+  <rect x="166" y="259" width="214" height="15" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="386" y="270" font-size="10.5" fill="#475569">1,810</text>
+  <text x="158" y="295" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">用量/成本监控</text>
+  <rect x="166" y="285" width="184" height="15" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="356" y="296" font-size="10.5" fill="#475569">1,553</text>
+  <text x="158" y="321" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">上下文/会话工程</text>
+  <rect x="166" y="311" width="146" height="15" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="318" y="322" font-size="10.5" fill="#475569">1,234</text>
+  <text x="158" y="347" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">RAG/知识库</text>
+  <rect x="166" y="337" width="144" height="15" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="316" y="348" font-size="10.5" fill="#475569">1,216</text>
+  <text x="158" y="373" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">主题美化</text>
+  <rect x="166" y="363" width="130" height="15" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="302" y="374" font-size="10.5" fill="#475569">1,101</text>
+  <text x="158" y="399" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">模型聚合/路由</text>
+  <rect x="166" y="389" width="112" height="15" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="284" y="400" font-size="10.5" fill="#475569">946</text>
+  <text x="158" y="425" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">终端/命令行</text>
+  <rect x="166" y="415" width="98" height="15" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="270" y="426" font-size="10.5" fill="#475569">827</text>
+  <text x="158" y="451" text-anchor="end" font-size="10.8" font-weight="600" fill="#1e293b">MCP 协议</text>
+  <rect x="166" y="441" width="88" height="15" rx="4" fill="#2563eb" fill-opacity="0.86"/>
+  <text x="260" y="452" font-size="10.5" fill="#475569">747</text>
+
+  <!-- Right Panel -->
+  <rect x="556" y="112" width="520" height="368" rx="12" fill="#ffffff" stroke="#fca5a5" stroke-dasharray="5 3"/>
+  <text x="576" y="138" font-size="13.5" font-weight="800" fill="#991b1b">右图 · 无鉴权 HTTP 路由渗透率 Top 10（共 1,179 条）</text>
+  <text x="680" y="172" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">identity</text>
+  <rect x="690" y="162" width="250" height="15" rx="4" fill="#dc2626" fill-opacity="0.86"/>
+  <text x="946" y="173" font-size="10.5" fill="#475569">12.0% (23/192)</text>
+  <text x="680" y="202" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">docs</text>
+  <rect x="690" y="192" width="245" height="15" rx="4" fill="#dc2626" fill-opacity="0.86"/>
+  <text x="941" y="203" font-size="10.5" fill="#475569">11.7% (40/341)</text>
+  <text x="680" y="232" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">agi</text>
+  <rect x="690" y="222" width="240" height="15" rx="4" fill="#dc2626" fill-opacity="0.86"/>
+  <text x="936" y="233" font-size="10.5" fill="#475569">11.5% (16/139)</text>
+  <text x="680" y="262" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">fun</text>
+  <rect x="690" y="252" width="196" height="15" rx="4" fill="#dc2626" fill-opacity="0.86"/>
+  <text x="892" y="263" font-size="10.5" fill="#475569">9.4% (51/543)</text>
+  <text x="680" y="292" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">model</text>
+  <rect x="690" y="282" width="194" height="15" rx="4" fill="#dc2626" fill-opacity="0.86"/>
+  <text x="890" y="293" font-size="10.5" fill="#475569">9.3% (77/829)</text>
+  <text x="680" y="322" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">workflow</text>
+  <rect x="690" y="312" width="183" height="15" rx="4" fill="#d97706" fill-opacity="0.86"/>
+  <text x="879" y="323" font-size="10.5" fill="#475569">8.8% (94/1074)</text>
+  <text x="680" y="352" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">voice</text>
+  <rect x="690" y="342" width="167" height="15" rx="4" fill="#d97706" fill-opacity="0.86"/>
+  <text x="863" y="353" font-size="10.5" fill="#475569">8.0% (19/238)</text>
+  <text x="680" y="382" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">session</text>
+  <rect x="690" y="372" width="163" height="15" rx="4" fill="#d97706" fill-opacity="0.86"/>
+  <text x="859" y="383" font-size="10.5" fill="#475569">7.8% (101/1293)</text>
+  <text x="680" y="412" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">usage</text>
+  <rect x="690" y="402" width="156" height="15" rx="4" fill="#d97706" fill-opacity="0.86"/>
+  <text x="852" y="413" font-size="10.5" fill="#475569">7.5% (64/854)</text>
+  <text x="680" y="442" text-anchor="end" font-size="11" font-weight="600" fill="#1e293b">tools</text>
+  <rect x="690" y="432" width="153" height="15" rx="4" fill="#d97706" fill-opacity="0.86"/>
+  <text x="849" y="443" font-size="10.5" fill="#475569">7.4% (177/2408)</text>
+
+  <text x="44" y="498" font-size="10.5" fill="#64748b">数据源：census.tag_of() + HTTP_NO_CHECK_RE/without DSH route admission · 由 chartgen.py 自动生成</text>
+  <text x="1076" y="498" text-anchor="end" font-size="10.5" fill="#94a3b8">Sync 0009 · 2026-12-19</text>
+</svg>
